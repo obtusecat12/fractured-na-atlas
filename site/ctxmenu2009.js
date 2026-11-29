@@ -469,7 +469,8 @@
       showChromeMenu([
         { label: T('复制', 'Copy'), key: 'Ctrl+C', fn: function () { copyText(selText); } },
         { label: T('使用 Google 搜索“' + shortSel + '”', 'Search Google for "' + shortSel + '"'), fn: function () {
-          if (window.CW) { CW.show(); CW.openSite('google'); }
+          if (window.CW && CW.googleSearch) CW.googleSearch(selText);
+          else if (window.CW) { CW.show(); CW.openSite('google'); }
         } },
         '-',
         { label: T('打印...', 'Print...'), key: 'Ctrl+P', fn: function () { window.print(); } },
