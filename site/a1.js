@@ -1,7 +1,7 @@
 // a1.js — data + rendering
 var W = 4000, H = 3584, KM_PER_UNIT = 6371 / 2719.79;
 var S = { mode: 'map', t: d3.zoomIdentity, base: 1, w: 0, h: 0, dpr: 1, info: null,
-  opt: { photos: false, videos: false, wikipedia: false, counties: false, rivers: true, cities: true, flabels: true }, gesture: false, pending: false };
+  opt: { traffic: false, photos: false, videos: false, wikipedia: false, counties: false, rivers: true, cities: true, flabels: true }, gesture: false, pending: false };
 var D = {};
 var canvas = document.getElementById('map'), ctx = canvas.getContext('2d');
 var path = d3.geoPath(null, ctx), gpath = d3.geoPath(), P2 = new Map();
@@ -180,7 +180,7 @@ function render() {
   S.labelSnap = snapCanvas(S.labelSnap);
   var lc = S.labelSnap.getContext('2d'), keep = ctx;
   lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, S.labelSnap.width, S.labelSnap.height);
-  ctx = lc; drawLabels(); if (window.GM09) GM09.drawCanvas(); ctx = keep;
+  ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads(); drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

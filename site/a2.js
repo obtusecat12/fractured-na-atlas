@@ -232,6 +232,7 @@ function initUI() {
     this.innerHTML = c ? '&raquo;' : '&laquo;'; onResize();
   };
   canvas.addEventListener('click', function (e) {
+    if (window.GM09T && GM09T.onMapClick(e)) return;
     if (window.GM09 && GM09.onMapClick(e)) return;
     var r = canvas.getBoundingClientRect(), p = S.t.invert([e.clientX - r.left, e.clientY - r.top]);
     if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) { closeInfo(); return; }
