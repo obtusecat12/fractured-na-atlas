@@ -464,8 +464,8 @@
     '</style></head><body>' +
       '<div id="gbar">' +
         '<div class="glk"><b>' + L('网页', 'Web') + '</b>' +
-          '<a href="#" data-nav="images">' + L('图片', 'Images') + '</a>' +
-          '<a href="#" data-site="youtube">' + L('视频', 'Videos') + '</a>' +
+          '<a href="#" data-tab="images">' + L('图片', 'Images') + '</a>' +
+          '<a href="#" data-tab="videos">' + L('视频', 'Videos') + '</a>' +
           '<a href="#" data-site="maps">' + L('地图', 'Maps') + '</a>' +
           '<a href="#" data-site="cnn">' + L('资讯', 'News') + '</a>' +
           '<a href="#" data-nav="shopping">' + L('购物', 'Shopping') + '</a>' +
@@ -509,6 +509,7 @@
           'var a=e.target.closest("a");if(!a)return;' +
           'if(a.id==="logo")return;' +
           'e.preventDefault();' +
+          'var tb=a.getAttribute("data-tab");if(tb){parent.postMessage({cw:"gtab",tab:tb},"*");return;}' +
           'var sk=a.getAttribute("data-site");if(sk){a.classList.add("vis");parent.postMessage({cw:"gvis",u:a.getAttribute("data-url")||""},"*");parent.postMessage({cw:"open",key:sk},"*");return;}' +
           'var pq=a.getAttribute("data-q");if(pq){parent.postMessage({cw:"gsearch",q:pq,p:1},"*");return;}' +
           'var sm=a.getAttribute("data-sim");if(sm){parent.postMessage({cw:"gsearch",q:sm,p:1},"*");return;}' +
