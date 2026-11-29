@@ -76,6 +76,14 @@ IMG = {
     'promo_ico_stumble': datauri('promo_ico_stumble.png'),
     'promo_ico_ups': datauri('promo_ico_ups.png'),
     'promo_ico_usps': datauri('promo_ico_usps.png'),
+    # Genuine Nov 2009 Wayback Machine Classmates.com, FreeCreditReport.com & iTunes Store assets
+    'promo_cm_logo': datauri('promo_cm_logo.gif'),
+    'promo_cm_school': datauri('promo_cm_school.gif'),
+    'promo_cm_united': datauri('promo_cm_united.gif'),
+    'promo_fcr_logo': datauri('promo_fcr_logo.jpg'),
+    'promo_fcr_experian': datauri('promo_fcr_experian.gif'),
+    'promo_fcr_btn': datauri('promo_fcr_btn.gif'),
+    'promo_itunes_disc': datauri('promo_itunes_disc.png'),
 }
 
 # Inject embedded images & 2009 art assets into html_body placeholders

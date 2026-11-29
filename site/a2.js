@@ -60,7 +60,8 @@ function openInfo(f, mx, my) {
     (more ? '<div class="moretxt" hidden>' + more + '</div>' : '') +
     '<div class="lk">缩放 Zoom: <a href="#" data-act="zin">放大 In</a> - <a href="#" data-act="fit">适合 Fit</a>' +
     (more ? ' &nbsp; <a href="#" data-act="more">更多信息 More info &raquo;</a>' : '') +
-    (wikiOf(f.id) ? ' &nbsp; <a href="#" data-act="wiki">' + B('维基百科', 'Wikipedia', ' ') + ' &raquo;</a>' : '') + '</div>';
+    (wikiOf(f.id) ? ' &nbsp; <a href="#" data-act="wiki">' + B('维基百科', 'Wikipedia', ' ') + ' &raquo;</a>' : '') +
+    (m.capital_en && m.capital_en !== 'TBD' ? '<br>' + B('路线：', 'Directions: ', '') + '<a href="#" data-gm-dirto="' + esc(m.capital_en.split('·')[0].trim()) + '">' + B('到此处', 'To here', ' ') + '</a> - <a href="#" data-gm-dirfrom="' + esc(m.capital_en.split('·')[0].trim()) + '">' + B('从此出发', 'From here', ' ') + '</a>' : '') + '</div>';
   S.info.id = f.id;
   var k = SB.ids.indexOf(f.id); if (k >= 0 && Math.floor(k / PER) !== SB.page) buildSidebar(null, Math.floor(k / PER));
   document.querySelectorAll('.res').forEach(function (r) { r.classList.toggle('on', r.dataset.id === f.id); });
@@ -208,15 +209,30 @@ function initUI() {
     if (act && act.dataset.sb === 'zoom' && D.byId[id] && D.byId[id].feature) { var bb = D.byId[id].bounds; fitView(bb[0][0] - 10, bb[0][1] - 10, bb[1][0] + 10, bb[1][1] + 10, 500); return; }
     focusFaction(id);
   });
-  document.getElementById('searchform').onsubmit = function (e) { e.preventDefault(); buildSidebar(document.getElementById('q').value); };
-  document.getElementById('q').oninput = function () { buildSidebar(this.value); };
-  document.getElementById('factlink').onclick = function (e) { e.preventDefault(); document.getElementById('q').value = ''; buildSidebar(''); };
+  document.getElementById('searchform').onsubmit = function (e) {
+    e.preventDefault();
+    var qv = document.getElementById('q').value;
+    if (window.GM09 && GM09.parseSearchDirections(qv)) return;
+    if (window.GM09 && GM09.isDirectionsOpen()) GM09.showFactions();
+    buildSidebar(qv);
+  };
+  document.getElementById('q').oninput = function () {
+    if (window.GM09 && GM09.isDirectionsOpen()) return;
+    buildSidebar(this.value);
+  };
+  document.getElementById('factlink').onclick = function (e) {
+    e.preventDefault();
+    if (window.GM09) GM09.showFactions();
+    document.getElementById('q').value = '';
+    buildSidebar('');
+  };
 
   document.getElementById('collapse').onclick = function (e) {
     e.preventDefault(); var c = document.body.classList.toggle('collapsed');
     this.innerHTML = c ? '&raquo;' : '&laquo;'; onResize();
   };
   canvas.addEventListener('click', function (e) {
+    if (window.GM09 && GM09.onMapClick(e)) return;
     var r = canvas.getBoundingClientRect(), p = S.t.invert([e.clientX - r.left, e.clientY - r.top]);
     if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) { closeInfo(); return; }
     openInfo(hitTest(p[0], p[1]), p[0], p[1]);

@@ -61,7 +61,7 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
   </form>
 </div>
 <div id="bar">
-  <div id="barl"><a href="#" id="factlink">势力列表 Factions</a><a href="#" id="collapse" title="收起面板 Collapse panel">&laquo;</a></div>
+  <div id="barl"><a href="#" id="factlink" class="bar-on">势力列表 Factions</a><span class="sep"></span><a href="#" id="dirlink">获取路线 Get Directions</a><a href="#" id="collapse" title="收起面板 Collapse panel">&laquo;</a></div>
   <div id="barr">
     <a href="#" id="printlink"><svg width="16" height="14" viewBox="0 0 16 14"><rect x="3.5" y=".5" width="9" height="5" fill="#fff" stroke="#6b7c99"/><rect x=".5" y="4.5" width="15" height="6" rx="1" fill="#c9d3e6" stroke="#6b7c99"/><rect x="3.5" y="8.5" width="9" height="5" fill="#fff" stroke="#6b7c99"/><path d="M5 10.5h6M5 12h6" stroke="#9aa6bd"/></svg>打印 Print</a><span class="sep"></span>
     <a href="#" id="sendlink"><svg width="16" height="12" viewBox="0 0 16 12"><rect x=".5" y=".5" width="15" height="11" fill="#fff" stroke="#6b7c99"/><path d="M.5 .5l7.5 6 7.5-6M.5 11.5l5.5-5M15.5 11.5l-5.5-5" fill="none" stroke="#6b7c99"/></svg>发送 Send</a><span class="sep"></span>
@@ -70,7 +70,7 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
   </div>
 </div>
 <div id="body">
-  <div id="sidebar"><div id="results"></div></div>
+  <div id="sidebar"><div id="dirpanel" hidden></div><div id="results"></div></div>
   <div id="mappane">
     <canvas id="map"></canvas>
     <div id="ctl">
@@ -88,6 +88,10 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
     </div>
     <div id="modes">
       <div id="more"><button id="morebtn" class="mt" type="button" title="显示更多图层 Show more layers">更多… More...</button><div id="moremenu" hidden>
+        <label><input type="checkbox" name="photos"><i class="gm-cs gm-cs-photos"></i> 照片 Photos</label>
+        <label><input type="checkbox" name="videos"><i class="gm-cs gm-cs-videos"></i> 视频 Videos</label>
+        <label><input type="checkbox" name="wikipedia"><i class="gm-cs gm-cs-wiki"></i> 维基百科 Wikipedia</label>
+        <div class="mm-sep"></div>
         <label><input type="checkbox" name="counties"> 县界 Counties</label>
         <label><input type="checkbox" name="rivers"> 河流 Rivers</label>
         <label><input type="checkbox" name="cities"> 城市 Cities</label>
@@ -122,6 +126,8 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
 <!--INLINE_JS:fx.js-->
 <!--INLINE_JS:a3.js-->
 <!--INLINE_JS:a4.js-->
+<!--INLINE_JS:maps2009_data.js-->
+<!--INLINE_JS:maps2009.js-->
 <!--INLINE_JS:chrome.js-->
 <!--INLINE_JS:topopage.js-->
 <!--INLINE_JS:cnnpage.js--> <!--INLINE_JS:yfpage.js--> <!--INLINE_JS:fvpage.js-->

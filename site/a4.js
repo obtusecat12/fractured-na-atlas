@@ -25,6 +25,7 @@
   if (pj && d3.geoConicEqualArea) {
     var pr = d3.geoConicEqualArea().parallels(pj.parallels).rotate(pj.rotate).scale(pj.scale).translate(pj.translate);
     D.projInv = function (p) { return pr.invert(p); };
+    D.projFwd = function (ll) { return pr(ll); };
   }
   $('linklink').onclick = function (e) {
     e.preventDefault(); e.stopPropagation();
@@ -46,11 +47,27 @@
   canvas.addEventListener('mousedown', function () { canvas.classList.add('dragging'); });
   window.addEventListener('mouseup', function () { canvas.classList.remove('dragging'); });
 
-  // ---- Vista-style tooltip on factions ----
+  // ---- Vista-style tooltip on overlays & factions ----
   var tip = $('tip'), tT = null, last = null;
   canvas.addEventListener('mousemove', function (e) {
     if (e.buttons) { tip.hidden = true; return; }
     var r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    var ovHit = window.GM09 && GM09.hit(mx, my);
+    canvas.style.cursor = ovHit ? 'pointer' : '';
+    if (ovHit) {
+      var oid = ovHit.kind + ':' + (ovHit.item.id || ovHit.item.v);
+      if (oid !== last) { tip.hidden = true; clearTimeout(tT); last = oid; }
+      clearTimeout(tT);
+      tT = setTimeout(function () {
+        tip.textContent = ovHit.kind === 'wiki' ? LANG.t(ovHit.item.zh, ovHit.item.en) : ovHit.item.title;
+        tip.hidden = false;
+        var x = mx + 4, y = my + 22;
+        if (x + tip.offsetWidth > S.w - 4) x = S.w - 4 - tip.offsetWidth;
+        if (y + tip.offsetHeight > S.h - 4) y = my - tip.offsetHeight - 6;
+        tip.style.left = x + 'px'; tip.style.top = y + 'px';
+      }, 220);
+      return;
+    }
     var p = S.t.invert([mx, my]), f = (p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H) ? hitTest(p[0], p[1]) : null;
     var id = f ? f.id : null;
     if (id !== last) { tip.hidden = true; clearTimeout(tT); last = id; }

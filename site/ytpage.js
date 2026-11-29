@@ -13,6 +13,7 @@
       else { ifr.srcdoc = HOME; t.title = 'YouTube - Broadcast Yourself.'; t.path = '/'; }
       if (W.tabs.indexOf(t) >= 0) W.select(t);
     });
+    t.watch = function (m) { m = m || {}; ifr.srcdoc = WATCH.replace('/*YTV*/', 'window.YTV=' + JSON.stringify(m).replace(/</g, '\u003c') + ';'); t.title = 'YouTube - ' + (m.title || ''); t.path = '/watch?v=' + (m.v || ''); if (W.tabs.indexOf(t) >= 0) W.select(t); };
     return t;
   };
 })();
