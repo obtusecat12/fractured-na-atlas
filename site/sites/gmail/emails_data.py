@@ -1197,6 +1197,138 @@ And YES I have your Canon charger in my desk drawer! I'll mail it if I can't mak
         ],
     },
 
+    # 48 — Classmates.com 2009 "3 high school classmates searched for you!" classic annoying email
+    {
+        "id": "t48",
+        "folder": "inbox",
+        "unread": True,
+        "starred": False,
+        "labels": ["Promo"],
+        "ad_cat": "default",
+        "subject": "Brian, 3 classmates from Bella Vista High School just searched for you!",
+        "date_list": "Nov 3",
+        "snippet": "Classmates.com — Who's looking for you at Bella Vista High School (Fair Oaks, CA)? 3 alumni from Class of 1997 searched for your name or viewed...",
+        "messages": [
+            {
+                "sender_name": "Classmates.com",
+                "sender_email": "member_services@email.classmates.com",
+                "to_str": "Brian Miller <bmiller79@gmail.com>",
+                "date_full": "Tue, Nov 3, 2009 at 6:42 PM",
+                "age_str": "2 days ago",
+                "mailed_by": "email.classmates.com",
+                "signed_by": "email.classmates.com",
+                "has_blocked_images": True,
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #c5d6a0;">
+  <!-- Top Pre-header -->
+  <tr>
+    <td style="background:#f4f8eb;padding:5px 12px;border-bottom:1px solid #dbe6c3;font-family:Verdana,Arial,sans-serif;font-size:10px;color:#666666;">
+      To ensure you receive Classmates.com emails, add <b>member_services@email.classmates.com</b> to your address book.
+      <span style="float:right;"><a href="#" style="color:#003399;text-decoration:underline;">View online</a></span>
+    </td>
+  </tr>
+  <!-- Genuine 2009 Classmates.com Logo Header -->
+  <tr>
+    <td style="padding:10px 14px 8px;background:#ffffff;border-bottom:3px solid #69a628;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td valign="middle" width="270">
+            <img data-blocked-src="__IMG_promo_cm_logo__" width="210" height="63" alt="Classmates.com" style="display:block;border:0;">
+          </td>
+          <td valign="middle" align="right" style="font-family:Verdana,Arial,sans-serif;font-size:10.5px;color:#555555;line-height:15px;">
+            <b style="color:#003399;font-size:11px;">MEMBER ACTIVITY ALERT</b><br>
+            Bella Vista High School &bull; Fair Oaks, CA<br>
+            <span style="color:#69a628;font-weight:bold;">Class of 1997</span> &nbsp;|&nbsp; <a href="#" style="color:#003399;text-decoration:underline;">Sign In</a>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Green School Alert Banner -->
+  <tr>
+    <td style="background:#edf5dc;padding:12px 16px;border-bottom:1px solid #cde0a8;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="56" valign="top">
+            <img data-blocked-src="__IMG_promo_cm_school__" width="47" height="39" alt="School" style="display:block;border:0;">
+          </td>
+          <td valign="middle">
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:17px;font-weight:bold;color:#1b4d0e;line-height:21px;">
+              Brian, 3 classmates from Bella Vista High School just searched for you!
+            </div>
+            <div style="font-family:Verdana,Arial,sans-serif;font-size:11px;color:#444444;margin-top:3px;">
+              You have <b>3 new profile &amp; search notifications</b> waiting in your Classmates inbox.
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Classic 2009 Locked/Redacted Classmates Activity Table -->
+  <tr>
+    <td style="padding:14px 16px 10px;">
+      <div style="font-size:12px;line-height:17px;margin-bottom:10px;">
+        Hi Brian,<br><br>
+        Old friends from <b>Bella Vista High School</b> have been looking for you on Classmates.com this week. Upgrade to <b>Gold Membership</b> to see their full names, read your Guestbook notes, and reconnect!
+      </div>
+      <table width="100%" cellpadding="7" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #c9d6e8;font-size:11.5px;margin-bottom:12px;">
+        <tr style="background:#e8eff9;border-bottom:1px solid #c9d6e8;color:#003366;font-weight:bold;font-size:11px;">
+          <td width="34%">Classmate</td>
+          <td width="20%">Class Year</td>
+          <td width="46%">Recent Activity</td>
+        </tr>
+        <tr style="background:#ffffff;border-bottom:1px solid #e4e9f0;">
+          <td><b style="color:#003399;">J***** M*****</b><br><span style="font-size:10px;color:#777777;">Name hidden</span></td>
+          <td>Class of 1997</td>
+          <td><b>Searched for your name</b> (Nov 3)<br><a href="#" style="color:#003399;font-size:10.5px;text-decoration:underline;">See who searched for you &raquo;</a></td>
+        </tr>
+        <tr style="background:#f9fbfd;border-bottom:1px solid #e4e9f0;">
+          <td><b style="color:#003399;">K****y R*****</b><br><span style="font-size:10px;color:#777777;">Name hidden</span></td>
+          <td>Class of 1997</td>
+          <td><b>Viewed your profile &amp; bio</b> (Nov 2)<br><a href="#" style="color:#003399;font-size:10.5px;text-decoration:underline;">View their profile now &raquo;</a></td>
+        </tr>
+        <tr style="background:#ffffff;">
+          <td><b style="color:#003399;">D***d T*****</b><br><span style="font-size:10px;color:#777777;">Name hidden</span></td>
+          <td>Class of 1996</td>
+          <td><b>Signed your Guestbook!</b> (Nov 1)<br><a href="#" style="color:#003399;font-size:10.5px;text-decoration:underline;">Read Guestbook note &raquo;</a></td>
+        </tr>
+      </table>
+
+      <!-- Glossy 2009 Gold Upgrade CTA -->
+      <table width="100%" cellpadding="10" cellspacing="0" border="0" style="background:#fffbe6;border:1px solid #e6c65a;margin-bottom:12px;">
+        <tr>
+          <td valign="middle">
+            <div style="font-size:12.5px;font-weight:bold;color:#003399;">Don't leave old friends waiting &mdash; Become a Gold Member!</div>
+            <div style="font-size:11px;color:#444444;margin-top:3px;">
+              &bull; See who searched for you &amp; viewed your profile<br>
+              &bull; Read and reply to all Classmates emails &amp; Guestbook messages<br>
+              &bull; Browse <b>184 Bella Vista High School alumni</b> who updated their city in 2009
+            </div>
+          </td>
+          <td width="165" align="center" valign="middle">
+            <a href="#" style="display:inline-block;background:linear-gradient(180deg,#ffbe3b 0%,#e08500 100%);color:#ffffff;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;padding:8px 14px;text-decoration:none;border:1px solid #b86b00;border-radius:3px;text-shadow:0 1px 0 rgba(0,0,0,0.3);">See Who It Is &raquo;</a>
+            <div style="font-size:9.5px;color:#666666;margin-top:4px;">Plans from $2.99/mo*</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Genuine 2009 United Online Footer -->
+  <tr>
+    <td style="background:#f5f5f5;border-top:1px solid #dddddd;padding:10px 14px;font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#777777;line-height:14px;">
+      <div style="margin-bottom:6px;">
+        <img data-blocked-src="__IMG_promo_cm_united__" width="230" height="25" alt="Classmates Online is a United Online Company" style="display:block;border:0;">
+      </div>
+      *Monthly price based on 2-year Gold Membership billed in full at $71.76. Membership automatically renews unless canceled.<br>
+      You are receiving this email because you registered at Classmates.com with <b>bmiller79@gmail.com</b>.<br>
+      <a href="#" style="color:#003399;">Unsubscribe</a> &nbsp;|&nbsp; <a href="#" style="color:#003399;">Email Preferences</a> &nbsp;|&nbsp; <a href="#" style="color:#003399;">Privacy Policy</a><br>
+      Classmates Online, Inc., 16300 Christensen Road, Suite 400, Tukwila, WA 98188. &copy; 1995&ndash;2009 Classmates Online, Inc.
+    </td>
+  </tr>
+</table>""",
+            }
+        ],
+    },
+
     # 16 — Netflix 2009 Red Envelope DVD email
     {
         "id": "t16",
@@ -1272,6 +1404,120 @@ Please return the item to the 2nd floor Circulation Desk or renew online via Eur
         ],
     },
 
+    # 49 — iTunes Store 2009 Electronic Receipt ($0.99 hit single: Owl City - Fireflies)
+    {
+        "id": "t49",
+        "folder": "inbox",
+        "unread": False,
+        "starred": False,
+        "labels": ["Receipts"],
+        "ad_cat": "default",
+        "subject": "Your receipt No. 119482736105",
+        "date_list": "Nov 2",
+        "snippet": "iTunes Store — Billed To: Brian Miller (Visa ....7194) | Order Number: M4H8N2K9P1 | Fireflies - Owl City (Ocean Eyes) | Song | $0.99 | Order Total: $0.99",
+        "messages": [
+            {
+                "sender_name": "iTunes Store",
+                "sender_email": "do_not_reply@itunes.com",
+                "to_str": "bmiller79@gmail.com",
+                "date_full": "Mon, Nov 2, 2009 at 9:14 PM",
+                "age_str": "3 days ago",
+                "mailed_by": "itunes.com",
+                "signed_by": "itunes.com",
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Lucida Grande','Lucida Sans Unicode',Arial,Verdana,sans-serif;font-size:11px;color:#333333;background:#ffffff;border:1px solid #d4d4d4;">
+  <!-- Classic 2009 Apple iTunes Store Header -->
+  <tr>
+    <td style="padding:14px 18px 11px;background:linear-gradient(180deg,#ffffff 0%,#f2f2f2 100%);border-bottom:1px solid #d4d4d4;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td width="46" valign="middle">
+            <img src="__IMG_promo_itunes_disc__" width="38" height="37" alt="iTunes Store" style="display:block;border:0;">
+          </td>
+          <td valign="middle">
+            <div style="font-size:18px;font-weight:bold;color:#333333;letter-spacing:-0.3px;">iTunes Store</div>
+          </td>
+          <td align="right" valign="middle" style="font-size:15px;color:#777777;font-weight:normal;">
+            Receipt
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Account & Order Metadata Thin-Line Grid -->
+  <tr>
+    <td style="padding:16px 18px 10px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #dddddd;background:#fafafa;font-size:11px;line-height:16px;">
+        <tr>
+          <td width="50%" valign="top" style="padding:9px 11px;border-right:1px solid #dddddd;">
+            <div style="font-size:10px;color:#777777;text-transform:uppercase;margin-bottom:2px;">Billed To</div>
+            <b>Brian Miller</b><br>
+            2418 Northrop Ave, Apt 14<br>
+            Sacramento, CA 95825<br>
+            USA<br>
+            <span style="color:#555555;">Visa ....7194</span>
+          </td>
+          <td width="50%" valign="top" style="padding:9px 11px;">
+            <table width="100%" cellpadding="1" cellspacing="0" border="0" style="font-size:11px;line-height:16px;">
+              <tr><td style="color:#777777;" width="94">Apple ID:</td><td><b>bmiller79@gmail.com</b></td></tr>
+              <tr><td style="color:#777777;">Order Number:</td><td><b>M4H8N2K9P1</b></td></tr>
+              <tr><td style="color:#777777;">Receipt Date:</td><td>11/02/09</td></tr>
+              <tr><td style="color:#777777;">Order Total:</td><td><b>$0.99</b></td></tr>
+              <tr><td style="color:#777777;">Billed To:</td><td>Visa ....7194</td></tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Iconic 2009 Apple Gray/White Thin-Line Itemized Table -->
+  <tr>
+    <td style="padding:4px 18px 12px;">
+      <table width="100%" cellpadding="6" cellspacing="0" border="0" style="border-collapse:collapse;border:1px solid #d9d9d9;font-size:11px;">
+        <tr style="background:#efefef;border-bottom:1px solid #d9d9d9;color:#555555;font-weight:bold;font-size:10.5px;">
+          <td width="92" style="border-right:1px solid #e2e2e2;">Item Number</td>
+          <td style="border-right:1px solid #e2e2e2;">Description</td>
+          <td width="64" style="border-right:1px solid #e2e2e2;">Type</td>
+          <td width="72" align="right">Unit Price</td>
+        </tr>
+        <tr style="background:#ffffff;border-bottom:1px solid #e5e5e5;">
+          <td valign="top" style="color:#555555;border-right:1px solid #eeeeee;">320569549</td>
+          <td valign="top" style="border-right:1px solid #eeeeee;">
+            <b>Fireflies</b> &mdash; Owl City<br>
+            <span style="color:#666666;font-size:10px;">Album: Ocean Eyes &bull; Universal Republic Records</span><br>
+            <a href="#" style="color:#0066cc;font-size:10px;text-decoration:underline;">Report a Problem</a>
+          </td>
+          <td valign="top" style="color:#555555;border-right:1px solid #eeeeee;">Song</td>
+          <td valign="top" align="right" style="color:#333333;">$0.99</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td colspan="3" align="right" style="color:#666666;padding:5px 8px;border-bottom:1px solid #ececec;">Subtotal:</td>
+          <td align="right" style="padding:5px 8px;border-bottom:1px solid #ececec;">$0.99</td>
+        </tr>
+        <tr style="background:#f9f9f9;">
+          <td colspan="3" align="right" style="color:#666666;padding:5px 8px;border-bottom:1px solid #dcdcdc;">Tax:</td>
+          <td align="right" style="padding:5px 8px;border-bottom:1px solid #dcdcdc;">$0.00</td>
+        </tr>
+        <tr style="background:#efefef;">
+          <td colspan="3" align="right" style="font-weight:bold;color:#222222;padding:6px 8px;">Order Total:</td>
+          <td align="right" style="font-weight:bold;color:#222222;padding:6px 8px;">$0.99</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Apple Legal & Support Footer -->
+  <tr>
+    <td style="padding:10px 18px 14px;border-top:1px solid #e5e5e5;background:#fafafa;font-size:10px;color:#666666;line-height:15px;">
+      <b>Please retain for your records.</b><br>
+      You can review your purchase history at any time in the iTunes Store by clicking your Apple ID in the upper-right corner.<br>
+      See the iTunes Store <a href="#" style="color:#0066cc;text-decoration:underline;">Terms of Sale</a> &nbsp;|&nbsp; <a href="#" style="color:#0066cc;text-decoration:underline;">Customer Service</a> &nbsp;|&nbsp; <a href="#" style="color:#0066cc;text-decoration:underline;">Privacy Policy</a><br>
+      <span style="color:#888888;">Copyright &copy; 2009 Apple Inc. All rights reserved. 1 Infinite Loop, Cupertino, CA 95014.</span>
+    </td>
+  </tr>
+</table>""",
+            }
+        ],
+    },
+
     # 18 — Online gaming friend (网友 — WoW / Tichondrius)
     {
         "id": "t18",
@@ -1336,6 +1582,110 @@ Call me at 916-555-0148 if you want to look at it tomorrow.
 > On Mon, Nov 2, 2009 at 4:02 PM, Brian Miller <bmiller79@gmail.com> wrote:
 > Hi, is the kerosene heater from your Sacramento craigslist ad still available?
 > Would you take $60 cash? I can pick up after work.""",
+            }
+        ],
+    },
+
+    # 50 — FreeCreditReport.com 2009 Experian / Triple Advantage classic annoying promo email
+    {
+        "id": "t50",
+        "folder": "inbox",
+        "unread": False,
+        "starred": False,
+        "labels": ["Promo"],
+        "ad_cat": "default",
+        "subject": "Brian: Get your FREE Credit Report and Credit Score in seconds!",
+        "date_list": "Nov 1",
+        "snippet": "FreeCreditReport.com (by Experian) — Know Your Score! Checking your own credit won't lower your score. Check your Report, Guard your Identity...",
+        "messages": [
+            {
+                "sender_name": "FreeCreditReport.com",
+                "sender_email": "offers@e.freecreditreport.com",
+                "to_str": "Brian Miller <bmiller79@gmail.com>",
+                "date_full": "Sun, Nov 1, 2009 at 10:27 AM",
+                "age_str": "4 days ago",
+                "mailed_by": "e.freecreditreport.com",
+                "signed_by": "e.freecreditreport.com",
+                "has_blocked_images": True,
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #b8c6db;">
+  <!-- Top Bar -->
+  <tr>
+    <td style="background:#eef3fa;padding:5px 12px;border-bottom:1px solid #d0dcf0;font-family:Verdana,Arial,sans-serif;font-size:10px;color:#555555;">
+      Having trouble viewing this email? <a href="#" style="color:#1b4fa8;text-decoration:underline;">Click here to view in your browser</a>.
+    </td>
+  </tr>
+  <!-- Genuine Nov 2009 FreeCreditReport.com + Experian Header -->
+  <tr>
+    <td style="padding:12px 14px 10px;background:#ffffff;border-bottom:3px solid #1b4fa8;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td valign="middle" width="315">
+            <img data-blocked-src="__IMG_promo_fcr_logo__" width="280" height="49" alt="FreeCreditReport.com - Know your Score" style="display:block;border:0;">
+          </td>
+          <td valign="middle" align="right">
+            <img data-blocked-src="__IMG_promo_fcr_experian__" width="103" height="28" alt="Experian" style="display:inline-block;border:0;">
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Bold 2009 Royal Blue Hero Strip -->
+  <tr>
+    <td style="background:linear-gradient(180deg,#2563c2 0%,#153f8a 100%);padding:14px 18px;color:#ffffff;text-align:center;">
+      <div style="font-size:21px;font-weight:bold;line-height:25px;text-shadow:0 1px 1px rgba(0,0,0,0.35);">
+        Experian&reg; Free Credit Score &amp; Report!
+      </div>
+      <div style="font-size:13px;color:#ffe680;font-weight:bold;margin-top:4px;">
+        Checking your own credit <u>won't</u> lower your score!
+      </div>
+    </td>
+  </tr>
+  <!-- 3-Column Feature Strip (verbatim Nov 2009 FreeCreditReport.com copy) -->
+  <tr>
+    <td style="padding:14px 14px 6px;background:#f7f9fc;border-bottom:1px solid #dce4f0;">
+      <table width="100%" cellpadding="6" cellspacing="0" border="0" style="font-size:11px;line-height:15px;">
+        <tr>
+          <td width="33%" valign="top" style="border-right:1px solid #dde4ef;">
+            <div style="font-weight:bold;color:#1b4fa8;font-size:12px;margin-bottom:3px;">&#10003; Check your Report</div>
+            See who's been checking your credit. Look for potential inaccuracies and unauthorized activity.
+          </td>
+          <td width="33%" valign="top" style="border-right:1px solid #dde4ef;">
+            <div style="font-weight:bold;color:#1b4fa8;font-size:12px;margin-bottom:3px;">&#10003; Guard your Identity</div>
+            We'll closely monitor** your Experian&reg;, Equifax&reg; and TransUnion&reg; Credit Reports every day.
+          </td>
+          <td width="34%" valign="top">
+            <div style="font-weight:bold;color:#1b4fa8;font-size:12px;margin-bottom:3px;">&#10003; Know your Score</div>
+            Higher scores usually mean lower interest rates on new loans, which could save you money.
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <!-- Genuine 2009 Glossy Orange Pill CTA Button -->
+  <tr>
+    <td align="center" style="padding:16px 18px 14px;background:#ffffff;">
+      <div style="font-size:12.5px;color:#222222;margin-bottom:10px;">
+        <b>Don't guess before you apply for an auto loan, apartment, or credit card!</b><br>
+        Get instant online access to your Experian Credit Report and PLUS Score&reg; right now.
+      </div>
+      <a href="#" style="text-decoration:none;">
+        <img data-blocked-src="__IMG_promo_fcr_btn__" width="310" height="65" alt="Get your Free Credit Report &amp; Score!" style="display:inline-block;border:0;">
+      </a>
+      <div style="font-size:10.5px;color:#555555;margin-top:6px;">
+        <img data-blocked-src="__IMG_promo_silk_lock__" width="14" height="14" alt="Secure" style="vertical-align:-3px;border:0;margin-right:4px;">128-bit SSL Encrypted &bull; Instant Online Delivery &bull; #1 Credit Report Site*
+      </div>
+    </td>
+  </tr>
+  <!-- Infamous 2009 Triple Advantage Fine-Print Disclosure Box (verbatim Nov 2009 Wayback text) -->
+  <tr>
+    <td style="padding:10px 14px;background:#f4f4f4;border-top:1px solid #d5d5d5;font-family:Verdana,Arial,sans-serif;font-size:9px;color:#666666;line-height:13px;">
+      <b>IMPORTANT INFORMATION:</b> When you order your free report here, you will begin your free trial membership in <b>Triple Advantage<sup>SM</sup> Credit Monitoring</b>. If you don't cancel your membership within the 7-day trial period**, you will be billed <b>$14.95</b> for each month that you continue your membership. ConsumerInfo.com, Inc. and FreeCreditReport.com are not affiliated with the annual free credit report program. Under a new Federal law, you have the right to receive a free copy of your credit report once every 12 months from each of the three nationwide consumer reporting companies. To request your free annual report under that law, you must go to <a href="#" style="color:#1b4fa8;">www.annualcreditreport.com</a>.<br><br>
+      *According to comScore MediaMetrix 2.0. **Monitoring with Experian begins within 48 hours of enrollment in your free trial. Monitoring with Equifax and TransUnion takes approximately 4 days to begin. You may cancel your trial membership any time within 7 days of enrollment without charge.<br><br>
+      ConsumerInfo.com, Inc., an Experian company &bull; 475 Anton Blvd., Costa Mesa, CA 92626.<br>
+      <a href="#" style="color:#1b4fa8;">Unsubscribe</a> &nbsp;|&nbsp; <a href="#" style="color:#1b4fa8;">Privacy Policy</a> &nbsp;|&nbsp; <a href="#" style="color:#1b4fa8;">Terms &amp; Conditions</a>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
