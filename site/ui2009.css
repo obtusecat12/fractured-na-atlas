@@ -1,0 +1,180 @@
+/* Global 2009 (Windows 7 Aero / Chrome 3) default form-control skin.
+ * Loaded BEFORE style.css and 7s.css, using zero-specificity :where(...)
+ * and excluding .win7 descendants so 7.css and site-specific styles are
+ * never overridden or polluted.
+ */
+:root{color-scheme:light}
+
+/* Classic 2009 text inputs & textareas */
+:where(input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="password"],input[type="number"],textarea):not(.win7 *){
+  font:12px Arial,"SimSun",sans-serif;
+  color:#000;
+  background:#fff;
+  border:1px solid;
+  border-color:#abadb3 #dbdfe6 #e3e9ef #e2e3ea;
+  border-radius:0;
+  padding:2px 4px;
+  box-sizing:border-box;
+  outline:none;
+}
+:where(input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="password"],input[type="number"],textarea):not(.win7 *):hover{
+  border-color:#5794bf #b7d5ea #c7e2f1 #c5daed;
+}
+:where(input:not([type]),input[type="text"],input[type="search"],input[type="url"],input[type="email"],input[type="password"],input[type="number"],textarea):not(.win7 *):focus{
+  border-color:#3d7bad #a4c9e3 #b7d9ed #b5cfe7;
+  outline:none;
+}
+:where(input:not(.win7 *))::-webkit-calendar-picker-indicator{display:none!important}
+
+/* Classic 2009 Windows 7 Aero default buttons */
+:where(button:not(.win7 *),input[type="button"]:not(.win7 *),input[type="submit"]:not(.win7 *),input[type="reset"]:not(.win7 *)){
+  font:12px Arial,"SimSun",sans-serif;
+  color:#000;
+  background:linear-gradient(180deg,#f2f2f2 0%,#ebebeb 49%,#dddddd 51%,#cfcfcf 100%);
+  border:1px solid #707070;
+  border-radius:2px;
+  padding:2px 9px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+  cursor:pointer;
+}
+:where(button:not(.win7 *),input[type="button"]:not(.win7 *),input[type="submit"]:not(.win7 *),input[type="reset"]:not(.win7 *)):hover:not(:disabled){
+  border-color:#3c7fb1;
+  background:linear-gradient(180deg,#eaf6fd 0%,#d9f0fc 49%,#bee6fd 51%,#a7d9f5 100%);
+}
+:where(button:not(.win7 *),input[type="button"]:not(.win7 *),input[type="submit"]:not(.win7 *),input[type="reset"]:not(.win7 *)):active:not(:disabled){
+  border-color:#2c628b;
+  background:linear-gradient(180deg,#e5f4fc 0%,#c4e5f6 49%,#98d1ef 51%,#68b3db 100%);
+  box-shadow:inset 1px 1px 2px rgba(0,0,0,.18);
+}
+
+/* Classic 2009 Windows 7 <select> */
+:where(select:not(.win7 *)){
+  -webkit-appearance:none;
+  appearance:none;
+  font:12px Arial,"SimSun",sans-serif;
+  color:#000;
+  height:22px;
+  line-height:18px;
+  padding:1px 22px 1px 6px;
+  border:1px solid #707070;
+  border-radius:2px;
+  box-sizing:border-box;
+  cursor:default;
+  outline:none;
+  background-color:#ededed;
+  background-repeat:no-repeat,no-repeat;
+  background-position:right 0 top 0,0 0;
+  background-size:17px 100%,100% 100%;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20'%3E%3Cline x1='0.5' y1='2' x2='0.5' y2='18' stroke='%23b5b5b5'/%3E%3Cpath d='M5.5 8h7L9 12z' fill='%23000'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#f2f2f2 0%,#ebebeb 49%,#dddddd 51%,#cfcfcf 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.7);
+}
+:where(select:not(.win7 *)):hover:not(:disabled){
+  border-color:#3c7fb1;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='20'%3E%3Cline x1='0.5' y1='2' x2='0.5' y2='18' stroke='%2389b8d8'/%3E%3Cpath d='M5.5 8h7L9 12z' fill='%23000'/%3E%3C/svg%3E"),
+    linear-gradient(180deg,#eaf6fd 0%,#d9f0fc 49%,#bee6fd 51%,#a7d9f5 100%);
+}
+:where(select:not(.win7 *)):focus{
+  border-color:#3c7fb1;
+  outline:none;
+}
+
+/* Classic 2009 Windows 7 checkboxes & radio buttons */
+:where(input[type="checkbox"]:not(.win7 *)){
+  -webkit-appearance:none;
+  appearance:none;
+  width:13px;
+  height:13px;
+  margin:0;
+  vertical-align:middle;
+  border:1px solid #8e8f8f;
+  border-radius:0;
+  background:linear-gradient(135deg,#dcdcdc 0%,#ffffff 45%,#f4f4f4 100%);
+  box-shadow:inset 1px 1px 1px rgba(0,0,0,.1);
+  cursor:pointer;
+  display:inline-block;
+  flex:none;
+}
+:where(input[type="checkbox"]:not(.win7 *)):hover{
+  border-color:#5586a3;
+  background:linear-gradient(135deg,#cde6f7 0%,#eef7fd 50%,#e2f2fc 100%);
+}
+:where(input[type="checkbox"]:not(.win7 *)):checked{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M1.5 5.4L4.2 8.2L9.5 2.4' fill='none' stroke='%23215182' stroke-width='1.9' stroke-linecap='square'/%3E%3C/svg%3E") center no-repeat,
+    linear-gradient(135deg,#dcdcdc 0%,#ffffff 45%,#f4f4f4 100%);
+}
+:where(input[type="radio"]:not(.win7 *)){
+  -webkit-appearance:none;
+  appearance:none;
+  width:13px;
+  height:13px;
+  margin:0;
+  vertical-align:middle;
+  border:1px solid #8e8f8f;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ffffff 0%,#f0f0f0 65%,#d8d8d8 100%);
+  cursor:pointer;
+  display:inline-block;
+  flex:none;
+}
+:where(input[type="radio"]:not(.win7 *)):hover{
+  border-color:#5586a3;
+}
+:where(input[type="radio"]:not(.win7 *)):checked{
+  background:
+    radial-gradient(circle at center,#215182 0%,#14385c 35%,transparent 41%),
+    radial-gradient(circle at 35% 35%,#ffffff 0%,#f0f0f0 65%,#d8d8d8 100%);
+}
+
+/* 2009 Google Suggest (<datalist> replacement) dropdown */
+.ui09-ac{
+  position:fixed;
+  z-index:2500000;
+  background:#fff;
+  border:1px solid #999;
+  border-top-color:#7f9db9;
+  box-shadow:1px 2px 3px rgba(0,0,0,.22);
+  font:12px/17px Arial,"SimSun",sans-serif;
+  color:#000;
+  max-height:212px;
+  overflow-y:auto;
+  box-sizing:border-box;
+}
+.ui09-ac-item{
+  padding:2px 6px;
+  cursor:default;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.ui09-ac-item.on{
+  background:#3366cc;
+  color:#fff;
+}
+
+/* 2009 Windows 7 <select> popup menu */
+.ui09-selmenu{
+  position:fixed;
+  z-index:2500000;
+  background:#fff;
+  border:1px solid #646464;
+  box-shadow:2px 2px 3px rgba(0,0,0,.22);
+  font:12px/18px Arial,"SimSun",sans-serif;
+  color:#000;
+  max-height:240px;
+  overflow-y:auto;
+  padding:1px 0;
+  box-sizing:border-box;
+}
+.ui09-sel-opt{
+  padding:1px 10px 1px 6px;
+  cursor:default;
+  white-space:nowrap;
+}
+.ui09-sel-opt.on{
+  background:#3399ff;
+  color:#fff;
+}

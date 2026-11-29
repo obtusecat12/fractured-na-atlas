@@ -47,6 +47,7 @@
 - [x] **2009 液晶屏质感**（同分支）：`site/screen.js`，22 寸 TN + CCFL 背光 + 雾面涂层：低对比灰黑、偏冷白点、TN 上暗下亮、背光边缘漏光与云斑、RGB 子像素栅格、雾面颗粒。齿轮菜单「显示器」可切换 标准/加强/关闭，默认标准。
 - [x] **塞阔亚州词条与州印**（晚间简报 2026-11-10 提议，已采纳）：以 1905 年五大部落马斯科吉制宪会议及州印为原型——五角星每角一枚部落印章，上方塞阔亚手持刻切罗基文「我们是兄弟」的石板。中英词条已发布。
 - [x] **Gmail 2009 通知/收据美化**（2026-11-28）：17 封企业通知、收据、账单与推广邮件（Wells Fargo、Facebook、PG&E、Bank of America、Steam、Netflix、Amazon、Google Alerts、YouTube、eBay、Newegg、CA DMV、Blockbuster、LinkedIn、Cash4Gold、Best Buy，外加 Spam 中的 Wells Fargo 钓鱼信）改为 2009 年真实的 HTML 表格版式，使用 23 个当年原版品牌位图（Wikimedia Commons、Valve Steam CDN、Google Logo_25wht.gif、站内 YouTube 2009 sprite），资源在 `site/sites/gmail/assets/brand_*`；推广邮件默认显示“Images are not displayed”拦截栏。原有世界观内容保持不变。
+- [x] **全站 2009 默认 UI 基础层**（2026-11-28，`site/ui2009.css` + `site/ui2009.js`）：使用零权重 `:where(...:not(.win7 *))` + `color-scheme: light` 在 `style.css` 与 `7s.css` 之前提供 2009 Windows 7 Aero 默认表单控件样式（输入框、按钮、下拉框、复选框、单选框），完全不修改也不污染 `7s.css`；`ui2009.js` 通过 `MutationObserver` 自动接管全站 `<input list>`（2009 Google Suggest 蓝条下拉）与 `<select>`（Win7 直角蓝条弹出菜单），彻底消除暗色模式/现代系统原生弹窗破功。
 - [x] 德塞雷特 1851 国旗电子版，接入信息面板。
 - [x] 联邦政府词条（2009-02-24 联席会议事件，指定幸存者继任）。
 - [x] Graffletopia Visio 2007 等轴测图标替换。
