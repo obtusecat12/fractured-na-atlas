@@ -268,8 +268,8 @@ u still coming over tomorrow night for beers + left 4 dead or what? bring my ext
                   <span style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:23px;font-weight:bold;color:#6b2608;letter-spacing:-0.5px;">Himalayan<span style="color:#d45b0b;">Glow</span></span><span style="display:inline-block;vertical-align:top;margin:2px 0 0 3px;background:linear-gradient(180deg,#ffad3b 0%,#cf4d04 100%);color:#ffffff;font:bold 10px/15px Arial,sans-serif;padding:0 6px;border-radius:9px;border:1px solid #a83c00;">.com</span>
                   <div style="font-family:Verdana,Arial,sans-serif;font-size:9px;color:#7a5b3e;margin-top:1px;">direct from the khewra salt mines &amp; aromatherapy store&trade;</div>
                 </td>
-                <td align="right" valign="bottom" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:14px;color:#555555;">
-                  <a href="#" style="color:#666666;text-decoration:none;">&#9656; MY ACCOUNT</a> &nbsp;|&nbsp; <a href="#" style="color:#666666;text-decoration:none;">WISH LIST</a> &nbsp;|&nbsp; <b style="color:#333333;">1-800-555-0194</b><br>
+                <td align="right" valign="bottom" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:15px;color:#555555;">
+                  <a href="#" style="color:#666666;text-decoration:none;"><img src="__IMG_promo_silk_cart__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">MY CART</a> &nbsp;|&nbsp; <a href="#" style="color:#666666;text-decoration:none;">WISH LIST</a> &nbsp;|&nbsp; <b style="color:#333333;">1-800-555-0194</b><br>
                   <span style="font-family:Arial,sans-serif;font-size:10px;font-weight:bold;color:#9e2200;">West Coast orders will NOT be affected by East Coast freight delays</span>
                 </td>
               </tr>
@@ -406,54 +406,56 @@ u still coming over tomorrow night for beers + left 4 dead or what? bring my ext
             </table>
           </td>
         </tr>
-        <!-- 2009 Twin Glossy Twitter / Facebook Social Bars (inspired by HQhair 2009) -->
+        <!-- Genuine 2009 Official Twitter & Facebook Badges (Wayback 2009-11-05) -->
         <tr>
-          <td style="padding:0 10px 8px;background:#ffffff;">
+          <td style="padding:2px 10px 8px;background:#ffffff;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
               <tr>
-                <td width="49%" style="background:linear-gradient(180deg,#c2ebf8 0%,#7dcde8 100%);border:1px solid #59afd1;padding:5px 8px;text-align:center;">
-                  <a href="#" style="text-decoration:none;font-family:Arial,sans-serif;font-size:11px;color:#115473;"><span style="display:inline-block;background:#26a7de;color:#fff;font-weight:bold;font-size:11px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:3px;border:1px solid #fff;margin-right:4px;">t</span><i>Follow us on...</i> <b style="font-size:13px;color:#ffffff;text-shadow:0 1px 1px #1d6f94;">twitter</b> &raquo;</a>
+                <td width="49%" align="center" valign="middle" style="background:#edf8fc;border:1px solid #b5dfee;padding:5px 6px;">
+                  <a href="#" style="text-decoration:none;"><img src="__IMG_promo_tw_follow__" width="160" height="27" alt="Follow us on Twitter" style="display:inline-block;vertical-align:middle;border:0;"></a>
                 </td>
                 <td width="2%">&nbsp;</td>
-                <td width="49%" style="background:linear-gradient(180deg,#6c84b5 0%,#3b5998 100%);border:1px solid #29447e;padding:5px 8px;text-align:center;">
-                  <a href="#" style="text-decoration:none;font-family:Arial,sans-serif;font-size:11px;color:#e4ebf7;"><span style="display:inline-block;background:#ffffff;color:#3b5998;font-weight:bold;font-size:12px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:2px;margin-right:4px;">f</span><i>Become a Fan on...</i> <b style="font-size:13px;color:#ffffff;">facebook</b> &raquo;</a>
+                <td width="49%" align="center" valign="middle" style="background:#eceff5;border:1px solid #b8c4de;padding:5px 6px;">
+                  <a href="#" style="text-decoration:none;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#3b5998;"><span style="vertical-align:middle;margin-right:6px;">Become a Fan on</span><img src="__IMG_promo_fb_badge__" width="95" height="27" alt="Facebook" style="display:inline-block;vertical-align:middle;border:0;"></a>
                 </td>
               </tr>
             </table>
           </td>
         </tr>
-        <!-- 2009 Social Bookmarking Share Strip -->
+        <!-- Genuine 2009 Social Bookmarking Share Strip (Real 2009 Favicons & Silk Email Icon) -->
         <tr>
-          <td align="center" style="padding:4px 10px 7px;background:#ffffff;font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#555555;border-top:1px dotted #d6c8b6;">
+          <td align="center" style="padding:6px 10px 7px;background:#ffffff;font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#555555;border-top:1px dotted #d6c8b6;">
             Share by: &nbsp;
-            <a href="#" style="color:#2a5db0;text-decoration:none;">&#9993; Email</a> &nbsp;
-            <a href="#" style="color:#3b5998;text-decoration:none;"><b>[f]</b> Facebook</a> &nbsp;
-            <a href="#" style="color:#3274d0;text-decoration:none;"><b>[&#9635;]</b> Delicious</a> &nbsp;
-            <a href="#" style="color:#444444;text-decoration:none;"><b>[d]</b> Digg</a> &nbsp;
-            <a href="#" style="color:#cc4400;text-decoration:none;"><b>[r]</b> reddit</a> &nbsp;
-            <a href="#" style="color:#4a8f29;text-decoration:none;"><b>[SU]</b> StumbleUpon</a>
+            <a href="#" style="color:#2a5db0;text-decoration:none;"><img src="__IMG_promo_silk_email__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">Email</a> &nbsp;
+            <a href="#" style="color:#3b5998;text-decoration:none;"><img src="__IMG_promo_ico_facebook__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">Facebook</a> &nbsp;
+            <a href="#" style="color:#3274d0;text-decoration:none;"><img src="__IMG_promo_ico_delicious__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">Delicious</a> &nbsp;
+            <a href="#" style="color:#444444;text-decoration:none;"><img src="__IMG_promo_ico_digg__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">Digg</a> &nbsp;
+            <a href="#" style="color:#cc4400;text-decoration:none;"><img src="__IMG_promo_ico_reddit__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">reddit</a> &nbsp;
+            <a href="#" style="color:#3a7d1e;text-decoration:none;"><img src="__IMG_promo_ico_stumble__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:2px;">StumbleUpon</a>
             &nbsp;&nbsp;<a href="#" style="color:#777777;text-decoration:underline;">What are these?</a>
           </td>
         </tr>
-        <!-- Trust & West Coast Shipping Strip (classic 2009 3-cell bar) -->
+        <!-- Trust & West Coast Shipping Strip (Real 2009 UPS & Silk Lock Icons) -->
         <tr>
-          <td style="background:#f7f2ea;border-top:1px solid #d6c8b6;border-bottom:1px solid #d6c8b6;padding:5px 8px;">
+          <td style="background:#f7f2ea;border-top:1px solid #d6c8b6;border-bottom:1px solid #d6c8b6;padding:6px 8px;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#5c4430;">
               <tr>
-                <td width="33%" align="center" style="border-right:1px solid #d6c8b6;"><b>30-Day Money-Back Guarantee</b></td>
-                <td width="34%" align="center" style="border-right:1px solid #d6c8b6;"><b>UPS Ground: 2&ndash;3 Days West Coast</b></td>
-                <td width="33%" align="center"><b>VeriSign&reg; Secure Checkout</b></td>
+                <td width="32%" align="center" style="border-right:1px solid #d6c8b6;"><b>30-Day Money-Back Guarantee</b></td>
+                <td width="37%" align="center" style="border-right:1px solid #d6c8b6;"><img src="__IMG_promo_ico_ups__" width="15" height="15" alt="UPS" style="vertical-align:-3px;border:0;margin-right:4px;"><b>UPS Ground: 2&ndash;3 Days West Coast</b></td>
+                <td width="31%" align="center"><img src="__IMG_promo_silk_lock__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:3px;"><b>VeriSign&reg; Secure Checkout</b></td>
               </tr>
             </table>
           </td>
         </tr>
-        <!-- Dark Copyright Bar -->
+        <!-- Genuine 2009 Payment Badges Strip (Real Wayback 2009 Visa/MC/Amex/Discover/PayPal GIFs) -->
         <tr>
-          <td style="background:#4a2815;color:#e6d5c3;padding:4px 10px;font-family:Arial,sans-serif;font-size:9.5px;">
+          <td style="background:#4a2815;color:#e6d5c3;padding:5px 10px;font-family:Arial,sans-serif;font-size:9.5px;">
             <table width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
-                <td>&copy; Copyright 2009 Himalayan Glow Direct LLC. All rights reserved.</td>
-                <td align="right">VISA &bull; MasterCard &bull; AMEX &bull; PayPal</td>
+                <td valign="middle">&copy; Copyright 2009 Himalayan Glow Direct LLC. All rights reserved.</td>
+                <td align="right" valign="middle">
+                  <img src="__IMG_promo_pay_visa__" width="33" height="20" alt="Visa" style="vertical-align:middle;border:0;margin-left:2px;"><img src="__IMG_promo_pay_mc__" width="33" height="20" alt="MasterCard" style="vertical-align:middle;border:0;margin-left:2px;"><img src="__IMG_promo_pay_amex__" width="33" height="20" alt="American Express" style="vertical-align:middle;border:0;margin-left:2px;"><img src="__IMG_promo_pay_disc__" width="33" height="20" alt="Discover" style="vertical-align:middle;border:0;margin-left:2px;"><img src="__IMG_promo_pay_paypal__" width="33" height="20" alt="PayPal" style="vertical-align:middle;border:0;margin-left:2px;">
+                </td>
               </tr>
             </table>
           </td>
@@ -905,7 +907,7 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
               <b>&mdash; Marissa &amp; The Serenity Botanicals Team</b>
             </div>
             <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#666666;">
-              All CA &amp; West Coast orders ship USPS Priority Mail within 24 hrs from our Santa Cruz workshop.
+              <img src="__IMG_promo_ico_usps__" width="14" height="14" alt="USPS" style="vertical-align:-3px;border:0;margin-right:3px;">All CA &amp; West Coast orders ship <b>USPS Priority Mail</b> within 24 hrs from our Santa Cruz workshop.
             </div>
           </td>
 
@@ -915,7 +917,7 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
             <table width="100%" cellpadding="7" cellspacing="0" border="0" style="background:#ffffe0;border:2px dashed #5d7839;margin-bottom:11px;text-align:center;">
               <tr>
                 <td>
-                  <div style="font-family:Arial,sans-serif;font-size:9px;font-weight:bold;color:#556e32;letter-spacing:0.4px;">&#9986; CLIP OR USE ONLINE</div>
+                  <div style="font-family:Arial,sans-serif;font-size:9px;font-weight:bold;color:#556e32;letter-spacing:0.4px;"><img src="__IMG_promo_silk_cut__" width="14" height="14" alt="" style="vertical-align:-3px;border:0;margin-right:3px;">CLIP OR USE ONLINE</div>
                   <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:bold;line-height:26px;color:#9c2c0e;margin:3px 0 1px;">30% OFF</div>
                   <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:13px;color:#333333;margin-bottom:5px;">
                     Storewide + <b>FREE</b> glass dropper &amp; sandalwood sample on orders $35+
@@ -951,14 +953,17 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
               <div style="font-family:Verdana,Arial,sans-serif;font-style:normal;font-size:9px;color:#6b7859;margin-top:4px;">&mdash; Sandra M., Roseville, CA</div>
             </div>
 
-            <!-- 2009 Social & Community Links -->
-            <div style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:bold;color:#3b5224;border-bottom:1px solid #c6d1b0;padding-bottom:3px;margin-bottom:5px;">
+            <!-- Genuine 2009 Social & Constant Contact Forward Icons -->
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:bold;color:#3b5224;border-bottom:1px solid #c6d1b0;padding-bottom:3px;margin-bottom:6px;">
               JOIN OUR COMMUNITY
             </div>
-            <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:18px;margin-bottom:10px;">
-              <a href="#" style="color:#3b5998;text-decoration:underline;"><b style="background:#3b5998;color:#fff;padding:0 3px;font-size:9px;">f</b> Become a Fan on Facebook</a><br>
-              <a href="#" style="color:#1b83b5;text-decoration:underline;"><b style="background:#32b1e6;color:#fff;padding:0 3px;font-size:9px;">t</b> Follow @SerenitySC</a><br>
-              <a href="#" style="color:#c45c00;text-decoration:underline;"><b style="background:#f27d16;color:#fff;padding:0 3px;font-size:8.5px;">RSS</b> Herbal Journal Blog</a>
+            <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:20px;margin-bottom:8px;">
+              <a href="#" style="color:#3b5998;text-decoration:underline;"><img src="__IMG_promo_ico_facebook__" width="14" height="14" alt="Facebook" style="vertical-align:-3px;border:0;margin-right:4px;">Become a Fan on Facebook</a><br>
+              <a href="#" style="color:#1b83b5;text-decoration:underline;"><img src="__IMG_promo_ico_twitter__" width="14" height="14" alt="Twitter" style="vertical-align:-3px;border:0;margin-right:4px;">Follow @SerenitySC</a><br>
+              <a href="#" style="color:#c45c00;text-decoration:underline;"><img src="__IMG_promo_rss__" width="14" height="14" alt="RSS" style="vertical-align:-3px;border:0;margin-right:4px;">Herbal Journal Blog</a>
+            </div>
+            <div style="margin-bottom:10px;">
+              <a href="#" style="text-decoration:none;"><img src="__IMG_promo_cc_ftf__" width="146" height="20" alt="Forward to a Friend" style="display:block;border:0;"></a>
             </div>
 
             <!-- Boutique Hours -->
@@ -1000,19 +1005,17 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
         </tr>
       </table>
 
-      <!-- Iconic 2009 Constant Contact SafeUnsubscribe Compliance Strip -->
-      <table width="576" cellpadding="6" cellspacing="0" border="0" style="margin:7px auto 0;background:#ffffff;border:1px solid #a8b58b;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13px;color:#555555;">
+      <!-- Genuine 2009 Constant Contact SafeUnsubscribe & Try It Free Official GIFs -->
+      <table width="576" cellpadding="7" cellspacing="0" border="0" style="margin:7px auto 0;background:#ffffff;border:1px solid #a8b58b;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13.5px;color:#555555;">
         <tr>
           <td valign="middle">
-            <span style="display:inline-block;background:#eef5ff;border:1px solid #6b93c9;color:#1a4b8c;font-weight:bold;font-size:8.5px;padding:1px 4px;margin-bottom:3px;">&#10003; SafeUnsubscribe&trade;</span><br>
+            <div style="margin-bottom:4px;"><a href="#" style="text-decoration:none;"><img src="__IMG_promo_cc_safeunsub__" width="118" height="9" alt="SafeUnsubscribe" style="display:block;border:0;"></a></div>
             This email was sent to <b>bmiller79@gmail.com</b> by <a href="#" style="color:#2a5db0;">newsletter@serenitybotanicals.com</a>.<br>
-            <a href="#" style="color:#2a5db0;">Update Profile/Email Address</a> | Instant removal with <a href="#" style="color:#2a5db0;">SafeUnsubscribe&trade;</a> | <a href="#" style="color:#2a5db0;">Privacy Policy</a>.<br>
+            <a href="#" style="color:#2a5db0;">Update Profile/Email Address</a> | Instant removal with <a href="#" style="color:#2a5db0;">SafeUnsubscribe</a>&trade; | <a href="#" style="color:#2a5db0;">Privacy Policy</a>.<br>
             Serenity Botanicals | 1108 Pacific Ave | Santa Cruz | CA | 95060
           </td>
-          <td align="right" valign="middle" width="128" style="border-left:1px solid #e0e0e0;padding-left:8px;text-align:center;">
-            <div style="font-size:8.5px;color:#777777;">Email Marketing by</div>
-            <div style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:12px;font-weight:bold;color:#004b87;margin-top:2px;">Constant Contact<sup style="font-size:7px;">&reg;</sup></div>
-            <div style="font-size:8px;color:#d47a00;font-weight:bold;">TRY IT FREE TODAY</div>
+          <td align="center" valign="middle" width="124" style="border-left:1px solid #e0e0e0;padding-left:8px;">
+            <a href="#" style="text-decoration:none;"><img src="__IMG_promo_cc_logo__" width="110" height="50" alt="Email Marketing by Constant Contact - Try It Free" style="display:block;margin:0 auto;border:0;"></a>
           </td>
         </tr>
       </table>

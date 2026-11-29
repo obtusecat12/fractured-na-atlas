@@ -52,19 +52,43 @@ IMG = {
     'promo_salt_lamp': datauri('promo_salt_lamp.jpg'),
     'promo_aromatherapy': datauri('promo_aromatherapy.jpg'),
     'cursed_hallway': datauri('cursed_hallway.jpg'),
+    # Genuine 2009 Wayback Machine promo email icons, social badges, payment marks & Constant Contact assets
+    'promo_tw_follow': datauri('promo_tw_follow.png'),
+    'promo_fb_badge': datauri('promo_fb_badge.png'),
+    'promo_rss': datauri('promo_rss.png'),
+    'promo_silk_email': datauri('promo_silk_email.png'),
+    'promo_silk_cut': datauri('promo_silk_cut.png'),
+    'promo_silk_cart': datauri('promo_silk_cart.png'),
+    'promo_silk_lock': datauri('promo_silk_lock.png'),
+    'promo_cc_safeunsub': datauri('promo_cc_safeunsub.gif'),
+    'promo_cc_logo': datauri('promo_cc_logo.gif'),
+    'promo_cc_ftf': datauri('promo_cc_ftf.gif'),
+    'promo_pay_visa': datauri('promo_pay_visa.gif'),
+    'promo_pay_mc': datauri('promo_pay_mc.gif'),
+    'promo_pay_amex': datauri('promo_pay_amex.gif'),
+    'promo_pay_disc': datauri('promo_pay_disc.gif'),
+    'promo_pay_paypal': datauri('promo_pay_paypal.gif'),
+    'promo_ico_twitter': datauri('promo_ico_twitter.png'),
+    'promo_ico_facebook': datauri('promo_ico_facebook.png'),
+    'promo_ico_delicious': datauri('promo_ico_delicious.png'),
+    'promo_ico_digg': datauri('promo_ico_digg.png'),
+    'promo_ico_reddit': datauri('promo_ico_reddit.png'),
+    'promo_ico_stumble': datauri('promo_ico_stumble.png'),
+    'promo_ico_ups': datauri('promo_ico_ups.png'),
+    'promo_ico_usps': datauri('promo_ico_usps.png'),
 }
 
-# Inject generated promo images into html_body placeholders
+# Inject embedded images & 2009 art assets into html_body placeholders
 THREADS = json.loads(json.dumps(ED.THREADS))
 for th in THREADS:
     for msg in th['messages']:
         if 'html_body' in msg:
-            msg['html_body'] = (
-                msg['html_body']
-                .replace('__IMG_promo_salt_lamp__', IMG['promo_salt_lamp'])
-                .replace('__IMG_promo_aromatherapy__', IMG['promo_aromatherapy'])
-                .replace('__IMG_cursed_hallway__', IMG['cursed_hallway'])
-            )
+            hb = msg['html_body']
+            for k, v in IMG.items():
+                token = f'__IMG_{k}__'
+                if token in hb:
+                    hb = hb.replace(token, v)
+            msg['html_body'] = hb
 
 DATA_PAYLOAD = {
     'userEmail': ED.USER_EMAIL,
