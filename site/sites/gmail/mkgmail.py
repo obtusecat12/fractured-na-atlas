@@ -52,19 +52,43 @@ IMG = {
     'promo_salt_lamp': datauri('promo_salt_lamp.jpg'),
     'promo_aromatherapy': datauri('promo_aromatherapy.jpg'),
     'cursed_hallway': datauri('cursed_hallway.jpg'),
+    # Genuine 2009 Wayback Machine promo email icons, social badges, payment marks & Constant Contact assets
+    'promo_tw_follow': datauri('promo_tw_follow.png'),
+    'promo_fb_badge': datauri('promo_fb_badge.png'),
+    'promo_rss': datauri('promo_rss.png'),
+    'promo_silk_email': datauri('promo_silk_email.png'),
+    'promo_silk_cut': datauri('promo_silk_cut.png'),
+    'promo_silk_cart': datauri('promo_silk_cart.png'),
+    'promo_silk_lock': datauri('promo_silk_lock.png'),
+    'promo_cc_safeunsub': datauri('promo_cc_safeunsub.gif'),
+    'promo_cc_logo': datauri('promo_cc_logo.gif'),
+    'promo_cc_ftf': datauri('promo_cc_ftf.gif'),
+    'promo_pay_visa': datauri('promo_pay_visa.gif'),
+    'promo_pay_mc': datauri('promo_pay_mc.gif'),
+    'promo_pay_amex': datauri('promo_pay_amex.gif'),
+    'promo_pay_disc': datauri('promo_pay_disc.gif'),
+    'promo_pay_paypal': datauri('promo_pay_paypal.gif'),
+    'promo_ico_twitter': datauri('promo_ico_twitter.png'),
+    'promo_ico_facebook': datauri('promo_ico_facebook.png'),
+    'promo_ico_delicious': datauri('promo_ico_delicious.png'),
+    'promo_ico_digg': datauri('promo_ico_digg.png'),
+    'promo_ico_reddit': datauri('promo_ico_reddit.png'),
+    'promo_ico_stumble': datauri('promo_ico_stumble.png'),
+    'promo_ico_ups': datauri('promo_ico_ups.png'),
+    'promo_ico_usps': datauri('promo_ico_usps.png'),
 }
 
-# Inject generated promo images into html_body placeholders
+# Inject embedded images & 2009 art assets into html_body placeholders
 THREADS = json.loads(json.dumps(ED.THREADS))
 for th in THREADS:
     for msg in th['messages']:
         if 'html_body' in msg:
-            msg['html_body'] = (
-                msg['html_body']
-                .replace('__IMG_promo_salt_lamp__', IMG['promo_salt_lamp'])
-                .replace('__IMG_promo_aromatherapy__', IMG['promo_aromatherapy'])
-                .replace('__IMG_cursed_hallway__', IMG['cursed_hallway'])
-            )
+            hb = msg['html_body']
+            for k, v in IMG.items():
+                token = f'__IMG_{k}__'
+                if token in hb:
+                    hb = hb.replace(token, v)
+            msg['html_body'] = hb
 
 DATA_PAYLOAD = {
     'userEmail': ED.USER_EMAIL,
@@ -835,13 +859,14 @@ a:hover { color: #2a5db0; }
 
 /* Authentic 2009 Gmail "Images are not displayed" Yellow Security Bar */
 .img-block-bar {
-  background: #ffffd9;
-  border-bottom: 1px solid #e6db55;
+  background: #fff7d1;
+  border-top: 1px solid #f2e199;
+  border-bottom: 1px solid #e6d27a;
   padding: 5px 10px;
-  font: 11px/15px Arial, sans-serif;
+  font: 11px/16px Arial, sans-serif;
   color: #222222;
 }
-.img-block-bar a { color: #2a5db0; font-weight: bold; }
+.img-block-bar a { color: #2a5db0; text-decoration: underline; font-weight: normal; }
 
 .msg-body {
   padding: 12px 14px 14px 14px;
@@ -1791,11 +1816,15 @@ JS = r"""
       var imgKey = th.id + '_' + idx;
       if (m.html_body) {
         if (m.has_blocked_images && !state.imagesShown[imgKey]) {
-          blockBar = '<div class="img-block-bar">Images are not displayed. <a href="#" data-showimg="' + imgKey + '">Display images below</a> - <a href="#" data-showimg="' + imgKey + '">Always display images from ' + esc(m.sender_email) + '</a></div>';
+          blockBar = '<div class="img-block-bar"><b>Images are not displayed.</b><br><a href="#" data-showimg="' + imgKey + '">Display images below</a> - <a href="#" data-showimg="' + imgKey + '">Always display images from ' + esc(m.sender_email) + '</a></div>';
           bodyHtml = m.html_body.replace(/<img\s+[^>]*data-blocked-src="[^"]+"[^>]*>/gi, function (tag) {
             var altM = tag.match(/alt="([^"]*)"/i);
-            var alt = altM ? altM[1] : 'Blocked image';
-            return '<div style="border:1px dashed #b5b5b5;background:#f7f7f7;padding:18px 12px;text-align:center;color:#777;font:11px Arial,sans-serif;margin:6px auto;max-width:440px;">[ Image blocked for your privacy: ' + esc(alt) + ' ]</div>';
+            var wM = tag.match(/width="(\d+)"/i);
+            var hM = tag.match(/height="(\d+)"/i);
+            var alt = altM ? altM[1] : 'Image';
+            var w = wM ? wM[1] + 'px' : '100%';
+            var h = hM ? Math.max(80, Math.min(240, parseInt(hM[1], 10))) + 'px' : '140px';
+            return '<div style="display:inline-block;box-sizing:border-box;width:' + w + ';max-width:100%;height:' + h + ';border:1px solid #b5b5b5;background:#f4f4f4;padding:8px;text-align:left;color:#666;font:10px/14px Arial,sans-serif;vertical-align:top;overflow:hidden;"><span style="display:inline-block;width:12px;height:12px;border:1px solid #999;background:#fff;color:#c00;text-align:center;line-height:11px;font-weight:bold;margin-right:5px;">&times;</span>' + esc(alt) + '</div>';
           });
         } else {
           bodyHtml = m.html_body.replace(/data-blocked-src="/g, 'src="');
