@@ -248,50 +248,236 @@ u still coming over tomorrow night for beers + left 4 dead or what? bring my ext
                 "age_str": "2 hours ago",
                 "mailed_by": "mail4.himalayanglowdirect.com",
                 "has_blocked_images": True,
-                "html_body": """<div style="max-width:540px;border:2px solid #c87b3e;background:#fffbf2;font-family:Verdana,Arial,sans-serif;color:#3b2614;">
-  <div style="background:#8a3b12;color:#fff5dc;padding:10px 14px;text-align:center;">
-    <div style="font-size:18px;font-weight:bold;letter-spacing:1px;">&#10022; HIMALAYAN GLOW DIRECT &#10022;</div>
-    <div style="font-size:10px;color:#ffd9a0;margin-top:2px;">Authentic Khewra Mine Pink Rock Salt &amp; Pure Aromatherapy Since 2003</div>
-  </div>
-  <div style="padding:14px;">
-    <div style="background:#ffe8b6;border:1px dashed #b85c1b;padding:7px 10px;text-align:center;font-size:12px;font-weight:bold;color:#7a2900;margin-bottom:12px;">
-      FALL CALMNESS SALE: 40% OFF ALL HIMALAYAN SALT LAMPS + FREE ESSENTIAL OIL!
-    </div>
-    <div style="text-align:center;margin-bottom:12px;">
-      <img data-blocked-src="__IMG_promo_salt_lamp__" alt="Himalayan Pink Rock Salt Lamp and Essential Oils" width="440" height="329" style="border:1px solid #d4b08c;display:block;margin:0 auto;">
-    </div>
-    <p style="font-size:12px;line-height:1.5;margin:0 0 10px;">
-      <b>Feeling overwhelmed by nonstop news and sleepless nights?</b> Bring warm, soothing amber light into your bedroom or office with a genuine hand-carved <b>7&ndash;10 lb Pakistani Himalayan Pink Rock Salt Lamp</b>.
-    </p>
-    <p style="font-size:12px;line-height:1.5;margin:0 0 10px;">
-      When warmed by its 15-watt bulb, authentic Khewra Himalayan crystal salt naturally releases <b>purifying negative ions</b> that help neutralize stale indoor air, dust, allergens, and positive-ion &ldquo;electronic smog&rdquo; from televisions and computer monitors!
-    </p>
-    <table width="100%" cellpadding="6" cellspacing="0" style="border-collapse:collapse;background:#fff;border:1px solid #e0c5a8;font-size:11px;margin-bottom:12px;">
-      <tr style="background:#f5e4cf;font-weight:bold;">
-        <td>Item</td><td align="right">Regular</td><td align="right">Sale Price</td>
-      </tr>
-      <tr style="border-top:1px solid #ead6be;">
-        <td>Natural Crystal Himalayan Salt Lamp (7&ndash;10 lb, UL Cord)</td><td align="right" style="text-decoration:line-through;color:#888;">$44.95</td><td align="right" style="color:#b82200;font-weight:bold;">$24.95</td>
-      </tr>
-      <tr style="border-top:1px solid #ead6be;">
-        <td>Ceramic Oil Burner + 3-Pack Aromatherapy Oils (Lavender, Eucalyptus, Peppermint)</td><td align="right" style="text-decoration:line-through;color:#888;">$32.00</td><td align="right" style="color:#b82200;font-weight:bold;">$18.95</td>
-      </tr>
-      <tr style="border-top:1px solid #ead6be;">
-        <td><b>COMBO BUNDLE:</b> 2 Salt Lamps + Complete Aromatherapy Starter Set</td><td align="right" style="text-decoration:line-through;color:#888;">$119.90</td><td align="right" style="color:#b82200;font-weight:bold;">$59.95 + FREE Gift!</td>
-      </tr>
-    </table>
-    <div style="text-align:center;margin:12px 0;">
-      <a href="#" style="display:inline-block;background:#c44500;color:#ffffff;font-weight:bold;font-size:13px;padding:8px 20px;text-decoration:none;border:2px outset #ff8533;">ORDER NOW &mdash; USE CODE: CALM2009 &raquo;</a>
-    </div>
-    <p style="font-size:11px;color:#555;text-align:center;margin:8px 0 0;">
-      <b>FAST WEST COAST SHIPPING:</b> All orders ship within 24 hours via UPS Ground from our <b>Torrance, CA</b> warehouse! (No East Coast carrier delays. Orders to CA, AZ, NV, OR &amp; WA arrive in 2&ndash;3 days.)
-    </p>
-  </div>
-  <div style="background:#efe3d3;padding:8px 12px;font-size:10px;color:#666;border-top:1px solid #d9c2a6;text-align:center;">
-    Himalayan Glow Direct LLC &bull; 2140 Sepulveda Blvd, Suite B, Torrance, CA 90501 &bull; Toll-Free: 1-800-555-0194<br>
-    You received this email because you subscribed at HimalayanGlowDirect.com or a wellness partner site. <a href="#">Unsubscribe</a> | <a href="#">Privacy Policy</a>
-  </div>
-</div>""",
+                "html_body": """<table width="584" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;color:#333333;background:#ffffff;border-collapse:collapse;">
+  <tr>
+    <td align="center" style="padding:2px 4px 7px;font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:14px;color:#666666;">
+      <b style="color:#333333;">40% Off Genuine Himalayan Salt Lamps + FREE Essential Oil at <a href="#" style="color:#006699;text-decoration:underline;">HimalayanGlowDirect.com</a></b><br>
+      If you can&#39;t see everything below, <a href="#" style="color:#666666;text-decoration:underline;">click here to view in your web browser</a>.<br>
+      To ensure future delivery of our emails, please add <span style="color:#333333;">deals@himalayanglowdirect.com</span> to your address book &mdash; Thanks!
+    </td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #c9bba8;background:#ffffff;">
+      <table width="582" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+        <!-- 2009 Storefront Masthead -->
+        <tr>
+          <td style="padding:8px 10px 6px;background:#ffffff;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr>
+                <td valign="bottom" style="padding:0;">
+                  <span style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:23px;font-weight:bold;color:#6b2608;letter-spacing:-0.5px;">Himalayan<span style="color:#d45b0b;">Glow</span></span><span style="display:inline-block;vertical-align:top;margin:2px 0 0 3px;background:linear-gradient(180deg,#ffad3b 0%,#cf4d04 100%);color:#ffffff;font:bold 10px/15px Arial,sans-serif;padding:0 6px;border-radius:9px;border:1px solid #a83c00;">.com</span>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:9px;color:#7a5b3e;margin-top:1px;">direct from the khewra salt mines &amp; aromatherapy store&trade;</div>
+                </td>
+                <td align="right" valign="bottom" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:14px;color:#555555;">
+                  <a href="#" style="color:#666666;text-decoration:none;">&#9656; MY ACCOUNT</a> &nbsp;|&nbsp; <a href="#" style="color:#666666;text-decoration:none;">WISH LIST</a> &nbsp;|&nbsp; <b style="color:#333333;">1-800-555-0194</b><br>
+                  <span style="font-family:Arial,sans-serif;font-size:10px;font-weight:bold;color:#9e2200;">West Coast orders will NOT be affected by East Coast freight delays</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Glossy Dark Espresso Category Nav Bar (classic 2009 retail email style) -->
+        <tr>
+          <td style="background:linear-gradient(180deg,#59341e 0%,#2e180c 100%);border-top:1px solid #7d4e31;border-bottom:1px solid #1f0f07;padding:5px 6px;text-align:center;font-family:Arial,Helvetica,sans-serif;font-size:9.5px;font-weight:bold;letter-spacing:0.2px;white-space:nowrap;">
+            <a href="#" style="color:#ffffff;text-decoration:none;">SALT LAMPS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffffff;text-decoration:none;">TEA LIGHTS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffffff;text-decoration:none;">ESSENTIAL OILS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffffff;text-decoration:none;">OIL BURNERS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffffff;text-decoration:none;">BATH SALTS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffffff;text-decoration:none;">GIFT SETS</a>
+            <span style="color:#8c6248;padding:0 4px;">|</span>
+            <a href="#" style="color:#ffcf54;text-decoration:none;">CLEARANCE</a>
+          </td>
+        </tr>
+        <!-- Sub-Nav Promo Strip -->
+        <tr>
+          <td style="background:#f5ede1;border-bottom:1px solid #d9c8b0;padding:4px 10px;font-family:Verdana,Arial,sans-serif;font-size:9.5px;font-weight:bold;color:#6e3610;">
+            <span style="color:#c94c00;">&raquo;</span> <a href="#" style="color:#5c2d0d;text-decoration:none;">FREE UPS GROUND OVER $35</a>
+            &nbsp;&nbsp;&nbsp;<span style="color:#c94c00;">&raquo;</span> <a href="#" style="color:#5c2d0d;text-decoration:none;">SHIPS IN 24 HRS FROM TORRANCE, CA</a>
+            &nbsp;&nbsp;&nbsp;<span style="color:#c94c00;">&raquo;</span> <a href="#" style="color:#5c2d0d;text-decoration:none;">INSTANT GIFT CARDS&trade;</a>
+          </td>
+        </tr>
+        <!-- 2009 Dark-Warm Split Hero Banner with Glossy Price Sticker -->
+        <tr>
+          <td style="background:linear-gradient(180deg,#3d1706 0%,#6e2a0c 52%,#421907 100%);padding:12px 10px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr>
+                <td width="234" valign="top" style="padding-right:10px;color:#fff7eb;">
+                  <div style="font-family:Arial,sans-serif;font-size:10px;font-weight:bold;color:#ffcb66;letter-spacing:0.6px;border-bottom:1px solid #8a431d;padding-bottom:3px;margin-bottom:5px;">
+                    FALL STRESS RELIEF EVENT
+                  </div>
+                  <div style="font-family:'Arial Black',Impact,Arial,sans-serif;font-size:35px;font-weight:900;line-height:35px;color:#ffd047;text-shadow:1px 2px 0 #260c02;letter-spacing:-0.8px;">
+                    40% OFF
+                  </div>
+                  <div style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:14px;font-weight:bold;line-height:17px;color:#ffffff;margin:3px 0 6px;">
+                    HIMALAYAN SALT LAMPS<br><span style="color:#ffdf9e;font-size:12px;">+ FREE 10ml Essential Oil*</span>
+                  </div>
+                  <table width="100%" cellpadding="4" cellspacing="0" border="0" style="background:#2b0f03;border:1px dashed #e69d45;margin-bottom:7px;">
+                    <tr>
+                      <td style="font-family:Georgia,serif;font-style:italic;font-size:11px;line-height:16px;color:#ffe6bd;">
+                        Offer Code: <b style="font-family:Arial,sans-serif;font-style:normal;color:#ffdb57;font-size:12px;letter-spacing:0.5px;">CALM2009</b><br>
+                        Offer Ends: <b style="font-family:Arial,sans-serif;font-style:normal;color:#ffffff;font-size:11px;">11.12.09</b>
+                      </td>
+                    </tr>
+                  </table>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:15px;color:#f5dfc2;margin-bottom:9px;">
+                    &#8226; Hand-carved 7&ndash;10 lb Pakistani crystal<br>
+                    &#8226; Emits purifying negative ions<br>
+                    &#8226; Neutralizes TV &amp; PC &ldquo;e-smog&rdquo;<br>
+                    &#8226; Includes UL dimmer cord &amp; 15W bulb
+                  </div>
+                  <a href="#" style="display:inline-block;background:linear-gradient(180deg,#ffae34 0%,#e05a00 52%,#bd3d00 100%);color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:bold;padding:6px 14px;text-decoration:none;border:1px solid #ffd278;border-bottom-color:#692000;border-right-color:#692000;border-radius:3px;text-shadow:0 -1px 0 #7a2400;">SHOP THE SALE &raquo;</a>
+                </td>
+                <td width="328" valign="top" align="right">
+                  <div style="position:relative;display:inline-block;background:#ffffff;padding:3px;border:1px solid #d9b58c;box-shadow:0 2px 6px rgba(0,0,0,0.45);">
+                    <img data-blocked-src="__IMG_promo_salt_lamp__" alt="Genuine Hand-Carved Himalayan Pink Rock Salt Lamp and Organic Essential Oils" width="320" height="239" style="display:block;border:0;">
+                    <!-- Glossy 2009 Web 2.0 Circular Price Sticker -->
+                    <div style="position:absolute;top:-8px;right:-8px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff6a4d 0%,#cc1400 72%,#8f0b00 100%);border:2px solid #ffffff;box-shadow:0 2px 5px rgba(0,0,0,0.45);text-align:center;color:#ffffff;font-family:Arial,Helvetica,sans-serif;box-sizing:border-box;padding-top:11px;">
+                      <div style="font-size:9px;font-weight:bold;letter-spacing:0.4px;line-height:10px;color:#ffe680;">ONLY</div>
+                      <div style="font-size:17px;font-weight:bold;line-height:19px;">$24<sup style="font-size:10px;">95</sup></div>
+                      <div style="font-size:8px;line-height:10px;color:#ffd0c2;text-decoration:line-through;">REG. $44.95</div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Editorial Urgency Bar -->
+        <tr>
+          <td style="background:#fff6e3;border-top:1px solid #e6c697;border-bottom:1px solid #e0c8a8;padding:7px 12px;font-family:Verdana,Arial,sans-serif;font-size:10.5px;line-height:15px;color:#4a2b12;">
+            <b>Stressed by nonstop news &amp; sleepless nights?</b> Warm your bedroom or desk with genuine Khewra crystal salt and 100% pure steam-distilled oils. Simply enter code <b style="color:#b82200;">CALM2009</b> at checkout &mdash; orders over $35 get <b>FREE UPS Ground</b> plus a bonus 10ml French Lavender vial!
+          </td>
+        </tr>
+        <!-- Section Header Strip -->
+        <tr>
+          <td style="background:linear-gradient(180deg,#f0e0ca 0%,#dec39e 100%);border-bottom:1px solid #c2a074;padding:5px 10px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#4f2108;letter-spacing:0.3px;">FEATURED NOVEMBER SPECIALS &mdash; IN STOCK IN TORRANCE, CA</td>
+                <td align="right" style="font-family:Verdana,Arial,sans-serif;font-size:10px;"><a href="#" style="color:#8a2f00;font-weight:bold;text-decoration:underline;">View All Deals &raquo;</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Classic 2009 3-Column Product Showcase Grid -->
+        <tr>
+          <td style="padding:10px;background:#ffffff;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr>
+                <td width="32%" valign="top" style="border:1px solid #d9cbb8;background:#fffdf9;padding:0;">
+                  <div style="background:#f5eadc;border-bottom:1px solid #e3d3be;padding:4px 6px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#5a2308;">7&ndash;10 lb Crystal Salt Lamp</div>
+                  <div style="padding:7px;font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:14px;color:#444444;">
+                    <div style="color:#888888;font-size:9px;margin-bottom:3px;">Item #HG-710UL</div>
+                    Natural amber glow, rosewood base, 6-ft UL dimmer cord &amp; 15W bulb.<br><br>
+                    <span style="color:#777777;text-decoration:line-through;">Reg. $44.95</span><br>
+                    <span style="font-family:Arial,sans-serif;font-size:16px;font-weight:bold;color:#c41e00;">$24.95</span>
+                    <div style="margin-top:6px;"><a href="#" style="display:inline-block;background:linear-gradient(180deg,#4c8cd4 0%,#205ca3 100%);color:#ffffff;font:bold 10px Arial,sans-serif;padding:3px 9px;text-decoration:none;border:1px solid #1a4b85;border-radius:2px;">CLICK HERE &raquo;</a></div>
+                  </div>
+                </td>
+                <td width="2%">&nbsp;</td>
+                <td width="32%" valign="top" style="border:1px solid #d9cbb8;background:#fffdf9;padding:0;">
+                  <div style="background:#f5eadc;border-bottom:1px solid #e3d3be;padding:4px 6px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#5a2308;">Ceramic Burner + 3 Oils</div>
+                  <div style="padding:7px;font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:14px;color:#444444;">
+                    <div style="color:#888888;font-size:9px;margin-bottom:3px;">Item #HG-302AR</div>
+                    Glazed stoneware warmer + pure Lavender, Eucalyptus &amp; Peppermint.<br><br>
+                    <span style="color:#777777;text-decoration:line-through;">Reg. $32.00</span><br>
+                    <span style="font-family:Arial,sans-serif;font-size:16px;font-weight:bold;color:#c41e00;">$18.95</span>
+                    <div style="margin-top:6px;"><a href="#" style="display:inline-block;background:linear-gradient(180deg,#4c8cd4 0%,#205ca3 100%);color:#ffffff;font:bold 10px Arial,sans-serif;padding:3px 9px;text-decoration:none;border:1px solid #1a4b85;border-radius:2px;">CLICK HERE &raquo;</a></div>
+                  </div>
+                </td>
+                <td width="2%">&nbsp;</td>
+                <td width="32%" valign="top" style="border:1px solid #c9722a;background:#fffaf0;padding:0;">
+                  <div style="background:linear-gradient(180deg,#c94c00 0%,#9c3300 100%);border-bottom:1px solid #8a2c00;padding:4px 6px;font-family:Arial,sans-serif;font-size:11px;font-weight:bold;color:#ffffff;">BEST VALUE COMBO</div>
+                  <div style="padding:7px;font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:14px;color:#444444;">
+                    <div style="color:#888888;font-size:9px;margin-bottom:3px;">Item #HG-990CB</div>
+                    <b>2 Salt Lamps</b> + Burner + 3 Oils + <b style="color:#b82200;">FREE</b> Salt Tea-Light Holder!<br><br>
+                    <span style="color:#777777;text-decoration:line-through;">Reg. $119.90</span><br>
+                    <span style="font-family:Arial,sans-serif;font-size:16px;font-weight:bold;color:#c41e00;">$59.95</span>
+                    <div style="margin-top:6px;"><a href="#" style="display:inline-block;background:linear-gradient(180deg,#f07a1a 0%,#bd4200 100%);color:#ffffff;font:bold 10px Arial,sans-serif;padding:3px 9px;text-decoration:none;border:1px solid #8c2f00;border-radius:2px;">ORDER BUNDLE &raquo;</a></div>
+                  </div>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- 2009 Twin Glossy Twitter / Facebook Social Bars (inspired by HQhair 2009) -->
+        <tr>
+          <td style="padding:0 10px 8px;background:#ffffff;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+              <tr>
+                <td width="49%" style="background:linear-gradient(180deg,#c2ebf8 0%,#7dcde8 100%);border:1px solid #59afd1;padding:5px 8px;text-align:center;">
+                  <a href="#" style="text-decoration:none;font-family:Arial,sans-serif;font-size:11px;color:#115473;"><span style="display:inline-block;background:#26a7de;color:#fff;font-weight:bold;font-size:11px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:3px;border:1px solid #fff;margin-right:4px;">t</span><i>Follow us on...</i> <b style="font-size:13px;color:#ffffff;text-shadow:0 1px 1px #1d6f94;">twitter</b> &raquo;</a>
+                </td>
+                <td width="2%">&nbsp;</td>
+                <td width="49%" style="background:linear-gradient(180deg,#6c84b5 0%,#3b5998 100%);border:1px solid #29447e;padding:5px 8px;text-align:center;">
+                  <a href="#" style="text-decoration:none;font-family:Arial,sans-serif;font-size:11px;color:#e4ebf7;"><span style="display:inline-block;background:#ffffff;color:#3b5998;font-weight:bold;font-size:12px;width:16px;height:16px;line-height:16px;text-align:center;border-radius:2px;margin-right:4px;">f</span><i>Become a Fan on...</i> <b style="font-size:13px;color:#ffffff;">facebook</b> &raquo;</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- 2009 Social Bookmarking Share Strip -->
+        <tr>
+          <td align="center" style="padding:4px 10px 7px;background:#ffffff;font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#555555;border-top:1px dotted #d6c8b6;">
+            Share by: &nbsp;
+            <a href="#" style="color:#2a5db0;text-decoration:none;">&#9993; Email</a> &nbsp;
+            <a href="#" style="color:#3b5998;text-decoration:none;"><b>[f]</b> Facebook</a> &nbsp;
+            <a href="#" style="color:#3274d0;text-decoration:none;"><b>[&#9635;]</b> Delicious</a> &nbsp;
+            <a href="#" style="color:#444444;text-decoration:none;"><b>[d]</b> Digg</a> &nbsp;
+            <a href="#" style="color:#cc4400;text-decoration:none;"><b>[r]</b> reddit</a> &nbsp;
+            <a href="#" style="color:#4a8f29;text-decoration:none;"><b>[SU]</b> StumbleUpon</a>
+            &nbsp;&nbsp;<a href="#" style="color:#777777;text-decoration:underline;">What are these?</a>
+          </td>
+        </tr>
+        <!-- Trust & West Coast Shipping Strip (classic 2009 3-cell bar) -->
+        <tr>
+          <td style="background:#f7f2ea;border-top:1px solid #d6c8b6;border-bottom:1px solid #d6c8b6;padding:5px 8px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#5c4430;">
+              <tr>
+                <td width="33%" align="center" style="border-right:1px solid #d6c8b6;"><b>30-Day Money-Back Guarantee</b></td>
+                <td width="34%" align="center" style="border-right:1px solid #d6c8b6;"><b>UPS Ground: 2&ndash;3 Days West Coast</b></td>
+                <td width="33%" align="center"><b>VeriSign&reg; Secure Checkout</b></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Dark Copyright Bar -->
+        <tr>
+          <td style="background:#4a2815;color:#e6d5c3;padding:4px 10px;font-family:Arial,sans-serif;font-size:9.5px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td>&copy; Copyright 2009 Himalayan Glow Direct LLC. All rights reserved.</td>
+                <td align="right">VISA &bull; MasterCard &bull; AMEX &bull; PayPal</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+        <!-- Dense 2-Column 2009 CAN-SPAM Fine Print Footer -->
+        <tr>
+          <td style="background:#f4efe8;padding:7px 10px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Verdana,Arial,sans-serif;font-size:9px;line-height:13px;color:#666666;">
+              <tr>
+                <td width="50%" valign="top" style="padding-right:10px;">
+                  *40% Off Fall Calmness Sale valid on in-stock items until Midnight PT Nov 12, 2009. Free 10ml Lavender Oil automatically added to orders $35+. Ships from Torrance, CA to CA, AZ, NV, OR, WA, ID &amp; UT. Not valid with other coupons.
+                </td>
+                <td width="50%" valign="top">
+                  You received this email at bmiller79@gmail.com because you subscribed at HimalayanGlowDirect.com. Please do not reply to this message. To opt out, <a href="#" style="color:#2a5db0;">click here to unsubscribe</a>.<br>
+                  2140 Sepulveda Blvd, Suite B, Torrance, CA 90501
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -599,34 +785,240 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
                 "age_str": "19 hours ago",
                 "mailed_by": "list.serenitybotanicals.com",
                 "has_blocked_images": True,
-                "html_body": """<div style="max-width:520px;border:1px solid #8aa07a;background:#fafbf7;font-family:Georgia,'Times New Roman',serif;color:#2f3a28;">
-  <div style="background:#4b633d;color:#f6f9f2;padding:10px 14px;text-align:center;">
-    <div style="font-size:19px;letter-spacing:1px;">Serenity Botanicals &amp; Aromatherapy</div>
-    <div style="font-family:Arial,sans-serif;font-size:10px;color:#d6e4cc;margin-top:2px;">Small-Batch Essential Oils &bull; Incense &bull; Himalayan Mineral Bath Salts &bull; Santa Cruz, California</div>
-  </div>
-  <div style="padding:14px;">
-    <img data-blocked-src="__IMG_promo_aromatherapy__" alt="Himalayan bath salt crystals, sandalwood incense, eucalyptus and essential oils" width="480" height="268" style="display:block;margin:0 auto 12px;border:1px solid #c9d4be;">
-    <h3 style="margin:0 0 8px;font-size:15px;color:#3d5231;">Create a Quiet Sanctuary at Home This November</h3>
-    <p style="font-family:Arial,sans-serif;font-size:12px;line-height:1.55;margin:0 0 10px;color:#333;">
-      When the world outside feels loud and unpredictable, a 20-minute evening ritual makes all the difference. Save <b>30% storewide</b> through Sunday on our pure steam-distilled essential oils, hand-rolled Mysore sandalwood incense, and coarse <b>Pink Himalayan Mineral Bath Salts</b>.
-    </p>
-    <div style="font-family:Arial,sans-serif;font-size:12px;background:#eef3e8;border-left:4px solid #4b633d;padding:8px 10px;margin:0 0 12px;">
-      <b>Customer Favorites This Week:</b><br>
-      &bull; <i>Deep Rest Roll-On</i> (French Lavender + Roman Chamomile) &mdash; <b>$9.80</b><br>
-      &bull; <i>Clear Air Diffuser Blend</i> (Eucalyptus, Rosemary &amp; Cedarwood) &mdash; <b>$11.20</b><br>
-      &bull; <i>2 lb Himalayan Pink Salt &amp; Bergamot Soak</i> (with wooden scoop) &mdash; <b>$13.95</b>
-    </div>
-    <p style="font-family:Arial,sans-serif;font-size:11px;color:#444;margin:0 0 10px;">
-      <b>FREE glass dropper &amp; sandalwood sample</b> on all orders over $35. Ships USPS Priority Mail directly from our Santa Cruz workshop.
-    </p>
-    <div style="text-align:center;">
-      <a href="#" style="font-family:Arial,sans-serif;display:inline-block;background:#4b633d;color:#fff;padding:7px 18px;text-decoration:none;font-weight:bold;font-size:12px;">Shop Fall Serenity Sale &raquo;</a>
-    </div>
-  </div>
-  <div style="background:#e8eee2;padding:7px 12px;font-family:Arial,sans-serif;font-size:10px;color:#666;text-align:center;border-top:1px solid #cdd8c3;">
-    Serenity Botanicals &bull; 1108 Pacific Ave, Santa Cruz, CA 95060 &bull; <a href="#">Unsubscribe</a> | <a href="#">Forward to a friend</a>
-  </div>
-</div>""",
+                "html_body": """<table width="596" cellpadding="0" cellspacing="0" border="0" style="background:#c5d49c;padding:8px 10px 12px;font-family:Verdana,Arial,sans-serif;color:#2f3a24;border-collapse:separate;">
+  <tr>
+    <td>
+      <!-- Top Bar inside Colored Outer Wrapper (classic 2009 Constant Contact / Good Life Garden style) -->
+      <table width="576" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 6px;">
+        <tr>
+          <td style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#33421d;">
+            Having trouble viewing this email? <a href="#" style="color:#253312;text-decoration:underline;font-weight:bold;">View it in your browser</a>.
+          </td>
+          <td align="right" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#33421d;">
+            <a href="#" style="color:#253312;text-decoration:underline;">Forward to a Friend</a> | <a href="#" style="color:#253312;text-decoration:underline;">Unsubscribe</a>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Main Inner 576px Newsletter Sheet -->
+      <table width="576" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;background:#ffffff;border:1px solid #86995d;border-collapse:collapse;">
+        <!-- Botanical Masthead -->
+        <tr>
+          <td colspan="2" style="background:linear-gradient(180deg,#5f7a42 0%,#3c5225 100%);border-bottom:3px solid #9ab368;padding:10px 14px;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td valign="middle">
+                  <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:23px;line-height:25px;color:#f7fae9;letter-spacing:0.3px;">
+                    <span style="color:#c8e08d;font-style:normal;">&#10087;</span> Serenity Botanicals
+                  </div>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:9px;color:#d6e6be;letter-spacing:0.6px;margin-top:2px;">
+                    SMALL-BATCH ESSENTIAL OILS &bull; INCENSE &bull; HIMALAYAN BATH SALTS &bull; SANTA CRUZ, CA
+                  </div>
+                </td>
+                <td align="right" valign="bottom" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:14px;color:#e5f0d1;">
+                  <b style="font-size:10.5px;color:#ffffff;">NOVEMBER 2009</b><br>
+                  Vol. 4, Issue 11<br>
+                  <span style="font-style:italic;color:#cde0ad;">Est. 2001 &bull; Pacific Ave.</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Compact Cream Nav Strip -->
+        <tr>
+          <td colspan="2" style="background:#edf2df;border-bottom:1px solid #cad4b4;padding:4px 10px;text-align:center;font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#3d5424;">
+            <a href="#" style="color:#364d1f;font-weight:bold;text-decoration:none;">Essential Oils</a>
+            <span style="color:#9eb07d;padding:0 5px;">|</span>
+            <a href="#" style="color:#364d1f;font-weight:bold;text-decoration:none;">Hand-Rolled Incense</a>
+            <span style="color:#9eb07d;padding:0 5px;">|</span>
+            <a href="#" style="color:#364d1f;font-weight:bold;text-decoration:none;">Himalayan Bath Salts</a>
+            <span style="color:#9eb07d;padding:0 5px;">|</span>
+            <a href="#" style="color:#364d1f;font-weight:bold;text-decoration:none;">Diffusers</a>
+            <span style="color:#9eb07d;padding:0 5px;">|</span>
+            <a href="#" style="color:#364d1f;font-weight:bold;text-decoration:none;">Blending Recipes</a>
+          </td>
+        </tr>
+
+        <!-- Authentic 2009 Two-Column Body (386px Main + 188px Right Sidebar) -->
+        <tr>
+          <!-- LEFT MAIN COLUMN -->
+          <td width="386" valign="top" style="padding:12px 13px 14px;background:#ffffff;">
+            <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:14px;color:#4a632c;margin-bottom:4px;">
+              Hi Brian,
+            </div>
+            <div style="font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:bold;line-height:19px;color:#2f451c;border-bottom:1px dotted #bcc9a1;padding-bottom:5px;margin-bottom:9px;">
+              Breathe Easy Tonight: 30% Off Our Autumn Calm Collection
+            </div>
+
+            <!-- Framed Newsletter Photo with 2009 Caption -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:9px;">
+              <tr>
+                <td style="border:1px solid #b8c49e;background:#f9faf5;padding:4px;">
+                  <img data-blocked-src="__IMG_promo_aromatherapy__" alt="Pakistani Himalayan mineral bath salts, sandalwood incense cones, eucalyptus and pure essential oils" width="350" height="195" style="display:block;border:0;margin:0 auto;">
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:9px;font-style:italic;color:#667056;padding-top:4px;text-align:center;">
+                    Coarse Pakistani Himalayan bath crystals, hand-rolled Mysore sandalwood &amp; cold-pressed oils.
+                  </div>
+                </td>
+              </tr>
+            </table>
+
+            <p style="font-family:Verdana,Arial,sans-serif;font-size:10.5px;line-height:16px;color:#333333;margin:0 0 9px;">
+              When the news outside feels loud and unpredictable, a quiet 20-minute evening ritual makes all the difference. Through <b>Sunday, Nov. 8</b>, enjoy <b>30% off storewide</b> on our pure steam-distilled essential oils, temple-grade sandalwood incense, and mineral-rich <b>Pink Himalayan Bath Salts</b>.
+            </p>
+
+            <!-- Olive-Green Tip Callout Box (modeled on 2009 Cauldron "Top Tip" box) -->
+            <table width="100%" cellpadding="8" cellspacing="0" border="0" style="background:#536e34;border-radius:4px;margin-bottom:10px;">
+              <tr>
+                <td style="color:#f2f7e8;">
+                  <div style="font-family:Georgia,'Times New Roman',serif;font-size:12px;font-weight:bold;color:#ffffff;margin-bottom:3px;">
+                    November&#39;s Aromatherapy Top Tip: Simmering Steam Bowl
+                  </div>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:10px;font-style:italic;line-height:14.5px;color:#e5f0d5;">
+                    Fill a ceramic bowl with steaming water and add 4 drops Eucalyptus Globulus, 3 drops French Lavender &amp; 1 drop Cedarwood. Set near your desk or bedside for 15 minutes to clear dry indoor air without electricity.
+                  </div>
+                </td>
+              </tr>
+            </table>
+
+            <!-- Compact 2009 Hand-Poured Weekly Specials Table -->
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:bold;color:#3b5224;text-transform:uppercase;letter-spacing:0.3px;border-bottom:2px solid #9ab368;padding-bottom:3px;margin-bottom:6px;">
+              Customer Favorites This Week
+            </div>
+            <table width="100%" cellpadding="4" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Verdana,Arial,sans-serif;font-size:10px;line-height:14px;margin-bottom:10px;">
+              <tr style="background:#f5f8ee;border-bottom:1px solid #e1e8d3;">
+                <td valign="top"><span style="color:#536e34;font-weight:bold;">&raquo;</span> <b>Deep Rest Roll-On</b> (10ml)<br><span style="font-size:9px;color:#666666;">French Lavender &amp; Roman Chamomile</span></td>
+                <td align="right" valign="top" nowrap style="white-space:nowrap;"><span style="color:#888888;text-decoration:line-through;font-size:9px;">$14.00</span> <b style="color:#962a0b;font-size:11px;">$9.80</b><br><a href="#" style="color:#36631c;font-size:9.5px;text-decoration:underline;">Order &raquo;</a></td>
+              </tr>
+              <tr style="background:#ffffff;border-bottom:1px solid #e1e8d3;">
+                <td valign="top"><span style="color:#536e34;font-weight:bold;">&raquo;</span> <b>Clear Air Diffuser Blend</b> (15ml)<br><span style="font-size:9px;color:#666666;">Eucalyptus, Rosemary &amp; Atlas Cedar</span></td>
+                <td align="right" valign="top" nowrap style="white-space:nowrap;"><span style="color:#888888;text-decoration:line-through;font-size:9px;">$16.00</span> <b style="color:#962a0b;font-size:11px;">$11.20</b><br><a href="#" style="color:#36631c;font-size:9.5px;text-decoration:underline;">Order &raquo;</a></td>
+              </tr>
+              <tr style="background:#f5f8ee;border-bottom:1px solid #e1e8d3;">
+                <td valign="top"><span style="color:#536e34;font-weight:bold;">&raquo;</span> <b>2 lb Himalayan Salt &amp; Bergamot Soak</b><br><span style="font-size:9px;color:#666666;">Includes hand-turned beechwood scoop</span></td>
+                <td align="right" valign="top" nowrap style="white-space:nowrap;"><span style="color:#888888;text-decoration:line-through;font-size:9px;">$19.95</span> <b style="color:#962a0b;font-size:11px;">$13.95</b><br><a href="#" style="color:#36631c;font-size:9.5px;text-decoration:underline;">Order &raquo;</a></td>
+              </tr>
+            </table>
+
+            <div style="font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:12px;line-height:17px;color:#4a632c;margin-bottom:4px;">
+              Wishing you calm &amp; restful evenings,<br>
+              <b>&mdash; Marissa &amp; The Serenity Botanicals Team</b>
+            </div>
+            <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;color:#666666;">
+              All CA &amp; West Coast orders ship USPS Priority Mail within 24 hrs from our Santa Cruz workshop.
+            </div>
+          </td>
+
+          <!-- RIGHT SIDEBAR COLUMN (classic Constant Contact 2009 sidebar) -->
+          <td width="190" valign="top" style="background:#f2f6e8;border-left:1px solid #d2dcc0;padding:10px 9px;">
+            <!-- Clip-Out Printable Coupon Box -->
+            <table width="100%" cellpadding="7" cellspacing="0" border="0" style="background:#ffffe0;border:2px dashed #5d7839;margin-bottom:11px;text-align:center;">
+              <tr>
+                <td>
+                  <div style="font-family:Arial,sans-serif;font-size:9px;font-weight:bold;color:#556e32;letter-spacing:0.4px;">&#9986; CLIP OR USE ONLINE</div>
+                  <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:bold;line-height:26px;color:#9c2c0e;margin:3px 0 1px;">30% OFF</div>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:13px;color:#333333;margin-bottom:5px;">
+                    Storewide + <b>FREE</b> glass dropper &amp; sandalwood sample on orders $35+
+                  </div>
+                  <div style="background:#ffffff;border:1px solid #999999;padding:3px 5px;font-family:'Courier New',monospace;font-size:11px;font-weight:bold;color:#222222;margin-bottom:4px;">
+                    CODE: BREATHE30
+                  </div>
+                  <div style="font-family:Verdana,Arial,sans-serif;font-size:8.5px;font-style:italic;color:#666666;margin-bottom:6px;">
+                    Expires Sun, Nov 8, 2009
+                  </div>
+                  <a href="#" style="display:inline-block;background:linear-gradient(180deg,#7ca649 0%,#496b21 100%);color:#ffffff;font-family:Arial,sans-serif;font-size:10px;font-weight:bold;padding:4px 11px;text-decoration:none;border:1px solid #355215;border-radius:2px;">REDEEM OFFER &raquo;</a>
+                </td>
+              </tr>
+            </table>
+
+            <!-- IN THIS ISSUE box -->
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:bold;color:#3b5224;border-bottom:1px solid #c6d1b0;padding-bottom:3px;margin-bottom:5px;">
+              IN THIS ISSUE
+            </div>
+            <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:16px;margin-bottom:11px;">
+              <a href="#" style="color:#2d5218;text-decoration:underline;">&raquo; 30% Off Autumn Calm Sale</a><br>
+              <a href="#" style="color:#2d5218;text-decoration:underline;">&raquo; Simmering Steam Bowl Tip</a><br>
+              <a href="#" style="color:#2d5218;text-decoration:underline;">&raquo; Weekly Hand-Poured Picks</a><br>
+              <a href="#" style="color:#2d5218;text-decoration:underline;">&raquo; West Coast USPS Notice</a>
+            </div>
+
+            <!-- Reader Testimonial Box -->
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:bold;color:#3b5224;border-bottom:1px solid #c6d1b0;padding-bottom:3px;margin-bottom:5px;">
+              CUSTOMER NOTE
+            </div>
+            <div style="background:#ffffff;border:1px solid #d4dec2;padding:6px 7px;font-family:Georgia,serif;font-style:italic;font-size:10px;line-height:14px;color:#444444;margin-bottom:11px;">
+              &ldquo;Ordered Monday afternoon and it reached Sacramento by Wednesday! The eucalyptus blend makes our whole apartment feel calmer.&rdquo;
+              <div style="font-family:Verdana,Arial,sans-serif;font-style:normal;font-size:9px;color:#6b7859;margin-top:4px;">&mdash; Sandra M., Roseville, CA</div>
+            </div>
+
+            <!-- 2009 Social & Community Links -->
+            <div style="font-family:Arial,Helvetica,sans-serif;font-size:10.5px;font-weight:bold;color:#3b5224;border-bottom:1px solid #c6d1b0;padding-bottom:3px;margin-bottom:5px;">
+              JOIN OUR COMMUNITY
+            </div>
+            <div style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:18px;margin-bottom:10px;">
+              <a href="#" style="color:#3b5998;text-decoration:underline;"><b style="background:#3b5998;color:#fff;padding:0 3px;font-size:9px;">f</b> Become a Fan on Facebook</a><br>
+              <a href="#" style="color:#1b83b5;text-decoration:underline;"><b style="background:#32b1e6;color:#fff;padding:0 3px;font-size:9px;">t</b> Follow @SerenitySC</a><br>
+              <a href="#" style="color:#c45c00;text-decoration:underline;"><b style="background:#f27d16;color:#fff;padding:0 3px;font-size:8.5px;">RSS</b> Herbal Journal Blog</a>
+            </div>
+
+            <!-- Boutique Hours -->
+            <div style="border-top:1px dotted #bcc9a1;padding-top:6px;font-family:Verdana,Arial,sans-serif;font-size:9px;line-height:13.5px;color:#556146;">
+              <b>Santa Cruz Boutique:</b><br>
+              1108 Pacific Ave, Santa Cruz, CA<br>
+              Tue&ndash;Sun 10am&ndash;6pm<br>
+              (831) 555-0148
+            </div>
+          </td>
+        </tr>
+
+        <!-- Dark Olive Links Footer (modeled directly on 2009 Cauldron footer) -->
+        <tr>
+          <td colspan="2" style="background:#364a22;padding:9px 14px;color:#dce8ca;">
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-family:Verdana,Arial,sans-serif;font-size:9.5px;line-height:16px;">
+              <tr>
+                <td width="33%" valign="top">
+                  <b style="color:#ffffff;">Serenity Links</b><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Homepage</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Essential Oils</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Himalayan Bath Salts</a>
+                </td>
+                <td width="32%" valign="top">
+                  &nbsp;<br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Aromatherapy Recipes</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Shipping FAQ</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">&raquo; Contact Us</a>
+                </td>
+                <td width="35%" valign="top">
+                  <b style="color:#ffffff;">Subscription</b><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">Forward this email to a friend</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">Update your email preferences</a><br>
+                  <a href="#" style="color:#cde0b0;text-decoration:underline;">Unsubscribe instantly</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Iconic 2009 Constant Contact SafeUnsubscribe Compliance Strip -->
+      <table width="576" cellpadding="6" cellspacing="0" border="0" style="margin:7px auto 0;background:#ffffff;border:1px solid #a8b58b;font-family:Arial,Helvetica,sans-serif;font-size:9px;line-height:13px;color:#555555;">
+        <tr>
+          <td valign="middle">
+            <span style="display:inline-block;background:#eef5ff;border:1px solid #6b93c9;color:#1a4b8c;font-weight:bold;font-size:8.5px;padding:1px 4px;margin-bottom:3px;">&#10003; SafeUnsubscribe&trade;</span><br>
+            This email was sent to <b>bmiller79@gmail.com</b> by <a href="#" style="color:#2a5db0;">newsletter@serenitybotanicals.com</a>.<br>
+            <a href="#" style="color:#2a5db0;">Update Profile/Email Address</a> | Instant removal with <a href="#" style="color:#2a5db0;">SafeUnsubscribe&trade;</a> | <a href="#" style="color:#2a5db0;">Privacy Policy</a>.<br>
+            Serenity Botanicals | 1108 Pacific Ave | Santa Cruz | CA | 95060
+          </td>
+          <td align="right" valign="middle" width="128" style="border-left:1px solid #e0e0e0;padding-left:8px;text-align:center;">
+            <div style="font-size:8.5px;color:#777777;">Email Marketing by</div>
+            <div style="font-family:'Trebuchet MS',Arial,sans-serif;font-size:12px;font-weight:bold;color:#004b87;margin-top:2px;">Constant Contact<sup style="font-size:7px;">&reg;</sup></div>
+            <div style="font-size:8px;color:#d47a00;font-weight:bold;">TRY IT FREE TODAY</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },

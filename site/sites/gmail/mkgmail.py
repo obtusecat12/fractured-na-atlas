@@ -835,13 +835,14 @@ a:hover { color: #2a5db0; }
 
 /* Authentic 2009 Gmail "Images are not displayed" Yellow Security Bar */
 .img-block-bar {
-  background: #ffffd9;
-  border-bottom: 1px solid #e6db55;
+  background: #fff7d1;
+  border-top: 1px solid #f2e199;
+  border-bottom: 1px solid #e6d27a;
   padding: 5px 10px;
-  font: 11px/15px Arial, sans-serif;
+  font: 11px/16px Arial, sans-serif;
   color: #222222;
 }
-.img-block-bar a { color: #2a5db0; font-weight: bold; }
+.img-block-bar a { color: #2a5db0; text-decoration: underline; font-weight: normal; }
 
 .msg-body {
   padding: 12px 14px 14px 14px;
@@ -1791,11 +1792,15 @@ JS = r"""
       var imgKey = th.id + '_' + idx;
       if (m.html_body) {
         if (m.has_blocked_images && !state.imagesShown[imgKey]) {
-          blockBar = '<div class="img-block-bar">Images are not displayed. <a href="#" data-showimg="' + imgKey + '">Display images below</a> - <a href="#" data-showimg="' + imgKey + '">Always display images from ' + esc(m.sender_email) + '</a></div>';
+          blockBar = '<div class="img-block-bar"><b>Images are not displayed.</b><br><a href="#" data-showimg="' + imgKey + '">Display images below</a> - <a href="#" data-showimg="' + imgKey + '">Always display images from ' + esc(m.sender_email) + '</a></div>';
           bodyHtml = m.html_body.replace(/<img\s+[^>]*data-blocked-src="[^"]+"[^>]*>/gi, function (tag) {
             var altM = tag.match(/alt="([^"]*)"/i);
-            var alt = altM ? altM[1] : 'Blocked image';
-            return '<div style="border:1px dashed #b5b5b5;background:#f7f7f7;padding:18px 12px;text-align:center;color:#777;font:11px Arial,sans-serif;margin:6px auto;max-width:440px;">[ Image blocked for your privacy: ' + esc(alt) + ' ]</div>';
+            var wM = tag.match(/width="(\d+)"/i);
+            var hM = tag.match(/height="(\d+)"/i);
+            var alt = altM ? altM[1] : 'Image';
+            var w = wM ? wM[1] + 'px' : '100%';
+            var h = hM ? Math.max(80, Math.min(240, parseInt(hM[1], 10))) + 'px' : '140px';
+            return '<div style="display:inline-block;box-sizing:border-box;width:' + w + ';max-width:100%;height:' + h + ';border:1px solid #b5b5b5;background:#f4f4f4;padding:8px;text-align:left;color:#666;font:10px/14px Arial,sans-serif;vertical-align:top;overflow:hidden;"><span style="display:inline-block;width:12px;height:12px;border:1px solid #999;background:#fff;color:#c00;text-align:center;line-height:11px;font-weight:bold;margin-right:5px;">&times;</span>' + esc(alt) + '</div>';
           });
         } else {
           bodyHtml = m.html_body.replace(/data-blocked-src="/g, 'src="');
