@@ -19,7 +19,7 @@
     var c = S.t.invert([S.w / 2, S.h / 2]), ll = D.projInv ? D.projInv(c) : null;
     var z = Math.round(Math.log2(S.t.k / S.base0) * 10) / 10;
     return 'https://maps.northam.example/maps?ll=' + (ll ? ll[1].toFixed(4) + ',' + ll[0].toFixed(4) : Math.round(c[0]) + ',' + Math.round(c[1])) +
-      '&z=' + z + '&t=' + ({ map: 'm', night: 'n', terrain: 'p' })[S.mode] + (S.info ? '&f=' + S.info.id : '');
+      '&z=' + z + '&t=' + ({ map: 'm', night: 'n', terrain: 'p' })[S.mode] + (S.opt.traffic ? '&layer=t' : '') + (S.info ? '&f=' + S.info.id : '');
   }
   var pj = D.proj;
   if (pj && d3.geoConicEqualArea) {
@@ -52,14 +52,15 @@
   canvas.addEventListener('mousemove', function (e) {
     if (e.buttons) { tip.hidden = true; return; }
     var r = canvas.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-    var ovHit = window.GM09 && GM09.hit(mx, my);
+    var ovHit = (window.GM09T && GM09T.hit(mx, my)) || (window.GM09 && GM09.hit(mx, my));
     canvas.style.cursor = ovHit ? 'pointer' : '';
     if (ovHit) {
       var oid = ovHit.kind + ':' + (ovHit.item.id || ovHit.item.v);
       if (oid !== last) { tip.hidden = true; clearTimeout(tT); last = oid; }
       clearTimeout(tT);
       tT = setTimeout(function () {
-        tip.textContent = ovHit.kind === 'wiki' ? LANG.t(ovHit.item.zh, ovHit.item.en) : ovHit.item.title;
+        tip.textContent = ovHit.kind === 'wiki' ? LANG.t(ovHit.item.zh, ovHit.item.en) :
+          ovHit.kind === 'traffic' ? LANG.t(ovHit.item.tip_zh, ovHit.item.tip_en) : ovHit.item.title;
         tip.hidden = false;
         var x = mx + 4, y = my + 22;
         if (x + tip.offsetWidth > S.w - 4) x = S.w - 4 - tip.offsetWidth;

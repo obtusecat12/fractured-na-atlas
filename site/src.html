@@ -87,6 +87,7 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
       <button class="zb mc3d" id="zout" title="缩小 Zoom Out"></button>
     </div>
     <div id="modes">
+      <button id="trafficbtn" class="mt" type="button" title="显示路况 Show traffic">路况 Traffic</button>
       <div id="more"><button id="morebtn" class="mt" type="button" title="显示更多图层 Show more layers">更多… More...</button><div id="moremenu" hidden>
         <label><input type="checkbox" name="photos"><i class="gm-cs gm-cs-photos"></i> 照片 Photos</label>
         <label><input type="checkbox" name="videos"><i class="gm-cs gm-cs-videos"></i> 视频 Videos</label>
@@ -99,6 +100,7 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
       </div></div>
       <div id="mtg"><button data-mode="map" class="mt sel" title="显示街道地图 Show street map">地图 Map</button><button data-mode="night" class="mt" title="显示夜间卫星灯光 Show night lights">夜景 Night</button><button data-mode="terrain" class="mt" title="显示地形 Show street map with terrain">地形 Terrain</button></div>
     </div>
+    <div id="trafficbox" hidden></div>
     <div id="loading" hidden>正在加载… Loading...</div>
     <div id="scale"><div id="sbmi"><span></span></div><div id="sbkm"><span></span></div></div>
     <div id="copy">&copy;2009 Google - 地图数据 Map data &copy;2009 US Census, Natural Earth, USGS, NASA - <a href="#" id="terms">使用条款 Terms of Use</a></div>
@@ -128,6 +130,7 @@ body.fna-logon #bmtab,body.fna-logon #bmlist,body.fna-logon .cwin{display:none!i
 <!--INLINE_JS:a4.js-->
 <!--INLINE_JS:maps2009_data.js-->
 <!--INLINE_JS:maps2009.js-->
+<!--INLINE_JS:traffic2009.js-->
 <!--INLINE_JS:chrome.js-->
 <!--INLINE_JS:topopage.js-->
 <!--INLINE_JS:cnnpage.js--> <!--INLINE_JS:yfpage.js--> <!--INLINE_JS:fvpage.js-->
