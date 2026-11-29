@@ -545,22 +545,44 @@ Amador Hall 553B | (916) 278-5504""",
                 "age_str": "5 hours ago",
                 "mailed_by": "notify.wellsfargo.com",
                 "signed_by": "notify.wellsfargo.com",
-                "html_body": """<div style="max-width:520px;border:1px solid #ccc;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#222;">
-  <div style="background:#cc0000;color:#fff;padding:8px 14px;border-bottom:4px solid #ffcc00;font-weight:bold;font-size:15px;">WELLS FARGO</div>
-  <div style="padding:14px;line-height:1.5;">
-    <p style="margin:0 0 10px;">Dear Brian Miller,</p>
-    <p style="margin:0 0 10px;">Due to elevated cash withdrawal volume across western branches following yesterday's events, Wells Fargo has implemented temporary daily ATM cash withdrawal limits effective <b>Thursday, November 5, 2009 at 9:00 a.m. PT</b>:</p>
-    <ul style="margin:0 0 10px;padding-left:20px;">
-      <li><b>California &amp; Nevada ATMs:</b> $500.00 daily cash limit per card</li>
-      <li><b>Arizona ATMs:</b> $300.00 daily cash limit per card</li>
-    </ul>
-    <p style="margin:0 0 10px;">Your funds remain safe and FDIC insured. <b>Check Card (debit) point-of-sale purchases, Online Bill Pay, and direct deposits are NOT affected</b> by this ATM cash limit. Larger cash withdrawals remain available inside branch lobbies with valid photo identification.</p>
-    <p style="margin:0 0 10px;color:#555;font-size:11px;">Account ending in: XXXX-7194<br>Please do not reply to this automated alert. Wells Fargo will never ask for your PIN or password by email.</p>
-  </div>
-  <div style="background:#f3f3f3;padding:7px 14px;font-size:10px;color:#666;border-top:1px solid #ddd;">
-    &copy; 2009 Wells Fargo Bank, N.A. Member FDIC. 420 Montgomery Street, San Francisco, CA 94104.
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11px;color:#333333;background:#ffffff;border:1px solid #cccccc;">
+  <tr>
+    <td style="padding:12px 16px 10px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="62" valign="middle"><img src="__IMG_brand_wellsfargo__" width="50" height="50" alt="Wells Fargo" style="display:block;border:0;"></td>
+        <td valign="middle" style="padding-left:12px;font-family:Georgia,'Times New Roman',serif;font-size:19px;color:#333333;">Wells Fargo Online<sup style="font-size:9px;">&reg;</sup><div style="font-family:Verdana,Arial,sans-serif;font-size:10px;color:#777777;margin-top:2px;">Account Alert</div></td>
+        <td align="right" valign="bottom" style="font-size:10px;color:#666666;"><a href="#" style="color:#004b91;">Sign On</a> &nbsp;|&nbsp; <a href="#" style="color:#004b91;">Customer Service</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td style="height:4px;background:#b31e30;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="height:3px;background:#ffcc33;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr>
+    <td style="padding:16px 18px 6px;line-height:16px;">
+      <div style="font-size:15px;font-weight:bold;color:#b31e30;margin-bottom:10px;">Important Notice: Temporary ATM Cash Withdrawal Limits</div>
+      <p style="margin:0 0 10px;">Dear Brian Miller,</p>
+      <p style="margin:0 0 10px;">Due to elevated cash withdrawal volume across western branches following yesterday's events, Wells Fargo has implemented temporary daily ATM cash withdrawal limits effective <b>Thursday, November 5, 2009 at 9:00 a.m. PT</b>.</p>
+      <table width="100%" cellpadding="6" cellspacing="0" border="0" style="border-collapse:collapse;font-size:11px;border:1px solid #d9d9d9;margin:4px 0 12px;">
+        <tr style="background:#f0ece0;"><td style="border-bottom:1px solid #d9d9d9;font-weight:bold;">ATM Location</td><td style="border-bottom:1px solid #d9d9d9;font-weight:bold;" align="right">Daily Cash Limit (per card)</td></tr>
+        <tr><td style="border-bottom:1px solid #eeeeee;">California &amp; Nevada ATMs</td><td style="border-bottom:1px solid #eeeeee;" align="right"><b>$500.00</b></td></tr>
+        <tr><td>Arizona ATMs</td><td align="right"><b>$300.00</b></td></tr>
+      </table>
+      <p style="margin:0 0 10px;">Your funds remain safe and FDIC insured. <b>Check Card (debit) point-of-sale purchases, Online Bill Pay, and direct deposits are NOT affected</b> by this ATM cash limit. Larger cash withdrawals remain available inside branch lobbies with valid photo identification.</p>
+      <table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;"><tr><td style="background:#f6f6f6;border:1px solid #dddddd;padding:7px 10px;font-size:10px;color:#555555;">
+        Account ending in: <b>XXXX-7194</b> &nbsp;&nbsp; Alert sent: 11/05/2009 11:18 AM PT
+      </td></tr></table>
+      <p style="margin:0 0 10px;font-size:10px;color:#666666;">Please do not reply to this automated alert. Wells Fargo will never ask for your PIN or password by email. If you receive a suspicious email, forward it to <a href="#" style="color:#004b91;">reportphish@wellsfargo.com</a>.</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f3f3f3;border-top:1px solid #dddddd;padding:9px 18px;font-size:9px;color:#777777;line-height:13px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle">&copy; 1999 - 2009 Wells Fargo. All rights reserved.<br>Wells Fargo Bank, N.A. Member FDIC. 420 Montgomery Street, San Francisco, CA 94104.<br><a href="#" style="color:#777777;">Privacy, Security &amp; Legal</a></td>
+        <td align="right" valign="middle" width="90"><img src="__IMG_brand_fdic__" width="44" height="18" alt="Member FDIC" style="vertical-align:middle;border:0;"> &nbsp;<img src="__IMG_brand_ehl__" width="26" height="28" alt="Equal Housing Lender" style="vertical-align:middle;border:0;"></td>
+      </tr></table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -660,25 +682,33 @@ Subject: FW: FW: READ THIS OR CLARISSA WILL STAND BY UR BED AT 3AM (NOT A JOKE!!
                 "age_str": "7 hours ago",
                 "mailed_by": "facebookmail.com",
                 "signed_by": "facebookmail.com",
-                "html_body": """<div style="max-width:520px;border:1px solid #d8dfea;font-family:'Lucida Grande',Tahoma,Verdana,Arial,sans-serif;font-size:12px;color:#333;">
-  <div style="background:#3b5998;color:#fff;padding:6px 12px;font-weight:bold;font-size:15px;letter-spacing:-0.3px;">facebook</div>
-  <div style="padding:14px;background:#fff;line-height:1.5;">
-    <p style="margin:0 0 10px;">Hi Brian,</p>
-    <p style="margin:0 0 8px;"><b>Rachel Morales</b> commented on your status.</p>
-    <div style="background:#f7f7f7;border-top:1px solid #d8dfea;border-bottom:1px solid #d8dfea;padding:8px 10px;margin:8px 0 12px;">
-      <div style="color:#666;font-size:11px;margin-bottom:4px;">Your status: &ldquo;anyone else's Comcast dropping every 20 minutes since last night?&rdquo;</div>
-      <b>Rachel Morales</b> wrote:<br>
-      &ldquo;yeah mine too, and my sister in Mesa said the Wells Fargo ATM line was out to the street this morning. also my cousin said Costco on Arden was a madhouse. stay safe brian&rdquo;
-    </div>
-    <p style="margin:0 0 10px;">To see the comment thread, follow the link below:<br>
-    <a href="#">http://www.facebook.com/n/?profile.php&amp;id=614820912&amp;story_fbid=174920381412</a></p>
-    <p style="margin:0;color:#777;font-size:11px;">Thanks,<br>The Facebook Team</p>
-  </div>
-  <div style="background:#f2f2f2;padding:8px 12px;font-size:10px;color:#888;border-top:1px solid #e2e2e2;">
-    This message was intended for bmiller79@gmail.com. Want to control which emails you receive from Facebook? Go to: <a href="#">http://www.facebook.com/editaccount.php?notifications</a><br>
-    Facebook's offices are located at 1601 S. California Ave., Palo Alto, CA 94304.
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:'Lucida Grande',Tahoma,Verdana,Arial,sans-serif;font-size:11px;color:#333333;">
+  <tr>
+    <td style="background:#3b5998;padding:4px 8px;border-bottom:1px solid #29447e;"><img src="__IMG_brand_facebook__" width="80" height="30" alt="facebook" style="display:block;border:0;"></td>
+  </tr>
+  <tr>
+    <td style="background:#ffffff;border-left:1px solid #cccccc;border-right:1px solid #cccccc;padding:15px 16px 12px;line-height:15px;">
+      <p style="margin:0 0 10px;font-size:12px;"><a href="#" style="color:#3b5998;font-weight:bold;text-decoration:none;">Rachel Morales</a> commented on your status:</p>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;"><tr>
+        <td style="background:#f7f7f7;border-top:1px solid #d8dfea;border-bottom:1px solid #d8dfea;padding:9px 11px;font-size:11px;line-height:15px;">
+          <div style="color:#808080;margin-bottom:6px;">Your status: &ldquo;anyone else's Comcast dropping every 20 minutes since last night?&rdquo;</div>
+          <div style="color:#333333;">&ldquo;yeah mine too, and my sister in Mesa said the Wells Fargo ATM line was out to the street this morning. also my cousin said Costco on Arden was a madhouse. stay safe brian&rdquo;</div>
+        </td>
+      </tr></table>
+      <p style="margin:0 0 4px;">To see the comment thread, follow the link below:</p>
+      <p style="margin:0 0 14px;"><a href="#" style="color:#3b5998;">http://www.facebook.com/n/?profile.php&amp;id=614820912&amp;v=feed&amp;story_fbid=174920381412&amp;mid=1d3f8a2G2b0e5c1cG3a77d2G6</a></p>
+      <p style="margin:0;color:#333333;">Thanks,<br>The Facebook Team</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f2f2f2;border:1px solid #cccccc;border-top:1px solid #e2e2e2;padding:9px 16px;font-size:10px;color:#999999;line-height:14px;">
+      ___<br>
+      This message was intended for bmiller79@gmail.com. Want to control which emails you receive from Facebook? Go to:<br>
+      <a href="#" style="color:#3b5998;">http://www.facebook.com/editaccount.php?notifications&amp;md=Y29tbWVudDtmcm9tPTYxNDgyMDkxMg==</a><br>
+      Facebook's offices are located at 1601 S. California Ave., Palo Alto, CA 94304.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -745,24 +775,47 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
                 "date_full": "Thu, Nov 5, 2009 at 6:12 AM",
                 "age_str": "10 hours ago",
                 "mailed_by": "pge.com",
-                "html_body": """<div style="max-width:500px;border:1px solid #b8c9d9;font-family:Arial,sans-serif;font-size:12px;color:#222;">
-  <div style="background:#005a9c;color:#fff;padding:8px 12px;font-weight:bold;font-size:14px;">PG&amp;E &mdash; Pacific Gas and Electric Company</div>
-  <div style="padding:12px;line-height:1.5;">
-    <p style="margin:0 0 10px;">Hello Brian Miller,</p>
-    <p style="margin:0 0 10px;">Your October 2009 gas and electric statement is now available online.</p>
-    <table cellpadding="5" cellspacing="0" width="100%" style="background:#f4f8fc;border:1px solid #cfdce8;font-size:12px;margin-bottom:10px;">
-      <tr><td><b>Account Number:</b></td><td>XXXX-XXXX-4821</td></tr>
-      <tr><td><b>Service Address:</b></td><td>2418 Fulton Ave, Apt 204, Sacramento, CA</td></tr>
-      <tr><td><b>Statement Date:</b></td><td>November 4, 2009</td></tr>
-      <tr><td><b>Total Amount Due:</b></td><td><b style="color:#005a9c;">$142.87</b></td></tr>
-      <tr><td><b>Payment Due Date:</b></td><td>November 24, 2009</td></tr>
-    </table>
-    <div style="background:#fff9dc;border:1px solid #e6d17a;padding:7px 9px;font-size:11px;margin-bottom:10px;">
-      <b>Grid Conservation Notice:</b> A Stage 2 Conservation Advisory remains in effect for Sacramento and Placer counties due to reduced out-of-state transmission imports. Please limit electric space heaters and laundry appliances between 4:00 PM and 8:00 PM. Rotating outages are <b>not</b> currently scheduled for Rotating Outage Block 14B.
-    </div>
-    <p style="margin:0;font-size:11px;color:#555;"><a href="#">Sign in to My Energy</a> to view your full PDF statement or schedule a payment.</p>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #b8c9d9;">
+  <tr>
+    <td style="padding:10px 16px 8px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="54" valign="middle"><img src="__IMG_brand_pge__" width="46" height="53" alt="PG&amp;E" style="display:block;border:0;"></td>
+        <td valign="middle" style="padding-left:10px;font-size:11px;color:#555555;line-height:14px;"><b style="font-size:13px;color:#0066a4;">Pacific Gas and Electric Company</b><br>My Account &mdash; Paperless Billing</td>
+        <td align="right" valign="middle" style="font-size:11px;"><a href="#" style="color:#0066a4;">www.pge.com/myaccount</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td style="background:#0066a4;color:#ffffff;padding:6px 16px;font-size:13px;font-weight:bold;border-bottom:3px solid #f2b51c;">Your Paperless Statement is Ready</td></tr>
+  <tr>
+    <td style="padding:14px 16px 4px;line-height:17px;">
+      <p style="margin:0 0 10px;">Dear Brian Miller,</p>
+      <p style="margin:0 0 12px;">Your October 2009 gas and electric statement is now available online. Here is a summary of your account:</p>
+      <table width="100%" cellpadding="6" cellspacing="0" border="0" style="border-collapse:collapse;font-size:12px;border:1px solid #cfdce8;margin-bottom:12px;">
+        <tr style="background:#eaf1f7;"><td colspan="2" style="font-weight:bold;color:#0066a4;border-bottom:1px solid #cfdce8;">Account Summary</td></tr>
+        <tr><td width="45%" style="border-bottom:1px solid #edf2f6;color:#666666;">Account Number</td><td style="border-bottom:1px solid #edf2f6;">XXXX-XXXX-4821</td></tr>
+        <tr><td style="border-bottom:1px solid #edf2f6;color:#666666;">Service Address</td><td style="border-bottom:1px solid #edf2f6;">2418 Fulton Ave, Apt 204, Sacramento, CA</td></tr>
+        <tr><td style="border-bottom:1px solid #edf2f6;color:#666666;">Statement Date</td><td style="border-bottom:1px solid #edf2f6;">11/04/2009</td></tr>
+        <tr><td style="border-bottom:1px solid #edf2f6;color:#666666;">Payment Due Date</td><td style="border-bottom:1px solid #edf2f6;">11/24/2009</td></tr>
+        <tr style="background:#f7f9fb;"><td style="font-weight:bold;">Total Amount Due</td><td style="font-weight:bold;font-size:14px;color:#0066a4;">$142.87</td></tr>
+      </table>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:12px;"><tr>
+        <td style="background:#fff9dc;border:1px solid #e6d17a;padding:8px 10px;font-size:11px;line-height:15px;">
+          <b>Grid Conservation Notice:</b> A Stage 2 Conservation Advisory remains in effect for Sacramento and Placer counties due to reduced out-of-state transmission imports. Please limit electric space heaters and laundry appliances between 4:00 PM and 8:00 PM. Rotating outages are <b>not</b> currently scheduled for Rotating Outage Block 14B.
+        </td>
+      </tr></table>
+      <table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;"><tr>
+        <td style="background:#0066a4;border:1px solid #004f80;padding:6px 16px;"><a href="#" style="color:#ffffff;font-weight:bold;text-decoration:none;font-size:12px;">View &amp; Pay Bill &raquo;</a></td>
+        <td style="padding-left:12px;font-size:11px;"><a href="#" style="color:#0066a4;">Download PDF statement</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f2f2f2;border-top:1px solid #dddddd;padding:8px 16px;font-size:10px;color:#777777;line-height:13px;">
+      Please do not reply to this email. This mailbox is not monitored. For questions call 1-800-743-5000.<br>
+      &copy;2009 Pacific Gas and Electric Company. All rights reserved. 77 Beale Street, San Francisco, CA 94105. <a href="#" style="color:#777777;">Privacy Policy</a>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1046,20 +1099,45 @@ For the full text of Directive 09-4A and citizen obligations, see the attached F
                 "age_str": "23 hours ago",
                 "mailed_by": "ealerts.bankofamerica.com",
                 "signed_by": "ealerts.bankofamerica.com",
-                "html_body": """<div style="max-width:520px;border:1px solid #d0d0d0;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#222;">
-  <div style="background:#012169;color:#fff;padding:9px 14px;font-weight:bold;font-size:14px;">Bank of America <span style="color:#e31837;">&#9632;</span> <span style="font-weight:normal;font-size:11px;">Online Banking</span></div>
-  <div style="padding:14px;line-height:1.5;">
-    <p style="margin:0 0 10px;">Dear Valued Customer,</p>
-    <p style="margin:0 0 10px;">Bank of America has completed the formal relocation of its corporate and western clearing headquarters to <b>555 California Street, San Francisco, CA 94104</b>, operating under the supervision of the Federal Reserve Bank of San Francisco.</p>
-    <p style="margin:0 0 10px;"><b>What this means for your account:</b></p>
-    <ul style="margin:0 0 10px;padding-left:20px;">
-      <li>Your California account number, ABA routing number (121000358), checks, and Visa Check Card continue working without interruption.</li>
-      <li>Direct deposits, California payroll, and Pacific Exchange brokerage transfers process normally.</li>
-      <li>Outgoing domestic wire transfers and ACH debits to institutions located inside suspended eastern clearing zones remain temporarily unavailable.</li>
-    </ul>
-    <p style="margin:0;font-size:11px;color:#555;">Thank you for banking with Bank of America.<br>Customer Service: 1-800-432-1000 (Western Operations Center, Concord/Rancho Cordova).</p>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11px;color:#333333;background:#ffffff;border:1px solid #cccccc;">
+  <tr>
+    <td style="padding:14px 16px 10px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img src="__IMG_brand_bofa__" width="200" height="26" alt="Bank of America" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:12px;color:#666666;font-weight:bold;">Online Banking</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td style="height:2px;background:#d4001a;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr><td style="height:1px;background:#0052c2;font-size:0;line-height:0;">&nbsp;</td></tr>
+  <tr>
+    <td style="padding:16px 18px 8px;line-height:16px;">
+      <div style="font-size:14px;font-weight:bold;color:#0052c2;margin-bottom:10px;">Notice of Corporate Headquarters Relocation</div>
+      <p style="margin:0 0 10px;">Dear Valued Customer,</p>
+      <p style="margin:0 0 10px;">Bank of America has completed the formal relocation of its corporate and western clearing headquarters to <b>555 California Street, San Francisco, CA 94104</b>, operating under the supervision of the Federal Reserve Bank of San Francisco.</p>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:4px 0 12px;"><tr>
+        <td style="background:#eef3fb;border:1px solid #c6d4ea;padding:9px 12px;line-height:16px;">
+          <b style="color:#0052c2;">What this means for your account</b>
+          <ul style="margin:6px 0 0;padding-left:18px;">
+            <li>Your California account number, ABA routing number (121000358), checks, and Visa Check Card continue working without interruption.</li>
+            <li>Direct deposits, California payroll, and Pacific Exchange brokerage transfers process normally.</li>
+            <li>Outgoing domestic wire transfers and ACH debits to institutions located inside suspended eastern clearing zones remain temporarily unavailable.</li>
+          </ul>
+        </td>
+      </tr></table>
+      <p style="margin:0 0 10px;">Thank you for banking with Bank of America.</p>
+      <p style="margin:0 0 12px;font-size:10px;color:#666666;">Customer Service: 1-800-432-1000 (Western Operations Center, Concord/Rancho Cordova).<br>Bank of America will never ask you to provide your Online ID, Passcode or SiteKey answers in an email.</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f3f3f3;border-top:1px solid #dddddd;padding:9px 18px;font-size:9px;color:#777777;line-height:13px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle">This message was sent to: bmiller79@gmail.com. Please don't reply to this automatically generated email.<br>Bank of America, N.A. Member FDIC. Equal Housing Lender. &copy; 2009 Bank of America Corporation. All rights reserved.<br><a href="#" style="color:#777777;">Privacy &amp; Security</a></td>
+        <td align="right" valign="middle" width="90"><img src="__IMG_brand_fdic__" width="44" height="18" alt="Member FDIC" style="vertical-align:middle;border:0;"> &nbsp;<img src="__IMG_brand_ehl__" width="26" height="28" alt="Equal Housing Lender" style="vertical-align:middle;border:0;"></td>
+      </tr></table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1128,23 +1206,67 @@ Yahoo! Groups Links
                 "date_full": "Wed, Nov 4, 2009 at 1:15 PM",
                 "age_str": "1 day ago",
                 "mailed_by": "steampowered.com",
-                "html_body": """<div style="max-width:520px;background:#1b1b1b;color:#d6d6d6;font-family:Arial,Helvetica,sans-serif;font-size:12px;border:1px solid #3c3c3c;">
-  <div style="background:#000;padding:10px 14px;border-bottom:2px solid #5c7e10;">
-    <span style="color:#fff;font-weight:bold;font-size:16px;letter-spacing:2px;">STEAM</span>
-    <span style="color:#888;font-size:11px;margin-left:10px;">The Ultimate Online Game Platform</span>
-  </div>
-  <div style="padding:14px;line-height:1.5;">
-    <div style="background:#2b3a12;border:1px solid #5c7e10;padding:10px 12px;margin-bottom:12px;">
-      <div style="color:#b6e649;font-size:15px;font-weight:bold;">LEFT 4 DEAD 2 &mdash; PRE-PURCHASE &amp; SAVE 10%</div>
-      <div style="color:#e0e0e0;font-size:12px;margin-top:4px;">Unlocks <b>November 17, 2009</b> &bull; $44.99 USD (Four-Pack: $134.99)</div>
-    </div>
-    <p style="margin:0 0 10px;">Set in the American South from Savannah to New Orleans, Valve's highly anticipated co-op sequel introduces new Survivors, melee weapons, and the AI Director 2.0. Pre-purchase on Steam today to get instant access to the <b>Left 4 Dead 2 Demo</b>.</p>
-    <p style="margin:0 0 10px;"><b>Midweek Madness:</b> Original <b>Left 4 Dead</b> is 50% off ($14.99) through Thursday 4:00 PM PST!</p>
-    <p style="margin:0;font-size:11px;color:#999;border-top:1px solid #333;padding-top:8px;">
-      <i>Download Tip:</i> For fastest speeds in North America, open Steam &gt; Settings &gt; Downloads and select <b>US - Seattle</b>, <b>US - San Jose</b>, or <b>US - Los Angeles</b>. Valve Corporation, Bellevue, WA.
-    </p>
-  </div>
-</div>""",
+                "has_blocked_images": True,
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,Verdana,sans-serif;font-size:12px;color:#c6c6c6;background:#1b1b1b;">
+  <tr>
+    <td style="background:#171a21;padding:8px 14px;border-bottom:1px solid #3c3c3c;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img data-blocked-src="__IMG_brand_steam__" width="148" height="45" alt="Steam" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:10px;color:#8d8d8d;">Visit the <a href="#" style="color:#a4d007;">Steam Store</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:14px 14px 4px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#282828;border:1px solid #3d3d3d;"><tr>
+        <td width="290" valign="top"><img data-blocked-src="__IMG_brand_l4d2__" width="290" height="136" alt="Left 4 Dead 2" style="display:block;border:0;"></td>
+        <td valign="top" style="padding:12px 12px 10px;">
+          <div style="color:#ffffff;font-size:15px;font-weight:bold;margin-bottom:4px;">Left 4 Dead 2</div>
+          <div style="font-size:11px;color:#8d8d8d;margin-bottom:10px;">Pre-Purchase Now &bull; Unlocks November 17, 2009</div>
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="background:#4c6b22;color:#a4d007;font-size:17px;font-weight:bold;padding:5px 7px;">-10%</td>
+            <td style="background:#000000;padding:3px 8px;font-size:11px;line-height:13px;"><span style="color:#626366;text-decoration:line-through;">$49.99</span><br><span style="color:#a4d007;font-weight:bold;">$44.99 USD</span></td>
+          </tr></table>
+          <div style="font-size:10px;color:#8d8d8d;margin-top:8px;">Four-Pack: $134.99</div>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 14px 6px;line-height:17px;">
+      Set in the American South from Savannah to New Orleans, Valve's highly anticipated co-op sequel introduces new Survivors, melee weapons, and the AI Director 2.0. Pre-purchase on Steam today to get instant access to the <b style="color:#ffffff;">Left 4 Dead 2 Demo</b> plus the exclusive Baseball Bat melee weapon.
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:6px 14px 4px;">
+      <div style="color:#a4d007;font-size:13px;font-weight:bold;border-bottom:1px solid #3d3d3d;padding-bottom:4px;margin-bottom:8px;">MIDWEEK MADNESS</div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#282828;border:1px solid #3d3d3d;"><tr>
+        <td width="180" valign="top"><img data-blocked-src="__IMG_brand_l4d1__" width="180" height="84" alt="Left 4 Dead" style="display:block;border:0;"></td>
+        <td valign="middle" style="padding:8px 12px;">
+          <div style="color:#ffffff;font-weight:bold;margin-bottom:3px;">Left 4 Dead</div>
+          <div style="font-size:11px;color:#8d8d8d;margin-bottom:6px;">Offer ends Thursday at 4:00 PM PST</div>
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="background:#4c6b22;color:#a4d007;font-size:13px;font-weight:bold;padding:3px 6px;">-50%</td>
+            <td style="background:#000000;padding:2px 7px;font-size:11px;line-height:13px;"><span style="color:#626366;text-decoration:line-through;">$29.99</span> <span style="color:#a4d007;font-weight:bold;">$14.99</span></td>
+          </tr></table>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 14px;font-size:10px;color:#8d8d8d;line-height:14px;">
+      <i>Download Tip:</i> For fastest speeds in North America, open Steam &gt; Settings &gt; Downloads and select <b>US - Seattle</b>, <b>US - San Jose</b>, or <b>US - Los Angeles</b>.
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#101010;border-top:1px solid #3c3c3c;padding:10px 14px;font-size:9px;color:#6d6d6d;line-height:13px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="74" valign="middle"><img data-blocked-src="__IMG_brand_valve__" width="64" height="18" alt="Valve" style="display:block;border:0;"></td>
+        <td valign="middle">&copy; 2009 Valve Corporation. All rights reserved. All trademarks are property of their respective owners in the US and other countries.<br>Valve Corporation, PO Box 1688, Bellevue, WA 98009. <a href="#" style="color:#8d8d8d;">Unsubscribe</a> | <a href="#" style="color:#8d8d8d;">Privacy Policy</a></td>
+      </tr></table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1348,20 +1470,43 @@ And YES I have your Canon charger in my desk drawer! I'll mail it if I can't mak
                 "date_full": "Tue, Nov 3, 2009 at 4:09 PM",
                 "age_str": "2 days ago",
                 "mailed_by": "netflix.com",
-                "html_body": """<div style="max-width:500px;border:1px solid #ccc;font-family:Arial,sans-serif;font-size:12px;color:#333;">
-  <div style="background:#b9090b;color:#fff;padding:8px 14px;font-weight:bold;font-size:18px;letter-spacing:1px;">NETFLIX</div>
-  <div style="padding:14px;line-height:1.5;">
-    <p style="margin:0 0 10px;">Dear Brian,</p>
-    <p style="margin:0 0 10px;">We have received the following DVD you returned:</p>
-    <div style="background:#f5f5f5;border:1px solid #ddd;padding:8px 10px;margin-bottom:10px;">
-      <b>No Country for Old Men</b> (2007)<br>
-      <span style="color:#666;font-size:11px;">Received: Tuesday, November 3, 2009 &bull; Sacramento Distribution Center</span>
-    </div>
-    <p style="margin:0 0 10px;"><b>Shipping Next from Your Queue:</b><br>
-    <b>The Dark Knight</b> (2008) &mdash; Expected arrival: <b>Thursday, Nov 5, 2009</b></p>
-    <p style="margin:0;font-size:11px;color:#666;">Tip: Watch thousands of movies &amp; TV episodes instantly on your PC with Watch Instantly (included free with your $8.99/mo plan).<br>&copy; 1997-2009 Netflix, Inc. 100 Winchester Circle, Los Gatos, CA 95032.</p>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #cccccc;">
+  <tr>
+    <td style="padding:10px 14px 8px;border-bottom:1px solid #e3e3e3;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img src="__IMG_brand_netflix__" width="100" height="47" alt="NETFLIX" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:11px;color:#999999;"><a href="#" style="color:#333333;">Your Account</a> &nbsp;|&nbsp; <a href="#" style="color:#333333;">Your Queue</a> &nbsp;|&nbsp; <a href="#" style="color:#333333;">Help</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:16px 18px 6px;line-height:17px;">
+      <p style="margin:0 0 6px;">Dear Brian,</p>
+      <div style="font-size:16px;font-weight:bold;color:#b9090b;margin:0 0 12px;">We have received:</div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f6f2;border:1px solid #e1ddd0;margin-bottom:14px;"><tr>
+        <td style="padding:10px 12px;">
+          <a href="#" style="color:#2f6aa8;font-weight:bold;font-size:13px;text-decoration:none;">No Country for Old Men</a> <span style="color:#666666;">(2007)</span><br>
+          <span style="color:#666666;font-size:11px;">Received on Tuesday, 11/03/09 at our Sacramento, CA shipping center.</span>
+          <div style="margin-top:7px;font-size:11px;color:#666666;">How would you rate it? <span style="color:#c9c9c9;font-size:14px;letter-spacing:1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <a href="#" style="color:#2f6aa8;">Rate this movie</a></div>
+        </td>
+      </tr></table>
+      <div style="font-size:13px;font-weight:bold;color:#333333;border-bottom:1px solid #e3e3e3;padding-bottom:4px;margin-bottom:8px;">We are shipping:</div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;"><tr>
+        <td style="padding:2px 0;">
+          <a href="#" style="color:#2f6aa8;font-weight:bold;text-decoration:none;">The Dark Knight</a> <span style="color:#666666;">(2008)</span><br>
+          <span style="font-size:11px;color:#666666;">Expected arrival: <b style="color:#333333;">Thursday, 11/05/09</b></span>
+        </td>
+      </tr></table>
+      <p style="margin:0 0 12px;font-size:11px;color:#666666;">Did you know? You can watch thousands of movies &amp; TV episodes instantly on your PC or Mac with <a href="#" style="color:#2f6aa8;">Watch Instantly</a>, included at no extra cost with your $8.99/mo plan.</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f2f2f2;border-top:1px solid #e3e3e3;padding:8px 18px;font-size:10px;color:#888888;line-height:13px;">
+      Questions? Visit the <a href="#" style="color:#888888;">Help Center</a>. This email was sent to bmiller79@gmail.com.<br>
+      &copy; 1997-2009 Netflix, Inc. 100 Winchester Circle, Los Gatos, CA 95032. <a href="#" style="color:#888888;">Privacy Policy</a>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1710,37 +1855,88 @@ Call me at 916-555-0148 if you want to look at it tomorrow.
                 "age_str": "4 days ago",
                 "mailed_by": "bounces.amazon.com",
                 "signed_by": "amazon.com",
-                "body": """Greetings from Amazon.com.
-
-We thought you'd like to know that Amazon.com shipped your items, and that this completes your order.
-
-=====================================================================
-SHIPPING DETAILS
-=====================================================================
-Order #:          104-8829143-5521009
-Shipping Method:  UPS Ground (from Fernley, NV Fulfillment Center)
-Tracking #:       1Z999AA10123456784
-Estimated Arrival: November 4, 2009
-
-Ship to:
-  Brian Miller
-  2418 Fulton Ave Apt 204
-  Sacramento, CA 95825
-
-Items Shipped:
-  1  Eton FR360 Solarlink Self-Powered AM/FM/NOAA Weather Radio   $49.99
-  1  Sanyo Eneloop AA NiMH Rechargeable Batteries (8-Pack)        $21.49
-  1  The Road (Paperback) — Cormac McCarthy                       $11.95
-
-  Item Subtotal:       $83.43
-  Shipping & Handling:  $0.00 (Free Super Saver Shipping)
-  CA Sales Tax:         $5.88
-  Total Charged:       $89.31 (Visa ending in 7194)
-
-Note: Due to ongoing carrier disruptions east of the Rocky Mountains, some third-party Marketplace sellers are temporarily unavailable for California delivery.
-
-Thank you for shopping at Amazon.com!
-http://www.amazon.com""",
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Verdana,Arial,Helvetica,sans-serif;font-size:11px;color:#000000;background:#ffffff;">
+  <tr>
+    <td style="padding:6px 4px 6px 0;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="bottom"><img src="__IMG_brand_amazon__" width="136" height="27" alt="Amazon.com" style="display:block;border:0;"></td>
+        <td align="right" valign="bottom" style="font-size:10px;"><a href="#" style="color:#003399;">Your Orders</a> &nbsp;|&nbsp; <a href="#" style="color:#003399;">Your Account</a> &nbsp;|&nbsp; <a href="#" style="color:#003399;">Amazon.com</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="border-top:1px solid #e47911;padding:10px 0 4px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="top" style="font-size:18px;color:#cc6600;font-family:Arial,Helvetica,sans-serif;">Shipping Confirmation</td>
+        <td align="right" valign="top" style="font-size:11px;">Order <a href="#" style="color:#003399;">#104-8829143-5521009</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 0 10px;line-height:15px;">
+      Hello Brian Miller,<br><br>
+      We thought you'd like to know that we shipped your items, and that this completes your order. Your order is being shipped and cannot be changed by you or by our customer service department.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#efefef;border:1px solid #dddddd;"><tr>
+        <td width="55%" valign="top" style="padding:10px 12px;line-height:16px;">
+          <div style="color:#cc6600;font-weight:bold;margin-bottom:4px;">Shipping Details</div>
+          Shipped via: <b>UPS Ground</b> <img src="__IMG_promo_ico_ups__" alt="UPS" height="16" style="vertical-align:middle;border:0;"><br>
+          Tracking #: <a href="#" style="color:#003399;">1Z999AA10123456784</a><br>
+          Shipped from: Fernley, NV<br>
+          Estimated arrival: <b style="color:#009900;">Wednesday, November 4, 2009</b>
+        </td>
+        <td valign="top" style="padding:10px 12px;line-height:16px;border-left:1px solid #dddddd;">
+          <div style="color:#cc6600;font-weight:bold;margin-bottom:4px;">Your package was sent to:</div>
+          Brian Miller<br>2418 Fulton Ave Apt 204<br>Sacramento, CA 95825<br>United States
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:14px 0 4px;">
+      <table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="background:#f6c050;background:linear-gradient(180deg,#fbe09b 0%,#f0b23c 100%);border:1px solid #c58b17;border-radius:3px;padding:4px 14px;"><a href="#" style="color:#000000;font-family:Arial,sans-serif;font-size:12px;font-weight:bold;text-decoration:none;">Track your package</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 0;">
+      <div style="color:#cc6600;font-weight:bold;font-size:12px;border-bottom:1px solid #dddddd;padding-bottom:3px;margin-bottom:6px;">Shipment Details</div>
+      <table width="100%" cellpadding="4" cellspacing="0" border="0" style="border-collapse:collapse;font-size:11px;">
+        <tr style="color:#666666;"><td width="30" style="border-bottom:1px solid #eeeeee;">Qty</td><td style="border-bottom:1px solid #eeeeee;">Item</td><td align="right" style="border-bottom:1px solid #eeeeee;">Price</td></tr>
+        <tr><td valign="top">1</td><td><a href="#" style="color:#003399;">Eton FR360 Solarlink Self-Powered AM/FM/NOAA Weather Radio</a><br><span style="color:#666666;font-size:10px;">Sold by: Amazon.com, LLC</span></td><td align="right" valign="top">$49.99</td></tr>
+        <tr><td valign="top">1</td><td><a href="#" style="color:#003399;">Sanyo Eneloop AA NiMH Rechargeable Batteries (8-Pack)</a><br><span style="color:#666666;font-size:10px;">Sold by: Amazon.com, LLC</span></td><td align="right" valign="top">$21.49</td></tr>
+        <tr><td valign="top">1</td><td><a href="#" style="color:#003399;">The Road (Paperback)</a> &mdash; Cormac McCarthy<br><span style="color:#666666;font-size:10px;">Sold by: Amazon.com, LLC</span></td><td align="right" valign="top">$11.95</td></tr>
+      </table>
+      <table width="100%" cellpadding="2" cellspacing="0" border="0" style="font-size:11px;border-top:1px solid #dddddd;margin-top:4px;">
+        <tr><td align="right">Item Subtotal:</td><td align="right" width="80">$83.43</td></tr>
+        <tr><td align="right">Shipping &amp; Handling:</td><td align="right">$0.00</td></tr>
+        <tr><td align="right" style="color:#666666;">Free Super Saver Shipping</td><td></td></tr>
+        <tr><td align="right">CA Sales Tax:</td><td align="right">$5.88</td></tr>
+        <tr><td align="right"><b>Shipment Total:</b></td><td align="right"><b style="color:#990000;">$89.31</b></td></tr>
+        <tr><td align="right" style="color:#666666;">Paid by Visa ending in 7194</td><td></td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 6px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="background:#fffbe6;border:1px solid #e8d78b;padding:7px 10px;font-size:10px;line-height:14px;">Note: Due to ongoing carrier disruptions east of the Rocky Mountains, some third-party Marketplace sellers are temporarily unavailable for California delivery.</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0;line-height:15px;">Thank you for shopping with us.<br><b>Amazon.com</b><br><a href="#" style="color:#003399;">http://www.amazon.com</a></td>
+  </tr>
+  <tr>
+    <td style="border-top:1px solid #dddddd;padding:8px 0;font-size:9px;color:#666666;line-height:13px;">
+      This email was sent from a notification-only address that cannot accept incoming email. Please do not reply to this message. Unless otherwise noted, items sold by Amazon.com LLC are subject to sales tax in select states in accordance with the applicable laws of that state.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1802,27 +1998,55 @@ thanks so much for grabbing my hoodie!! honestly keep it til next week, im worki
                 "date_full": "Fri, Oct 30, 2009 at 7:03 AM",
                 "age_str": "6 days ago",
                 "mailed_by": "google.com",
-                "html_body": """<div style="font-family:Arial,sans-serif;font-size:12px;color:#000;line-height:1.5;">
-  <div style="font-size:14px;margin-bottom:8px;"><b>Google News Alert</b> for: <b>&quot;Sacramento&quot; OR &quot;Pacific Exchange&quot;</b></div>
-  <div style="margin-bottom:10px;">
-    <a href="#" style="color:#0000cc;font-weight:bold;">Interim Congress debates winter heating fuel reserve for western states</a><br>
-    <span style="color:#008000;font-size:11px;">Sacramento Bee - Sacramento, CA</span><br>
-    Lawmakers meeting at the Sacramento Memorial Auditorium heard testimony Thursday from Energy Department officials warning that propane and heating oil shipments to northern Arizona and eastern Nevada face winter bottlenecks...
-  </div>
-  <div style="margin-bottom:10px;">
-    <a href="#" style="color:#0000cc;font-weight:bold;">Wilshire 5000 finishes flat in light San Francisco trading</a><br>
-    <span style="color:#008000;font-size:11px;">MarketWatch - San Francisco, CA</span><br>
-    Trading at the Pacific Exchange on Pine Street closed nearly unchanged Thursday ahead of next week's San Francisco Fed Treasury auction, with gold holding near $2,710 an ounce...
-  </div>
-  <div style="margin-bottom:10px;">
-    <a href="#" style="color:#0000cc;font-weight:bold;">Cal Expo camp seeks winter coats and blankets before November rains</a><br>
-    <span style="color:#008000;font-size:11px;">KCRA 3 - Sacramento, CA</span><br>
-    Volunteer coordinators at the Cal Expo evacuee shelter say donations have slowed since September even as nighttime temperatures dip into the low 40s...
-  </div>
-  <div style="border-top:1px solid #ccc;padding-top:6px;font-size:11px;color:#666;">
-    This as-it-happens Google Alert is brought to you by Google. <a href="#">Remove this alert</a> | <a href="#">Manage your alerts</a>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;color:#000000;">
+  <tr>
+    <td style="padding:0 0 6px;">
+      <table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="bottom"><img src="__IMG_brand_google_sm__" width="75" height="32" alt="Google" style="display:block;border:0;"></td>
+        <td valign="bottom" style="padding:0 0 4px 6px;font-size:16px;color:#666666;">Alerts</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#e5ecf9;border-top:1px solid #3366cc;padding:4px 6px;font-size:13px;">
+      <b>News</b> &nbsp;<span style="font-size:12px;">3 new results for <b>&quot;Sacramento&quot; OR &quot;Pacific Exchange&quot;</b></span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 2px;line-height:16px;">
+      <a href="#" style="color:#0000cc;font-size:13px;">Interim Congress debates winter heating fuel reserve for western states</a><br>
+      <span style="color:#666666;font-size:12px;">Sacramento Bee - <span style="color:#008000;">Sacramento, CA</span> - 9 hours ago</span><br>
+      <span style="font-size:12px;">Lawmakers meeting at the <b>Sacramento</b> Memorial Auditorium heard testimony Thursday from Energy Department officials warning that propane and heating oil shipments to northern Arizona and eastern Nevada face winter bottlenecks ...</span><br>
+      <a href="#" style="color:#7777cc;font-size:11px;">See all stories on this topic</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 2px;line-height:16px;">
+      <a href="#" style="color:#0000cc;font-size:13px;">Wilshire 5000 finishes flat in light San Francisco trading</a><br>
+      <span style="color:#666666;font-size:12px;">MarketWatch - <span style="color:#008000;">San Francisco, CA</span> - 14 hours ago</span><br>
+      <span style="font-size:12px;">Trading at the <b>Pacific Exchange</b> on Pine Street closed nearly unchanged Thursday ahead of next week's San Francisco Fed Treasury auction, with gold holding near $2,710 an ounce ...</span><br>
+      <a href="#" style="color:#7777cc;font-size:11px;">See all stories on this topic</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 2px;line-height:16px;">
+      <a href="#" style="color:#0000cc;font-size:13px;">Cal Expo camp seeks winter coats and blankets before November rains</a><br>
+      <span style="color:#666666;font-size:12px;">KCRA 3 - <span style="color:#008000;">Sacramento, CA</span> - 18 hours ago</span><br>
+      <span style="font-size:12px;">Volunteer coordinators at the Cal Expo evacuee shelter say donations have slowed since September even as nighttime temperatures dip into the low 40s ...</span><br>
+      <a href="#" style="color:#7777cc;font-size:11px;">See all stories on this topic</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:16px 0 0;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="border-top:1px solid #3366cc;background:#e5ecf9;padding:5px 6px;font-size:11px;line-height:15px;">
+          This once a day Google Alert is brought to you by Google.<br>
+          <a href="#" style="color:#0000cc;">Remove</a> this alert. <a href="#" style="color:#0000cc;">Create</a> another alert. <a href="#" style="color:#0000cc;">Manage</a> your alerts.
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1920,20 +2144,51 @@ Questions? Visit Lassen Hall Window 3, Mon–Fri 8:30 AM–4:00 PM.""",
                 "date_full": "Tue, Oct 27, 2009 at 5:44 PM",
                 "age_str": "9 days ago",
                 "mailed_by": "youtube.com",
-                "html_body": """<div style="max-width:500px;border:1px solid #ccc;font-family:Arial,sans-serif;font-size:12px;color:#333;">
-  <div style="background:#eee;padding:8px 12px;border-bottom:1px solid #ccc;">
-    <b style="font-size:16px;color:#000;">You<span style="background:#cc181e;color:#fff;padding:1px 4px;border-radius:3px;">Tube</span></b>
-    <span style="font-size:11px;color:#666;margin-left:6px;">Broadcast Yourself&trade;</span>
-  </div>
-  <div style="padding:12px;line-height:1.5;">
-    <p style="margin:0 0 8px;"><b>sac_scanner_916</b> has uploaded a new video:</p>
-    <div style="background:#f9f9f9;border:1px solid #ddd;padding:8px 10px;margin-bottom:10px;">
-      <a href="#" style="color:#0033cc;font-weight:bold;font-size:13px;">I-80 Westbound Convoy near Davis 10/26/09</a> <span style="color:#666;font-size:11px;">(02:14)</span><br>
-      <span style="font-size:11px;color:#555;">Shot from the Mace Blvd overpass around 4:15pm on my Canon SD1100. Counted 14 flatbeds heading west toward Travis/Fairfield...</span>
-    </div>
-    <p style="margin:0;font-size:11px;color:#666;">Watch it now: <a href="#">http://www.youtube.com/watch?v=9kX4mPqR82w</a><br>YouTube, LLC &bull; 901 Cherry Ave., San Bruno, CA 94066</p>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #cccccc;">
+  <tr>
+    <td style="padding:8px 12px 6px;border-bottom:1px solid #cccccc;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img src="__IMG_brand_youtube__" width="110" height="54" alt="YouTube - Broadcast Yourself" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:11px;color:#666666;">New Subscription Videos</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 14px 4px;line-height:16px;">
+      <p style="margin:0 0 4px;">Dear bmiller79,</p>
+      <p style="margin:0 0 10px;"><a href="#" style="color:#0033cc;font-weight:bold;">sac_scanner_916</a> has uploaded a new video.</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 14px 12px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #e2e2e2;border-bottom:1px solid #e2e2e2;"><tr>
+        <td width="132" valign="top" style="padding:10px 12px 10px 0;">
+          <div style="position:relative;width:120px;height:90px;border:1px solid #999999;">
+            <img src="__IMG_brand_yt_convoy__" width="120" height="90" alt="I-80 Westbound Convoy near Davis 10/26/09" style="display:block;border:0;">
+            <span style="position:absolute;right:2px;bottom:2px;background:#000000;color:#ffffff;font-size:10px;font-weight:bold;padding:0 3px;line-height:13px;opacity:0.85;">2:14</span>
+          </div>
+        </td>
+        <td valign="top" style="padding:10px 0;line-height:16px;">
+          <a href="#" style="color:#0033cc;font-weight:bold;font-size:13px;">I-80 Westbound Convoy near Davis 10/26/09</a><br>
+          <span style="font-size:11px;color:#333333;">Shot from the Mace Blvd overpass around 4:15pm on my Canon SD1100. Counted 14 flatbeds heading west toward Travis/Fairfield...</span><br>
+          <span style="font-size:11px;color:#666666;">From: <a href="#" style="color:#0033cc;">sac_scanner_916</a> &nbsp;|&nbsp; Added: October 27, 2009</span><br>
+          <span style="color:#999999;font-size:12px;letter-spacing:-1px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span style="font-size:11px;color:#666666;">418 views</span>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:0 14px 12px;font-size:11px;color:#333333;line-height:15px;">
+      Watch it now: <a href="#" style="color:#0033cc;">http://www.youtube.com/watch?v=9kX4mPqR82w</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#eeeeee;border-top:1px solid #cccccc;padding:8px 14px;font-size:10px;color:#666666;line-height:14px;">
+      You received this email because you subscribed to sac_scanner_916's videos. To change your email preferences, <a href="#" style="color:#0033cc;">click here</a>.<br>
+      &copy; 2009 YouTube, LLC &bull; 901 Cherry Ave, San Bruno, CA 94066
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1957,21 +2212,67 @@ Questions? Visit Lassen Hall Window 3, Mon–Fri 8:30 AM–4:00 PM.""",
                 "date_full": "Mon, Oct 26, 2009 at 8:19 PM",
                 "age_str": "10 days ago",
                 "mailed_by": "ebay.com",
-                "body": """Dear bmiller79,
-
-You have been outbid on the following eBay item:
-
-  Item:        Sony ICF-SW7600GR AM/FM Shortwave World Band Receiver (Mint w/ Box)
-  Item #:      270474819204
-  Your Max Bid: $175.00
-  Current Bid:  $182.50
-  Time Left:    1 day 4 hours
-  Seller Loc.:  San Jose, CA (Ships to US West Coast & Canada only)
-
-Bid again before this listing ends:
-http://cgi.ebay.com/ws/eBayISAPI.dll?ViewItem&item=270474819204
-
-eBay Inc., 2145 Hamilton Avenue, San Jose, CA 95125""",
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,Verdana,sans-serif;font-size:12px;color:#333333;background:#ffffff;">
+  <tr>
+    <td style="background:#f4f4f4;border:1px solid #dddddd;padding:5px 8px;font-size:10px;color:#666666;line-height:13px;">
+      eBay sent this message to Brian Miller (bmiller79).<br>Your registered name is included to show this message originated from eBay. <a href="#" style="color:#0033cc;">Learn more</a>.
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0 6px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="bottom"><img src="__IMG_brand_ebay__" width="96" height="40" alt="eBay" style="display:block;border:0;"></td>
+        <td align="right" valign="bottom" style="font-size:11px;"><a href="#" style="color:#0033cc;">My eBay</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#ffffcc;border:1px solid #f0d85a;padding:7px 10px;">
+      <span style="font-size:15px;font-weight:bold;color:#cc0000;">You've been outbid!</span>
+      <span style="font-size:11px;color:#333333;">&nbsp; Bid again before the listing ends.</span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:12px 0 6px;line-height:16px;">
+      Dear bmiller79,<br><br>
+      Another bidder has placed a higher maximum bid on the following item. You can still win &mdash; place a new bid now.
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:6px 0 10px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #cccccc;"><tr>
+        <td width="104" valign="top" style="padding:10px;"><a href="#"><img src="__IMG_brand_ebay_sony__" width="92" height="69" alt="Sony ICF-SW7600GR" style="display:block;border:1px solid #cccccc;"></a></td>
+        <td valign="top" style="padding:10px 10px 10px 0;line-height:17px;">
+          <a href="#" style="color:#0033cc;font-weight:bold;">Sony ICF-SW7600GR AM/FM Shortwave World Band Receiver (Mint w/ Box)</a><br>
+          <table cellpadding="0" cellspacing="0" border="0" style="font-size:11px;margin-top:4px;line-height:17px;">
+            <tr><td style="color:#666666;padding-right:10px;">Current bid:</td><td><b style="font-size:13px;">US $182.50</b></td></tr>
+            <tr><td style="color:#666666;padding-right:10px;">Your maximum bid:</td><td>US $175.00</td></tr>
+            <tr><td style="color:#666666;padding-right:10px;">Time left:</td><td><b style="color:#cc0000;">1d 4h</b></td></tr>
+            <tr><td style="color:#666666;padding-right:10px;">Item number:</td><td>270474819204</td></tr>
+            <tr><td style="color:#666666;padding-right:10px;">Item location:</td><td>San Jose, CA</td></tr>
+            <tr><td style="color:#666666;padding-right:10px;">Ships to:</td><td>US West Coast &amp; Canada only</td></tr>
+          </table>
+          <table cellpadding="0" cellspacing="0" border="0" style="margin-top:9px;"><tr>
+            <td style="background:#2d5fb0;background:linear-gradient(180deg,#5d8bd6 0%,#1e4a94 100%);border:1px solid #1a3f80;border-radius:3px;padding:4px 16px;"><a href="#" style="color:#ffffff;font-weight:bold;font-size:12px;text-decoration:none;">Bid now</a></td>
+          </tr></table>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:2px 0 12px;font-size:11px;line-height:15px;">
+      <a href="#" style="color:#0033cc;">http://cgi.ebay.com/ws/eBayISAPI.dll?ViewItem&amp;item=270474819204</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="border-top:1px solid #cccccc;padding:9px 0;font-size:10px;color:#666666;line-height:14px;">
+      <b>Email reference id:</b> [#a05-k2bnq7tyo1#]_[#4f8e1a9cd2b84d27a6e30d912c5b77f0#]<br>
+      We don't check this mailbox, so please don't reply to this message. If you have a question, go to <a href="#" style="color:#0033cc;">Help</a>.<br>
+      Learn how you can protect yourself from spoof (fake) emails at: <a href="#" style="color:#0033cc;">http://pages.ebay.com/education/spooftutorial</a><br><br>
+      Copyright &copy; 2009 eBay Inc. All Rights Reserved. Designated trademarks and brands are the property of their respective owners. eBay and the eBay logo are trademarks of eBay Inc. eBay Inc. is located at 2145 Hamilton Avenue, San Jose, CA 95125.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -1995,20 +2296,62 @@ eBay Inc., 2145 Hamilton Avenue, San Jose, CA 95125""",
                 "date_full": "Sat, Oct 24, 2009 at 1:05 PM",
                 "age_str": "12 days ago",
                 "mailed_by": "newegg.com",
-                "body": """NEWEGG.COM — ORDER CONFIRMATION
-Order #: 88412904   Date: 10/24/2009 1:04:19 PM PST
-Shipping Warehouse: City of Industry, CA
-
-  1x Western Digital Caviar Blue WD5000AAKS 500GB 7200 RPM SATA 3.0Gb/s     $54.99
-  1x APC Back-UPS ES 550VA 8-Outlet Battery Backup Surge Protector          $64.99
-
-  Subtotal:  $119.98
-  Tax (CA):   $10.50
-  UPS 3-Day:   $7.99
-  TOTAL:     $138.47
-
-Thank you for your business!
-Newegg.com — Once You Know, You Newegg.""",
+                "html_body": """<table width="580" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,Verdana,sans-serif;font-size:11px;color:#333333;background:#ffffff;border:1px solid #c5c5c5;">
+  <tr>
+    <td style="padding:6px 12px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img src="__IMG_brand_newegg__" width="110" height="54" alt="Newegg.com" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:11px;"><a href="#" style="color:#003366;">My Account</a> &nbsp;|&nbsp; <a href="#" style="color:#003366;">Order History</a> &nbsp;|&nbsp; <a href="#" style="color:#003366;">Help</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td style="background:#003366;color:#ffffff;padding:6px 12px;font-size:14px;font-weight:bold;border-bottom:3px solid #f58220;">Order Confirmation</td></tr>
+  <tr>
+    <td style="padding:12px 14px 6px;line-height:16px;">
+      Dear Brian Miller,<br><br>
+      Thank you for shopping at Newegg.com. Your order has been received and is now being processed. You will receive a shipping notice with your tracking number once your order leaves our warehouse.
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:6px 14px;">
+      <table width="100%" cellpadding="5" cellspacing="0" border="0" style="border-collapse:collapse;font-size:11px;border:1px solid #c9d7e8;">
+        <tr style="background:#e9f0f8;"><td colspan="2" style="font-weight:bold;color:#003366;border-bottom:1px solid #c9d7e8;">Order Summary</td><td colspan="2" style="font-weight:bold;color:#003366;border-bottom:1px solid #c9d7e8;border-left:1px solid #c9d7e8;">Shipping Address</td></tr>
+        <tr><td style="color:#666666;">Order #:</td><td><b>88412904</b></td><td rowspan="4" colspan="2" valign="top" style="border-left:1px solid #c9d7e8;line-height:15px;">Brian Miller<br>2418 Fulton Ave Apt 204<br>Sacramento, CA 95825<br>USA</td></tr>
+        <tr><td style="color:#666666;">Order Date:</td><td>10/24/2009 1:04:19 PM PST</td></tr>
+        <tr><td style="color:#666666;">Warehouse:</td><td>City of Industry, CA</td></tr>
+        <tr><td style="color:#666666;">Payment:</td><td><img src="__IMG_promo_pay_visa__" alt="Visa" height="14" style="vertical-align:middle;border:0;"> ending in 7194</td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 14px;">
+      <table width="100%" cellpadding="5" cellspacing="0" border="0" style="border-collapse:collapse;font-size:11px;border:1px solid #c9d7e8;">
+        <tr style="background:#e9f0f8;color:#003366;font-weight:bold;">
+          <td style="border-bottom:1px solid #c9d7e8;">Item #</td><td style="border-bottom:1px solid #c9d7e8;">Description</td><td align="center" style="border-bottom:1px solid #c9d7e8;">Qty</td><td align="right" nowrap style="border-bottom:1px solid #c9d7e8;white-space:nowrap;">Unit Price</td><td align="right" nowrap style="border-bottom:1px solid #c9d7e8;white-space:nowrap;">Ext. Price</td>
+        </tr>
+        <tr><td valign="top" style="border-bottom:1px solid #eeeeee;font-size:10px;">N82E16822136073</td><td style="border-bottom:1px solid #eeeeee;"><a href="#" style="color:#003366;">Western Digital Caviar Blue WD5000AAKS 500GB 7200 RPM SATA 3.0Gb/s 3.5&quot; Internal Hard Drive -Bare Drive</a></td><td align="center" valign="top" style="border-bottom:1px solid #eeeeee;">1</td><td align="right" valign="top" style="border-bottom:1px solid #eeeeee;">$54.99</td><td align="right" valign="top" style="border-bottom:1px solid #eeeeee;">$54.99</td></tr>
+        <tr><td valign="top" style="font-size:10px;">N82E16842101311</td><td><a href="#" style="color:#003366;">APC Back-UPS ES 550VA 8-Outlet Battery Backup Surge Protector</a></td><td align="center" valign="top">1</td><td align="right" valign="top">$64.99</td><td align="right" valign="top">$64.99</td></tr>
+      </table>
+      <table width="100%" cellpadding="3" cellspacing="0" border="0" style="font-size:11px;margin-top:6px;">
+        <tr><td align="right">Subtotal:</td><td align="right" width="80">$119.98</td></tr>
+        <tr><td align="right">Tax (CA):</td><td align="right">$10.50</td></tr>
+        <tr><td align="right"><img src="__IMG_promo_ico_ups__" alt="UPS" height="14" style="vertical-align:middle;border:0;"> UPS 3-Day:</td><td align="right">$7.99</td></tr>
+        <tr><td align="right" style="font-size:13px;font-weight:bold;">Grand Total:</td><td align="right" style="font-size:13px;font-weight:bold;color:#cc3300;">$138.47</td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 14px 12px;line-height:15px;">
+      You can check the status of your order at any time by visiting <a href="#" style="color:#003366;">My Account &gt; Order History</a>.<br>Thank you for your business!
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f2f2f2;border-top:1px solid #dddddd;padding:8px 14px;font-size:10px;color:#777777;line-height:14px;">
+      <b style="color:#f58220;font-style:italic;">Once You Know, You Newegg.</b><sup>&reg;</sup><br>
+      Please do not reply to this email. &copy; 2000-2009 Newegg Inc. All rights reserved. 16839 E. Gale Ave., City of Industry, CA 91745.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -2032,18 +2375,41 @@ Newegg.com — Once You Know, You Newegg.""",
                 "date_full": "Wed, Oct 21, 2009 at 9:00 AM",
                 "age_str": "15 days ago",
                 "mailed_by": "dmv.ca.gov",
-                "body": """STATE OF CALIFORNIA — DEPARTMENT OF MOTOR VEHICLES
-VEHICLE REGISTRATION RENEWAL REMINDER
-
-License Plate:  5KTR812
-Vehicle:        2002 SUBARU OUTBACK WGN
-Expiration:     December 14, 2009
-Renewal Fee:    $168.00
-Smog Required:  YES (Test-Only Station Required)
-
-A valid California Smog Check certificate must be electronically transmitted before your 2010 registration sticker can be issued. Proof of current California liability insurance is also required on file.
-
-Renew online at http://www.dmv.ca.gov or by mail to P.O. Box 942894, Sacramento, CA 94294.""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #b5b5b5;">
+  <tr>
+    <td style="background:#003366;padding:8px 14px;border-bottom:4px solid #c99700;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td width="58" valign="middle"><img src="__IMG_brand_dmv__" width="50" height="50" alt="California DMV" style="display:block;border:0;background:#ffffff;border-radius:25px;"></td>
+        <td valign="middle" style="padding-left:10px;color:#ffffff;line-height:16px;"><span style="font-size:10px;color:#d9c27a;letter-spacing:1px;">STATE OF CALIFORNIA</span><br><b style="font-size:15px;">Department of Motor Vehicles</b></td>
+        <td align="right" valign="middle" style="font-size:10px;color:#c9d6e6;">www.dmv.ca.gov</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:14px 16px 4px;line-height:16px;">
+      <div style="font-size:14px;font-weight:bold;color:#003366;margin-bottom:10px;">Vehicle Registration Renewal Reminder</div>
+      <p style="margin:0 0 10px;">This is a courtesy reminder that the registration for the vehicle listed below is due for renewal.</p>
+      <table width="100%" cellpadding="5" cellspacing="0" border="0" style="border-collapse:collapse;font-size:12px;border:1px solid #cccccc;margin-bottom:12px;">
+        <tr><td width="42%" style="background:#f0f0f0;border-bottom:1px solid #dddddd;font-weight:bold;">License Plate</td><td style="border-bottom:1px solid #dddddd;font-family:'Courier New',monospace;font-weight:bold;">5KTR812</td></tr>
+        <tr><td style="background:#f0f0f0;border-bottom:1px solid #dddddd;font-weight:bold;">Vehicle</td><td style="border-bottom:1px solid #dddddd;">2002 SUBARU OUTBACK WGN</td></tr>
+        <tr><td style="background:#f0f0f0;border-bottom:1px solid #dddddd;font-weight:bold;">Expiration Date</td><td style="border-bottom:1px solid #dddddd;">12/14/2009</td></tr>
+        <tr><td style="background:#f0f0f0;border-bottom:1px solid #dddddd;font-weight:bold;">Renewal Fee</td><td style="border-bottom:1px solid #dddddd;"><b>$168.00</b></td></tr>
+        <tr><td style="background:#f0f0f0;font-weight:bold;">Smog Certification</td><td><b style="color:#cc0000;">REQUIRED</b> &mdash; Test-Only Station</td></tr>
+      </table>
+      <p style="margin:0 0 10px;">A valid California Smog Check certificate must be electronically transmitted before your 2010 registration sticker can be issued. Proof of current California liability insurance is also required on file.</p>
+      <table cellpadding="0" cellspacing="0" border="0" style="margin:0 0 12px;"><tr>
+        <td style="background:#003366;border:1px solid #00264d;padding:5px 14px;"><a href="#" style="color:#ffffff;font-weight:bold;font-size:12px;text-decoration:none;">Renew Online</a></td>
+      </tr></table>
+      <p style="margin:0 0 12px;font-size:11px;color:#555555;">You may also renew by mail to DMV Renewal, P.O. Box 942894, Sacramento, CA 94294, or at a DMV Now kiosk.</p>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#eeeeee;border-top:1px solid #cccccc;padding:8px 16px;font-size:10px;color:#666666;line-height:13px;">
+      This is an automated message from the California Department of Motor Vehicles. Please do not reply to this email.<br>
+      Copyright &copy; 2009 State of California. <a href="#" style="color:#666666;">Conditions of Use</a> | <a href="#" style="color:#666666;">Privacy Policy</a>
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -2067,18 +2433,47 @@ Renew online at http://www.dmv.ca.gov or by mail to P.O. Box 942894, Sacramento,
                 "date_full": "Mon, Oct 19, 2009 at 11:30 AM",
                 "age_str": "17 days ago",
                 "mailed_by": "email.blockbuster.com",
-                "body": """BLOCKBUSTER TOTAL ACCESS — 2 WEEKS FREE!
-
-Tired of waiting for the mail? With BLOCKBUSTER Total Access, return your mail DVDs at your neighborhood Sacramento Blockbuster store and walk out with a new movie the same night!
-
-New Releases Coming This Month:
-- Star Trek (2009)
-- Up (Disney/Pixar)
-- Public Enemies
-- The Hangover
-
-Start your FREE 2-week trial today at http://www.blockbuster.com.
-To unsubscribe, click here.""",
+                "has_blocked_images": True,
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #9aa9c6;">
+  <tr>
+    <td style="background:#0d3c8c;padding:8px 14px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img data-blocked-src="__IMG_brand_blockbuster__" width="99" height="60" alt="BLOCKBUSTER" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="color:#ffffff;font-size:11px;line-height:15px;"><b style="font-size:16px;color:#ffcc00;">TOTAL ACCESS</b><br>Movies by mail. Returns in store.</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td align="center" style="background:#ffcc00;color:#0d3c8c;padding:8px 10px;font-size:20px;font-weight:bold;letter-spacing:0.5px;">TRY IT FREE FOR 2 WEEKS!</td></tr>
+  <tr>
+    <td style="padding:14px 16px 6px;line-height:17px;">
+      <b style="font-size:14px;">Tired of waiting for the mail?</b><br>
+      With BLOCKBUSTER Total Access, return your mail DVDs at your neighborhood Sacramento Blockbuster store and walk out with a new movie the same night! Rent up to 3 movies at a time.
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:6px 10px;">
+      <div style="padding:0 6px 4px;font-weight:bold;color:#0d3c8c;font-size:13px;">New Releases Coming This Month</div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#e8eef8;">
+        <tr><td width="50%" valign="top" style="padding:6px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #c6d2e6;"><tr><td style="padding:8px 10px;line-height:15px;"><b style="color:#0d3c8c;font-size:13px;">Star Trek</b><br><span style="font-size:11px;color:#666666;">PG-13 &bull; Paramount</span><br><a href="#" style="color:#0d3c8c;font-size:11px;font-weight:bold;">+ Add to Queue</a></td></tr></table></td><td width="50%" valign="top" style="padding:6px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #c6d2e6;"><tr><td style="padding:8px 10px;line-height:15px;"><b style="color:#0d3c8c;font-size:13px;">Up</b><br><span style="font-size:11px;color:#666666;">PG &bull; Disney/Pixar</span><br><a href="#" style="color:#0d3c8c;font-size:11px;font-weight:bold;">+ Add to Queue</a></td></tr></table></td></tr>
+        <tr><td width="50%" valign="top" style="padding:6px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #c6d2e6;"><tr><td style="padding:8px 10px;line-height:15px;"><b style="color:#0d3c8c;font-size:13px;">Public Enemies</b><br><span style="font-size:11px;color:#666666;">R &bull; Universal</span><br><a href="#" style="color:#0d3c8c;font-size:11px;font-weight:bold;">+ Add to Queue</a></td></tr></table></td><td width="50%" valign="top" style="padding:6px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #c6d2e6;"><tr><td style="padding:8px 10px;line-height:15px;"><b style="color:#0d3c8c;font-size:13px;">The Hangover</b><br><span style="font-size:11px;color:#666666;">R &bull; Warner Bros.</span><br><a href="#" style="color:#0d3c8c;font-size:11px;font-weight:bold;">+ Add to Queue</a></td></tr></table></td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" style="padding:14px 10px 16px;">
+      <table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="background:#ffcc00;border:1px solid #c79a00;padding:8px 24px;"><a href="#" style="color:#0d3c8c;font-weight:bold;font-size:15px;text-decoration:none;">Start Your Free Trial &raquo;</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f0f0f0;border-top:1px solid #cccccc;padding:8px 14px;font-size:9px;color:#777777;line-height:13px;">
+      Free trial for new members only. Credit card required. After free trial, membership automatically continues at then-current rate unless cancelled. In-store exchanges at participating locations only.<br>
+      You are receiving this email because you registered at blockbuster.com. <a href="#" style="color:#777777;">Unsubscribe</a> | <a href="#" style="color:#777777;">Privacy</a><br>
+      BLOCKBUSTER name, design and related marks are trademarks of Blockbuster Inc. &copy; 2009 Blockbuster Inc. 1201 Elm Street, Dallas, TX 75270.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -2335,18 +2730,25 @@ Ships FAST via Canada Post Air from Vanc0uver, B.C. directly to California, Ariz
                 "date_full": "Wed, Nov 4, 2009 at 10:19 PM",
                 "age_str": "18 hours ago",
                 "mailed_by": "wellsfargo-confirm-ca.info",
-                "body": """Dear Wells Fargo Online Customer,
-
-Due to Federal Emergency Banking Order 09-12 your account have been flagged for mandatory western zone re-verification. If you do not confirm your identity within 24 hours your funds will be transferred to federal holding.
-
-Please click the secure link below to enter your:
-- Online Banking Username & Password
-- 16-Digit Debit Card Number & 4-Digit ATM PIN
-- Social Security Number
-
-VERIFY NOW: http://208.113.149.72/wellsfargo-ca-verify/login.php
-
-Wells Fargo Security Team""",
+                "has_blocked_images": True,
+                "html_body": """<div style="width:540px;font-family:Arial,sans-serif;font-size:13px;color:#000;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="border:1px solid #999;">
+<tr><td style="background:#b31e30;padding:6px 10px;"><img data-blocked-src="__IMG_brand_wellsfargo__" width="40" height="40" alt="Wells Fargo" style="vertical-align:middle;border:0;"> <font color="#ffffff" size="4" face="Times New Roman"><b>Wells Fargo Security Center</b></font></td></tr>
+<tr><td style="padding:14px 14px 4px;">
+<p>Dear Wells Fargo Online Customer,</p>
+<p>Due to Federal Emergency Banking Order 09-12 your account have been flagged for mandatory western zone re-verification. If you do not confirm your identity within <font color="red"><b>24 hours</b></font> your funds will be transferred to federal holding.</p>
+<p>Please click the secure link below to enter your:</p>
+<ul>
+<li>Online Banking Username &amp; Password</li>
+<li>16-Digit Debit Card Number &amp; 4-Digit ATM PIN</li>
+<li>Social Security Number</li>
+</ul>
+<p align="center"><font size="4"><b><a href="#" style="color:#0000ff;">VERIFY NOW</a></b></font><br><font size="1" color="#0000ff"><u>http://208.113.149.72/wellsfargo-ca-verify/login.php</u></font></p>
+<p>Wells Fargo Security Team</p>
+</td></tr>
+<tr><td style="background:#eeeeee;padding:5px 10px;font-size:10px;color:#666;">&copy; 2008 Wells Fargo Bank N.A. All right reserved. Member FDIC</td></tr>
+</table>
+</div>""",
             }
         ],
     },
@@ -2456,11 +2858,46 @@ CLAIM NOW >>> http://www.rewardzone-usa-2009.com/claim?u=bmiller79""",
                 "date_full": "Sun, Nov 1, 2009 at 10:12 AM",
                 "age_str": "4 days ago",
                 "mailed_by": "cash4gold.com",
-                "body": """GOLD IS OVER $2,700 AN OUNCE — DON'T WAIT!
-
-As seen on TV! Cash4Gold pays TOP DOLLAR for unwanted gold rings, broken chains, class rings, and gold teeth. Request your FREE insured RefPak envelope today — now processed at our new Phoenix, AZ Western Refinery!
-
-Get paid by check within 24 hours of receipt. Visit http://www.cash4gold.com.""",
+                "has_blocked_images": True,
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#222222;background:#ffffff;border:2px solid #c9a227;">
+  <tr>
+    <td style="padding:10px 14px;background:#ffffff;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img data-blocked-src="__IMG_brand_cash4gold__" width="186" height="37" alt="Cash4Gold.com" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:11px;color:#555555;"><b>As Seen On TV!</b><br>1-800-CASH-4-GOLD</td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td align="center" style="background:#000000;color:#f5c518;padding:12px 10px;font-family:Impact,'Arial Black',Arial,sans-serif;font-size:26px;letter-spacing:1px;">GOLD HIT $2,700+ AN OUNCE!</td></tr>
+  <tr><td align="center" style="background:#f5c518;color:#000000;padding:5px;font-size:13px;font-weight:bold;">Gold prices are at ALL-TIME RECORD HIGHS &mdash; Don't Wait!</td></tr>
+  <tr>
+    <td style="padding:14px 16px 6px;line-height:17px;">
+      Cash4Gold pays <b>TOP DOLLAR</b> for unwanted gold rings, broken chains, class rings, and gold teeth. Request your <b>FREE insured RefPak</b> envelope today &mdash; now processed at our new <b>Phoenix, AZ Western Refinery!</b>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:8px 14px;">
+      <table width="100%" cellpadding="0" cellspacing="6" border="0"><tr>
+        <td width="33%" align="center" valign="top" style="background:#fdf6dc;border:1px solid #e3c66a;padding:10px 6px;"><div style="font-size:24px;font-weight:bold;color:#c9a227;">1</div><b>Request Your FREE RefPak</b><br><span style="font-size:11px;color:#555555;">Postage-paid &amp; insured up to $100</span></td>
+        <td width="33%" align="center" valign="top" style="background:#fdf6dc;border:1px solid #e3c66a;padding:10px 6px;"><div style="font-size:24px;font-weight:bold;color:#c9a227;">2</div><b>Mail Us Your Gold</b><br><span style="font-size:11px;color:#555555;">Broken, tangled or out of style &mdash; we take it all!</span></td>
+        <td width="33%" align="center" valign="top" style="background:#fdf6dc;border:1px solid #e3c66a;padding:10px 6px;"><div style="font-size:24px;font-weight:bold;color:#c9a227;">3</div><b>Get Paid in 24 Hours</b><br><span style="font-size:11px;color:#555555;">Check mailed within 24 hours of receipt</span></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" style="padding:10px 10px 14px;">
+      <table cellpadding="0" cellspacing="0" border="0"><tr>
+        <td style="background:#cc0000;border:2px solid #880000;padding:9px 22px;"><a href="#" style="color:#ffffff;font-weight:bold;font-size:16px;text-decoration:none;">ORDER YOUR FREE REFPAK NOW &raquo;</a></td>
+      </tr></table>
+      <div style="font-size:11px;margin-top:6px;"><a href="#" style="color:#0000cc;">www.cash4gold.com</a></div>
+    </td>
+  </tr>
+  <tr>
+    <td style="background:#f3f3f3;border-top:1px solid #dddddd;padding:7px 14px;font-size:9px;color:#777777;line-height:12px;">
+      *Payment based on weight, purity and the daily spot price of gold. 100% Satisfaction Guarantee: if you're not happy with our offer, return your check within 10 days and we'll return your items. Cash4Gold, 1 N. Andrews Ave, Fort Lauderdale, FL 33301. To be removed from our mailing list <a href="#" style="color:#777777;">click here</a>.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -2482,14 +2919,35 @@ Get paid by check within 24 hours of receipt. Visit http://www.cash4gold.com."""
                 "date_full": "Fri, Oct 30, 2009 at 6:05 AM",
                 "age_str": "6 days ago",
                 "mailed_by": "emailinfo.bestbuy.com",
-                "body": """BEST BUY — EARLY HOLIDAY SAVINGS
-
-- PlayStation 3 Slim 120GB System — $299.99
-- Insignia 42" Class 1080p 60Hz LCD HDTV — $699.99
-- Garmin nuvi 255W Widescreen GPS — $149.99
-- Energizer AA 24-Pack Batteries — $11.99 (Limit 2 per customer)
-
-Valid at Sacramento, Roseville, and Elk Grove Best Buy stores.""",
+                "has_blocked_images": True,
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#333333;background:#ffffff;border:1px solid #cccccc;">
+  <tr>
+    <td style="background:#003b64;padding:8px 14px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+        <td valign="middle"><img data-blocked-src="__IMG_brand_bestbuy__" width="72" height="50" alt="Best Buy" style="display:block;border:0;"></td>
+        <td align="right" valign="middle" style="font-size:11px;color:#ffffff;"><a href="#" style="color:#ffffff;">BestBuy.com</a> &nbsp;|&nbsp; <a href="#" style="color:#ffffff;">Store Locator</a> &nbsp;|&nbsp; <a href="#" style="color:#ffe000;">Reward Zone</a></td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr><td style="background:#ffe000;color:#003b64;padding:8px 14px;font-size:20px;font-weight:bold;">Preview Our Early Holiday Deals</td></tr>
+  <tr><td style="padding:10px 14px 2px;line-height:16px;">Shop early and save on HDTVs, gaming, GPS &amp; more. Prices good while supplies last.</td></tr>
+  <tr>
+    <td style="padding:6px 9px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#eef2f6;">
+        <tr><td width="50%" valign="top" style="padding:5px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #cccccc;"><tr><td style="padding:9px 10px;line-height:15px;height:62px;" valign="top"><b style="font-size:12px;color:#003b64;">PlayStation 3 Slim 120GB System</b><br><span style="font-size:10px;color:#666666;">Model: 98013 &bull; Blu-ray player built in</span></td></tr><tr><td style="padding:0 10px 9px;"><span style="display:inline-block;background:#ffe000;color:#000000;font-weight:bold;font-size:18px;padding:2px 7px;border:1px solid #d4b800;">$299.99</span></td></tr></table></td><td width="50%" valign="top" style="padding:5px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #cccccc;"><tr><td style="padding:9px 10px;line-height:15px;height:62px;" valign="top"><b style="font-size:12px;color:#003b64;">Insignia 42&quot; Class 1080p 60Hz LCD HDTV</b><br><span style="font-size:10px;color:#666666;">Model: NS-42L780A12</span></td></tr><tr><td style="padding:0 10px 9px;"><span style="display:inline-block;background:#ffe000;color:#000000;font-weight:bold;font-size:18px;padding:2px 7px;border:1px solid #d4b800;">$699.99</span></td></tr></table></td></tr>
+        <tr><td width="50%" valign="top" style="padding:5px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #cccccc;"><tr><td style="padding:9px 10px;line-height:15px;height:62px;" valign="top"><b style="font-size:12px;color:#003b64;">Garmin n&uuml;vi 255W Widescreen GPS</b><br><span style="font-size:10px;color:#666666;">4.3&quot; touchscreen &bull; Lane assist</span></td></tr><tr><td style="padding:0 10px 9px;"><span style="display:inline-block;background:#ffe000;color:#000000;font-weight:bold;font-size:18px;padding:2px 7px;border:1px solid #d4b800;">$149.99</span></td></tr></table></td><td width="50%" valign="top" style="padding:5px;"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;border:1px solid #cccccc;"><tr><td style="padding:9px 10px;line-height:15px;height:62px;" valign="top"><b style="font-size:12px;color:#003b64;">Energizer AA Batteries (24-Pack)</b><br><span style="font-size:10px;color:#666666;">Limit 2 per customer</span></td></tr><tr><td style="padding:0 10px 9px;"><span style="display:inline-block;background:#ffe000;color:#000000;font-weight:bold;font-size:18px;padding:2px 7px;border:1px solid #d4b800;">$11.99</span></td></tr></table></td></tr>
+      </table>
+    </td>
+  </tr>
+  <tr><td style="padding:8px 14px 12px;font-size:11px;color:#555555;">Valid at Sacramento, Roseville, and Elk Grove Best Buy stores.</td></tr>
+  <tr>
+    <td style="background:#f0f0f0;border-top:1px solid #cccccc;padding:8px 14px;font-size:9px;color:#777777;line-height:13px;">
+      Prices and offers valid 10/30/09 &ndash; 11/7/09 in U.S. stores and on BestBuy.com unless otherwise noted. No rain checks. Quantities limited.<br>
+      You received this email because you are a Best Buy Reward Zone member. <a href="#" style="color:#777777;">Unsubscribe</a> | <a href="#" style="color:#777777;">Privacy Policy</a><br>
+      BEST BUY, the tag design and REWARD ZONE are trademarks of BBY Solutions, Inc. &copy; 2009 Best Buy. 7601 Penn Ave. S., Richfield, MN 55423.
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
@@ -2541,20 +2999,42 @@ DON'T RISK IT!! FORWARD TO 10 PEOPLE NOW!! <3 <3 <3""",
                 "date_full": "Sun, Oct 18, 2009 at 4:15 PM",
                 "age_str": "18 days ago",
                 "mailed_by": "bounce.linkedin.com",
-                "html_body": """<div style="max-width:500px;border:1px solid #ccc;font-family:Arial,sans-serif;font-size:12px;color:#333;">
-  <div style="background:#eef5fa;padding:8px 12px;border-bottom:2px solid #006699;">
-    <b style="font-size:16px;color:#000;">Linked<span style="background:#006699;color:#fff;padding:0 3px;border-radius:2px;">in</span></b>
-  </div>
-  <div style="padding:14px;line-height:1.5;">
-    <p style="margin:0 0 10px;"><b>Scott Nguyen</b> has indicated you are a colleague from <i>California State University, Sacramento</i>:</p>
-    <div style="background:#f7f7f7;border:1px solid #ddd;padding:9px 11px;margin-bottom:12px;">
-      &ldquo;Hey Brian, saw you're still finishing up the GIS program at Sac State. We might have a temp parcel-digitizing opening up here in Auburn next month if Placer County gets the state grant. Let's stay in touch.&rdquo;<br>
-      <span style="color:#666;font-size:11px;">&mdash; Scott Nguyen, GIS Analyst, Placer County Planning Dept.</span>
-    </div>
-    <p style="margin:0 0 10px;"><a href="#" style="font-weight:bold;color:#006699;">Accept Invitation</a> &nbsp;|&nbsp; <a href="#" style="color:#666;">View Scott's profile</a></p>
-    <p style="margin:0;font-size:10px;color:#888;">&copy; 2009, LinkedIn Corporation &bull; 2029 Stierlin Ct., Mountain View, CA 94043</p>
-  </div>
-</div>""",
+                "html_body": """<table width="560" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;font-size:12px;color:#000000;background:#ffffff;">
+  <tr>
+    <td style="padding:6px 10px 6px 0;border-bottom:1px solid #cccccc;"><img src="__IMG_brand_linkedin__" width="108" height="30" alt="LinkedIn" style="display:block;border:0;"></td>
+  </tr>
+  <tr>
+    <td style="padding:14px 0 6px;line-height:17px;">
+      <div style="font-size:15px;font-weight:bold;color:#000000;margin-bottom:10px;">Invitation to connect on LinkedIn</div>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f0f6fa;border:1px solid #c7dae8;"><tr>
+        <td style="padding:12px 14px;line-height:17px;">
+          From <a href="#" style="color:#006699;font-weight:bold;">Scott Nguyen</a><br>
+          <span style="font-size:11px;color:#666666;">GIS Analyst at Placer County Planning Dept.<br>Auburn, California</span>
+          <div style="margin:10px 0 12px;padding-top:10px;border-top:1px dotted #c7dae8;">
+            Brian,<br><br>
+            Hey Brian, saw you're still finishing up the GIS program at Sac State. We might have a temp parcel-digitizing opening up here in Auburn next month if Placer County gets the state grant. Let's stay in touch.<br><br>
+            - Scott
+          </div>
+          <table cellpadding="0" cellspacing="0" border="0"><tr>
+            <td style="background:#f5c242;background:linear-gradient(180deg,#ffe680 0%,#f0b828 100%);border:1px solid #b58918;border-radius:3px;padding:4px 16px;"><a href="#" style="color:#000000;font-weight:bold;font-size:12px;text-decoration:none;">Accept invitation from Scott Nguyen</a></td>
+            <td style="padding-left:12px;font-size:12px;"><a href="#" style="color:#006699;">View invitation from Scott Nguyen</a></td>
+          </tr></table>
+        </td>
+      </tr></table>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding:10px 0;font-size:11px;color:#666666;line-height:15px;">
+      <b style="color:#333333;">DID YOU KNOW</b> you can use your LinkedIn profile as your website? Select a vanity URL and then promote this address on your business cards, email signatures, website, etc.<br>
+      <a href="#" style="color:#006699;">http://www.linkedin.com/e/ewp/inv-21/</a>
+    </td>
+  </tr>
+  <tr>
+    <td style="border-top:1px solid #cccccc;padding:8px 0;font-size:10px;color:#999999;line-height:14px;">
+      &copy; 2009, LinkedIn Corporation
+    </td>
+  </tr>
+</table>""",
             }
         ],
     },
