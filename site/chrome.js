@@ -110,11 +110,18 @@
     t.tab.addEventListener('click', function (e) { if (e.target.closest('.tx')) close(t); });
     select(t); return t;
   }
+  var closedTabs = [];
   function close(t) {
     var i = tabs.indexOf(t); if (i < 0) return;
+    closedTabs.push({ key: t.key, title: t.title, host: t.host, path: t.path, fav: t.fav, html: t.page.classList.contains('ifr') ? '' : t.page.innerHTML });
     tabs.splice(i, 1); t.tab.remove(); t.page.remove();
     if (!tabs.length) { w.hidden = true; return; }
     if (cur === t) select(tabs[Math.min(i, tabs.length - 1)]); else layout();
+  }
+  function reopenClosed() {
+    var c = closedTabs.pop(); if (!c) return;
+    if (c.key && window.CWSITES && CWSITES[c.key]) { openSite(c.key); return; }
+    open({ title: c.title, host: c.host, path: c.path, fav: c.fav, html: c.html });
   }
   nt.onclick = function () {
     open({ title: '新标签页', host: '', path: '', fav: PAGEICO, html: '<div class="ntp"><div class="ntph">最常访问</div><div class="ntpg">' + new Array(9).join('<div class="th"></div>') + '</div></div>' });
@@ -165,7 +172,8 @@
     if (meta.h && !w.classList.contains('max') && body.offsetHeight < meta.h) body.style.height = Math.min(meta.h, innerHeight - 110) + 'px';
     var t = f(api); if (t) t.key = key; layout(); return t;
   }
-  api = { el: w, openSite: openSite, open: open, close: close, select: select, tabs: tabs, FAV: FAV, focus: focus, hide: hide, show: function () { w.hidden = false; focus(); } };
+  api = { el: w, openSite: openSite, open: open, close: close, select: select, tabs: tabs, FAV: FAV, focus: focus, hide: hide, show: function () { w.hidden = false; focus(); }, newTab: nt.onclick, reopenClosed: reopenClosed, closedTabs: closedTabs, getCur: function () { return cur; }, reload: function () { var b = w.querySelector('.b.rl'); if (b) b.click(); } };
+  w._cwApi = api;
   WINS.push(api);
   // clicks inside a tab's iframe never reach this document: hook the frame directly when it is reachable
   w.addEventListener('load', function (e) {

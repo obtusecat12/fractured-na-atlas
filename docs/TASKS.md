@@ -48,6 +48,7 @@
 - [x] **塞阔亚州词条与州印**（晚间简报 2026-11-10 提议，已采纳）：以 1905 年五大部落马斯科吉制宪会议及州印为原型——五角星每角一枚部落印章，上方塞阔亚手持刻切罗基文「我们是兄弟」的石板。中英词条已发布。
 - [x] **Gmail 2009 通知/收据美化**（2026-11-28）：17 封企业通知、收据、账单与推广邮件（Wells Fargo、Facebook、PG&E、Bank of America、Steam、Netflix、Amazon、Google Alerts、YouTube、eBay、Newegg、CA DMV、Blockbuster、LinkedIn、Cash4Gold、Best Buy，外加 Spam 中的 Wells Fargo 钓鱼信）改为 2009 年真实的 HTML 表格版式，使用 23 个当年原版品牌位图（Wikimedia Commons、Valve Steam CDN、Google Logo_25wht.gif、站内 YouTube 2009 sprite），资源在 `site/sites/gmail/assets/brand_*`；推广邮件默认显示“Images are not displayed”拦截栏。原有世界观内容保持不变。
 - [x] **全站 2009 默认 UI 基础层**（2026-11-28，`site/ui2009.css` + `site/ui2009.js`）：使用零权重 `:where(...:not(.win7 *))` + `color-scheme: light` 在 `style.css` 与 `7s.css` 之前提供 2009 Windows 7 Aero 默认表单控件样式（输入框、按钮、下拉框、复选框、单选框），完全不修改也不污染 `7s.css`；`ui2009.js` 通过 `MutationObserver` 自动接管全站 `<input list>`（2009 Google Suggest 蓝条下拉）与 `<select>`（Win7 直角蓝条弹出菜单），彻底消除暗色模式/现代系统原生弹窗破功。
+- [x] **2009 Chrome / Google Maps 全区域右键菜单与默认样式补全**（2026-11-28，`site/ctxmenu2009.js` + `site/ui2009.css`）：复用 `7s.css` 的 `.win7 ul[role=menu]`（不改动 `7s.css` 一行），按 2009 年 Chrome 3.0 (Windows 7 Aero) 与 Google Maps 真实右键菜单补全所有区域——地图画布（从这里出发/到这里去/这里有什么/放大/缩小/居中）、标签页（新标签页/重新加载/复制/关闭/关闭其他/关闭右侧/重新打开关闭的标签页/任务管理器）、标题栏与地址栏、前进后退按钮、书签栏，以及主页面与所有同源 iframe（Gmail/YouTube/Wikipedia/Google/Craigslist 等）内的输入框（含拼写检查子菜单）、链接、图片、选区和空白页（含 2009 网页信息/查看源代码/任务管理器弹窗）；同时补全 `::selection`、`<input type="range">`、`<fieldset>/<legend>`、`<hr>`、`focus-visible` 虚线框等剩余 2009 默认样式。
 - [x] 德塞雷特 1851 国旗电子版，接入信息面板。
 - [x] 联邦政府词条（2009-02-24 联席会议事件，指定幸存者继任）。
 - [x] Graffletopia Visio 2007 等轴测图标替换。
