@@ -6,7 +6,7 @@
 .cwin .window{margin:0;--w7-w-bg:#4580c4}
 .cwin .window.glass{background:transparent}
 /* the frame: tabs sit inside the glass title bar */
-.cwin .title-bar{height:39px;padding:0 6px 0 8px;align-items:flex-start;cursor:default;user-select:none}
+.cwin .title-bar{height:39px;padding:0 6px 0 8px;align-items:flex-start;cursor:default;user-select:none;-webkit-touch-callout:none}
 .cwin .title-bar-controls{margin-top:-1px}
 .cwin .tabs{display:flex;align-items:flex-end;height:39px;padding-left:4px;flex:1;min-width:0}
 .cwin .tab{position:relative;height:26px;width:200px;margin-right:-12px;display:flex;align-items:center;padding:0 22px 0 20px;box-sizing:border-box;color:#000;font-size:12px;white-space:nowrap}

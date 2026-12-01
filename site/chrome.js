@@ -26,7 +26,7 @@
   function make(o0) {
   o0 = o0 || {}; var api;
   var w = document.createElement('div'); w.className = 'win7 cwin'; if (o0.id) w.id = o0.id; w.style.zIndex = ++ZT;
-  if (o0.left != null) { w.style.left = o0.left + 'px'; w.style.marginLeft = '0'; } if (o0.top != null) w.style.top = o0.top + 'px'; if (o0.width) w.style.width = o0.width + 'px';
+  if (o0.left != null) { w.style.left = o0.left + 'px'; w.style.marginLeft = '0'; } if (o0.top != null) w.style.top = o0.top + 'px'; if (o0.width) w.style.width = Math.min(o0.width, innerWidth - 16) + 'px';
   w.innerHTML =
     '<div class="window glass active cwfocus">' +
       '<div class="title-bar">' +
@@ -131,18 +131,29 @@
   w.querySelector('[aria-label=Minimize]').onclick = hide;
   var mx = w.querySelector('[aria-label=Maximize]');
   mx.onclick = function () { w.classList.toggle('max'); mx.setAttribute('aria-label', w.classList.contains('max') ? 'Restore' : 'Maximize'); layout(); };
-  var bar = w.querySelector('.title-bar'), d = null;
-  bar.addEventListener('mousedown', function (e) {
-    if (e.button !== 0 || e.target.closest('button,.tab,.newtab') || w.classList.contains('max')) return;
-    var r = w.getBoundingClientRect(); d = { x: e.clientX - r.left, y: e.clientY - r.top }; e.preventDefault();
-    document.documentElement.classList.add('cwdrag');
-  });
+  // 标题栏拖动窗口：桌面鼠标 + 移动端单指触摸，双击/双指触摸两次点按等效最大化（真的拖动过就不算点按）
+  var bar = w.querySelector('.title-bar'), dragOff = null, lastTap = 0, dragMoved = false;
+  if (window.FNATouch) {
+    FNATouch.bindDrag(bar, {
+      start: function (e, x, y) {
+        if ((e.target.closest && e.target.closest('button,.tab,.newtab')) || w.classList.contains('max')) return false;
+        var r = w.getBoundingClientRect(); dragOff = { x: x - r.left, y: y - r.top }; dragMoved = false;
+        if (e.cancelable) e.preventDefault();
+        document.documentElement.classList.add('cwdrag');
+      },
+      move: function (e, x, y) {
+        dragMoved = true;
+        w.style.marginLeft = '0'; w.style.left = Math.max(-600, Math.min(innerWidth - 120, x - dragOff.x)) + 'px'; w.style.top = Math.max(0, Math.min(innerHeight - 40, y - dragOff.y)) + 'px';
+      },
+      end: function () { document.documentElement.classList.remove('cwdrag'); }
+    });
+  }
   bar.addEventListener('dblclick', function (e) { if (!e.target.closest('button,.tab,.newtab')) mx.onclick(); });
-  document.addEventListener('mousemove', function (e) {
-    if (!d) return;
-    w.style.marginLeft = '0'; w.style.left = Math.max(-600, Math.min(innerWidth - 120, e.clientX - d.x)) + 'px'; w.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - d.y)) + 'px';
+  bar.addEventListener('touchend', function (e) {
+    if (dragMoved || (e.target.closest && e.target.closest('button,.tab,.newtab'))) return;
+    var now = Date.now();
+    if (now - lastTap < 350) { lastTap = 0; mx.onclick(); } else { lastTap = now; }
   });
-  document.addEventListener('mouseup', function () { if (d) { d = null; document.documentElement.classList.remove('cwdrag'); } });
   function focus() {
     if (FOC === api && +w.style.zIndex === ZT) return;
     FOC = api; w.style.zIndex = ++ZT;
@@ -150,6 +161,7 @@
     w.querySelector('.window').classList.add('cwfocus', 'active');
   }
   w.addEventListener('mousedown', focus, true);
+  w.addEventListener('touchstart', focus, { capture: true, passive: true });
   w.addEventListener('focusin', focus);
   var bmb = w.querySelector('.bmb'), menu = null;
   function closeMenu() { if (menu) { menu.remove(); menu = null; bmb.classList.remove('on'); document.removeEventListener('mousedown', outside, true); } }
@@ -168,7 +180,7 @@
     var have = tabs.filter(function (t) { return t.key === key; })[0]; if (have) { select(have); return have; }
     var f = window.CWSITES && CWSITES[key], meta = (window.CWBOOKMARKS || []).filter(function (b) { return b.key === key; })[0] || {};
     if (!f) return;
-    if (meta.w && !w.classList.contains('max') && w.offsetWidth < meta.w) { var r0 = w.getBoundingClientRect(); w.style.marginLeft = '0'; w.style.width = meta.w + 'px'; w.style.left = Math.max(4, Math.min(r0.left, innerWidth - meta.w - 4)) + 'px'; }
+    if (meta.w && !w.classList.contains('max') && w.offsetWidth < meta.w) { var r0 = w.getBoundingClientRect(), cw2 = Math.min(meta.w, innerWidth - 8); w.style.marginLeft = '0'; w.style.width = cw2 + 'px'; w.style.left = Math.max(4, Math.min(r0.left, innerWidth - cw2 - 4)) + 'px'; }
     if (meta.h && !w.classList.contains('max') && body.offsetHeight < meta.h) body.style.height = Math.min(meta.h, innerHeight - 110) + 'px';
     var t = f(api); if (t) t.key = key; layout(); return t;
   }

@@ -162,7 +162,7 @@ function zoomToLevel(lvl) {
   lvl = Math.max(ZMIN, Math.min(ZMAX, lvl));
   sel.call(zoom.scaleTo, S.base0 * Math.pow(2, lvl), [S.w / 2, S.h / 2]);
 }
-function sliderY(e) { var r = slider.getBoundingClientRect(); return (e.clientY - r.top - 6.5) / sliderRange(); }
+function sliderYAt(y) { var r = slider.getBoundingClientRect(); return (y - r.top - 6.5) / sliderRange(); }
 
 function initUI() {
   var ticks = document.getElementById('ticks');
@@ -176,10 +176,13 @@ function initUI() {
     };
   });
   document.getElementById('pc').onclick = function () { fitView(1300, 1300, 3700, 3000, 400); };
-  var drag = false;
-  slider.addEventListener('mousedown', function (e) { drag = true; zoomToLevel(ZMAX - sliderY(e) * (ZMAX - ZMIN)); e.preventDefault(); });
-  window.addEventListener('mousemove', function (e) { if (drag) zoomToLevel(ZMAX - sliderY(e) * (ZMAX - ZMIN)); });
-  window.addEventListener('mouseup', function () { drag = false; });
+  // 缩放滑条：桌面鼠标拖动 + 移动端单指触摸拖动，同一个手势处理器
+  if (window.FNATouch) {
+    FNATouch.bindDrag(slider, {
+      start: function (e, x, y) { zoomToLevel(ZMAX - sliderYAt(y) * (ZMAX - ZMIN)); if (e.cancelable) e.preventDefault(); },
+      move: function (e, x, y) { zoomToLevel(ZMAX - sliderYAt(y) * (ZMAX - ZMIN)); }
+    });
+  }
 
   document.querySelectorAll('#modes button[data-mode]').forEach(function (b) { b.onclick = function () { setMode(b.dataset.mode); }; });
   var mb = document.getElementById('morebtn'), mm = document.getElementById('moremenu');

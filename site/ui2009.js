@@ -188,7 +188,7 @@
     highlightSel(Math.max(0, s.selectedIndex));
   }
 
-  document.addEventListener('mousedown', function (e) {
+  function onPointerDownSelect(e) {
     var s = e.target && e.target.closest ? e.target.closest('select') : null;
     if (s && !s.disabled && !s.multiple && s.size <= 1 && !inWin7(s)) {
       e.preventDefault();
@@ -198,7 +198,10 @@
     }
     if (selBox && !selBox.contains(e.target)) closeSel();
     if (acBox && !acBox.contains(e.target) && e.target !== acInput) closeAc();
-  }, true);
+  }
+  // 自定义 <select> 弹出菜单：桌面鼠标 + 移动端触摸都能唤出
+  document.addEventListener('mousedown', onPointerDownSelect, true);
+  document.addEventListener('touchstart', onPointerDownSelect, true);
 
   document.addEventListener('keydown', function (e) {
     if (acBox && acInput && document.activeElement === acInput) {

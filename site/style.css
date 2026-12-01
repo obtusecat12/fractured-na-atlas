@@ -362,3 +362,36 @@ body.l-en .zh, body.l-en .bi{display:none!important}
 .gm-iw-trf-meta{font-size:11px;line-height:15px;color:#676767;margin:0 0 4px}
 
 
+
+/* ---- 移动端适配（2026-12-01）：触摸手势、长按菜单与小屏布局 ---- */
+/* 这几块本身就是"拖动条"：先用 touch-action 挡掉系统的滚动/缩放手势，JS 里的触摸拖动逻辑才接得住 */
+#map,#mappane,#slider,.trf-track,.cwin .title-bar{touch-action:none}
+/* 长按会唤出自定义右键菜单，系统自带的"保存图片/选中文字"回调菜单会抢在前面，所以关掉它；
+   不影响文字选中本身（右键菜单里的"复制"仍然可用） */
+html,body{-webkit-touch-callout:none}
+
+@media (pointer:coarse){
+  /* 缩放滑条、路况时间滑条的拖动命中区放大，但外观保持原样（用负边距扩出一圈透明的点击/触摸区域） */
+  #slider{margin:0 -10px;padding:0 10px}
+  .trf-track{margin:0 -8px;padding:0 8px}
+  .trf-thumb{width:17px;margin-left:-8px}
+}
+
+/* 窄屏手机：悬浮的 Chrome 窗口不能比屏幕还宽，但仍然是可拖动的浮动窗口（不强制全屏） */
+@media (max-width:480px){
+  .cwin{width:94vw!important;max-width:94vw!important}
+  .cwin:not(.max){left:3vw!important;margin-left:0!important}
+  .cwin .tb{flex-wrap:wrap;height:auto}
+  #sidebar{height:34vh}
+}
+
+/* 手机横屏（矮屏）：地图区域更紧凑，路况面板和设置菜单不要把地图挤没了；搜索框保留，只收起不常用的顶部导航条 */
+@media (max-height:420px) and (orientation:landscape){
+  #gbar{display:none}
+  #header{padding-top:2px}
+  #logo{display:none}
+  #bar{height:32px;line-height:32px}
+  #sidebar{height:40vh}
+  .cwin{top:4px!important}
+  .cwin .cwbody{max-height:70vh}
+}

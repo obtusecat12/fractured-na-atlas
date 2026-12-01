@@ -852,9 +852,9 @@
     bindBoxEvents();
   }
 
-  function updateSliderFromEvent(e, track) {
+  function updateSliderFromXY(x, track) {
     var rect = track.getBoundingClientRect();
-    var p = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    var p = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
     var raw = MIN_M + p * (MAX_M - MIN_M);
     var snapped = Math.round(raw / STEP_M) * STEP_M;
     snapped = Math.max(MIN_M, Math.min(MAX_M, snapped));
@@ -911,16 +911,12 @@
       };
     }
     var track = document.getElementById('trf-track');
-    if (track) {
-      var dragging = false;
-      track.addEventListener('mousedown', function (e) {
-        e.preventDefault();
-        dragging = true;
-        updateSliderFromEvent(e, track);
-        function onMove(ev) { if (dragging) updateSliderFromEvent(ev, track); }
-        function onUp() { dragging = false; window.removeEventListener('mousemove', onMove); window.removeEventListener('mouseup', onUp); renderBox(); }
-        window.addEventListener('mousemove', onMove);
-        window.addEventListener('mouseup', onUp);
+    if (track && window.FNATouch) {
+      // 时间滑条：桌面鼠标 + 移动端单指触摸拖动
+      FNATouch.bindDrag(track, {
+        start: function (e, x) { if (e.cancelable) e.preventDefault(); updateSliderFromXY(x, track); },
+        move: function (e, x) { updateSliderFromXY(x, track); },
+        end: function () { renderBox(); }
       });
     }
   }
