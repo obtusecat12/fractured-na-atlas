@@ -100,7 +100,28 @@
       var have = CW.tabs.filter(function (t) { return t.key === saved.cwTabs.cur; })[0];
       if (have) CW.select(have);
     }
+    return true;
   }
 
-  window.addEventListener('load', function () { setTimeout(restore, 0); });
+  function applyMobileDefaults() {
+    var narrow = innerWidth <= 600 || (innerHeight <= 460 && innerWidth > innerHeight);
+    if (!narrow) return;
+    if (!document.body.classList.contains('collapsed')) {
+      document.body.classList.add('collapsed');
+      var cbtn = document.getElementById('collapse');
+      if (cbtn) cbtn.innerHTML = '&raquo;';
+      if (window.onResize) try { onResize(); } catch (e) {}
+    }
+    // Keep secondary boot-time floating windows out of the way on small screens so the map is immediately usable
+    ['cw2', 'cw3'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = true;
+    });
+  }
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!restore()) applyMobileDefaults();
+    }, 0);
+  });
 })();

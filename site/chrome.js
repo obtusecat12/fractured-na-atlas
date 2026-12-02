@@ -36,7 +36,7 @@
       '<div class="window-body">' +
         '<div class="tb"><span class="b bk dis" title="后退">' + ico.back + '</span><span class="b fw dis" title="前进">' + ico.fwd + '</span><span class="b rl">' + ico.reload + '</span>' +
           '<div class="omni"><img src="' + FAV + '"><span class="u"><span class="h"></span><span class="r"></span></span>' + ico.star + '</div>' +
-          '<span class="b bmb" title="书签">' + ico.bm + '</span><span class="b">' + ico.wrench + '</span></div>' +
+          '<span class="b mfit on" title="适配屏幕 / 原始尺寸">Fit</span><span class="b bmb" title="书签">' + ico.bm + '</span><span class="b">' + ico.wrench + '</span></div>' +
         '<div class="cwbody"' + (o0.height ? ' style="height:' + o0.height + 'px"' : '') + '></div>' +
       '</div>' +
     '</div>';
@@ -187,10 +187,41 @@
   api = { el: w, openSite: openSite, open: open, close: close, select: select, tabs: tabs, FAV: FAV, focus: focus, hide: hide, show: function () { w.hidden = false; focus(); }, newTab: nt.onclick, reopenClosed: reopenClosed, closedTabs: closedTabs, getCur: function () { return cur; }, reload: function () { var b = w.querySelector('.b.rl'); if (b) b.click(); } };
   w._cwApi = api;
   WINS.push(api);
+  var mfitB = w.querySelector('.tb .mfit'), mfitOn = true;
+  function applyMobileFit(f) {
+    if (!f || f.tagName !== 'IFRAME') return;
+    try {
+      var doc = f.contentDocument;
+      if (!doc || !doc.documentElement) return;
+      if (innerWidth > 640 || !mfitOn || doc.querySelector('meta[name="fna-responsive"]')) {
+        doc.documentElement.style.zoom = '';
+        return;
+      }
+      doc.documentElement.style.zoom = '';
+      var vw = f.clientWidth || (innerWidth - 14);
+      var sw = Math.max(doc.documentElement.scrollWidth || 0, (doc.body && doc.body.scrollWidth) || 0);
+      if (sw > vw + 24) {
+        var z = Math.max(0.36, Math.min(1, vw / sw));
+        doc.documentElement.style.zoom = z.toFixed(3);
+      }
+    } catch (er) {}
+  }
+  if (mfitB) {
+    mfitB.onclick = function () {
+      mfitOn = !mfitOn;
+      mfitB.classList.toggle('on', mfitOn);
+      mfitB.textContent = mfitOn ? 'Fit' : '1:1';
+      w.querySelectorAll('iframe').forEach(applyMobileFit);
+    };
+  }
+  window.addEventListener('resize', function () {
+    if (!w.hidden) w.querySelectorAll('iframe').forEach(applyMobileFit);
+  });
   // clicks inside a tab's iframe never reach this document: hook the frame directly when it is reachable
   w.addEventListener('load', function (e) {
     var f = e.target; if (!f || f.tagName !== 'IFRAME') return;
     try { f.contentWindow.addEventListener('mousedown', focus, true); f.contentWindow.addEventListener('focus', focus); } catch (er) {}
+    setTimeout(function () { applyMobileFit(f); }, 60);
   }, true);
   return api;
   }
