@@ -9,7 +9,11 @@ SITE = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 
 import data_en300
+import data_en_extra1
+import data_en_extra2
 import data_zh200
+import data_zh_extra1
+import data_zh_extra2
 import data_tpl200
 import data_lore100
 
@@ -48,12 +52,12 @@ ADS_ZH = [
 ]
 
 def validate():
-    en = data_en300.EN_RESULTS
-    zh = data_zh200.ZH_RESULTS
+    en = list(data_en300.EN_RESULTS) + list(data_en_extra1.EN_EXTRA_1) + list(data_en_extra2.EN_EXTRA_2)
+    zh = list(data_zh200.ZH_RESULTS) + list(data_zh_extra1.ZH_EXTRA_1) + list(data_zh_extra2.ZH_EXTRA_2)
     tpl = data_tpl200.TEMPLATES
     lore = data_lore100.LORE_RESULTS
-    assert len(en) == 300, f"EN expected 300, got {len(en)}"
-    assert len(zh) == 200, f"ZH expected 200, got {len(zh)}"
+    assert len(en) == 700, f"EN expected 700, got {len(en)}"
+    assert len(zh) == 600, f"ZH expected 600, got {len(zh)}"
     assert len(tpl) == 200, f"TPL expected 200, got {len(tpl)}"
     assert len(lore) == 100, f"LORE expected 100, got {len(lore)}"
     for name, arr in [('en', en), ('zh', zh), ('lore', lore)]:

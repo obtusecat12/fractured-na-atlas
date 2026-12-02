@@ -51,21 +51,299 @@
     return 'topic-' + ((seed >>> 0) % 89999 + 10000);
   }
 
+  var STOP_EN = {
+    the:1, a:1, an:1, and:1, or:1, but:1, in:1, on:1, at:1, to:1, for:1, of:1, with:1,
+    by:1, from:1, is:1, are:1, was:1, were:1, be:1, been:1, am:1, do:1, does:1, did:1,
+    have:1, has:1, had:1, can:1, could:1, will:1, would:1, should:1, may:1, might:1,
+    i:1, you:1, he:1, she:1, it:1, we:1, they:1, my:1, your:1, his:1, her:1, our:1,
+    this:1, that:1, these:1, those:1, what:1, which:1, who:1, how:1, why:1, when:1, where:1,
+    please:1, help:1, me:1, about:1, into:1, out:1, up:1, down:1, just:1, very:1, really:1
+  };
+
   function tokenize(norm) {
     var out = [];
     var parts = norm.split(/[\s,.;:!?()[\]"'\/\\|+-]+/).filter(Boolean);
+    var isLong = parts.length > 6 || norm.length > 26;
     for (var i = 0; i < parts.length; i++) {
       var p = parts[i];
+      if (isLong && STOP_EN[p]) continue;
       if (p.length >= 2 || /[\u4e00-\u9fff]/.test(p)) out.push(p);
       // Add CJK 2-char bigrams for Chinese substring matching
       if (/[\u4e00-\u9fff]{3,}/.test(p)) {
         for (var j = 0; j < p.length - 1; j++) {
           var bg = p.slice(j, j + 2);
-          if (/[\u4e00-\u9fff]{2}/.test(bg)) out.push(bg);
+          if (/[\u4e00-\u9fff]{2}/.test(bg) && !/^(怎么|什么|为什么|请问|可以|有没有|是不是|应该|一下|一个|这个|那个|还是|或者|如果|但是|因为|所以)$/.test(bg)) {
+            out.push(bg);
+          }
         }
       }
     }
-    return out;
+    if (!out.length && parts.length) out = parts.slice(0, 6);
+    return out.slice(0, 24);
+  }
+
+  function compactQueryForTpl(rawQ, cjk) {
+    var s = String(rawQ || '').trim();
+    if (cjk) {
+      if (s.length <= 20) return s;
+      var stripped = s.replace(/^(请问|我想问一下|大家知道|谁知道|帮我查一下|帮忙看看)/, '').replace(/[？?！!。，,]+$/g, '');
+      return stripped.length > 22 ? stripped.slice(0, 22) : stripped;
+    }
+    var words = s.split(/\s+/);
+    if (words.length <= 6 && s.length <= 44) return s;
+    var core = words.filter(function (w) { return !STOP_EN[w.toLowerCase().replace(/[^a-z0-9]/g, '')]; });
+    var joined = (core.length >= 2 ? core : words).slice(0, 6).join(' ');
+    return joined.length > 48 ? joined.slice(0, 48) : joined;
+  }
+
+  // --- 2009 Google Special Query / OneBox Detection (Math, Numbers, URLs, Translate, Long Queries) ---
+  var INAPP_DOMAINS = {
+    'gmail.com': 'gmail', 'mail.google.com': 'gmail',
+    'youtube.com': 'youtube', 'www.youtube.com': 'youtube',
+    'en.wikipedia.org': 'wiki', 'zh.wikipedia.org': 'wiki', 'wikipedia.org': 'wiki', 'www.wikipedia.org': 'wiki',
+    'cnn.com': 'cnn', 'www.cnn.com': 'cnn',
+    'craigslist.org': 'cl', 'sacramento.craigslist.org': 'cl', 'sfbay.craigslist.org': 'cl',
+    'finance.yahoo.com': 'yf',
+    'finviz.com': 'fv', 'www.finviz.com': 'fv',
+    'flickr.com': 'flickr', 'www.flickr.com': 'flickr',
+    'maps.google.com': 'maps',
+    'boston.com': 'bp', 'www.boston.com': 'bp'
+  };
+
+  var AREA_CODES = {
+    '916': 'Sacramento, CA (Northern California)',
+    '415': 'San Francisco, CA', '510': 'Oakland / East Bay, CA', '408': 'San Jose / Silicon Valley, CA',
+    '213': 'Los Angeles, CA', '310': 'West Los Angeles / Santa Monica, CA', '619': 'San Diego, CA',
+    '206': 'Seattle, WA', '503': 'Portland, OR', '702': 'Las Vegas, NV', '602': 'Phoenix, AZ',
+    '512': 'Austin, TX', '214': 'Dallas, TX', '713': 'Houston, TX', '303': 'Denver, CO',
+    '312': 'Chicago, IL', '212': 'New York, NY (Manhattan)', '718': 'New York, NY (Outer Boroughs)',
+    '617': 'Boston, MA', '202': 'Washington, D.C.', '305': 'Miami, FL', '404': 'Atlanta, GA',
+    '901': 'Memphis, TN — Notice: Partial carrier outage reported', '416': 'Toronto, ON (Canada)', '604': 'Vancouver, BC (Canada)'
+  };
+
+  var ZIP_MAP = {
+    '95814': 'Sacramento, CA (Downtown / State Capitol)', '95819': 'Sacramento, CA (East Sacramento / CSUS)',
+    '95616': 'Davis, CA', '94105': 'San Francisco, CA', '90210': 'Beverly Hills, CA',
+    '90001': 'Los Angeles, CA', '98101': 'Seattle, WA', '97201': 'Portland, OR',
+    '85001': 'Phoenix, AZ', '78701': 'Austin, TX', '10001': 'New York, NY',
+    '02138': 'Cambridge, MA', '20001': 'Washington, D.C.', '60601': 'Chicago, IL',
+    '38103': 'Memphis, TN', '38053': 'Millington, TN'
+  };
+
+  var TRANS_DICT_EN_ZH = {
+    'hello': '你好', 'hi': '嗨', 'world': '世界', 'hello world': '你好世界',
+    'good morning': '早上好', 'good night': '晚安', 'thank you': '谢谢', 'thanks': '谢谢',
+    'sorry': '对不起', 'please': '请', 'yes': '是', 'no': '不是', 'water': '水', 'food': '食物',
+    'apple': '苹果', 'computer': '电脑', 'internet': '互联网', 'search': '搜索', 'map': '地图',
+    'weather': '天气', 'news': '新闻', 'time': '时间', 'today': '今天', 'tomorrow': '明天',
+    'yesterday': '昨天', 'friend': '朋友', 'family': '家人', 'love': '爱', 'school': '学校',
+    'university': '大学', 'hospital': '医院', 'police': '警察', 'emergency': '紧急情况',
+    'highway': '高速公路', 'road': '道路', 'city': '城市', 'country': '国家', 'america': '美国',
+    'california': '加利福尼亚', 'china': '中国', 'japan': '日本', 'canada': '加拿大',
+    'radio': '收音机', 'battery': '电池', 'gas': '汽油', 'bank': '银行', 'money': '钱',
+    'dollar': '美元', 'gold': '黄金', 'power': '电力', 'outage': '停电', 'shelter': '避难所',
+    'how are you': '你好吗', 'where is': '在哪里', 'i love you': '我爱你', 'goodbye': '再见'
+  };
+  var TRANS_DICT_ZH_EN = {};
+  (function () {
+    for (var k in TRANS_DICT_EN_ZH) {
+      if (Object.prototype.hasOwnProperty.call(TRANS_DICT_EN_ZH, k)) {
+        TRANS_DICT_ZH_EN[TRANS_DICT_EN_ZH[k]] = k;
+      }
+    }
+    TRANS_DICT_ZH_EN['翻译'] = 'translate';
+    TRANS_DICT_ZH_EN['谷歌'] = 'Google';
+    TRANS_DICT_ZH_EN['地图'] = 'map';
+    TRANS_DICT_ZH_EN['电脑'] = 'computer';
+    TRANS_DICT_ZH_EN['手机'] = 'mobile phone';
+    TRANS_DICT_ZH_EN['谢谢'] = 'thank you';
+    TRANS_DICT_ZH_EN['你好'] = 'hello';
+    TRANS_DICT_ZH_EN['再见'] = 'goodbye';
+    TRANS_DICT_ZH_EN['加油站'] = 'gas station';
+    TRANS_DICT_ZH_EN['超市'] = 'supermarket';
+    TRANS_DICT_ZH_EN['火车站'] = 'train station';
+    TRANS_DICT_ZH_EN['机场'] = 'airport';
+  })();
+  var TRANS_DICT_EN_ES = {
+    'hello': 'hola', 'hello world': 'hola mundo', 'thank you': 'gracias', 'good morning': 'buenos días',
+    'water': 'agua', 'food': 'comida', 'friend': 'amigo', 'love': 'amor', 'goodbye': 'adiós',
+    'please': 'por favor', 'sorry': 'lo siento', 'yes': 'sí', 'no': 'no', 'how are you': '¿cómo estás?'
+  };
+  var TRANS_DICT_EN_FR = {
+    'hello': 'bonjour', 'hello world': 'bonjour le monde', 'thank you': 'merci', 'good morning': 'bonjour',
+    'water': 'eau', 'food': 'nourriture', 'friend': 'ami', 'love': 'amour', 'goodbye': 'au revoir',
+    'please': 's\'il vous plaît', 'sorry': 'désolé', 'yes': 'oui', 'no': 'non'
+  };
+  var TRANS_DICT_EN_JA = {
+    'hello': 'こんにちは', 'thank you': 'ありがとう', 'good morning': 'おはようございます',
+    'water': '水', 'food': '食べ物', 'friend': '友達', 'love': '愛', 'goodbye': 'さようなら',
+    'world': '世界', 'apple': 'りんご', 'computer': 'コンピュータ'
+  };
+
+  function evalMathExpr(raw) {
+    var s = raw.trim().replace(/,/g, '').replace(/×/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');
+    s = s.replace(/\bpi\b/gi, String(Math.PI)).replace(/\bsqrt\(([^()]+)\)/gi, 'Math.sqrt($1)');
+    if (!/^[\d.\s+\-*/()Mathsqrt]+$/.test(s)) return null;
+    if (!/[+\-*/]|sqrt/.test(s)) return null;
+    try {
+      var val = Function('"use strict";return (' + s + ')')();
+      if (typeof val !== 'number' || !isFinite(val)) return null;
+      var formatted = Math.abs(val - Math.round(val)) < 1e-9
+        ? Math.round(val).toLocaleString('en-US')
+        : Number(val.toPrecision(10)).toString();
+      return { expr: raw.trim(), result: formatted };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function evalUnitOrCurrency(raw) {
+    // 2009-11-05 authentic exchange rates & unit conversions
+    var m = raw.trim().match(/^(-?\d+(?:\.\d+)?)\s*([a-zA-Z\u4e00-\u9fff°]+)\s*(?:to|in|=|换算|等于|转)\s*([a-zA-Z\u4e00-\u9fff°]+)$/i);
+    if (!m) return null;
+    var num = parseFloat(m[1]);
+    var u1 = m[2].toLowerCase(), u2 = m[3].toLowerCase();
+    var usdRates = { usd: 1, '美元': 1, cny: 6.827, rmb: 6.827, '人民币': 6.827, eur: 0.672, '欧元': 0.672, jpy: 90.42, '日元': 90.42, gbp: 0.604, '英镑': 0.604, cad: 1.068, '加元': 1.068, hkd: 7.75, '港币': 7.75 };
+    if (usdRates[u1] && usdRates[u2]) {
+      var out = (num / usdRates[u1]) * usdRates[u2];
+      return { expr: num + ' ' + m[2].toUpperCase(), result: out.toFixed(2) + ' ' + m[3].toUpperCase(), note: 'Nov 2009 exchange rate' };
+    }
+    if ((u1 === 'f' || u1 === '°f') && (u2 === 'c' || u2 === '°c')) {
+      return { expr: num + ' °F', result: ((num - 32) * 5 / 9).toFixed(2) + ' °C' };
+    }
+    if ((u1 === 'c' || u1 === '°c') && (u2 === 'f' || u2 === '°f')) {
+      return { expr: num + ' °C', result: (num * 9 / 5 + 32).toFixed(2) + ' °F' };
+    }
+    var lenM = { km: 1000, m: 1, cm: 0.01, mm: 0.001, mi: 1609.344, mile: 1609.344, miles: 1609.344, ft: 0.3048, feet: 0.3048, in: 0.0254, inch: 0.0254, '公里': 1000, '米': 1, '英里': 1609.344 };
+    if (lenM[u1] && lenM[u2]) {
+      var lv = (num * lenM[u1]) / lenM[u2];
+      return { expr: num + ' ' + m[2], result: Number(lv.toPrecision(6)) + ' ' + m[3] };
+    }
+    var massKg = { kg: 1, g: 0.001, lb: 0.453592, lbs: 0.453592, oz: 0.0283495, '公斤': 1, '千克': 1, '磅': 0.453592 };
+    if (massKg[u1] && massKg[u2]) {
+      var mv = (num * massKg[u1]) / massKg[u2];
+      return { expr: num + ' ' + m[2], result: Number(mv.toPrecision(6)) + ' ' + m[3] };
+    }
+    return null;
+  }
+
+  function translateTextLocal(text, fromL, toL) {
+    var raw = String(text || '').trim();
+    if (!raw) return '';
+    var low = raw.toLowerCase();
+    if (toL === 'zh') {
+      if (TRANS_DICT_EN_ZH[low]) return TRANS_DICT_EN_ZH[low];
+      var words = low.split(/\s+/);
+      var hit = 0;
+      var mapped = words.map(function (w) {
+        var clean = w.replace(/[^a-z0-9']/g, '');
+        if (TRANS_DICT_EN_ZH[clean]) { hit++; return TRANS_DICT_EN_ZH[clean]; }
+        return w;
+      });
+      return hit > 0 ? mapped.join('') : (raw + '（词典直译：' + raw + '）');
+    }
+    if (toL === 'en') {
+      if (TRANS_DICT_ZH_EN[raw]) return TRANS_DICT_ZH_EN[raw];
+      var out = raw;
+      var matched = false;
+      for (var zk in TRANS_DICT_ZH_EN) {
+        if (out.indexOf(zk) !== -1) {
+          out = out.split(zk).join(' ' + TRANS_DICT_ZH_EN[zk] + ' ');
+          matched = true;
+        }
+      }
+      return matched ? out.replace(/\s+/g, ' ').trim() : ('[Translation] ' + raw);
+    }
+    if (toL === 'es') return TRANS_DICT_EN_ES[low] || ('[ES] ' + raw);
+    if (toL === 'fr') return TRANS_DICT_EN_FR[low] || ('[FR] ' + raw);
+    if (toL === 'ja') return TRANS_DICT_EN_JA[low] || ('[JA] ' + raw);
+    return raw;
+  }
+
+  function detectSpecial(q, cjk) {
+    var trimmed = q.trim();
+    var low = trimmed.toLowerCase();
+
+    // 1. URL / Domain direct query
+    var urlM = trimmed.match(/^(?:https?:\/\/)?((?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:com|org|net|gov|edu|mil|io|co\.uk|com\.cn|cn|jp|ca|de|fr|uk|au|tv|me|info|biz|us))(\/[^\s]*)?$/i);
+    if (urlM && trimmed.indexOf(' ') === -1) {
+      var host = urlM[1].toLowerCase();
+      var full = host + (urlM[2] || '');
+      var siteKey = INAPP_DOMAINS[host] || INAPP_DOMAINS[host.replace(/^www\./, '')] || '';
+      return { type: 'url', host: host, full: full, site: siteKey };
+    }
+
+    // 2. Translate trigger
+    var trEn = trimmed.match(/^translate\s+(.+?)(?:\s+(?:to|into|in)\s+(chinese|english|spanish|french|japanese|zh|en|es|fr|ja))?$/i);
+    var trIn = !trEn && trimmed.match(/^(.+?)\s+(?:in|to)\s+(chinese|english|spanish|french|japanese)$/i);
+    var trZh = !trEn && !trIn && (
+      trimmed.match(/^(?:谷歌)?翻译[:：\s]*(.+)$/) ||
+      trimmed.match(/^(.+?)\s*(?:翻译|英语怎么说|英文怎么说|中文怎么说|什么意思)$/)
+    );
+    if (/^(google\s+translate|translate|谷歌翻译|在线翻译)$/i.test(trimmed)) {
+      return { type: 'translate', src: '', from: cjk ? 'zh' : 'en', to: cjk ? 'en' : 'zh', out: '' };
+    }
+    if (trEn || trIn || trZh) {
+      var srcText = (trEn ? trEn[1] : (trIn ? trIn[1] : trZh[1])).trim();
+      var langRaw = trEn ? (trEn[2] || '') : (trIn ? trIn[2] : '');
+      var srcCjk = isCJK(srcText);
+      var langMap = { chinese: 'zh', zh: 'zh', english: 'en', en: 'en', spanish: 'es', es: 'es', french: 'fr', fr: 'fr', japanese: 'ja', ja: 'ja' };
+      var toL = langMap[langRaw.toLowerCase()] || (srcCjk ? 'en' : 'zh');
+      if (trZh && /中文/.test(trimmed)) toL = 'zh';
+      if (trZh && /英/.test(trimmed)) toL = 'en';
+      var fromL = srcCjk ? 'zh' : 'en';
+      if (fromL === toL) toL = fromL === 'zh' ? 'en' : 'zh';
+      return { type: 'translate', src: srcText, from: fromL, to: toL, out: translateTextLocal(srcText, fromL, toL) };
+    }
+
+    // 3. Google Calculator (Math / Unit / Currency)
+    if (low === 'answer to life the universe and everything' || low === 'the answer to life the universe and everything') {
+      return { type: 'calc', expr: 'the answer to life, the universe, and everything', result: '42' };
+    }
+    var calcRes = evalMathExpr(trimmed) || evalUnitOrCurrency(trimmed);
+    if (calcRes) {
+      return { type: 'calc', expr: calcRes.expr, result: calcRes.result, note: calcRes.note || '' };
+    }
+
+    // 4. Pure Numbers (ZIP, Area Code, Tracking, Hotlines, Numbers)
+    if (/^1Z[0-9A-Z]{10,16}$/i.test(trimmed)) {
+      return { type: 'num', kind: 'track', carrier: 'UPS', code: trimmed.toUpperCase(), desc: 'Track UPS package ' + trimmed.toUpperCase() + ' (West Coast & Regional Ground)' };
+    }
+    if (/^\d{12,22}$/.test(trimmed)) {
+      return { type: 'num', kind: 'track', carrier: trimmed.length >= 20 ? 'USPS' : 'FedEx', code: trimmed, desc: 'Track shipment number ' + trimmed };
+    }
+    if (/^\d{5}$/.test(trimmed)) {
+      var zDesc = ZIP_MAP[trimmed] || ('United States Postal ZIP Code ' + trimmed);
+      return { type: 'num', kind: 'zip', code: trimmed, desc: zDesc };
+    }
+    if (/^\d{3}$/.test(trimmed) && AREA_CODES[trimmed]) {
+      return { type: 'num', kind: 'area', code: trimmed, desc: AREA_CODES[trimmed] };
+    }
+    if (/^(911|110|119|120|10086|10010|10000|411|311)$/.test(trimmed)) {
+      var hot = {
+        '911': 'Emergency Services (United States & Canada)',
+        '110': '中国大陆报警电话 (China Emergency Police)',
+        '119': '中国大陆火警电话 (China Fire Emergency)',
+        '120': '中国大陆医疗急救电话 (China Medical Emergency)',
+        '10086': '中国移动客服热线 (China Mobile Customer Service)',
+        '10010': '中国联通客服热线 (China Unicom Customer Service)',
+        '10000': '中国电信客服热线 (China Telecom Customer Service)',
+        '411': 'Directory Assistance (US / Canada)',
+        '311': 'Non-Emergency Municipal Services'
+      };
+      return { type: 'num', kind: 'hotline', code: trimmed, desc: hot[trimmed] };
+    }
+    if (/^\d{3}[-.\s]?\d{3}[-.\s]?\d{4}$/.test(trimmed)) {
+      var ac = trimmed.replace(/\D/g, '').slice(0, 3);
+      return { type: 'num', kind: 'phone', code: trimmed, desc: 'US/Canada Phone Number — Area Code ' + ac + (AREA_CODES[ac] ? (' (' + AREA_CODES[ac] + ')') : '') };
+    }
+    if (/^\d+$/.test(trimmed)) {
+      var nv = parseInt(trimmed, 10);
+      var hex = isFinite(nv) && nv <= 0xffffffff ? ('0x' + nv.toString(16).toUpperCase()) : '';
+      return { type: 'num', kind: 'int', code: trimmed, desc: trimmed + (hex ? (' (Hex: ' + hex + ')') : '') };
+    }
+
+    return null;
   }
 
   var DATES_EN = [
@@ -85,15 +363,16 @@
     var seed = Math.floor(rng() * 0xffffffff) >>> 0;
     var id = String(100000 + (seed % 899999));
     var n = String(4 + (seed % 240));
-    var slug = makeSlug(normQ, seed);
-    var plus = encodeURIComponent(rawQ).replace(/%20/g, '+');
-    var Q = titleCase(rawQ);
+    var compact = compactQueryForTpl(rawQ, tpl.lang === 'zh');
+    var slug = makeSlug(compact.toLowerCase(), seed);
+    var plus = encodeURIComponent(compact).replace(/%20/g, '+');
+    var Q = titleCase(compact);
     var dates = tpl.lang === 'zh' ? DATES_ZH : DATES_EN;
     var dt = dates[seed % dates.length];
     function rep(s) {
       return s
         .replace(/\{Q\}/g, Q)
-        .replace(/\{q\}/g, rawQ)
+        .replace(/\{q\}/g, compact)
         .replace(/\{slug\}/g, slug)
         .replace(/\{plus\}/g, plus)
         .replace(/\{id\}/g, id)
@@ -114,13 +393,22 @@
 
   function runSearch(rawQuery, filterCat) {
     var DATA = window.GSEARCH_DATA;
-    var q = String(rawQuery || '').trim();
-    if (!q || !DATA) return null;
+    var qFull = String(rawQuery || '').trim();
+    if (!qFull || !DATA) return null;
+    // Authentic 2009 Google 32-word query limit
+    var rawWords = qFull.split(/\s+/);
+    var truncatedWord = '';
+    var q = qFull;
+    if (rawWords.length > 32) {
+      truncatedWord = rawWords[32];
+      q = rawWords.slice(0, 32).join(' ');
+    }
     var norm = q.toLowerCase().replace(/\s+/g, ' ');
     var seed = fnv1a(norm + '|' + (filterCat || 'all'));
     var rng = mulberry32(seed);
     var cjk = isCJK(q);
     var tokens = tokenize(norm);
+    var special = detectSpecial(q, cjk);
 
     // 1. Score all 600 curated items (EN + ZH + LORE)
     var pools = [DATA.lore, DATA.en, DATA.zh];
@@ -249,9 +537,10 @@
     var relSuffixEn = ['2009', 'wiki', 'forum', 'review', 'download', 'price', 'news', 'guide', 'video', 'faq', 'map', 'tips'];
     var relSuffixZh = ['2009', '百度百科', '下载', '怎么样', '论坛', '最新消息', '价格', '视频', '攻略', '问答', '图片', '官网'];
     var suf = shuffle(cjk ? relSuffixZh : relSuffixEn);
+    var relBase = compactQueryForTpl(q, cjk);
     var related = [];
     for (var ri = 0; ri < 8; ri++) {
-      var cand = q + ' ' + suf[ri];
+      var cand = relBase + ' ' + suf[ri];
       related.push(cand);
     }
 
@@ -268,7 +557,9 @@
       fccRemoved: fccRemoved,
       related: related,
       ads: ads,
-      tokens: tokens
+      tokens: tokens,
+      special: special,
+      truncatedWord: truncatedWord
     };
   }
 
@@ -416,6 +707,66 @@
       '</ul></td>';
     }
 
+    // Authentic 2009 32-word limit notice + Special OneBoxes (only on page 1)
+    var oneboxHtml = '';
+    if (res.truncatedWord) {
+      oneboxHtml += '<div class="gwarn">' + (zh
+        ? '“<b>' + esc(res.truncatedWord) + '</b>”及其后的字词已被忽略，因为 Google 将查询限制在 32 个字词以内。'
+        : '"<b>' + esc(res.truncatedWord) + '</b>" (and any subsequent words) was ignored because we limit queries to 32 words.') + '</div>';
+    }
+    if (page === 1 && res.special) {
+      var sp = res.special;
+      if (sp.type === 'calc') {
+        oneboxHtml += '<div class="ob ob-calc">' +
+          '<div class="ob-cico">&#9638;</div>' +
+          '<div><div class="ob-cres"><b>' + esc(sp.expr) + ' = ' + esc(sp.result) + '</b></div>' +
+          (sp.note ? '<div class="ob-sub">' + esc(sp.note) + '</div>' : '') +
+          '<div class="ob-sub"><a href="#" data-dead="http://www.google.com/help/calculator.html" data-url="http://www.google.com/help/calculator.html">' + L('有关计算器的详细信息', 'More about calculator.') + '</a></div></div></div>';
+      } else if (sp.type === 'url') {
+        var uHref = 'http://' + sp.full;
+        var uAttr = sp.site ? ('data-site="' + esc(sp.site) + '"') : ('data-dead="' + esc(uHref) + '"');
+        oneboxHtml += '<div class="ob ob-url">' +
+          '<div>' + L('直接访问该网址：', 'Try the web address directly: ') + '<a href="#" ' + uAttr + ' data-url="' + esc(uHref) + '"><b>' + esc(sp.full) + '</b></a></div>' +
+          '<div class="ob-sub" style="margin-top:6px">' + L('Google 还提供有关此网址的以下信息：', 'Google can show you the following information for this URL:') + '</div>' +
+          '<ul class="ob-ul">' +
+            '<li><a href="#" data-q="' + esc(sp.host.replace(/^www\./, '').split('.')[0]) + '">' + L('查找与 ', 'Find web pages that are similar to ') + esc(sp.host) + L(' 类似的网页', '') + '</a></li>' +
+            '<li><a href="#" data-q="link:' + esc(sp.host) + '">' + L('查找链接到 ', 'Find web pages that link to ') + esc(sp.host) + L(' 的网页', '') + '</a></li>' +
+            '<li><a href="#" data-q="' + esc(sp.host) + ' news">' + L('查找来自 ', 'Find web pages from the site ') + esc(sp.host) + L(' 的网页', '') + '</a></li>' +
+            '<li><a href="#" data-q="&quot;' + esc(sp.host) + '&quot;">' + L('查找包含“', 'Find web pages that contain the term "') + esc(sp.host) + (zh ? '”的网页' : '"') + '</a></li>' +
+          '</ul></div>';
+      } else if (sp.type === 'translate') {
+        var langs = [['en', L('英语', 'English')], ['zh', L('中文(简体)', 'Chinese (Simplified)')], ['es', L('西班牙语', 'Spanish')], ['fr', L('法语', 'French')], ['ja', L('日语', 'Japanese')]];
+        function optSel(sel) {
+          return langs.map(function (x) { return '<option value="' + x[0] + '"' + (x[0] === sel ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
+        }
+        oneboxHtml += '<div class="ob ob-tr">' +
+          '<div class="ob-trh"><b>Google ' + L('翻译', 'Translate') + '</b> <span class="ob-sub">— translate.google.com</span></div>' +
+          '<div class="ob-trbar">' +
+            '<label>' + L('源语言：', 'From:') + ' <select id="tr-from">' + optSel(sp.from) + '</select></label> ' +
+            '<label>' + L('目标语言：', 'To:') + ' <select id="tr-to">' + optSel(sp.to) + '</select></label> ' +
+            '<button type="button" id="tr-go">' + L('翻译', 'Translate') + '</button>' +
+          '</div>' +
+          '<div class="ob-trgrid">' +
+            '<textarea id="tr-in" rows="2" placeholder="' + L('输入文字或网址...', 'Enter text or a webpage URL...') + '">' + esc(sp.src) + '</textarea>' +
+            '<div id="tr-out">' + (sp.out ? esc(sp.out) : '<span class="ob-sub">' + L('翻译结果将显示在此处', 'Translation will appear here') + '</span>') + '</div>' +
+          '</div></div>';
+      } else if (sp.type === 'num') {
+        var nTitle = sp.kind === 'zip' ? L('邮政编码查询：', 'ZIP Code / Map: ') + sp.code
+          : sp.kind === 'area' ? L('电话区号：', 'Area Code ') + sp.code
+          : sp.kind === 'track' ? sp.carrier + L(' 快递单号查询：', ' Package Tracking: ') + sp.code
+          : sp.kind === 'hotline' ? L('公共服务号码：', 'Service Number: ') + sp.code
+          : sp.kind === 'phone' ? L('电话号码查询：', 'Phone Number Lookup: ') + sp.code
+          : L('数字信息：', 'Number: ') + sp.code;
+        var extraLk = sp.kind === 'zip'
+          ? ' <a href="#" data-site="maps" data-url="http://maps.google.com/maps?q=' + esc(sp.code) + '">' + L('在 Google 地图上查看', 'View on Google Maps') + '</a>'
+          : (sp.kind === 'track' ? ' <a href="#" data-dead="http://www.ups.com/WebTracking/track?trackNums=' + esc(sp.code) + '" data-url="http://www.ups.com/WebTracking/track?trackNums=' + esc(sp.code) + '">' + L('查看物流状态', 'Track status on ' + sp.carrier + '.com') + '</a>' : '');
+        oneboxHtml += '<div class="ob ob-num">' +
+          '<div class="ob-nt">' + esc(nTitle) + '</div>' +
+          '<div class="ob-nd">' + esc(sp.desc) + extraLk + '</div>' +
+        '</div>';
+      }
+    }
+
     return '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(res.query) + ' - Google Search</title><style>' +
       'html,body{margin:0;padding:0;background:#fff;color:#000;font:13px/1.35 arial,sans-serif}' +
       'a{color:#00c}a:visited,a.vis{color:#551a8b}a:active{color:#c00}' +
@@ -433,6 +784,17 @@
       '#leftnav{width:138px;padding:4px 8px 0 12px;border-right:1px solid #d3e1f9;font-size:12px}' +
       '.optl{list-style:none;margin:0;padding:0;line-height:22px}.optl li.on{color:#000}.optsep{height:1px;background:#d3e1f9;margin:8px 0}' +
       '#rescol{padding:4px 16px 10px 14px;vertical-align:top;max-width:640px}' +
+      '.gwarn{margin:0 0 10px;padding:5px 8px;background:#fff8dc;border:1px solid #e6db55;font-size:12px;color:#333;max-width:536px}' +
+      '.ob{margin:0 0 14px;padding:8px 10px;max-width:536px;border:1px solid #c9d7f1;background:#f5f8fd;font-size:13px}' +
+      '.ob-calc{display:flex;align-items:flex-start;gap:10px;background:#fff;border:none;border-bottom:1px solid #e5ecf9;padding:4px 0 10px}' +
+      '.ob-cico{width:28px;height:30px;line-height:28px;text-align:center;font-size:20px;color:#555;background:#eee;border:1px solid #bbb;flex:none}' +
+      '.ob-cres{font-size:16px;color:#000;line-height:1.3}.ob-sub{font-size:11px;color:#666;margin-top:2px}' +
+      '.ob-url{background:#fff;border:1px solid #c9d7f1;padding:8px 10px}.ob-ul{margin:4px 0 0 18px;padding:0;font-size:12px;line-height:1.6}' +
+      '.ob-num{background:#f5f8fd;border:1px solid #c9d7f1}.ob-nt{font-size:14px;font-weight:bold;color:#000;margin-bottom:3px}.ob-nd{font-size:12px;color:#222}' +
+      '.ob-trh{font-size:13px;margin-bottom:6px}.ob-trbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-bottom:6px}' +
+      '.ob-trbar select,.ob-trbar button{font:12px arial,sans-serif;padding:1px 5px}' +
+      '.ob-trgrid{display:flex;gap:8px}.ob-trgrid textarea{flex:1;font:13px arial,sans-serif;padding:4px;border:1px solid #999;resize:none;background:#fff;color:#000}' +
+      '#tr-out{flex:1;padding:5px 7px;background:#fff;border:1px solid #c9d7f1;min-height:42px;font-size:14px;color:#000;word-break:break-word}' +
       '#rso{list-style:none;margin:0;padding:0}' +
       'li.g{margin:0 0 15px;max-width:546px}' +
       'h3.r{margin:0;font-size:16px;font-weight:normal;line-height:1.25}' +
@@ -486,9 +848,10 @@
       '<table id="main"><tr>' +
         optsHtml +
         '<td id="rescol">' +
+          oneboxHtml +
           '<ol id="rso">' + itemsHtml + '</ol>' +
           fccHtml +
-          '<div id="brs"><div class="brsh">' + L('与 <b>' + esc(res.query) + '</b> 相关的搜索', 'Searches related to: <b>' + esc(res.query) + '</b>') + '</div><table>' + relRows + '</table></div>' +
+          '<div id="brs"><div class="brsh">' + L('与 <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b> 相关的搜索', 'Searches related to: <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b>') + '</div><table>' + relRows + '</table></div>' +
           '<table id="nav"><tr>' + navCells + '</tr></table>' +
         '</td>' +
         '<td id="rhscol"><div class="rhsh">' + L('赞助商链接', 'Sponsored Links') + '</div>' + adsHtml + '</td>' +
@@ -499,6 +862,8 @@
       '<script>(function(){' +
         'var st=document.getElementById("stbar"),tt=document.getElementById("toast"),tm=0;' +
         'function toast(m){tt.textContent=m;tt.style.display="block";clearTimeout(tm);tm=setTimeout(function(){tt.style.display="none";},2400);}' +
+        'var trg=document.getElementById("tr-go");' +
+        'if(trg){trg.onclick=function(){var v=(document.getElementById("tr-in").value||"").trim(),to=document.getElementById("tr-to").value;if(!v)return;var lm={zh:"chinese",en:"english",es:"spanish",fr:"french",ja:"japanese"};parent.postMessage({cw:"gsearch",q:"translate "+v+" to "+(lm[to]||"chinese"),p:1},"*");};}' +
         'document.addEventListener("mouseover",function(e){var a=e.target.closest("a[data-url]");if(a){st.textContent=a.getAttribute("data-url");st.style.display="block";}});' +
         'document.addEventListener("mouseout",function(e){if(e.target.closest("a[data-url]"))st.style.display="none";});' +
         'document.getElementById("logo").onclick=function(e){e.preventDefault();parent.postMessage({cw:"ghome"},"*");};' +
