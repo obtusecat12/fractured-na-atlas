@@ -197,32 +197,159 @@
     }
   }
 
-  function evalUnitOrCurrency(raw) {
-    // 2009-11-05 authentic exchange rates & unit conversions
-    var m = raw.trim().match(/^(-?\d+(?:\.\d+)?)\s*([a-zA-Z\u4e00-\u9fff°]+)\s*(?:to|in|=|换算|等于|转)\s*([a-zA-Z\u4e00-\u9fff°]+)$/i);
+  var CURR_META = {
+    USD: { r: 1, zh: '美元', en: 'US Dollar' },
+    CNY: { r: 6.827, zh: '人民币', en: 'Chinese Yuan' },
+    EUR: { r: 0.672, zh: '欧元', en: 'Euro' },
+    JPY: { r: 90.42, zh: '日元', en: 'Japanese Yen' },
+    GBP: { r: 0.604, zh: '英镑', en: 'British Pound' },
+    CAD: { r: 1.068, zh: '加元', en: 'Canadian Dollar' },
+    HKD: { r: 7.75, zh: '港币', en: 'Hong Kong Dollar' },
+    AUD: { r: 1.102, zh: '澳元', en: 'Australian Dollar' },
+    TWD: { r: 32.48, zh: '新台币', en: 'New Taiwan Dollar' },
+    KRW: { r: 1178.0, zh: '韩元', en: 'South Korean Won' },
+    CHF: { r: 1.018, zh: '瑞士法郎', en: 'Swiss Franc' },
+    MXN: { r: 13.34, zh: '墨西哥比索', en: 'Mexican Peso' }
+  };
+
+  // Ordered longest-first so multi-char/multi-word currency tokens match cleanly
+  var CURR_ALIASES = [
+    ['canadian dollars', 'CAD'], ['canadian dollar', 'CAD'], ['hong kong dollars', 'HKD'], ['hong kong dollar', 'HKD'],
+    ['australian dollars', 'AUD'], ['australian dollar', 'AUD'], ['us dollars', 'USD'], ['us dollar', 'USD'],
+    ['mexican pesos', 'MXN'], ['mexican peso', 'MXN'], ['british pounds', 'GBP'], ['british pound', 'GBP'],
+    ['chinese yuan', 'CNY'], ['swiss francs', 'CHF'], ['swiss franc', 'CHF'],
+    ['澳大利亚元', 'AUD'], ['墨西哥比索', 'MXN'], ['加拿大元', 'CAD'], ['瑞士法郎', 'CHF'],
+    ['人民币', 'CNY'], ['人名币', 'CNY'], ['软妹币', 'CNY'], ['新台币', 'TWD'],
+    ['dollars', 'USD'], ['dollar', 'USD'], ['renminbi', 'CNY'], ['sterling', 'GBP'],
+    ['pounds', 'GBP'], ['pound', 'GBP'], ['euros', 'EUR'], ['euro', 'EUR'],
+    ['francs', 'CHF'], ['franc', 'CHF'], ['pesos', 'MXN'], ['peso', 'MXN'],
+    ['bucks', 'USD'], ['buck', 'USD'], ['yuan', 'CNY'], ['usd', 'USD'], ['cny', 'CNY'],
+    ['rmb', 'CNY'], ['eur', 'EUR'], ['jpy', 'JPY'], ['yen', 'JPY'], ['gbp', 'GBP'],
+    ['cad', 'CAD'], ['hkd', 'HKD'], ['aud', 'AUD'], ['twd', 'TWD'], ['ntd', 'TWD'],
+    ['krw', 'KRW'], ['won', 'KRW'], ['chf', 'CHF'], ['mxn', 'MXN'],
+    ['us$', 'USD'], ['ca$', 'CAD'], ['hk$', 'HKD'], ['au$', 'AUD'], ['nt$', 'TWD'],
+    ['美元', 'USD'], ['美金', 'USD'], ['美刀', 'USD'], ['美圆', 'USD'], ['美币', 'USD'],
+    ['欧元', 'EUR'], ['欧币', 'EUR'], ['日元', 'JPY'], ['日币', 'JPY'], ['日圆', 'JPY'],
+    ['英镑', 'GBP'], ['加元', 'CAD'], ['加币', 'CAD'], ['港币', 'HKD'], ['港元', 'HKD'],
+    ['澳元', 'AUD'], ['澳币', 'AUD'], ['台币', 'TWD'], ['韩元', 'KRW'], ['韩币', 'KRW'],
+    ['瑞郎', 'CHF'], ['比索', 'MXN'],
+    ['$', 'USD'], ['€', 'EUR'], ['£', 'GBP']
+  ];
+
+  function parseAmount(str) {
+    var m = str.match(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*(亿|万|千|百|k|m)?/i);
+    if (!m) return null;
+    var v = parseFloat(m[1].replace(/,/g, ''));
+    if (!isFinite(v)) return null;
+    var u = (m[2] || '').toLowerCase();
+    if (u === '亿') v *= 1e8;
+    else if (u === '万') v *= 1e4;
+    else if (u === '千' || u === 'k') v *= 1e3;
+    else if (u === '百') v *= 100;
+    else if (u === 'm') v *= 1e6;
+    return v;
+  }
+
+  function findCurrencies(raw) {
+    var low = raw.toLowerCase();
+    var hits = [];
+    // Scan string left-to-right for all currency mentions with positions
+    var i = 0;
+    while (i < low.length) {
+      var matched = null;
+      for (var ai = 0; ai < CURR_ALIASES.length; ai++) {
+        var tok = CURR_ALIASES[ai][0];
+        var code = CURR_ALIASES[ai][1];
+        if (low.slice(i, i + tok.length) === tok) {
+          var isAsciiWord = /^[a-z]+$/.test(tok);
+          var prevOk = !isAsciiWord || i === 0 || !/[a-z]/.test(low.charAt(i - 1));
+          var nextOk = !isAsciiWord || (i + tok.length >= low.length) || !/[a-z]/.test(low.charAt(i + tok.length));
+          if (prevOk && nextOk) {
+            matched = { code: code, pos: i, len: tok.length };
+            break;
+          }
+        }
+      }
+      if (!matched && (low.charAt(i) === '¥' || low.charAt(i) === '￥')) {
+        var cCode = (/日元|日币|jpy|yen/i.test(raw) || (!/人民币|rmb|cny/i.test(raw) && !isCJK(raw))) ? 'JPY' : 'CNY';
+        matched = { code: cCode, pos: i, len: 1 };
+      }
+      if (!matched && /[刀块元镑]/.test(low.charAt(i))) {
+        var ch = low.charAt(i);
+        var hasRateCtx = /汇率|换算|兑换|等于|多少|折合|转|换|美元|美金|人民币|日元|欧元|英镑|港币|加元|usd|cny|rmb|\d/.test(raw);
+        if (hasRateCtx) {
+          var map1 = { '刀': 'USD', '块': 'CNY', '元': 'CNY', '镑': 'GBP' };
+          matched = { code: map1[ch], pos: i, len: 1 };
+        }
+      }
+      if (matched) {
+        if (!hits.length || hits[hits.length - 1].code !== matched.code) hits.push(matched);
+        i += matched.len;
+      } else {
+        i++;
+      }
+    }
+    return hits;
+  }
+
+  function evalCurrency(raw, cjk) {
+    var trimmed = raw.trim();
+    if (trimmed.length > 64) return null;
+    var hasFxWord = /汇率|换算|兑换|外汇|牌价|货币|exchange\s*rate|currency|forex|convert|how\s+much/i.test(trimmed);
+    // Generic exchange-rate query with no specific currency
+    if (/^(?:今日|最新|实时|银行|2009)?(?:汇率|汇率换算|汇率查询|货币换算|外汇牌价|exchange\s*rate|currency\s*converter|forex\s*rates?)$/i.test(trimmed)) {
+      var defTo = cjk ? 'CNY' : 'EUR';
+      return { type: 'fx', amount: 1, from: 'USD', to: defTo };
+    }
+    var hits = findCurrencies(trimmed);
+    if (!hits.length) return null;
+    var amt = parseAmount(trimmed);
+    if (hits.length >= 2) {
+      // Two distinct currencies: trigger cleanly if query looks like a rate/conversion query
+      var leftover = trimmed
+        .replace(/(\d+(?:,\d{3})*(?:\.\d+)?)\s*(?:亿|万|千|百|k|m)?/gi, '')
+        .replace(/how\s+much\s+is|convert|exchange\s*rate|currency|rate|worth|equals?|into|to|in|vs|versus|against|per|for|the|of/gi, '')
+        .replace(/今日|最新|实时|今天|现在|银行|牌价|汇率|换算|兑换|等于|是多少|多少|折合|能换|可换|换|转|兑|对|比|查一下|查询|价格|人民币|人名币|美元|美金|美刀|欧元|日元|日币|英镑|加元|加拿大元|港币|港元|澳元|新台币|台币|韩元|韩币|瑞士法郎|瑞郎|墨西哥比索|比索/g, '')
+        .replace(/[a-zA-Z$€£¥￥\s=/:?？\-_,，。!！刀块元镑]/g, '');
+      // Guard against long prose sentences that just happen to mention two currencies
+      if (leftover.length <= 6 && trimmed.split(/\s+/).length <= 9) {
+        return { type: 'fx', amount: amt != null ? amt : 1, from: hits[0].code, to: hits[1].code };
+      }
+      return null;
+    }
+    // Single currency: trigger if explicit fx keyword OR bare "<amount><currency>" (e.g. "$100", "100美元")
+    var c1 = hits[0].code;
+    var isBareAmtCurr = /^(?:[$€£¥￥]\s*\d+(?:,\d{3})*(?:\.\d+)?|\d+(?:,\d{3})*(?:\.\d+)?\s*(?:亿|万|千|百|k|m)?\s*(?:usd|cny|rmb|eur|jpy|gbp|cad|hkd|aud|twd|krw|chf|mxn|dollars?|euros?|pounds?|yen|yuan|美元|美金|美刀|刀|人民币|欧元|日元|英镑|加元|港币|澳元|台币|新台币|韩元|比索|[$€£¥￥]))$/i.test(trimmed);
+    if (hasFxWord || isBareAmtCurr) {
+      var target = c1 === 'CNY' ? 'USD' : (cjk ? 'CNY' : (c1 === 'USD' ? 'EUR' : 'USD'));
+      return { type: 'fx', amount: amt != null ? amt : 1, from: c1, to: target };
+    }
+    return null;
+  }
+
+  function evalUnitOrCurrency(raw, cjk) {
+    var fx = evalCurrency(raw, cjk);
+    if (fx) return fx;
+    // Unit conversions (temperature, length, mass)
+    var m = raw.trim().match(/^(-?\d+(?:\.\d+)?)\s*([a-zA-Z\u4e00-\u9fff°]+)\s*(?:to|in|=|换算|等于多少|是多少|等于|转|换)\s*(?:多少)?\s*([a-zA-Z\u4e00-\u9fff°]+)$/i);
     if (!m) return null;
     var num = parseFloat(m[1]);
     var u1 = m[2].toLowerCase(), u2 = m[3].toLowerCase();
-    var usdRates = { usd: 1, '美元': 1, cny: 6.827, rmb: 6.827, '人民币': 6.827, eur: 0.672, '欧元': 0.672, jpy: 90.42, '日元': 90.42, gbp: 0.604, '英镑': 0.604, cad: 1.068, '加元': 1.068, hkd: 7.75, '港币': 7.75 };
-    if (usdRates[u1] && usdRates[u2]) {
-      var out = (num / usdRates[u1]) * usdRates[u2];
-      return { expr: num + ' ' + m[2].toUpperCase(), result: out.toFixed(2) + ' ' + m[3].toUpperCase(), note: 'Nov 2009 exchange rate' };
+    if ((u1 === 'f' || u1 === '°f' || u1 === '华氏度') && (u2 === 'c' || u2 === '°c' || u2 === '摄氏度' || u2 === '度')) {
+      return { type: 'calc', expr: num + ' °F', result: ((num - 32) * 5 / 9).toFixed(2) + ' °C' };
     }
-    if ((u1 === 'f' || u1 === '°f') && (u2 === 'c' || u2 === '°c')) {
-      return { expr: num + ' °F', result: ((num - 32) * 5 / 9).toFixed(2) + ' °C' };
+    if ((u1 === 'c' || u1 === '°c' || u1 === '摄氏度' || u1 === '度') && (u2 === 'f' || u2 === '°f' || u2 === '华氏度')) {
+      return { type: 'calc', expr: num + ' °C', result: (num * 9 / 5 + 32).toFixed(2) + ' °F' };
     }
-    if ((u1 === 'c' || u1 === '°c') && (u2 === 'f' || u2 === '°f')) {
-      return { expr: num + ' °C', result: (num * 9 / 5 + 32).toFixed(2) + ' °F' };
-    }
-    var lenM = { km: 1000, m: 1, cm: 0.01, mm: 0.001, mi: 1609.344, mile: 1609.344, miles: 1609.344, ft: 0.3048, feet: 0.3048, in: 0.0254, inch: 0.0254, '公里': 1000, '米': 1, '英里': 1609.344 };
+    var lenM = { km: 1000, m: 1, cm: 0.01, mm: 0.001, mi: 1609.344, mile: 1609.344, miles: 1609.344, ft: 0.3048, foot: 0.3048, feet: 0.3048, in: 0.0254, inch: 0.0254, inches: 0.0254, '公里': 1000, '千米': 1000, '米': 1, '厘米': 0.01, '毫米': 0.001, '英里': 1609.344, '英尺': 0.3048, '英寸': 0.0254 };
     if (lenM[u1] && lenM[u2]) {
       var lv = (num * lenM[u1]) / lenM[u2];
-      return { expr: num + ' ' + m[2], result: Number(lv.toPrecision(6)) + ' ' + m[3] };
+      return { type: 'calc', expr: num + ' ' + m[2], result: Number(lv.toPrecision(6)) + ' ' + m[3] };
     }
-    var massKg = { kg: 1, g: 0.001, lb: 0.453592, lbs: 0.453592, oz: 0.0283495, '公斤': 1, '千克': 1, '磅': 0.453592 };
+    var massKg = { kg: 1, g: 0.001, lb: 0.453592, lbs: 0.453592, oz: 0.0283495, '公斤': 1, '千克': 1, '克': 0.001, '斤': 0.5, '磅': 0.453592, '盎司': 0.0283495 };
     if (massKg[u1] && massKg[u2]) {
       var mv = (num * massKg[u1]) / massKg[u2];
-      return { expr: num + ' ' + m[2], result: Number(mv.toPrecision(6)) + ' ' + m[3] };
+      return { type: 'calc', expr: num + ' ' + m[2], result: Number(mv.toPrecision(6)) + ' ' + m[3] };
     }
     return null;
   }
@@ -300,8 +427,9 @@
     if (low === 'answer to life the universe and everything' || low === 'the answer to life the universe and everything') {
       return { type: 'calc', expr: 'the answer to life, the universe, and everything', result: '42' };
     }
-    var calcRes = evalMathExpr(trimmed) || evalUnitOrCurrency(trimmed);
+    var calcRes = evalMathExpr(trimmed) || evalUnitOrCurrency(trimmed, cjk);
     if (calcRes) {
+      if (calcRes.type === 'fx') return calcRes;
       return { type: 'calc', expr: calcRes.expr, result: calcRes.result, note: calcRes.note || '' };
     }
 
@@ -716,7 +844,38 @@
     }
     if (page === 1 && res.special) {
       var sp = res.special;
-      if (sp.type === 'calc') {
+      if (sp.type === 'fx') {
+        var fm = CURR_META[sp.from] || CURR_META.USD;
+        var tm = CURR_META[sp.to] || CURR_META.CNY;
+        var rate = tm.r / fm.r;
+        var converted = sp.amount * rate;
+        var amtStr = Number(sp.amount.toPrecision(10)).toLocaleString('en-US');
+        var outStr = converted >= 100 ? converted.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : converted.toFixed(converted < 1 ? 4 : 2);
+        var unitRateStr = rate < 0.1 ? rate.toFixed(4) : rate.toFixed(3);
+        var currKeys = Object.keys(CURR_META);
+        function currOpts(sel) {
+          return currKeys.map(function (ck) {
+            var lbl = zh ? (ck + ' - ' + CURR_META[ck].zh) : (ck + ' - ' + CURR_META[ck].en);
+            return '<option value="' + ck + '"' + (ck === sel ? ' selected' : '') + '>' + lbl + '</option>';
+          }).join('');
+        }
+        oneboxHtml += '<div class="ob ob-fx">' +
+          '<div class="ob-fxtop">' +
+            '<div class="ob-cico">&#9638;</div>' +
+            '<div>' +
+              '<div class="ob-cres"><b>' + esc(amtStr) + ' ' + esc(zh ? fm.zh : fm.en) + ' (' + sp.from + ') = ' + esc(outStr) + ' ' + esc(zh ? tm.zh : tm.en) + ' (' + sp.to + ')</b></div>' +
+              '<div class="ob-sub">1 ' + sp.from + ' = ' + unitRateStr + ' ' + sp.to + ' &middot; ' + L('2009年11月5日 参考汇率（数据仅供参考）', 'Nov 5, 2009 indicative exchange rate (Disclaimer)') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="ob-trbar" style="margin:7px 0 0">' +
+            '<input id="fx-amt" type="text" value="' + esc(sp.amount) + '" style="width:76px;height:20px;font:12px arial,sans-serif;padding:1px 4px;border:1px solid #999">' +
+            '<select id="fx-from">' + currOpts(sp.from) + '</select>' +
+            '<button type="button" id="fx-swp" title="' + L('互换货币', 'Swap') + '">&#8644;</button>' +
+            '<select id="fx-to">' + currOpts(sp.to) + '</select>' +
+            '<button type="button" id="fx-go">' + L('换算', 'Convert') + '</button>' +
+          '</div>' +
+        '</div>';
+      } else if (sp.type === 'calc') {
         oneboxHtml += '<div class="ob ob-calc">' +
           '<div class="ob-cico">&#9638;</div>' +
           '<div><div class="ob-cres"><b>' + esc(sp.expr) + ' = ' + esc(sp.result) + '</b></div>' +
@@ -787,6 +946,7 @@
       '.gwarn{margin:0 0 10px;padding:5px 8px;background:#fff8dc;border:1px solid #e6db55;font-size:12px;color:#333;max-width:536px}' +
       '.ob{margin:0 0 14px;padding:8px 10px;max-width:536px;border:1px solid #c9d7f1;background:#f5f8fd;font-size:13px}' +
       '.ob-calc{display:flex;align-items:flex-start;gap:10px;background:#fff;border:none;border-bottom:1px solid #e5ecf9;padding:4px 0 10px}' +
+      '.ob-fxtop{display:flex;align-items:flex-start;gap:10px}' +
       '.ob-cico{width:28px;height:30px;line-height:28px;text-align:center;font-size:20px;color:#555;background:#eee;border:1px solid #bbb;flex:none}' +
       '.ob-cres{font-size:16px;color:#000;line-height:1.3}.ob-sub{font-size:11px;color:#666;margin-top:2px}' +
       '.ob-url{background:#fff;border:1px solid #c9d7f1;padding:8px 10px}.ob-ul{margin:4px 0 0 18px;padding:0;font-size:12px;line-height:1.6}' +
@@ -876,6 +1036,11 @@
         'function toast(m){tt.textContent=m;tt.style.display="block";clearTimeout(tm);tm=setTimeout(function(){tt.style.display="none";},2400);}' +
         'var trg=document.getElementById("tr-go");' +
         'if(trg){trg.onclick=function(){var v=(document.getElementById("tr-in").value||"").trim(),to=document.getElementById("tr-to").value;if(!v)return;var lm={zh:"chinese",en:"english",es:"spanish",fr:"french",ja:"japanese"};parent.postMessage({cw:"gsearch",q:"translate "+v+" to "+(lm[to]||"chinese"),p:1},"*");};}' +
+        'var fxg=document.getElementById("fx-go"),fxs=document.getElementById("fx-swp"),fxa=document.getElementById("fx-amt");' +
+        'function runFx(){var a=(fxa&&fxa.value||"1").trim()||"1",f=document.getElementById("fx-from").value,t=document.getElementById("fx-to").value;parent.postMessage({cw:"gsearch",q:a+" "+f+" to "+t,p:1},"*");}' +
+        'if(fxg){fxg.onclick=runFx;}' +
+        'if(fxa){fxa.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();runFx();}};}' +
+        'if(fxs){fxs.onclick=function(){var sf=document.getElementById("fx-from"),st2=document.getElementById("fx-to"),tmp=sf.value;sf.value=st2.value;st2.value=tmp;runFx();};}' +
         'document.addEventListener("mouseover",function(e){var a=e.target.closest("a[data-url]");if(a){st.textContent=a.getAttribute("data-url");st.style.display="block";}});' +
         'document.addEventListener("mouseout",function(e){if(e.target.closest("a[data-url]"))st.style.display="none";});' +
         'document.getElementById("logo").onclick=function(e){e.preventDefault();parent.postMessage({cw:"ghome"},"*");};' +

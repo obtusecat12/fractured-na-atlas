@@ -14,9 +14,23 @@ function fitView(x0, y0, x1, y1, dur) {
   (dur ? sel.transition().duration(dur) : sel).call(zoom.transform, t);
 }
 
+function mapMinK() {
+  return Math.max(0.05, (S.w || 1) / W, (S.h || 1) / H);
+}
+
+function syncZoomBounds() {
+  if (!zoom) return;
+  var minK = mapMinK();
+  ZMIN = Math.log2(minK / S.base0);
+  var maxK = Math.max(minK * 4, S.base0 * Math.pow(2, ZMAX));
+  zoom.extent([[0, 0], [S.w, S.h]])
+    .translateExtent([[0, 0], [W, H]])
+    .scaleExtent([minK, maxK]);
+}
+
 function initView() {
   S.base0 = Math.min(S.w / 2400, S.h / 1700);
-  zoom = d3.zoom().scaleExtent([S.base0 * Math.pow(2, ZMIN), S.base0 * Math.pow(2, ZMAX)])
+  zoom = d3.zoom()
     .on('start', function (e) {
       if (e.sourceEvent) { S.gesture = true; clearTimeout(S.gTimer); }
     })
@@ -29,6 +43,7 @@ function initView() {
       S.gesture = false; clearTimeout(S.gTimer);
       S.gTimer = setTimeout(function () { if (!S.gesture) render(); }, 120);
     });
+  syncZoomBounds();
   sel.call(zoom);
   fitView(1300, 1300, 3700, 3000);
 }
@@ -155,7 +170,7 @@ function focusFaction(id) {
 var slider = document.getElementById('slider'), knob = document.getElementById('knob');
 function sliderRange() { return slider.clientHeight - 13; }
 function updateSlider() {
-  var lvl = Math.log2(S.t.k / S.base0), f = (lvl - ZMIN) / (ZMAX - ZMIN);
+  var lvl = Math.log2(S.t.k / S.base0), f = Math.max(0, Math.min(1, (lvl - ZMIN) / Math.max(0.01, ZMAX - ZMIN)));
   knob.style.top = Math.round((1 - f) * sliderRange()) + 'px';
 }
 function zoomToLevel(lvl) {
@@ -247,6 +262,8 @@ function initUI() {
 function onResize() {
   var c = S.t.invert([S.w / 2, S.h / 2]), k = S.t.k;
   resize();
+  syncZoomBounds();
+  k = Math.max(mapMinK(), k);
   sel.call(zoom.transform, d3.zoomIdentity.translate(S.w / 2, S.h / 2).scale(k).translate(-c[0], -c[1]));
 }
 

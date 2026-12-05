@@ -112,6 +112,8 @@ function drawBase() {
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   ctx.fillStyle = ocean; ctx.fillRect(0, 0, S.w, S.h);
   ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * t.x, dpr * t.y);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   if (night) {
     var nl = '#0B0F16';
@@ -134,6 +136,7 @@ function drawBase() {
     ctx.globalAlpha = 1;
     if (D.borders) strokeF(D.borders, 'rgba(140,150,170,.35)', 1.2);
     strokeF(D.nation, 'rgba(140,150,170,.35)', 1.2);
+    ctx.restore();
     return;
   }
   var land = terr ? '#E9E8D6' : '#DEE3BD';
@@ -165,6 +168,7 @@ function drawBase() {
   ctx.globalAlpha = 1;
   if (D.borders) strokeF(D.borders, '#A29DB5', 1.5);
   strokeF(D.nation, '#A29DB5', 1.5);
+  ctx.restore();
 }
 
 function render() {

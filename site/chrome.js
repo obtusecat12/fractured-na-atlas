@@ -53,34 +53,74 @@
     var t = cur; if (!t) return;
     bkB.classList.toggle('dis', !(t.hi > 0)); fwB.classList.toggle('dis', !(t.hist && t.hi < t.hist.length - 1));
   }
+  function makeHistEntry(t) {
+    var h = t.host || '', p = t.path || '/';
+    var k = h + p + (t._hkey ? '\x00' + t._hkey : '');
+    return { host: h, path: p, key: k, state: t._hstate };
+  }
   function select(t) {
     cur = t; tabs.forEach(function (o) { o.page.hidden = o !== t; });
-    if (!t.hist) { t.hist = [t.path]; t.hi = 0; }
-    else if (!t._hnav && t.hist[t.hi] !== t.path) { t.hist.length = t.hi + 1; t.hist.push(t.path); t.hi++; }
+    var ent = makeHistEntry(t);
+    if (!t.hist) { t.hist = [ent]; t.hi = 0; }
+    else if (!t._hnav) {
+      var curEnt = t.hist[t.hi];
+      if (!curEnt || curEnt.key !== ent.key) {
+        t.hist.length = t.hi + 1; t.hist.push(ent); t.hi++;
+      } else if (ent.state !== undefined) {
+        curEnt.state = ent.state;
+      }
+    }
     omImg.src = t.fav; omH.textContent = t.host; omR.textContent = t.path; layout(); navState();
   }
-  function hgo(d) {
-    var t = cur; if (!t || !t.go || !t.hist) return; var j = t.hi + d; if (j < 0 || j >= t.hist.length) return;
-    t.hi = j; t._hnav = true; loading(t, function () { t.go(t.hist[j]); }); t._hnav = false;
+  var loadT1 = 0, loadT2 = 0, loadTab = null;
+  function clearLoading() {
+    if (loadT1) { clearTimeout(loadT1); loadT1 = 0; }
+    if (loadT2) { clearTimeout(loadT2); loadT2 = 0; }
+    if (loadTab) {
+      loadTab.page.style.visibility = '';
+      var f0 = loadTab.tab && loadTab.tab.querySelector('img');
+      if (f0) f0.style.opacity = '';
+      loadTab = null;
+    }
+    rlB.innerHTML = ico.reload; rlB.title = '重新加载';
   }
-  var busy = false;
   function loading(t, fn) {
-    // fake page load: stop icon, blank flash, then the page comes back
-    if (busy) return; busy = true;
+    // fake page load: stop icon, brief blank flash, then the page comes back (cancelable on rapid back/fwd)
+    clearLoading();
+    loadTab = t;
     rlB.innerHTML = ico.stop; rlB.title = '停止'; t.page.style.visibility = 'hidden';
     var f = t.tab.querySelector('img'); if (f) f.style.opacity = '.35';
-    setTimeout(function () {
+    loadT1 = setTimeout(function () {
+      loadT1 = 0;
       t._hnav = true; try { fn && fn(); } catch (_) {} t._hnav = false;
-      setTimeout(function () { t.page.style.visibility = ''; rlB.innerHTML = ico.reload; rlB.title = '重新加载'; busy = false; layout(); navState(); }, 120 + Math.random() * 220);
-    }, 180 + Math.random() * 260);
+      loadT2 = setTimeout(function () {
+        loadT2 = 0;
+        if (loadTab === t) {
+          t.page.style.visibility = '';
+          var f2 = t.tab && t.tab.querySelector('img'); if (f2) f2.style.opacity = '';
+          loadTab = null;
+        }
+        rlB.innerHTML = ico.reload; rlB.title = '重新加载';
+        layout(); navState();
+      }, 90 + Math.random() * 140);
+    }, 110 + Math.random() * 140);
+  }
+  function hgo(d) {
+    var t = cur; if (!t || !t.go || !t.hist) return;
+    var j = t.hi + d; if (j < 0 || j >= t.hist.length) return;
+    t.hi = j;
+    var ent = t.hist[j];
+    navState();
+    loading(t, function () { t.go(ent.path, ent); });
   }
   bkB.addEventListener('click', function () { hgo(-1); });
   fwB.addEventListener('click', function () { hgo(1); });
   rlB.title = '重新加载';
   rlB.addEventListener('click', function () {
     var t = cur; if (!t) return;
+    var ent = t.hist && t.hist[t.hi];
     loading(t, function () {
-      if (t.go) { t.go(t.path); return; }
+      if (t.go) { t.go(ent ? ent.path : t.path, ent); return; }
       var f = t.page.querySelector('iframe'); if (f && f.srcdoc) f.srcdoc = f.srcdoc;
     });
   });

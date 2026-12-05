@@ -8,13 +8,54 @@
 
   function curLang() { return document.body.classList.contains('l-en') ? 'en' : 'zh'; }
 
+  function snapSt() {
+    return {
+      mode: st.mode, tab: st.tab, query: st.query, page: st.page,
+      filter: st.filter, showOpts: st.showOpts,
+      imgOpts: { size: st.imgOpts.size, color: st.imgOpts.color },
+      vidOpts: { dur: st.vidOpts.dur, src: st.vidOpts.src },
+      previewImg: st.previewImg ? Object.assign({}, st.previewImg) : null
+    };
+  }
+
+  function stateKey() {
+    return [st.mode, st.tab, st.filter, st.showOpts ? 1 : 0, st.imgOpts.size, st.imgOpts.color, st.vidOpts.dur, st.vidOpts.src, st.previewImg ? st.previewImg.u : ''].join('|');
+  }
+
   function updateTabMeta(title, host, path) {
     if (!gTab) return;
     gTab.title = title;
     gTab.host = host || 'www.google.com';
     gTab.path = path;
+    gTab._hstate = snapSt();
+    gTab._hkey = stateKey();
     CW.select(gTab);
   }
+
+  function attachGo(tab) {
+    if (!tab) return;
+    tab._hstate = snapSt();
+    tab._hkey = stateKey();
+    if (tab.hist && tab.hist[0]) tab.hist[0].state = tab._hstate;
+    tab.go = function (path, entry) {
+      var s = entry && entry.state;
+      if (!s || s.mode === 'home' || path === '/') {
+        goHome();
+        return;
+      }
+      st.mode = s.mode;
+      st.tab = s.tab || 'web';
+      st.query = s.query || '';
+      st.page = s.page || 1;
+      st.filter = s.filter || 'all';
+      st.showOpts = !!s.showOpts;
+      st.imgOpts = s.imgOpts ? { size: s.imgOpts.size || 'any', color: s.imgOpts.color || 'any' } : { size: 'any', color: 'any' };
+      st.vidOpts = s.vidOpts ? { dur: s.vidOpts.dur || 'any', src: s.vidOpts.src || 'any' } : { dur: 'any', src: 'any' };
+      st.previewImg = s.previewImg ? Object.assign({}, s.previewImg) : null;
+      renderSerp();
+    };
+  }
+  attachGo(gTab);
 
   function renderSerp() {
     if (!st.query) return;
@@ -91,7 +132,9 @@
   function syncLang() {
     st.lang = curLang();
     if (st.mode === 'serp' && st.query) {
+      if (gTab) gTab._hnav = true;
       renderSerp();
+      if (gTab) gTab._hnav = false;
     } else {
       try { ifr.contentWindow.postMessage({ cwlang: st.lang }, '*'); } catch (e) {}
     }
@@ -166,6 +209,7 @@
     CW.show();
     if (CW.tabs.indexOf(gTab) < 0) {
       gTab = CW.open({ title: 'Google', fav: CW.FAV, host: 'www.google.com', path: '/', node: ifr });
+      attachGo(gTab);
     }
     st.query = q;
     st.tab = tab || 'web';

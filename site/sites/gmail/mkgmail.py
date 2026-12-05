@@ -1302,12 +1302,61 @@ JS = r"""
     return 'Inbox';
   }
 
+  var _suppressNav = false;
+  function currentHashPath() {
+    if (state.view === 'compose') return '/mail/#compose';
+    var f = state.folder || 'inbox';
+    var base = f.indexOf('label:') === 0 ? ('label/' + encodeURIComponent(f.slice(6))) : f;
+    if (f === 'search') base = 'search/' + encodeURIComponent(state.searchQuery || '');
+    if (state.view === 'conv' && state.activeThreadId) return '/mail/#' + base + '/' + state.activeThreadId;
+    return '/mail/#' + base;
+  }
+
   function syncTitle() {
     var u = countUnread('inbox');
     var t = 'Gmail - ' + folderTitle(state.folder) + (state.folder === 'inbox' && u ? ' (' + u + ')' : '') + ' - ' + D.userEmail;
     document.title = t;
-    try { parent.postMessage({ gmailTitle: t }, '*'); } catch (_) {}
+    try { parent.postMessage({ gmailTitle: t, gmailPath: currentHashPath(), gmailSilent: _suppressNav }, '*'); } catch (_) {}
   }
+
+  window.addEventListener('message', function (e) {
+    if (!e.data || typeof e.data.gmailNav !== 'string') return;
+    var raw = e.data.gmailNav.replace(/^\/mail\/#?/, '');
+    _suppressNav = true;
+    try {
+      if (raw === 'compose') {
+        state.view = 'compose';
+        state.draftEdit = null;
+      } else if (raw.indexOf('search/') === 0) {
+        var restS = raw.slice(7);
+        var partsS = restS.split('/');
+        state.folder = 'search';
+        state.searchQuery = decodeURIComponent(partsS[0] || '');
+        if (partsS[1] && findThread(partsS[1])) {
+          state.view = 'conv'; state.activeThreadId = partsS[1];
+          state.expandedMsgs = {}; state.expandedMsgs[findThread(partsS[1]).messages.length - 1] = true;
+        } else { state.view = 'list'; state.activeThreadId = null; }
+      } else if (raw.indexOf('label/') === 0) {
+        var partsL = raw.slice(6).split('/');
+        state.folder = 'label:' + decodeURIComponent(partsL[0] || '');
+        if (partsL[1] && findThread(partsL[1])) {
+          state.view = 'conv'; state.activeThreadId = partsL[1];
+          state.expandedMsgs = {}; state.expandedMsgs[findThread(partsL[1]).messages.length - 1] = true;
+        } else { state.view = 'list'; state.activeThreadId = null; }
+      } else {
+        var parts = raw.split('/');
+        state.folder = parts[0] || 'inbox';
+        if (parts[1] && findThread(parts[1])) {
+          state.view = 'conv'; state.activeThreadId = parts[1];
+          state.expandedMsgs = {}; state.expandedMsgs[findThread(parts[1]).messages.length - 1] = true;
+        } else { state.view = 'list'; state.activeThreadId = null; }
+      }
+      renderAll();
+      window.scrollTo(0, 0);
+    } finally {
+      _suppressNav = false;
+    }
+  });
 
   function renderWebClip() {
     var wc = D.webClips[state.webClipIdx % D.webClips.length];
@@ -2291,11 +2340,20 @@ js_wrapper = (
     '    ifr.setAttribute(\'title\', \'Gmail\');\n'
     '    ifr.srcdoc = SRC;\n'
     '    var tab = W.open({ title: ' + json.dumps(TITLE) + ', fav: window.GMAIL_FAV, host: \'mail.google.com\', path: \'/mail/#inbox\', node: ifr });\n'
+    '    tab.go = function (p) {\n'
+    '      tab.path = p || \'/mail/#inbox\';\n'
+    '      try { ifr.contentWindow.postMessage({ gmailNav: tab.path }, \'*\'); } catch (_) {}\n'
+    '      if (W.tabs.indexOf(tab) >= 0) W.select(tab);\n'
+    '    };\n'
     '    window.addEventListener(\'message\', function (e) {\n'
-    '      if (e.source === ifr.contentWindow && e.data && e.data.gmailTitle) {\n'
-    '        tab.title = e.data.gmailTitle;\n'
-    '        var tt = tab.tab && tab.tab.querySelector(\'.tt\');\n'
-    '        if (tt) tt.textContent = tab.title;\n'
+    '      if (e.source !== ifr.contentWindow || !e.data) return;\n'
+    '      var changed = false;\n'
+    '      if (e.data.gmailTitle) { tab.title = e.data.gmailTitle; changed = true; }\n'
+    '      if (e.data.gmailPath && e.data.gmailPath !== tab.path) { tab.path = e.data.gmailPath; changed = true; }\n'
+    '      if (changed && W.tabs.indexOf(tab) >= 0) {\n'
+    '        if (e.data.gmailSilent) tab._hnav = true;\n'
+    '        W.select(tab);\n'
+    '        if (e.data.gmailSilent) tab._hnav = false;\n'
     '      }\n'
     '    });\n'
     '    return tab;\n'

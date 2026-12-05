@@ -6,14 +6,36 @@
   CWSITES.youtube = function (W) {
     var ifr = document.createElement('iframe'); ifr.setAttribute('title', 'YouTube'); ifr.srcdoc = HOME;
     var t = W.open({ title: 'YouTube - Broadcast Yourself.', fav: YT_FAV, host: 'www.youtube.com', path: '/', node: ifr });
+    var vmap = {};
+    function openWatch(m) {
+      m = m || {};
+      var p = '/watch?v=' + (m.v || '');
+      vmap[p] = m;
+      ifr.srcdoc = WATCH.replace('/*YTV*/', 'window.YTV=' + JSON.stringify(m).replace(/</g, '\\u003c') + ';');
+      t.title = 'YouTube - ' + (m.title || '');
+      t.path = p;
+      t._hstate = m;
+      if (W.tabs.indexOf(t) >= 0) W.select(t);
+    }
+    function openHome() {
+      ifr.srcdoc = HOME;
+      t.title = 'YouTube - Broadcast Yourself.';
+      t.path = '/';
+      t._hstate = null;
+      if (W.tabs.indexOf(t) >= 0) W.select(t);
+    }
     window.addEventListener('message', function (e) {
       if (e.source !== ifr.contentWindow || !e.data || !e.data.yt) return;
-      if (e.data.yt === 'watch') { var m = e.data.m || {}; ifr.srcdoc = WATCH.replace('/*YTV*/', 'window.YTV=' + JSON.stringify(m).replace(/</g, '\\u003c') + ';'); t.title = 'YouTube - ' + (m.title || ''); t.path = '/watch?v=' + m.v; }
-      else if (e.data.yt === 'path') { t.path = e.data.path; t.title = e.data.title; }
-      else { ifr.srcdoc = HOME; t.title = 'YouTube - Broadcast Yourself.'; t.path = '/'; }
-      if (W.tabs.indexOf(t) >= 0) W.select(t);
+      if (e.data.yt === 'watch') { openWatch(e.data.m); }
+      else if (e.data.yt === 'path') { t.path = e.data.path; t.title = e.data.title; t._hstate = null; if (W.tabs.indexOf(t) >= 0) W.select(t); }
+      else { openHome(); }
     });
-    t.watch = function (m) { m = m || {}; ifr.srcdoc = WATCH.replace('/*YTV*/', 'window.YTV=' + JSON.stringify(m).replace(/</g, '\u003c') + ';'); t.title = 'YouTube - ' + (m.title || ''); t.path = '/watch?v=' + (m.v || ''); if (W.tabs.indexOf(t) >= 0) W.select(t); };
+    t.watch = openWatch;
+    t.go = function (p, entry) {
+      var m = (entry && entry.state) || vmap[p];
+      if (p && p.indexOf('/watch') === 0 && m) { openWatch(m); return; }
+      openHome();
+    };
     return t;
   };
 })();

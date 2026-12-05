@@ -6,13 +6,20 @@
     return function (W) {
       var lang = (window.LANG && LANG.mode && LANG.mode() === 'en') ? 'en' : 'zh';
       var ifr = document.createElement('iframe'); ifr.setAttribute('title', 'Wikipedia');
-      var t = W.open({ title: '', fav: FAV, host: '', path: '', node: ifr });
+      var initHost = lang + '.wikipedia.org', initPath = '/wiki/' + (lang === 'zh' ? META[id].zh : META[id].en.replace(/ /g, '_'));
+      var initTitle = META[id][lang] + (lang === 'zh' ? ' - 维基百科，自由的百科全书' : ' - Wikipedia, the free encyclopedia');
+      var t = W.open({ title: initTitle, fav: FAV, host: initHost, path: initPath, node: ifr });
       function show(l) {
         lang = l; ifr.srcdoc = P[id][l];
         t.title = META[id][l] + (l === 'zh' ? ' - 维基百科，自由的百科全书' : ' - Wikipedia, the free encyclopedia');
         t.host = l + '.wikipedia.org'; t.path = '/wiki/' + (l === 'zh' ? META[id].zh : META[id].en.replace(/ /g, '_'));
+        t._hstate = l;
         W.select(t);
       }
+      t.go = function (p, entry) {
+        var l = (entry && entry.state) || (entry && entry.host && entry.host.indexOf('en.') === 0 ? 'en' : (/^\/wiki\/[A-Za-z0-9_%()-]+$/.test(p || '') ? 'en' : 'zh'));
+        show(l);
+      };
       window.addEventListener('message', function (e) { if (e.data && e.data.wiki === id && e.source === ifr.contentWindow) show(e.data.lang); });
       show(lang); return t;
     };
