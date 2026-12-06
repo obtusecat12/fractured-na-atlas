@@ -1,6 +1,8 @@
 // fx.js — animated layers: TV-static fill for RADIO SILENCE, fragmented moving hatch for the Appalachian guerrilla zone
 var FX = (function () {
   var T = 160, tiles = [], stripes = [], fxc = document.createElement('canvas'), mask = document.createElement('canvas');
+  var POW_N = new Float32Array(256), POW_B = new Float32Array(256);
+  for (var pi = 0; pi < 256; pi++) { POW_N[pi] = Math.pow(pi / 255, 1.7) * 200; POW_B[pi] = 70 + Math.pow(pi / 255, 0.8) * 110; }
   function mkNoise(seed) {
     var c = document.createElement('canvas'); c.width = T; c.height = T;
     var g = c.getContext('2d'), im = g.createImageData(T, T), d = im.data;
@@ -9,7 +11,7 @@ var FX = (function () {
       for (var x = 0; x < T; x++) {
         // slight horizontal smear like an analogue tuner's snow
         var r = Math.random(); prev = prev * 0.35 + r * 0.65;
-        var v = Math.pow(prev, 1.7) * 200 * row, i = (y * T + x) * 4;
+        var v = POW_N[(prev * 255) | 0] * row, i = (y * T + x) * 4;
         d[i] = v; d[i + 1] = v; d[i + 2] = v * 1.04; d[i + 3] = 255;
       }
     }
@@ -29,19 +31,24 @@ var FX = (function () {
     }
     return c;
   }
-  for (var i = 0; i < 8; i++) tiles.push(mkNoise(i));
-  for (var j = 0; j < 4; j++) stripes.push(mkStripe(j));
   function mkBlocks(seed) {
     var c = document.createElement('canvas'), n = 40, b = 4; c.width = n * b; c.height = n * b;
     var g = c.getContext('2d');
     for (var y = 0; y < n; y++) { var row = Math.random() < 0.12 ? 1.35 : 1;
-      for (var x = 0; x < n; x++) { var v = Math.min(255, (70 + Math.pow(Math.random(), 0.8) * 110) * row) | 0;
+      for (var x = 0; x < n; x++) { var v = Math.min(255, POW_B[(Math.random() * 255) | 0] * row) | 0;
         g.fillStyle = 'rgb(' + v + ',' + v + ',' + Math.min(255, v + 8) + ')'; g.fillRect(x * b, y * b, b, b); } }
     // horizontal dropout lines, like a worn VHS title card
     g.fillStyle = 'rgba(0,0,0,.55)'; for (var k = 0; k < 6; k++) g.fillRect(0, (Math.random() * n | 0) * b, c.width, 1 + (Math.random() * 2 | 0));
     return c;
   }
-  var blocks = []; for (var bi = 0; bi < 5; bi++) blocks.push(mkBlocks(bi));
+  var blocks = [], assetsReady = false;
+  function ensureAssets() {
+    if (assetsReady) return;
+    assetsReady = true;
+    for (var i = 0; i < 6; i++) tiles.push(mkNoise(i));
+    for (var j = 0; j < 4; j++) stripes.push(mkStripe(j));
+    for (var bi = 0; bi < 4; bi++) blocks.push(mkBlocks(bi));
+  }
   var word = document.createElement('canvas'), wtmp = document.createElement('canvas');
   // giant stretched RADIO SILENCE anchored to the map (centre of the dark interior)
   function rebuildWord() {
@@ -62,24 +69,35 @@ var FX = (function () {
     g.globalCompositeOperation = 'source-over';
     if ('letterSpacing' in g) g.letterSpacing = '0px';
   }
-  var WV = [];
+  var WV = [], wshad = document.createElement('canvas'), wred = document.createElement('canvas'), wcyan = document.createElement('canvas');
+  function tintMask(dst, color) {
+    if (dst.width !== word.width || dst.height !== word.height) { dst.width = word.width; dst.height = word.height; }
+    var tg = dst.getContext('2d');
+    tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, dst.width, dst.height);
+    tg.drawImage(word, 0, 0);
+    tg.globalCompositeOperation = 'source-in'; tg.fillStyle = color; tg.fillRect(0, 0, dst.width, dst.height);
+  }
   function buildWordVariants() {
     WV = [];
+    if (!word.width || !word.height) return;
+    tintMask(wshad, '#000');
+    tintMask(wred, '#e04030');
+    tintMask(wcyan, '#30d0e0');
+    var dpr = S.dpr, zz = S.t.k / S.base0, mainA = Math.max(0.25, Math.min(0.9, 1.25 - zz * 0.22));
     for (var vi = 0; vi < 3; vi++) {
       var vc = document.createElement('canvas'); vc.width = word.width; vc.height = word.height;
-      var g = vc.getContext('2d'), dpr = S.dpr;
+      var g = vc.getContext('2d');
       var w2 = wtmp.getContext('2d'); w2.setTransform(1, 0, 0, 1, 0, 0); w2.globalCompositeOperation = 'source-over'; w2.clearRect(0, 0, wtmp.width, wtmp.height);
       var bp = w2.createPattern(blocks[(Math.random() * blocks.length) | 0], 'repeat'), bs = 1.6 * dpr;
       bp.setTransform(new DOMMatrix([bs, 0, 0, bs, Math.random() * 160 * bs, Math.random() * 160 * bs]));
       w2.fillStyle = bp; w2.fillRect(0, 0, wtmp.width, wtmp.height);
       w2.globalCompositeOperation = 'destination-in'; w2.drawImage(word, 0, 0);
-      // dark drop edge first (pushes the word off the background snow), then the block-noise letters, with a faint red/cyan split
+      // dark drop edge first (pushes the word off the background snow), then faint red/cyan chromatic split, then block-noise letters
       g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = 0.7; g.filter = 'brightness(0)'; g.drawImage(wtmp, 3 * dpr, 4 * dpr); g.filter = 'none';
-      g.globalAlpha = 0.22; g.filter = 'sepia(1) saturate(6) hue-rotate(-50deg)'; g.drawImage(wtmp, -2 * dpr, 0);
-      g.filter = 'sepia(1) saturate(6) hue-rotate(140deg)'; g.drawImage(wtmp, 2 * dpr, 0); g.filter = 'none';
-      var zz = S.t.k / S.base0; g.globalAlpha = Math.max(0.25, Math.min(0.9, 1.25 - zz * 0.22)); g.drawImage(wtmp, 0, 0); g.globalAlpha = 1;
-          WV.push(vc);
+      g.globalAlpha = 0.7; g.drawImage(wshad, 3 * dpr, 4 * dpr);
+      g.globalAlpha = 0.22; g.drawImage(wred, -2 * dpr, 0); g.drawImage(wcyan, 2 * dpr, 0);
+      g.globalAlpha = mainA; g.drawImage(wtmp, 0, 0); g.globalAlpha = 1;
+      WV.push(vc);
     }
   }
   var front = document.createElement('canvas'), fr2 = document.createElement('canvas'), frc3 = document.createElement('canvas');
@@ -87,6 +105,7 @@ var FX = (function () {
 
   // rebuilt after every full render: where the silence is, in device pixels
   function rebuildMask() {
+    ensureAssets();
     var t = S.t, dpr = S.dpr;
     if (mask.width !== canvas.width || mask.height !== canvas.height) { mask.width = canvas.width; mask.height = canvas.height; fxc.width = canvas.width; fxc.height = canvas.height; }
     var m = mask.getContext('2d');
@@ -118,6 +137,7 @@ var FX = (function () {
     }
   }
   function draw() {
+    ensureAssets();
     var now = performance.now(), dpr = S.dpr, night = S.mode === 'night';
     if (!mask.width) return;
     var g = fxc.getContext('2d');

@@ -36,7 +36,7 @@ function initView() {
     })
     .on('zoom', function (e) {
       S.t = e.transform;
-      if (S.gesture && S.frame) { S.pending = true; quickDraw(); } else render();
+      if (S.gesture && S.frame) { S.pending = true; quickDraw(); } else if (!S._booting) render();
     })
     .on('end', function () {
       if (!S.gesture) return;
@@ -45,7 +45,10 @@ function initView() {
     });
   syncZoomBounds();
   sel.call(zoom);
+  S._booting = true;
   fitView(1300, 1300, 3700, 3000);
+  S._booting = false;
+  scheduleRender();
 }
 
 function setMode(mode) {
@@ -199,7 +202,11 @@ function initUI() {
     });
   }
 
-  document.querySelectorAll('#modes button[data-mode]').forEach(function (b) { b.onclick = function () { setMode(b.dataset.mode); }; });
+  document.querySelectorAll('#modes button[data-mode]').forEach(function (b) {
+    b.classList.toggle('sel', b.dataset.mode === S.mode);
+    b.onclick = function () { setMode(b.dataset.mode); };
+  });
+  document.body.classList.toggle('night', S.mode === 'night');
   var mb = document.getElementById('morebtn'), mm = document.getElementById('moremenu');
   mb.onclick = function (e) { e.stopPropagation(); mm.hidden = !mm.hidden; mb.classList.toggle('sel', !mm.hidden); };
   mm.addEventListener('click', function (e) { e.stopPropagation(); });
@@ -267,6 +274,7 @@ function onResize() {
   sel.call(zoom.transform, d3.zoomIdentity.translate(S.w / 2, S.h / 2).scale(k).translate(-c[0], -c[1]));
 }
 
+if (window.LANG && LANG.set) LANG.set('zh');
 initData();
 resize();
 buildSidebar('');

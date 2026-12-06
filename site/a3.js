@@ -6,7 +6,7 @@ var Lights = (function () {
   names.forEach(function (n) {
     var im = new Image();
     im.onload = function () {
-      if (--left === 0) { L.ready = true; sync(); if (S.mode === 'night') render(); }
+      if (--left === 0) { L.ready = true; sync(); if (S.mode === 'night') scheduleRender(); }
     };
     im.src = window.NIGHT_SRC[n];
     L.imgs[n] = im;

@@ -10,7 +10,7 @@ var LBL = (function () {
   var LD = null, HD = null, HW = 0, HH = 0;
   var ZHF = '"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","WenQuanYi Micro Hei","SimHei",sans-serif';
   var ENF = 'Arial,Helvetica,sans-serif';
-  function data() { if (!LD) { var el = document.getElementById('labels'); LD = el ? JSON.parse(el.textContent) : {}; } return LD; }
+  function data() { if (!LD) { if (window.__MAP_DATA__ && window.__MAP_DATA__.labels) LD = window.__MAP_DATA__.labels; else { var el = document.getElementById('labels'); LD = el ? JSON.parse(el.textContent) : {}; } } return LD; }
   function hitData() {
     if (HD) return;
     hitTest(0, 0); var c = D.hit; HW = c.width; HH = c.height;

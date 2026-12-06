@@ -57,10 +57,24 @@
   }
   attachGo(gTab);
 
+  var _renderSeq = 0;
   function renderSerp() {
     if (!st.query) return;
     st.mode = 'serp';
     st.lang = curLang();
+    var isHnav = !!(gTab && gTab._hnav);
+    if ((st.tab === 'images' || st.tab === 'videos') && !window.GMEDIA) {
+      if (window.FNALazy) {
+        var seqM = ++_renderSeq;
+        FNALazy.ensureGMedia().then(function () {
+          if (seqM !== _renderSeq) return;
+          if (isHnav && gTab) gTab._hnav = true;
+          renderSerp();
+          if (isHnav && gTab) gTab._hnav = false;
+        });
+      }
+      return;
+    }
     if (st.tab === 'images' && window.GMEDIA) {
       if (st.previewImg) {
         updateTabMeta(st.previewImg.t + ' - Google Images', 'images.google.com', '/imgres?imgurl=http://' + encodeURIComponent(st.previewImg.u));
@@ -75,7 +89,18 @@
       ifr.srcdoc = GMEDIA.renderVideos(st);
       return;
     }
-    if (!window.GSEARCH) return;
+    if (!window.GSEARCH) {
+      if (window.FNALazy) {
+        var seqS = ++_renderSeq;
+        FNALazy.ensureGSearch().then(function () {
+          if (seqS !== _renderSeq) return;
+          if (isHnav && gTab) gTab._hnav = true;
+          renderSerp();
+          if (isHnav && gTab) gTab._hnav = false;
+        });
+      }
+      return;
+    }
     var path = '/search?hl=' + st.lang + '&q=' + encodeURIComponent(st.query) + (st.page > 1 ? '&start=' + ((st.page - 1) * 10) : '');
     updateTabMeta(st.query + ' - Google Search', 'www.google.com', path);
     ifr.srcdoc = GSEARCH.render(st);
@@ -105,6 +130,11 @@
         var btnG = form.querySelector('input[name="btnG"]');
         var lucky = doc.getElementById('lucky');
         var isLuckyClick = false;
+        if (qEl && window.FNALazy) {
+          var warmSearch = function () { FNALazy.ensureGSearch(); };
+          qEl.addEventListener('focus', warmSearch, { once: true });
+          qEl.addEventListener('input', warmSearch, { once: true });
+        }
         if (lucky) lucky.addEventListener('mousedown', function () { isLuckyClick = true; });
         if (btnG) btnG.addEventListener('mousedown', function () { isLuckyClick = false; });
         form.addEventListener('submit', function (ev) {
@@ -114,6 +144,16 @@
           if (q) { st.query = q; st.page = 1; st.filter = 'all'; st.previewImg = null; renderSerp(); }
         });
       }
+      // Hover prefetch Images / Videos / News links on homepage #gbar
+      doc.addEventListener('mouseover', function (ev) {
+        if (!window.FNALazy) return;
+        var a = ev.target && ev.target.closest ? ev.target.closest('#gbar a') : null;
+        if (!a) return;
+        var txt = (a.textContent || '').trim();
+        if (txt === 'Images' || txt === 'Videos') FNALazy.ensureGMedia();
+        else if (txt === 'News') FNALazy.prefetchSite('cnn');
+        else if (txt === 'Gmail') FNALazy.prefetchSite('gmail');
+      }, { passive: true });
       // Wire Images / Videos / Maps links on homepage #gbar
       doc.addEventListener('click', function (ev) {
         var a = ev.target && ev.target.closest ? ev.target.closest('#gbar a') : null;

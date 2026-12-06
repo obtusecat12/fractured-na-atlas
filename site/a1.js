@@ -1,6 +1,6 @@
 // a1.js — data + rendering
 var W = 4000, H = 3584, KM_PER_UNIT = 6371 / 2719.79;
-var S = { mode: 'map', t: d3.zoomIdentity, base: 1, w: 0, h: 0, dpr: 1, info: null,
+var S = { mode: 'night', t: d3.zoomIdentity, base: 1, w: 0, h: 0, dpr: 1, info: null,
   opt: { traffic: false, photos: false, videos: false, wikipedia: false, counties: false, rivers: true, cities: true, flabels: true }, gesture: false, pending: false };
 var D = {};
 var canvas = document.getElementById('map'), ctx = canvas.getContext('2d');
@@ -22,7 +22,11 @@ function snapCanvas(c) {
   return c;
 }
 
-function J(id) { return JSON.parse(document.getElementById(id).textContent); }
+function J(id) {
+  if (window.__MAP_DATA__ && window.__MAP_DATA__[id] !== undefined) return window.__MAP_DATA__[id];
+  var el = document.getElementById(id);
+  return el ? JSON.parse(el.textContent) : null;
+}
 
 function mix(hex, a, bg) {
   var c = d3.rgb(hex), b = d3.rgb(bg || '#F2EFE9');
@@ -51,29 +55,43 @@ function initData() {
   D.borders = o.countries ? topojson.mesh(topo, o.countries, function (a, b) { return a !== b; }) : null;
   D.byId = {};
   D.meta.factions.forEach(function (m, i) { m.idx = i; m.letter = i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(65 + i - 26); D.byId[m.id] = m; });
+  var gp = d3.geoPath();
   D.factions.forEach(function (f) {
     var m = D.byId[f.id] || { id: f.id, zh: f.id, en: f.id, color: '#888' };
     f.meta = m; m.feature = f;
     var r = bestRing(f); f.label = r.c;
-    var b = d3.geoPath().bounds(f); m.bounds = b;
-    m.area = d3.geoPath().area(f);
+    m.bounds = gp.bounds(f);
+    m.area = gp.area(f);
   });
-  // radio silence label spots: largest "none" counties, spread apart
-  D.silence = [];
-  if (o.counties) {
-    var cs = topojson.feature(topo, o.counties).features.filter(function (c) { return c.properties.f === 'none'; });
-    var gp = d3.geoPath();
-    cs.forEach(function (c) { c._a = gp.area(c); });
-    cs.sort(function (a, b) { return b._a - a._a; });
-    for (var i = 0; i < cs.length && D.silence.length < 3; i++) {
-      var p = gp.centroid(cs[i]);
-      if (D.silence.every(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) > 500; })) D.silence.push(p);
+  // radio silence label spots: use precomputed coordinates when bundled, otherwise scan counties
+  if (topo.silence && topo.silence.length) {
+    D.silence = topo.silence;
+  } else {
+    D.silence = [];
+    if (o.counties) {
+      var cs = topojson.feature(topo, o.counties).features.filter(function (c) { return c.properties.f === 'none'; });
+      cs.forEach(function (c) { c._a = gp.area(c); });
+      cs.sort(function (a, b) { return b._a - a._a; });
+      for (var i = 0; i < cs.length && D.silence.length < 3; i++) {
+        var p = gp.centroid(cs[i]);
+        if (D.silence.every(function (q) { return Math.hypot(q[0] - p[0], q[1] - p[1]) > 500; })) D.silence.push(p);
+      }
     }
   }
   D.relief = new Image();
-  D.relief.onload = function () { if (S.mode !== 'map') render(); };
-  D.relief.src = window.RELIEF_SRC;
+  D.relief.decoding = 'async';
+  D.relief.onload = function () { if (S.mode !== 'map') scheduleRender(); };
+  function loadRelief() { if (!D.relief.src && window.RELIEF_SRC) D.relief.src = window.RELIEF_SRC; }
+  if (S.mode === 'terrain' || document.readyState === 'complete') loadRelief();
+  else window.addEventListener('load', function () { setTimeout(loadRelief, 60); }, { once: true });
+  D.ensureRelief = loadRelief;
   D.hit = document.createElement('canvas');
+}
+
+var _rafRender = 0;
+function scheduleRender() {
+  if (_rafRender) return;
+  _rafRender = requestAnimationFrame(function () { _rafRender = 0; if (window.render) render(); });
 }
 
 function lw(px) { ctx.lineWidth = px / S.t.k; }
@@ -84,12 +102,27 @@ function strokeF(f, color, px, dash) {
   ctx.setLineDash(dash ? dash.map(function (d) { return d / S.t.k; }) : []); ctx.stroke(P(f)); ctx.setLineDash([]);
 }
 
+var _countiesLoading = false;
 function countyMesh() {
-  if (D.counties === undefined) {
-    var o = D.topo.objects;
-    D.counties = o.counties ? topojson.mesh(D.topo, o.counties, function (a, b) { return a !== b; }) : null;
+  if (D.counties !== undefined) return D.counties;
+  var o = D.topo.objects;
+  if (o.counties) {
+    D.counties = topojson.mesh(D.topo, o.counties, function (a, b) { return a !== b; });
+    return D.counties;
   }
-  return D.counties;
+  if (window.__MAP_COUNTIES__) {
+    var ct = window.__MAP_COUNTIES__;
+    D.counties = ct.objects && ct.objects.counties ? topojson.mesh(ct, ct.objects.counties, function (a, b) { return a !== b; }) : null;
+    return D.counties;
+  }
+  if (!_countiesLoading && window.FNALazy) {
+    _countiesLoading = true;
+    FNALazy.ensureCounties().then(function () {
+      _countiesLoading = false;
+      if (S.opt.counties) render();
+    });
+  }
+  return null;
 }
 
 function drawHatch(color) {
@@ -107,6 +140,7 @@ function drawHatch(color) {
 function drawBase() {
   var t = S.t, k = t.k, dpr = S.dpr, terr = S.mode === 'terrain', night = S.mode === 'night';
   var ocean = night ? '#02050B' : '#A5BEDE', z = k / S.base0;
+  if (terr && D.ensureRelief) D.ensureRelief();
   var relief = D.relief.complete && D.relief.naturalWidth;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

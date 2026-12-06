@@ -122,5 +122,5 @@
   render = function () { _render(); ovUpdate(); };
   quickDraw = function () { _quick(); ovUpdate(); };
   if (window.innerWidth > 820) ov.classList.remove('closed');
-  ovUpdate();
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(ovUpdate); else ovUpdate();
 })();
