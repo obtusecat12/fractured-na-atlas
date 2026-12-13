@@ -10,6 +10,8 @@
     bm: '<svg width="18" height="18" viewBox="0 0 18 18"><defs><linearGradient id="cwbmg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#ececec"/><stop offset="1" stop-color="#cfcfcf"/></linearGradient></defs><path d="M1.5 4.5V15c0 .6.4 1 1 1h13c.6 0 1-.4 1-1V6c0-.6-.4-1-1-1H8.2L6.8 3.3c-.2-.2-.4-.3-.7-.3H2.5c-.6 0-1 .4-1 1z" fill="url(#cwbmg)" stroke="#7b7f86"/><path d="M2.5 6.5h13" stroke="#fff"/><path d="M9 7.6l1.05 2.2 2.4.3-1.75 1.65.45 2.35L9 12.95 6.85 14.1l.45-2.35L5.55 10.1l2.4-.3z" fill="#9aa0a8" stroke="#6f747b" stroke-width=".6" stroke-linejoin="round"/></svg>',
     stop: '<svg width="16" height="16"><path d="M4 4l8 8M12 4 4 12" stroke="#3b4a5e" stroke-width="2.4" stroke-linecap="round"/></svg>',
     x: '<svg width="8" height="8"><path d="M1 1l6 6M7 1 1 7" stroke="#6a6a6a" stroke-width="1.6"/></svg>',
+    throbWait: '<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.3" fill="none" stroke="#b9c8da" stroke-width="2" stroke-opacity=".35"/><path d="M8 2.7A5.3 5.3 0 0 0 3.2 10.2" fill="none" stroke="#8ea4be" stroke-width="2" stroke-linecap="round"/><path d="M8 2.7A5.3 5.3 0 0 0 4.3 4.3" fill="none" stroke="#6d86a4" stroke-width="2" stroke-linecap="round"/></svg>',
+    throbLoad: '<svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.3" fill="none" stroke="#a6c7f6" stroke-width="2" stroke-opacity=".38"/><path d="M8 2.7A5.3 5.3 0 0 1 12.9 10.1" fill="none" stroke="#4f8feb" stroke-width="2.2" stroke-linecap="round"/><path d="M8 2.7A5.3 5.3 0 0 1 12.2 4.8" fill="none" stroke="#256bd6" stroke-width="2.2" stroke-linecap="round"/></svg>',
     plus: '<svg width="32" height="20" viewBox="0 0 32 20"><g transform="translate(32 0) scale(-1 1)"><defs><linearGradient id="cwng" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".34"/></linearGradient></defs><path d="M1.5 18.5L5.6 2.8C5.9 1.6 6.7 1 8 1H28.5C30 1 30.7 1.8 30.3 3L26.2 17.2C25.9 18.2 25.2 18.5 24 18.5Z" fill="url(#cwng)" stroke="#44566e" stroke-opacity=".75"/><path d="M6.8 2.6C7 2.2 7.4 2 8 2H28.4" fill="none" stroke="#fff" stroke-opacity=".8"/></g><g shape-rendering="crispEdges"><rect x="15" y="5" width="4" height="10" fill="#fff"/><rect x="12" y="8" width="10" height="4" fill="#fff"/><rect x="16" y="6" width="2" height="8" fill="#5a6b82"/><rect x="13" y="9" width="8" height="2" fill="#5a6b82"/></g></svg>'
   };
 
@@ -26,7 +28,7 @@
   function make(o0) {
   o0 = o0 || {}; var api;
   var w = document.createElement('div'); w.className = 'win7 cwin'; if (o0.id) w.id = o0.id; w.style.zIndex = ++ZT;
-  if (o0.left != null) { w.style.left = o0.left + 'px'; w.style.marginLeft = '0'; } if (o0.top != null) w.style.top = o0.top + 'px'; if (o0.width) w.style.width = Math.min(o0.width, innerWidth - 16) + 'px';
+  if (o0.left != null) { w.style.left = o0.left + 'px'; w.style.marginLeft = '0'; } if (o0.top != null) { w.style.top = o0.top + 'px'; } if (o0.width) w.style.width = Math.min(o0.width, innerWidth - 16) + 'px';
   w.innerHTML =
     '<div class="window glass active cwfocus">' +
       '<div class="title-bar">' +
@@ -38,20 +40,47 @@
           '<div class="omni"><img src="' + FAV + '"><span class="u"><span class="h"></span><span class="r"></span></span>' + ico.star + '</div>' +
           '<span class="b mfit on" title="适配屏幕 / 原始尺寸">Fit</span><span class="b bmb" title="书签">' + ico.bm + '</span><span class="b">' + ico.wrench + '</span></div>' +
         '<div class="cwbody"' + (o0.height ? ' style="height:' + o0.height + 'px"' : '') + '></div>' +
+        '<div class="cwstat" data-nolang="1"></div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(w);
-  var strip = w.querySelector('.tabs'), nt = w.querySelector('.newtab'), body = w.querySelector('.cwbody');
+  var strip = w.querySelector('.tabs'), nt = w.querySelector('.newtab'), body = w.querySelector('.cwbody'), statE = w.querySelector('.cwstat');
   var omImg = w.querySelector('.omni img'), omH = w.querySelector('.omni .h'), omR = w.querySelector('.omni .r');
   var tabs = [], cur = null;
+  function tabIconHtml(t) {
+    if (t._loadState === 'wait') return '<span class="cw-throb wait">' + ico.throbWait + '</span>';
+    if (t._loadState === 'load') return '<span class="cw-throb load">' + ico.throbLoad + '</span>';
+    return '<img src="' + (t.fav || PAGEICO) + '">';
+  }
   function layout() {
     var avail = strip.clientWidth - 60, tw = Math.max(70, Math.min(200, (avail + 12 * tabs.length) / Math.max(1, tabs.length)));
-    tabs.forEach(function (t, i) { t.tab.style.width = tw + 'px'; t.tab.style.zIndex = t === cur ? 50 : 40 - i; t.tab.innerHTML = tabSVG(t === cur) + '<img src="' + t.fav + '"><span class="tt"></span><span class="tx">' + ico.x + '</span>'; t.tab.querySelector('.tt').textContent = t.title; t.tab.className = 'tab ' + (t === cur ? 'fg' : 'bg'); });
+    tabs.forEach(function (t, i) { t.tab.style.width = tw + 'px'; t.tab.style.zIndex = t === cur ? 50 : 40 - i; t.tab.innerHTML = tabSVG(t === cur) + tabIconHtml(t) + '<span class="tt"></span><span class="tx">' + ico.x + '</span>'; t.tab.querySelector('.tt').textContent = t.title; t.tab.className = 'tab ' + (t === cur ? 'fg' : 'bg'); });
   }
   var bkB = w.querySelector('.tb .bk'), fwB = w.querySelector('.tb .fw'), rlB = w.querySelector('.tb .rl');
   function navState() {
     var t = cur; if (!t) return;
     bkB.classList.toggle('dis', !(t.hi > 0)); fwB.classList.toggle('dis', !(t.hist && t.hi < t.hist.length - 1));
+  }
+  function syncLoadUI() {
+    var t = cur;
+    if (!t || !t._loadState) {
+      rlB.innerHTML = ico.reload; rlB.title = '重新加载';
+      if (t) omImg.src = t.fav || PAGEICO;
+      statE.classList.remove('on');
+      return;
+    }
+    rlB.innerHTML = ico.stop; rlB.title = '停止';
+    omImg.src = t._loadedOnce ? (t.fav || PAGEICO) : PAGEICO;
+    if (t._loadText) { statE.textContent = t._loadText; statE.classList.add('on'); }
+    else statE.classList.remove('on');
+  }
+  function setTabLoad(t, state, statusText) {
+    if (!t || tabs.indexOf(t) < 0) return;
+    t._loadState = state || null;
+    t._loadText = statusText || '';
+    if (!state) t._loadedOnce = true;
+    layout();
+    if (cur === t) syncLoadUI();
   }
   function makeHistEntry(t) {
     var h = t.host || '', p = t.path || '/';
@@ -70,35 +99,36 @@
         curEnt.state = ent.state;
       }
     }
-    omImg.src = t.fav; omH.textContent = t.host; omR.textContent = t.path; layout(); navState();
+    omImg.src = (t._loadState && !t._loadedOnce) ? PAGEICO : (t.fav || PAGEICO);
+    omH.textContent = t.host; omR.textContent = t.path;
+    layout(); navState(); syncLoadUI();
   }
   var loadT1 = 0, loadTab = null;
   function clearLoading() {
     if (loadT1) { clearTimeout(loadT1); loadT1 = 0; }
     if (loadTab) {
-      var f0 = loadTab.tab && loadTab.tab.querySelector('img');
-      if (f0) f0.style.opacity = '';
+      loadTab._loadState = null; loadTab._loadText = '';
       loadTab = null;
     }
-    rlB.innerHTML = ico.reload; rlB.title = '重新加载';
+    syncLoadUI();
   }
   function loading(t, fn) {
-    // instant navigation with a brief non-blocking stop-icon pulse (no 400ms blank flash)
+    // authentic Chrome 3.0 clockwise blue throbber + stop button during Back/Forward/Reload (no artificial blank flash)
     clearLoading();
     loadTab = t;
-    rlB.innerHTML = ico.stop; rlB.title = '停止';
-    var f = t.tab && t.tab.querySelector('img'); if (f) f.style.opacity = '.55';
+    var en = window.LANG && LANG.mode && LANG.mode() === 'en';
+    t._loadState = 'load';
+    t._loadText = t.host ? (en ? ('Waiting for ' + t.host + '...') : ('正在等待 ' + t.host + '...')) : '';
     t._hnav = true; try { fn && fn(); } catch (_) {} t._hnav = false;
-    layout(); navState();
+    layout(); navState(); syncLoadUI();
     loadT1 = setTimeout(function () {
       loadT1 = 0;
       if (loadTab === t) {
-        var f2 = t.tab && t.tab.querySelector('img'); if (f2) f2.style.opacity = '';
+        t._loadState = null; t._loadText = '';
         loadTab = null;
       }
-      rlB.innerHTML = ico.reload; rlB.title = '重新加载';
-      layout(); navState();
-    }, 24);
+      layout(); navState(); syncLoadUI();
+    }, 36);
   }
   function hgo(d) {
     var t = cur; if (!t || !t.go || !t.hist) return;
@@ -113,6 +143,11 @@
   rlB.title = '重新加载';
   rlB.addEventListener('click', function () {
     var t = cur; if (!t) return;
+    if (t._loadState) {
+      if (loadTab === t) clearLoading();
+      setTabLoad(t, null);
+      return;
+    }
     var ent = t.hist && t.hist[t.hi];
     loading(t, function () {
       if (t.go) { t.go(ent ? ent.path : t.path, ent); return; }
@@ -230,8 +265,9 @@
     var ent = makeHistEntry(t);
     t.hist = [ent]; t.hi = 0;
     if (cur === t) {
-      omImg.src = t.fav; omH.textContent = t.host; omR.textContent = t.path;
-      navState();
+      omImg.src = (t._loadState && !t._loadedOnce) ? PAGEICO : (t.fav || PAGEICO);
+      omH.textContent = t.host; omR.textContent = t.path;
+      navState(); syncLoadUI();
     }
     layout();
   }
@@ -254,7 +290,7 @@
     if (meta.h && !w.classList.contains('max') && body.offsetHeight < meta.h) body.style.height = Math.min(meta.h, innerHeight - 110) + 'px';
     var t = f(api); if (t) t.key = key; layout(); return t;
   }
-  api = { el: w, openSite: openSite, open: open, swapPage: swapPage, syncBg: syncBg, close: close, select: select, tabs: tabs, FAV: FAV, focus: focus, hide: hide, show: function () { w.hidden = false; focus(); }, newTab: nt.onclick, reopenClosed: reopenClosed, closedTabs: closedTabs, getCur: function () { return cur; }, reload: function () { var b = w.querySelector('.b.rl'); if (b) b.click(); } };
+  api = { el: w, openSite: openSite, open: open, swapPage: swapPage, syncBg: syncBg, setTabLoad: setTabLoad, close: close, select: select, tabs: tabs, FAV: FAV, PAGEICO: PAGEICO, focus: focus, hide: hide, show: function () { w.hidden = false; focus(); }, newTab: nt.onclick, reopenClosed: reopenClosed, closedTabs: closedTabs, getCur: function () { return cur; }, reload: function () { var b = w.querySelector('.b.rl'); if (b) b.click(); } };
   w._cwApi = api;
   WINS.push(api);
   var mfitB = w.querySelector('.tb .mfit'), mfitOn = true;

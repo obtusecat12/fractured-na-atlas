@@ -70,12 +70,34 @@
     nurse: ['www.sho.com', '/site/nursejackie/']
   };
 
-  function loadingHtml(title) {
-    return '<div style="font:12px Arial,sans-serif;color:#555;padding:18px 20px;background:#fff;height:100%;box-sizing:border-box">' +
-      '<div style="display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid #d4d9e4;background:#f7f9fc">' +
-      '<span style="display:inline-block;width:11px;height:11px;border:2px solid #9ab;border-top-color:#36c;border-radius:50%;animation:fnaspin .65s linear infinite"></span>' +
-      '<span>Loading ' + String(title || 'page').replace(/[<>&]/g, '') + '...</span></div>' +
-      '<style>@keyframes fnaspin{to{transform:rotate(360deg)}}</style></div>';
+  function beginChromeLoad(W, tab, host) {
+    var h = host || tab.host || '';
+    var en = window.LANG && LANG.mode && LANG.mode() === 'en';
+    var waitMsg = en ? (h ? ('Waiting for ' + h + '...') : 'Connecting...') : (h ? ('正在等待 ' + h + '...') : '正在连接...');
+    var loadMsg = en ? (h ? ('Transferring data from ' + h + '...') : 'Loading...') : (h ? ('正在传输来自 ' + h + ' 的数据...') : '正在载入...');
+    if (W.setTabLoad) W.setTabLoad(tab, 'wait', waitMsg);
+    var stageTimer = setTimeout(function () {
+      if (tab._loadState === 'wait' && W.setTabLoad) {
+        W.setTabLoad(tab, 'load', loadMsg);
+      }
+    }, 85);
+    return function finishChromeLoad() {
+      clearTimeout(stageTimer);
+      var ifr = tab.page && tab.page.querySelector('iframe');
+      if (ifr) {
+        var cleared = false;
+        var done = function () {
+          if (cleared) return;
+          cleared = true;
+          if (W.setTabLoad) W.setTabLoad(tab, null);
+        };
+        if (W.setTabLoad) W.setTabLoad(tab, 'load', loadMsg);
+        ifr.addEventListener('load', done, { once: true });
+        setTimeout(done, 180);
+      } else {
+        if (W.setTabLoad) W.setTabLoad(tab, null);
+      }
+    };
   }
 
   function makeProxy(W, tab) {
@@ -121,28 +143,29 @@
   Object.keys(SITE_FILE).forEach(function (key) {
     if (window.CWSITES[key]) return;
     var stub = function (W) {
-      var bm = (window.CWBOOKMARKS || []).filter(function (b) { return b.key === key; })[0] || {};
       var hp = SITE_HOST[key] || ['', '/'];
       var tab = W.open({
-        title: bm.title || key,
-        fav: bm.fav || W.FAV,
+        title: hp[0] || '正在载入...',
+        fav: W.PAGEICO || W.FAV,
         host: hp[0],
         path: hp[1],
-        html: loadingHtml(bm.title || key)
+        html: ''
       });
+      var finishLoad = beginChromeLoad(W, tab, hp[0]);
       var queued = [];
       tab.go = function () { queued.push(['go', [].slice.call(arguments)]); };
       tab.watch = function () { queued.push(['watch', [].slice.call(arguments)]); };
       loadScript(SITE_FILE[key]).then(function () {
         if (W.tabs.indexOf(tab) < 0) return;
         var real = window.CWSITES[key];
-        if (!real || real === stub) return;
+        if (!real || real === stub) { finishLoad(); return; }
         real(makeProxy(W, tab));
         queued.forEach(function (q) {
           try { if (typeof tab[q[0]] === 'function') tab[q[0]].apply(tab, q[1]); } catch (_) {}
         });
         queued.length = 0;
-      });
+        finishLoad();
+      }, function () { finishLoad(); });
       return tab;
     };
     stub._lazy = true;
@@ -198,7 +221,6 @@
 
   function registerWikiStubs() {
     var META = window.WIKI_HAS || {};
-    var FAV = window.WIKI_FAV || '';
     Object.keys(META).forEach(function (id) {
       if (window.CWSITES['wiki_' + id]) return;
       window.CWSITES['wiki_' + id] = function (W) {
@@ -208,12 +230,13 @@
         var lang = (window.LANG && LANG.mode && LANG.mode() === 'en') ? 'en' : 'zh';
         var initHost = lang + '.wikipedia.org';
         var initPath = '/wiki/' + (lang === 'zh' ? META[id].zh : META[id].en.replace(/ /g, '_'));
-        var initTitle = META[id][lang] + (lang === 'zh' ? ' - 维基百科，自由的百科全书' : ' - Wikipedia, the free encyclopedia');
-        var tab = W.open({ title: initTitle, fav: FAV || W.FAV, host: initHost, path: initPath, html: loadingHtml(META[id][lang]) });
+        var tab = W.open({ title: initHost, fav: W.PAGEICO || W.FAV, host: initHost, path: initPath, html: '' });
+        var finishLoad = beginChromeLoad(W, tab, initHost);
         loadScripts(['wiki_chunks/_css.js', 'wiki_chunks/' + id + '.js']).then(function () {
           if (W.tabs.indexOf(tab) < 0) return;
           mountWikiArticle(id, W, tab);
-        });
+          finishLoad();
+        }, function () { finishLoad(); });
         return tab;
       };
     });

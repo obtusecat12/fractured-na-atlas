@@ -20,6 +20,7 @@ self.addEventListener('fetch', function (e) {
   var url;
   try { url = new URL(req.url); } catch (_) { return; }
   if (url.origin !== self.location.origin) return;
+  if (/\.mp4$/i.test(url.pathname)) return;
 
   // Immutable content-hashed assets (?v=<sha1>): Cache-First, auto-pruning stale hashes of same path
   if (url.searchParams.has('v')) {

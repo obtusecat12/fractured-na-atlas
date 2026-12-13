@@ -19,10 +19,10 @@ var LANG = (function () {
     }
     return out;
   }
-  function skip(el) { while (el && el !== document.body) { if (el.nodeType === 1 && (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.classList.contains('zh') || el.classList.contains('en') || el.classList.contains('bi'))) return true; el = el.parentNode; } return false; }
+  function skip(el) { while (el && el !== document.body) { if (el.nodeType === 1 && (el.tagName === 'SCRIPT' || el.tagName === 'STYLE' || el.hasAttribute('data-nolang') || el.classList.contains('zh') || el.classList.contains('en') || el.classList.contains('bi'))) return true; el = el.parentNode; } return false; }
   function applyNode(root) {
     if (!root) return;
-    if (root.nodeType === 3) { doText(root); return; }
+    if (root.nodeType === 3) { if (!skip(root)) doText(root); return; }
     if (root.nodeType !== 1 || skip(root)) return;
     ['title', 'placeholder'].forEach(function (k) {
       if (root.hasAttribute && root.hasAttribute(k)) {
@@ -33,7 +33,7 @@ var LANG = (function () {
     });
     if (root.tagName === 'BUTTON' && root.dataset && root.dataset.o) {}
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
-      acceptNode: function (n) { if (n.nodeType === 1) return (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.classList.contains('zh') || n.classList.contains('en') || n.classList.contains('bi')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP; return NodeFilter.FILTER_ACCEPT; } });
+      acceptNode: function (n) { if (n.nodeType === 1) return (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.hasAttribute('data-nolang') || n.classList.contains('zh') || n.classList.contains('en') || n.classList.contains('bi')) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP; return NodeFilter.FILTER_ACCEPT; } });
     var n; while ((n = w.nextNode())) doText(n);
     root.querySelectorAll('[title],[placeholder]').forEach(function (e) { if (!skip(e)) { ['title', 'placeholder'].forEach(function (k) {
       if (!e.hasAttribute(k)) return; var o = e.getAttribute('data-o-' + k), cur = e.getAttribute(k);
@@ -56,7 +56,7 @@ var LANG = (function () {
   function t(zh, en, sep) { return mode === 'zh' ? zh : mode === 'en' ? en : zh + (sep == null ? ' ' : sep) + en; }
   new MutationObserver(function (ms) {
     if (busy || mode === 'both') return; busy = true;
-    ms.forEach(function (m) { if (m.type === 'characterData') doText(m.target); else m.addedNodes.forEach(applyNode); });
+    ms.forEach(function (m) { if (m.type === 'characterData') { if (!skip(m.target)) doText(m.target); } else m.addedNodes.forEach(applyNode); });
     busy = false;
   }).observe(document.body, { childList: true, subtree: true, characterData: true });
   // 设置菜单：语言、显示器（LCD09）

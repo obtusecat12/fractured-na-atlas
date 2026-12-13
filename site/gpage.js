@@ -66,8 +66,11 @@
     if ((st.tab === 'images' || st.tab === 'videos') && !window.GMEDIA) {
       if (window.FNALazy) {
         var seqM = ++_renderSeq;
+        var mHost = st.tab === 'images' ? 'images.google.com' : 'video.google.com';
+        if (CW.setTabLoad) CW.setTabLoad(gTab, 'wait', '正在等待 ' + mHost + '...');
         FNALazy.ensureGMedia().then(function () {
           if (seqM !== _renderSeq) return;
+          if (CW.setTabLoad) CW.setTabLoad(gTab, null);
           if (isHnav && gTab) gTab._hnav = true;
           renderSerp();
           if (isHnav && gTab) gTab._hnav = false;
@@ -92,8 +95,10 @@
     if (!window.GSEARCH) {
       if (window.FNALazy) {
         var seqS = ++_renderSeq;
+        if (CW.setTabLoad) CW.setTabLoad(gTab, 'wait', '正在等待 www.google.com...');
         FNALazy.ensureGSearch().then(function () {
           if (seqS !== _renderSeq) return;
+          if (CW.setTabLoad) CW.setTabLoad(gTab, null);
           if (isHnav && gTab) gTab._hnav = true;
           renderSerp();
           if (isHnav && gTab) gTab._hnav = false;
