@@ -2,6 +2,7 @@
 更新：2026-11-14。规则：慢慢做、质量优先、节省额度。
 
 ## 进行中 / 下一步
+- [ ] [2009 Google 网页与图片搜索改造计划](SEARCH_2009_PLAN.md) 先修复无关补位和筛选，再导入素材、优化排序并执行回归测试。
 - [x] [2009 Google Images 原始素材存档](../assets/gimages/2009/)（2026-12-16）包含 113 张独立图片、7 张拼图和 100 条提示词，分卷还原已校验。另附 [101–150 网页素材](../assets/gimages/2009-web/) 共 50 张独立 PNG 和对应提示词。
 - [x] **雅虎财经 2009-11-05 首页**（2026-11-22，书签「Yahoo! Finance」）：Wayback 2009-11-06 04:13 UTC 存档的原始 HTML、CSS、雪碧图（`site/sites/yf/src`、`res.json`），按原样式重画市场概要走势图（`charts.py`、`mkcharts.py`），`mkyf.py` 生成 `site/yfpage.js`。内容是米林顿核爆次日：太平洋交易所熔断一小时，威尔希尔 5000 收跌 9.87%；道指 5 月 28 日起停算；基列区和静默区公司不出现或已迁移。设定见 `docs/MARKETS_2009.md`。与原页面并排截图比对过（thum.io / mshots，经 htmlpreview 打开 `yf_preview.html`）。
 - [x] CNN 首页时间线改为与维基一致（2026-11-27）。
