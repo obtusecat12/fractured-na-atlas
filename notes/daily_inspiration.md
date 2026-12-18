@@ -1,0 +1,149 @@
+# 每日旗帜灵感与在线资源（fractured-na-atlas）
+
+每条：标题 — 链接 — 对项目的用处。只收实际打开过的页面；不复制原文、不下载图片。
+
+## 2026-11-16
+- Flag of Tennessee，2009-05-08 历史版本（wikitext）— https://en.wikipedia.org/w/index.php?title=Flag_of_Tennessee&oldid=288722880&action=raw — 真实 2009 年条目写法样本：日期全加链接（[[April 17]], [[1905]]）、cite book 带 coauthors=、跨语言链接写在文末、只有 3.7KB；给纳什维尔/阿布萨罗卡等维基页做"2009 味"对照。（查旧版方法：api.php?action=query&prop=revisions&rvstart=2009-06-01…&rvdir=older 拿 oldid）
+- Flag of Charlotte — https://en.wikipedia.org/wiki/Flag_of_Charlotte,_North_Carolina — 夏洛特两面旗（1929 蓝底白色圣安德鲁十字+市徽；1985 绿底白王冠），市徽含黄蜂巢与"1775 梅克伦堡独立宣言"，可做梅克伦堡夏洛特政权(mcs)旗帜/徽记母题。
+- Nickajack（wikitext）— https://en.wikipedia.org/w/index.php?title=Nickajack&action=raw — 内战时东田纳西+北阿拉巴马拟另立"尼卡杰克州"的亲联邦运动，地理就在查塔努加一带；可作十二支派查塔努加(ttc)周边的历史背景/地名梗。
+- Free State of Jones（Jones County, MS）— https://en.wikipedia.org/wiki/Free_State_of_Jones — 1863–64 密西西比琼斯县逃兵自立"琼斯自由州"、在县法院升美国旗；是南方地方武装自治的真实先例，条目末尾"Former sovereign or unrecognized states"导航框还列了 State of Dade、Republic of Winston、State of Scott 等，可当后续搜集清单。
+
+## 2026-11-17
+- State of Scott（田纳西斯科特县）— https://en.wikipedia.org/w/index.php?title=State_of_Scott&action=raw — 1861 年县法院决议脱离田纳西、1986 年才象征性回归；东田纳西山区自立的真实先例，可做查塔努加/AGG 一带的地方自治背景。
+- Republic of Winston（阿拉巴马温斯顿县）— https://en.wikipedia.org/w/index.php?title=Republic_of_Winston&action=raw — "县也能脱离州"的传说、Looney's Tavern 决议与"Free State of Winston"谷仓地标，可作北阿拉巴马边缘自治区的民间符号梗。
+- Flag of Tallahassee, Florida — https://en.wikipedia.org/wiki/Flag_of_Tallahassee,_Florida — 塔拉哈西市旗条目，给佛罗里达立法机构(fla)旗帜/徽记提供首府本地母题。
+
+## 2026-11-18
+- Flag of Nashville — https://en.wikipedia.org/w/index.php?title=Flag_of_Nashville,_Tennessee&action=raw — 纳什维尔市旗：蓝底、旗尾金条、白圈市徽（骷髅与印第安人），1963 年大都会合并时采用；附 FOTW 与 NAVA 评分链接，可作纳什维尔政权旗/徽母题。
+- Elohim City, Oklahoma — https://en.wikipedia.org/w/index.php?title=Elohim_City,_Oklahoma&action=raw — 地图上 elc 的现实原型（1973 年建、亚当县、约 400 英亩、长老会管理）；2009 年前后相关新闻（2009 年 10 月陪审团判决）可做复刻页素材。
+- Trans-Oconee Republic — https://en.wikipedia.org/w/index.php?title=Trans-Oconee_Republic&action=raw — 1794 年 Elijah Clarke 在佐治亚奥科尼河以西自立共和国，含宪法与堡垒，可给佐治亚方向政权作历史背景。
+
+## 2026-11-19
+- Flag of Chattanooga, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Chattanooga,_Tennessee&action=raw — 现行旗2012年才采用，1923–2012旧旗才是2009年的样子，查塔努加(ttc)旗/维基用旧版。
+- State of Muskogee — https://en.wikipedia.org/w/index.php?title=State_of_Muskogee&action=raw — 1799–1803佛罗里达自由邦，可借鉴为北佛罗里达/盖恩斯维尔一带的建国先例。
+- Flag of Arkansas — https://en.wikipedia.org/w/index.php?title=Flag_of_Arkansas&action=raw — 钻石旗，奥扎克地区政权旗的配色/星数参考。
+
+## 2026-11-20
+- Flag of Texas — https://en.wikipedia.org/w/index.php?title=Flag_of_Texas&action=raw — 孤星旗：泰勒(etx)旗可取蓝竖条+单星母题再做变体。
+- Republic of West Florida — https://en.wikipedia.org/w/index.php?title=Republic_of_West_Florida&action=raw — 1810年巴吞鲁日起事的蓝底白星"孤星"先例，可作佛罗里达各政权旗的历史参照。
+- Flag of Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Florida&action=raw — 红色斜十字+州徽，fla/nfm/frc旗帜配色与十字构图参考。
+## 2026-11-21
+- Dade County, Georgia（"State of Dade"）— https://en.wikipedia.org/wiki/Dade_County,_Georgia — 1860 传说脱离佐治亚、1945 年杜鲁门电报"重新加入"；紧邻查塔努加，2008 年佐治亚—田纳西边界/水权争议是现成 2009 年新闻梗，可用于 ttc 背景与 2009 复刻页。
+- Flag of North Carolina — https://en.wikipedia.org/wiki/Flag_of_North_Carolina — 1861–65 旧旗（红底白星+1775年5月20日梅克伦堡日期）与现行蓝底旗，页内另列大量非官方旗，给 mcs 夏洛特旗的"5月20日"母题。
+## 2026-11-22
+- State of Franklin — https://en.wikipedia.org/w/index.php?title=State_of_Franklin&action=raw — 1784–88 东田纳西自立的"富兰克林州"，AGG/查塔努加一带的建州先例，可做旗帜与背景条目参考。
+- Flag of Oklahoma — https://en.wikipedia.org/w/index.php?title=Flag_of_Oklahoma&action=raw — 俄克拉荷马旗（2006年更新版，印第安盾牌+和平烟斗），给奥扎克/Elohim City(elc)一带旗帜母题参考。
+## 2026-11-23
+- Van Zandt County, Texas（"Free State of Van Zandt"）— https://en.wikipedia.org/wiki/Van_Zandt_County,_Texas — 1861/1867 两次"脱离德州"传说，县在泰勒(etx)以西，可作 etx 的民间自治背景。
+- Flag of Georgia (U.S. state) — https://en.wikipedia.org/w/index.php?title=Flag_of_Georgia_%28U.S._state%29&action=raw — 佐治亚州旗沿革，2009 年用 2003 版，给盖恩斯维尔/佐治亚方向旗帜配色参考。
+- Flag of Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Alabama&action=raw — 白底红色圣安德鲁十字（1895），简洁十字构图，可给查塔努加/北阿拉巴马方向政权旗参考。
+## 2026-11-24
+- State of Sequoyah — https://en.wikipedia.org/w/index.php?title=State_of_Sequoyah&action=raw — 1905 年印第安领地拟建的"塞阔雅州"，与 elc/奥扎克相邻的建州先例，可借其州旗与宪法背景。
+- Flag of Mississippi — https://en.wikipedia.org/w/index.php?title=Flag_of_Mississippi&action=raw — 现行旗为2021年新木兰旗；条目沿革里2009年仍是1894邦联战旗角旧版，可用于2009复刻页。
+## 2026-11-25
+- Flag of South Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_South_Carolina&action=raw — 棕榈树+新月旗与 1860 各式分离旗（单星、响尾蛇）；夏洛特(mcs)南边邻居，分离运动旗母题参考。
+- Flag of Kentucky — https://en.wikipedia.org/w/index.php?title=Flag_of_Kentucky&action=raw — 深蓝底+州徽+金菊环；纳什维尔/AGG 北邻，"州徽于蓝底"的简易做法参考。
+- Flag of Missouri — https://en.wikipedia.org/w/index.php?title=Flag_of_Missouri&action=raw — 红白蓝横三色+熊徽章，奥扎克(elc 北邻)方向旗帜参考。
+## 2026-11-26
+- Flag of Louisiana — https://en.wikipedia.org/w/index.php?title=Flag_of_Louisiana&action=raw — 蓝底鹈鹕喂雏旗，路易斯安那方向(西佛罗里达共和国邻区)旗帜与徽记参考。
+- Flag of West Virginia — https://en.wikipedia.org/w/index.php?title=Flag_of_West_Virginia&action=raw — 白底蓝边+州徽+杜鹃花环，WVBC(Beckley)旗帜构图参考。
+## 2026-11-27
+- Conch Republic — https://en.wikipedia.org/w/index.php?title=Conch_Republic&action=raw — 1982 年基韦斯特"脱离"的玩笑微型国家，可给佛罗里达南部/沿海自治政权旗与口号参考。
+- Flag of Virginia — https://en.wikipedia.org/w/index.php?title=Flag_of_Virginia&action=raw — 蓝底州徽+"Sic semper tyrannis"，反暴政母题，适合分离政权旗/印章参考。
+- Flag of Arizona — https://en.wikipedia.org/w/index.php?title=Flag_of_Arizona&action=raw — 铜星+红黄光芒旗，可给纳瓦霍县游戏/西南方向旗帜参考。
+## 2026-11-28
+- Flag of Ohio — https://en.wikipedia.org/w/index.php?title=Flag_of_Ohio&action=raw — 全美唯一燕尾旗（Ohio Burgee），异形旗轮廓参考，可给北方政权做非矩形旗。
+- Flag of Wyoming — https://en.wikipedia.org/w/index.php?title=Flag_of_Wyoming&action=raw — 野牛烙印+蓝红白边，阿布萨罗卡（谢里登一带）旗帜的地域母题。
+- Flag of Utah — https://en.wikipedia.org/w/index.php?title=Flag_of_Utah&action=raw — 蜂巢旗，条目说明含州名与1847年细节，可给 Deseret 一类旗参考。
+## 2026-11-29
+- Flag of Maryland — https://en.wikipedia.org/w/index.php?title=Flag_of_Maryland&action=raw — 双家徽纹章旗，可给边境州/保守派政权做纹章式旗。
+- Flag of Nevada — https://en.wikipedia.org/w/index.php?title=Flag_of_Nevada&action=raw — 条目含多次改旗历史，适合模仿2009年条目的“历史”段。
+- Flag of Indiana — https://en.wikipedia.org/w/index.php?title=Flag_of_Indiana&action=raw — 火炬+星环旗，中西部政权旗参考。
+## 2026-11-30
+- Flag of Montana — https://en.wikipedia.org/w/index.php?title=Flag_of_Montana&action=raw — 蓝底州徽+名称旗，条目含1974/1979落选设计提案与 NAVA 排名，阿布萨罗卡（谢里登/蒙大拿边界）旗帜与"提案落选"背景参考。
+- Flag of Colorado — https://en.wikipedia.org/w/index.php?title=Flag_of_Colorado&action=raw — 蓝白蓝横条+红C金盘，含1907旗帜与1911–1964多种变体的沿革，适合做"同一旗多版本"的维基段落（2009年版为1964规格）。
+## 2026-12-01
+- Flag of New Mexico — https://en.wikipedia.org/w/index.php?title=Flag_of_New_Mexico&action=raw — 黄底红泽阳符号旗，西班牙红黄配色，可给西南/纳瓦霍方向政权旗参考。
+- Flag of Oregon — https://en.wikipedia.org/w/index.php?title=Flag_of_Oregon&action=raw — 全美唯一双面不同旗（背面海狸），可给太平洋西北政权做正反面旗。
+- Flag of Kansas — https://en.wikipedia.org/w/index.php?title=Flag_of_Kansas&action=raw — 州徽+向日葵+州名，含"Banner of Kansas"等替代旗，适合堪萨斯城一带中西部旗/多版本段落。
+## 2026-12-02
+- Flag of Washington — https://en.wikipedia.org/w/index.php?title=Flag_of_Washington&action=raw — 深绿底+华盛顿像州徽（1923采用），全美唯一绿底州旗，可给太平洋西北政权做绿底印章旗。
+- Flag of Nebraska — https://en.wikipedia.org/w/index.php?title=Flag_of_Nebraska&action=raw — 蓝底州徽旗（1925 banner/1963 正式），平原州"蓝底印章"样式与阿布萨罗卡对照。
+- Flag of California — https://en.wikipedia.org/w/index.php?title=Flag_of_California&action=raw — 熊旗（1911/1953标准化，源自熊旗起义），可给加州/断网前加州用户相关页与分离旗参考。
+## 2026-12-03
+- Flag of Tennessee — https://en.wikipedia.org/wiki/Flag_of_Tennessee — 三星圆徽旗（1905），纳什维尔/查塔努加/AGG 的田纳西三大区母题，直接可作 nashville、ttc 旗的构图参考。
+- Flag of South Dakota — https://en.wikipedia.org/wiki/Flag_of_South_Dakota — 1909 双面原旗、1963 改版、1992 把底部 Sunshine State 改成 Mount Rushmore State，2009 年用 1992 版，适合做"旗帜多版本"的 2009 条目段落。
+- Flag of Wisconsin — https://en.wikipedia.org/wiki/Flag_of_Wisconsin — 蓝底州徽旗，1981 年才加州名，中西部政权旗参考。
+## 2026-12-04
+- Flag of Knoxville, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Knoxville,_Tennessee&action=raw — 1896 年通过，全美第三古老的市旗（Lloyd Branson 设计，有翼轮+城市盾徽），可给 AGG（诺克斯维尔）做旗帜构图参考。
+- Flag of Memphis, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Memphis,_Tennessee&action=raw — 1963 红白蓝三分+市徽（学生 Albert Mallory 设计），田纳西西部城市旗样式，可与纳什维尔/查塔努加旗对照。
+- Flag of Iowa — https://en.wikipedia.org/w/index.php?title=Flag_of_Iowa&action=raw — 蓝白红竖三色+鹰（1921 通过），法式竖三色的中西部范例，可给奥扎克/中部政权做竖条旗参考。
+- Flag and seal of Idaho — https://en.wikipedia.org/w/index.php?title=Flag_and_seal_of_Idaho&action=raw — 蓝底州徽+金字州名（1907 初版，1927、1957 修改），多次改版沿革适合 2009 条目的版本段落。
+## 2026-12-05
+- Flag of Atlanta — https://en.wikipedia.org/w/index.php?title=Flag_of_Atlanta&action=raw — 蓝底+凤凰市徽的简洁市旗，佐治亚方向（盖恩斯维尔）城市旗参考。
+- Flag of Michigan — https://en.wikipedia.org/w/index.php?title=Flag_of_Michigan&action=raw — 1911 年定的蓝底州徽旗，五大湖区政权的徽章旗参考。
+- Flag of North Dakota — https://en.wikipedia.org/w/index.php?title=Flag_of_North_Dakota&action=raw — 蓝底鹰徽旗（1911，1943 标准化），北部平原政权旗参考。
+- Flag of Minnesota — https://en.wikipedia.org/w/index.php?title=Flag_of_Minnesota&action=raw — 2024 新旗，注意 2009 年仍是旧印章旗，写条目时要用旧版。
+## 2026-12-06
+- Flag of Nashville, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Nashville,_Tennessee&action=raw — 纳什维尔—戴维森县市旗，直接给 nashville 政权旗的构图参考。
+- Flag of Arkansas — https://en.wikipedia.org/w/index.php?title=Flag_of_Arkansas&action=raw — 红底蓝边白菱形+星旗，奥扎克(elc)西南邻州旗参考。
+- Flag of Charlotte — https://en.wikipedia.org/w/index.php?title=Flag_of_Charlotte&action=raw — 夏洛特市旗，给 mcs 旗帜参考。
+## 2026-12-07
+- Flag of Texas — https://en.wikipedia.org/w/index.php?title=Flag_of_Texas&action=raw — 孤星旗（1839/1933），给泰勒(etx)与德州方向政权旗参考。
+- Flag of Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Florida&action=raw — 白底红十字+州徽（1900/1985），给盖恩斯维尔/清水市/塔拉哈西一带旗参考。
+- Flag of Tampa, Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Tampa,_Florida&action=raw — 1930 年市旗，条目带"需清理"标签，可给清水市(cws)邻近旗与2009式维护标签参考。
+- Flag of Chattanooga, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Chattanooga,_Tennessee&action=raw — 现行旗2012年才采用，2009年仍是1923–2012旧旗，查塔努加(ttc)复刻页要用旧版。
+## 2026-12-08
+- Flag of Oklahoma — https://en.wikipedia.org/w/index.php?title=Flag_of_Oklahoma&action=raw — 蓝底+奥萨格盾与和平烟斗，原住民母题，可给奥扎克(elc)/塞阔雅一带旗参考。
+- Flag of North Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_North_Carolina&action=raw — 蓝底+红白条+两个日期（1775/1776），日期式旗，给夏洛特(mcs)邻区旗参考。
+- Flag of Pennsylvania — https://en.wikipedia.org/w/index.php?title=Flag_of_Pennsylvania&action=raw — 蓝底州徽+马匹持盾，纹章旗，给东部/阿巴拉契亚政权做纹章式旗参考。
+- Flag of Hawaii — https://en.wikipedia.org/w/index.php?title=Flag_of_Hawaii&action=raw — 英国联合旗+八条纹，混合旗样式参考。
+## 2026-12-09
+- Flag of Mobile, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Mobile,_Alabama&action=raw — 1968 红白蓝三色+"六面旗"元素的海湾城市旗，条目挂"需更新"标签，给墨西哥湾沿岸/西佛罗里达共和国一带城市旗与维护标签参考。
+- Flag of Jacksonville, Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Jacksonville,_Florida&action=raw — 1976 年杰克逊像剪影+杜瓦尔县轮廓的市旗，给 nfm（北佛罗里达自治市联席会）旗用"县轮廓"母题参考。
+- Flag and seal of Illinois — https://en.wikipedia.org/w/index.php?title=Flag_and_seal_of_Illinois&action=raw — 白底州徽+州名（1915/1969），中西部"白底印章旗"范例（Flag of Illinois 已重定向至此）。
+- Flag of Vermont — https://en.wikipedia.org/w/index.php?title=Flag_of_Vermont&action=raw — 1923 蓝底州徽旗，1837 独立共和国历史（Vermont Republic）可给小政权旗参考。
+- Flag of Maine — https://en.wikipedia.org/w/index.php?title=Flag_of_Maine&action=raw — 1909 蓝底州徽旗，另有商船旗，与阿鲁斯图克（Aroostook）方向旗参考。
+## 2026-12-10
+- Flag of Georgia (U.S. state) — https://en.wikipedia.org/w/index.php?title=Flag_of_Georgia_%28U.S._state%29&action=raw — 2003 版蓝金旗（2009 年现行）与 2001/1956 旧旗沿革，盖恩斯维尔（佐治亚）一带旗参考。
+- Flag of Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Alabama&action=raw — 白底红圣安德鲁十字，简洁十字旗，墨西哥湾沿岸政权参考。
+- Flag of Mississippi — https://en.wikipedia.org/w/index.php?title=Flag_of_Mississippi&action=raw — 2009 年仍是 1894 版邦联战旗角标旗（2020 才改），写 2009 条目须用旧版。
+- Flag of South Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_South_Carolina&action=raw — 蓝底白棕榈+新月，夏洛特（mcs）邻州旗参考。
+- Flag of Kentucky — https://en.wikipedia.org/w/index.php?title=Flag_of_Kentucky&action=raw — 海军蓝底州徽（两人握手）旗，纳什维尔北邻州旗参考。
+## 2026-12-11
+- Flag of Louisville, Kentucky — https://en.wikipedia.org/w/index.php?title=Flag_of_Louisville,_Kentucky&action=raw — 路易斯维尔—杰斐逊县合并市旗（2003 采用、蓝底市徽变体），条目挂"需更多引用"标签，给纳什维尔北邻的肯塔基方向政权旗与2009式维护标签参考。
+- Flag of Birmingham, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Birmingham,_Alabama&action=raw — 1925 红白红竖三色+白带红星市徽的南方工业城市旗，查塔努加(ttc)西南方向旗参考。
+- Flag of Delaware — https://en.wikipedia.org/w/index.php?title=Flag_of_Delaware&action=raw — 殖民蓝底+菱形州徽（1913），东部小政权的菱形构图参考。
+## 2026-12-12
+- Flag of Dallas — https://en.wikipedia.org/w/index.php?title=Flag_of_Dallas&action=raw — 1967 年 E. L. Gilchrist 设计的市旗，给泰勒(etx)/德州东北方向城市旗参考。
+- Flag of Raleigh, North Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_Raleigh,_North_Carolina&action=raw — 罗利市旗（条目为 Good Article），给夏洛特(mcs)邻近的北卡城市旗参考。
+- Flag of Orlando — https://en.wikipedia.org/w/index.php?title=Flag_of_Orlando&action=raw — 2017 年才采用，2009 年不存在，复刻佛罗里达页面时要避免使用。
+## 2026-12-13
+- Flag of Houston — https://en.wikipedia.org/w/index.php?title=Flag_of_Houston&action=raw — 1915 年蓝底五角星+市徽旗（W. A. Wheeldon 设计），条目挂"需更多引用"，给泰勒(etx)/德州东部政权旗与2009式维护标签参考。
+- Flag of Cincinnati — https://en.wikipedia.org/w/index.php?title=Flag_of_Cincinnati&action=raw — 1940 年采用（1896 非正式），俄亥俄河沿岸城市旗，给纳什维尔北侧河谷政权旗参考。
+- Flag of St. Louis — https://en.wikipedia.org/w/index.php?title=Flag_of_St._Louis&action=raw — 1964 年采用的蓝白金三色"河流交汇"旗，给奥扎克(elc)东北方向的密苏里政权旗参考。
+- Flag of Kansas City, Missouri — https://en.wikipedia.org/w/index.php?title=Flag_of_Kansas_City,_Missouri&action=raw — 现行旗2023年才采用，2009年不存在，复刻堪萨斯城页面须用旧旗。
+## 2026-12-14
+- Flag of New Orleans — https://en.wikipedia.org/w/index.php?title=Flag_of_New_Orleans&action=raw — 1918/1956 版白底、蓝红条加三枚金色百合花的市旗，路易斯安那方向（墨西哥湾沿岸政权）法式旗参考。
+- Flag of Tulsa — https://en.wikipedia.org/w/index.php?title=Flag_of_Tulsa&action=raw — 现行旗2018年才采用，2009年不存在，复刻俄克拉荷马页面须用旧旗；给奥扎克(elc)西侧参考。
+- Flag of Baton Rouge, Louisiana — https://en.wikipedia.org/w/index.php?title=Flag_of_Baton_Rouge,_Louisiana&action=raw — 1995 年采用的深红底手写体市旗，2009年已存在，路易斯安那邻近政权旗参考。
+## 2026-12-15
+- Flag of Austin, Texas — https://en.wikipedia.org/w/index.php?title=Flag_of_Austin,_Texas&action=raw — 1919 年 Ray F. Coyle 设计（征稿竞赛），德州首府市旗，给泰勒(etx)/德州方向政权旗参考。
+- Flag of San Antonio — https://en.wikipedia.org/w/index.php?title=Flag_of_San_Antonio&action=raw — 1933/1935/1976 多版并存、1992 正式，"一城两旗"的沿革适合 2009 条目版本段。
+- Flag of Denver — https://en.wikipedia.org/w/index.php?title=Flag_of_Denver&action=raw — 1926 年中学生 Margaret Overbeck 设计，落基山方向政权旗参考；条目引用了 FOTW 的科罗拉多页。
+- Flag of Portland, Oregon — https://en.wikipedia.org/w/index.php?title=Flag_of_Portland,_Oregon&action=raw — 1969 原版带市徽 canton，2002 才改为现行，复刻 2009 年用 2002 版；太平洋西北政权参考。
+## 2026-12-16
+- Flag of Richmond, Virginia — https://en.wikipedia.org/wiki/Flag_of_Richmond,_Virginia — 1993 年采用，詹姆斯河平底船剪影+红白条，南方河流主题市旗，给夏洛特(mcs)/东部政权旗参考。
+- Flag of Albuquerque, New Mexico — https://en.wikipedia.org/wiki/Flag_of_Albuquerque,_New_Mexico — 1968 红底金色 Zia 太阳+雷鸟，西南方向政权旗参考。
+- Flag of Phoenix — https://en.wikipedia.org/wiki/Flag_of_Phoenix — 1990 年栗色底白凤凰旗，亚利桑那方向（纳瓦霍县相关）城市旗参考，2009 年已存在。
+- Flags of Salt Lake City — https://en.wikipedia.org/wiki/Flags_of_Salt_Lake_City — 现行 Sego 旗 2020 年才采用；2009 年用的是 2006–2020 的第三版市旗，复刻德瑟雷特方向页面须用该版。
+## 2026-12-17
+- Flag of Seattle — https://en.wikipedia.org/w/index.php?title=Flag_of_Seattle&action=raw — 1990 年 David Wright 设计的市旗，条目挂"原创研究/来源不可靠"多重标签，给太平洋西北城市旗与2009式维护标签参考。
+- Flag of Boston — https://en.wikipedia.org/w/index.php?title=Flag_of_Boston&action=raw — 1917 年由哥伦布日委员会设计的市旗，新英格兰政权的纹章式旗参考。
+- Flag of Columbus, Ohio — https://en.wikipedia.org/w/index.php?title=Flag_of_Columbus,_Ohio&action=raw — 1929 年黄白红竖三色+市徽，俄亥俄方向政权的竖条旗参考。
+- Flag of Indianapolis — https://en.wikipedia.org/w/index.php?title=Flag_of_Indianapolis&action=raw — 1963 年 Roger Gohl 设计的蓝底白星同心圆旗，几何化现代市旗，给中西部政权抽象构图参考。
+## 2026-12-18
+- Flag of Memphis, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Memphis,_Tennessee&action=raw — 孟菲斯市旗，密西西比河畔，给纳什维尔西侧田纳西政权旗参考。
+- Flag of Atlanta — https://en.wikipedia.org/w/index.php?title=Flag_of_Atlanta&action=raw — 亚特兰大市旗（沿革多版），盖恩斯维尔(佐治亚)一带旗参考。
+- Flag of Knoxville, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Knoxville,_Tennessee&action=raw — 诺克斯维尔市旗，给 AGG 阿巴拉契亚政权旗参考。
+- Flag of Miami — https://en.wikipedia.org/w/index.php?title=Flag_of_Miami&action=raw — 迈阿密市旗，佛罗里达南部/Florida 相关政权旗参考。
