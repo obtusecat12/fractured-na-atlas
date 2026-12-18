@@ -62,6 +62,53 @@
     return 0.50;
   }
 
+  // Lazy src lookup map for lightweight srcRef reposts + authentic 2009 hotlink/broken helpers
+  var _srcMap = null;
+  var _srcMapLen = -1;
+  function getSrcMap(M) {
+    var imgs = (M && M.images) || [];
+    if (_srcMap && _srcMapLen === imgs.length) return _srcMap;
+    var map = {};
+    for (var i = 0; i < imgs.length; i++) {
+      if (imgs[i].src) map[imgs[i].id] = imgs[i].src;
+    }
+    _srcMap = map;
+    _srcMapLen = imgs.length;
+    return map;
+  }
+
+  function resolveCachedSrc(M, im) {
+    if (!im) return '';
+    if (im.src) return im.src;
+    if (im.srcRef) return getSrcMap(M)[im.srcRef] || '';
+    return '';
+  }
+
+  function resolveBrokenBanner(M, status) {
+    var br = M && M.broken;
+    if (!br) return '';
+    if (!Array.isArray(br)) return br[status] || '';
+    if (status === 'pb') return br[0] || '';
+    if (status === 'is') return br[1] || '';
+    return '';
+  }
+
+  function resolveGridSrc(M, im) {
+    if (!im) return '';
+    if (im.failMode === 'thumb' && im.status && im.status !== '404' && im.status !== 'geocities') {
+      return resolveBrokenBanner(M, im.status) || resolveCachedSrc(M, im);
+    }
+    return resolveCachedSrc(M, im);
+  }
+
+  function shortFileName(u, t) {
+    var path = String(u || '').split('?')[0];
+    var parts = path.split('/');
+    var last = parts[parts.length - 1] || '';
+    if (last && /\.[a-z0-9]{2,4}$/i.test(last)) return last;
+    return String(t || 'image.jpg').split(/\s+-\s+/)[0].slice(0, 28);
+  }
+
   // Lazy-built image corpus vocabulary for "Did you mean" spell suggestions
   var _imgVocab = null;
   function getImgVocab(M) {
@@ -322,6 +369,12 @@
       // Modifier satisfaction bonus (e.g. "black cat": black cat > orange tabby cat!)
       var modBonus = modTotal > 0 ? (0.09 * (modMatched / modTotal)) : 0;
 
+      // Gentle canonical & resource-health adjustment (keeps working canonical image #1 while reposts & broken mirrors stay indexed!)
+      var healthAdj = 0;
+      if (im.repostOf) healthAdj -= 0.075;
+      if (im.failMode === 'thumb') healthAdj -= 0.10;
+      else if (im.failMode === 'remote') healthAdj -= 0.02;
+
       // Exact weights from SEARCH_2009_PLAN.md (35, 20, 15, 8, 5, 2 -> /85)
       var score =
         (35 / 85) * fSubjKw +
@@ -330,7 +383,7 @@
         (8 / 85) * fAuth +
         (5 / 85) * fLang +
         (2 / 85) * fJitter +
-        intentBonus + modBonus;
+        intentBonus + modBonus + healthAdj;
 
       if (score < 0.24) continue;
       candidates.push({ im: im, score: score, coreCov: coreCov });
@@ -395,6 +448,98 @@
       elapsed: elapsed,
       suggestion: suggestion,
       related: related
+    };
+  }
+
+  /* ---------- Authentic Late-2009 "Find Similar Images" (Oct 2009 Labs Graduate) ---------- */
+  function runSimilarImages(refId, opts) {
+    var M = window.GMEDIA_DATA;
+    if (!refId || !M || !M.images) return null;
+    opts = opts || {};
+    var sizeF = opts.size || 'any';
+    var colorF = opts.color || 'any';
+
+    var ref = null;
+    for (var i = 0; i < M.images.length; i++) {
+      if (M.images[i].id === refId) { ref = M.images[i]; break; }
+    }
+    if (!ref) return null;
+
+    var refSubj = {}, refKw = {}, refCol = {};
+    (ref.subjects || []).forEach(function (s) { refSubj[String(s).toLowerCase()] = 1; });
+    (ref.k || []).forEach(function (k) { refKw[String(k).toLowerCase()] = 1; });
+    (ref.colors || [ref.col]).forEach(function (c) { refCol[c] = 1; });
+
+    var sameCluster = [];
+    var similar = [];
+    for (var j = 0; j < M.images.length; j++) {
+      var im = M.images[j];
+      if (im.id === ref.id) continue;
+
+      if (sizeF === 'large' && !(im.w >= 1024 || im.h >= 768)) continue;
+      if (sizeF === 'medium') {
+        var mx = Math.max(im.w, im.h);
+        if (mx < 400 || mx > 1024 || im.kind === 'icon' || im.kind === 'avatar' || im.kind === 'tile') continue;
+      }
+      if (sizeF === 'icon') {
+        var isIconKind = (im.kind === 'icon' || im.kind === 'avatar' || im.kind === 'tile');
+        if (!isIconKind && Math.max(im.w, im.h) > 256) continue;
+      }
+      if (colorF === 'bw') {
+        if (!im.isBw) continue;
+      } else if (colorF && colorF !== 'any') {
+        var cols = im.colors || [im.col];
+        if (cols.indexOf(colorF) === -1 && im.col !== colorF) continue;
+      }
+
+      // Same-cluster reposts / alternate versions ALWAYS come first!
+      if (ref.clusterId && im.clusterId === ref.clusterId) {
+        var cScore = (im.repostOf ? 0.9 : 1.0) - (im.failMode === 'thumb' ? 0.12 : 0) + (im.w * im.h) / 1e8;
+        sameCluster.push({ im: im, score: cScore });
+        continue;
+      }
+
+      // Visual/subject similarity for the rest of the image bank
+      var sHit = 0, kHit = 0, colHit = 0;
+      (im.subjects || []).forEach(function (s) { if (refSubj[String(s).toLowerCase()]) sHit++; });
+      (im.k || []).forEach(function (k) { if (refKw[String(k).toLowerCase()]) kHit++; });
+      (im.colors || [im.col]).forEach(function (c) { if (refCol[c]) colHit++; });
+      var kindMatch = im.kind === ref.kind ? 1 : 0;
+      if (!sHit && kHit < 2) continue;
+
+      var simScore = sHit * 0.42 + Math.min(4, kHit) * 0.14 + colHit * 0.06 + kindMatch * 0.08 - (im.repostOf ? 0.08 : 0) - (im.failMode === 'thumb' ? 0.15 : 0);
+      if (simScore >= 0.25) similar.push({ im: im, score: simScore });
+    }
+
+    sameCluster.sort(function (a, b) { return b.score - a.score; });
+    similar.sort(function (a, b) {
+      if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
+      return a.im.id < b.im.id ? -1 : 1;
+    });
+
+    // Fold duplicate clusters inside the secondary similar list
+    var items = sameCluster.map(function (x) { return x.im; });
+    var seenCl = {};
+    if (ref.clusterId) seenCl[ref.clusterId] = 1;
+    for (var k = 0; k < similar.length && items.length < 32; k++) {
+      var cl2 = similar[k].im.clusterId;
+      if (cl2 && seenCl[cl2]) continue;
+      if (cl2) seenCl[cl2] = 1;
+      items.push(similar[k].im);
+    }
+
+    var seed = fnv1a('sim|' + ref.id + '|' + sizeF + '|' + colorF);
+    return {
+      query: (ref.subjects && ref.subjects[0]) || shortFileName(ref.u, ref.t),
+      ref: ref,
+      cjk: ref.lang === 'zh',
+      items: items,
+      tokens: [],
+      total: items.length,
+      totalStr: items.length.toLocaleString('en-US'),
+      elapsed: (0.04 + ((seed % 14) / 100)).toFixed(2),
+      suggestion: null,
+      related: []
     };
   }
 
@@ -524,52 +669,138 @@
   function renderImages(state) {
     var M = window.GMEDIA_DATA || {};
     var sprite = (window.GSEARCH_DATA && GSEARCH_DATA.sprite) || '';
-    var res = runImages(state.query, state.imgOpts);
+    var isSimMode = !!state.simImgId;
+    var res = isSimMode ? runSimilarImages(state.simImgId, state.imgOpts) : runImages(state.query, state.imgOpts);
+    if (!res && isSimMode) { isSimMode = false; res = runImages(state.query, state.imgOpts); }
     if (!res) return '';
     var zh = (state.lang || (res.cjk ? 'zh' : 'en')) === 'zh';
     function L(z, e) { return zh ? z : e; }
+    var brokenIconUri = (M.broken && !Array.isArray(M.broken) && M.broken.brokenIcon) || '';
 
-    // 2009 Google Images Frame View (imgres)
+    // Authentic Late-2009 Google Images Split-Frame View (images.google.com/imgres)
     if (state.previewImg) {
       var pi = state.previewImg;
       var extLabel = esc(pi.ext || 'jpg');
+      var stCode = pi.status || '';
+      var fMode = pi.failMode || '';
+      var cachedSrc = pi.cachedSrc || pi.src || resolveCachedSrc(M, pi);
+      var gridSrc = pi.gridSrc || resolveGridSrc(M, pi) || cachedSrc;
+      var topThumbHtml = '';
+      if (fMode === 'thumb' && (stCode === '404' || stCode === 'geocities')) {
+        topThumbHtml = '<div class="fth-brok"><img src="' + brokenIconUri + '" width="16" height="16" alt=""><span>' + esc(shortFileName(pi.u, pi.t)) + '</span></div>';
+      } else {
+        topThumbHtml = '<img class="fth" src="' + (fMode === 'thumb' ? gridSrc : cachedSrc) + '" alt="' + esc(pi.t) + '">';
+      }
+
       var srcLinkHtml = pi.site
-        ? '<a href="#" id="src-site" data-site="' + esc(pi.site) + '">' + L('在站内打开来源页', 'Open source page') + '</a>'
-        : '<a href="#" id="full-lnk">' + L('查看完整尺寸图片', 'See full size image') + '</a>';
+        ? '<a href="#" id="src-site" data-site="' + esc(pi.site) + '"><b>' + L('在站内打开来源页', 'Open source page') + '</b></a>'
+        : '<a href="#" id="full-lnk"><b>' + L('查看完整尺寸图片', 'See full size image') + '</b></a>';
+
+      // Bottom pane = simulated live remote host response in 2009 Chrome 3.0
+      var remoteBodyHtml = '';
+      var urlPath = '/' + String(pi.u || '').replace(/^[^/]+\/?/, '');
+      if (stCode === 'pb' || stCode === 'is' || stCode === 'baidu' || stCode === '163' || stCode === 'sina') {
+        var banSrc = resolveBrokenBanner(M, stCode);
+        var hostNote = stCode === 'pb'
+          ? L('远程图床 Photobucket 返回了带宽超限占位图。', 'Remote host Photobucket returned a Bandwidth Exceeded replacement image.')
+          : stCode === 'is'
+          ? L('远程图床 ImageShack.us 禁止直接外链该图片。', 'Remote host ImageShack.us does not permit direct linking to this image.')
+          : stCode === 'baidu'
+          ? L('远程主机 hiphotos.baidu.com 启用了防盗链保护。', 'Remote host hiphotos.baidu.com blocked external hotlinking.')
+          : stCode === '163'
+          ? L('远程主机 img.bimg.126.net 禁止外部网站直接引用该图片。', 'Remote host img.bimg.126.net blocked external image embedding.')
+          : L('远程主机 sinaimg.cn 仅允许新浪博客内部访问该图片。', 'Remote host sinaimg.cn restricted direct access to Sina Blog.');
+        remoteBodyHtml =
+          '<div class="rem-plain">' +
+            '<img class="rem-ban" src="' + banSrc + '" alt="' + esc(shortFileName(pi.u, pi.t)) + '">' +
+            '<div class="rem-cap">' + esc(hostNote) + '</div>' +
+            '<div class="rem-url">http://' + esc(pi.u) + '</div>' +
+          '</div>';
+      } else if (stCode === '404') {
+        remoteBodyHtml =
+          '<div class="rem-apache">' +
+            '<h1>Not Found</h1>' +
+            '<p>The requested URL ' + esc(urlPath) + ' was not found on this server.</p>' +
+            '<hr>' +
+            '<address>Apache/2.2.11 (Unix) Server at ' + esc(pi.d) + ' Port 80</address>' +
+          '</div>';
+      } else if (stCode === 'geocities') {
+        remoteBodyHtml =
+          '<div class="rem-geo">' +
+            '<div class="geo-hd">Yahoo! GeoCities</div>' +
+            '<h2>Yahoo! GeoCities has closed.</h2>' +
+            '<p>As of October 26, 2009, Yahoo! GeoCities is no longer available. The page or image at <code>http://' + esc(pi.u) + '</code> can no longer be reached.</p>' +
+            '<p class="geo-ft">Copyright &copy; 2009 Yahoo! Inc. All rights reserved.</p>' +
+          '</div>';
+      } else if (stCode === 'fcc') {
+        remoteBodyHtml =
+          '<div class="rem-fcc">' +
+            '<h1>403 Forbidden &mdash; Access Restricted</h1>' +
+            '<p>' + L(
+              '根据联邦通信委员会（FCC）第 09-4A 号紧急指令（《国内安全与通信法》），来自 <b>' + esc(pi.d) + '</b> 的该图片资源访问已在当前区域受限。',
+              'Access to the requested image resource at <b>http://' + esc(pi.u) + '</b> has been temporarily restricted in your region pursuant to FCC Emergency Directive 09-4A (Domestic Security &amp; Communications Act).'
+            ) + '</p>' +
+            '<hr>' +
+            '<p class="fcc-ref">Reference: DSCA-09-4A / Western Regional Gateway &middot; HTTP/1.1 403 Forbidden</p>' +
+          '</div>';
+      } else {
+        remoteBodyHtml =
+          '<div id="fcard">' +
+            '<img src="' + cachedSrc + '" alt="' + esc(pi.t) + '">' +
+            '<div class="fcap"><b>' + esc(pi.t) + '</b></div>' +
+            '<div class="fdim">' + pi.w + ' &times; ' + pi.h + ' &bull; ' + esc(pi.kb) + ' &bull; ' + extLabel + ' &bull; ' + esc(pi.d) + '</div>' +
+            '<div class="fnote">' + L('以下是该图片在原网页中的位置。由于部分外部主机响应缓慢，此处显示已抓取的图片预览。', 'Below is the image in its original context on the page: http://' + esc(pi.d) + '/') + '</div>' +
+          '</div>';
+      }
+
+      var isPlainRemote = (stCode === '404' || stCode === 'geocities' || stCode === 'fcc' || stCode === 'pb' || stCode === 'is' || stCode === 'baidu' || stCode === '163' || stCode === 'sina');
       return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="fna-responsive" content="1"><title>' + esc(pi.t) + ' - Google Images</title><style>' +
         'html,body{margin:0;padding:0;height:100%;background:#fff;color:#000;font:12px/1.4 arial,sans-serif;display:flex;flex-direction:column}' +
-        'a{color:#00c}#fbar{background:#e5ecf9;border-bottom:1px solid #36c;padding:7px 12px;display:flex;align-items:center;gap:14px;flex:none;flex-wrap:wrap}' +
-        '#fbar img{display:block;cursor:pointer}#finfo{flex:1;min-width:180px;line-height:17px}' +
-        '#finfo .ft{font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-        '#finfo .fm{font-size:11px;color:#555}#finfo .fu{font-size:11px;color:#008000;word-break:break-all}' +
-        '#fcls{white-space:nowrap;font-size:12px;font-weight:bold}' +
-        '#fbody{flex:1;overflow:auto;background:#f4f4f4;display:flex;flex-direction:column;align-items:center;padding:24px 16px}' +
-        '#fcard{background:#fff;border:1px solid #ccc;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.15);text-align:center;max-width:560px;width:100%;box-sizing:border-box}' +
-        '#fcard img{display:block;margin:0 auto 10px;border:1px solid #999;image-rendering:auto;max-width:100%;height:auto}' +
+        'a{color:#00c}#fbar{background:#fff;border-bottom:2px solid #999;box-shadow:inset 0 -3px 0 #e5ecf9;padding:7px 12px 9px;display:flex;align-items:center;gap:12px;flex:none;flex-wrap:wrap}' +
+        '#fbar .glogo{display:block;border:0;cursor:pointer}' +
+        '.fth{display:block;max-width:74px;max-height:54px;border:1px solid #00c;flex:none;background:#fff}' +
+        '.fth-brok{display:inline-flex;align-items:center;gap:4px;border:1px solid #b8b8b8;padding:4px 6px;background:#fff;font:11px arial,sans-serif;color:#333;max-width:118px;overflow:hidden;white-space:nowrap}' +
+        '.fth-brok span{overflow:hidden;text-overflow:ellipsis}' +
+        '#finfo{flex:1;min-width:200px;line-height:17px}' +
+        '#finfo .ft{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+        '#finfo .fm{font-size:12px;color:#333}#finfo .fu{font-size:11px;color:#008000;word-break:break-all}' +
+        '#finfo .fcpy{font-size:11px;color:#666}' +
+        '#fcls{white-space:nowrap;font-size:12px;align-self:flex-start}' +
+        '#fbody{flex:1;overflow:auto;background:' + (isPlainRemote ? '#fff' : '#f4f4f4') + ';display:flex;flex-direction:column;align-items:' + (stCode === '404' || stCode === 'geocities' || stCode === 'fcc' ? 'flex-start' : 'center') + ';padding:' + (isPlainRemote ? '20px 24px' : '22px 16px') + '}' +
+        '#fcard{background:#fff;border:1px solid #ccc;padding:14px;text-align:center;max-width:560px;width:100%;box-sizing:border-box}' +
+        '#fcard img{display:block;margin:0 auto 10px;border:1px solid #999;max-width:100%;height:auto}' +
         '.fcap{font-size:12px;color:#333;margin-bottom:4px;word-break:break-word}.fdim{font-size:11px;color:#666;margin-bottom:8px}' +
         '.fnote{font-size:11px;color:#666;border-top:1px solid #e5e5e5;padding-top:8px;margin-top:8px;text-align:left}' +
+        '.rem-plain{text-align:center;padding:24px 12px;max-width:460px}' +
+        '.rem-ban{display:block;margin:0 auto 14px;border:1px solid #ccc}' +
+        '.rem-cap{font-size:12px;color:#444;margin-bottom:4px}.rem-url{font-size:11px;color:#008000;word-break:break-all}' +
+        '.rem-apache{font-family:"Times New Roman",Times,serif;color:#000;max-width:640px;width:100%}' +
+        '.rem-apache h1{font-size:24px;margin:0 0 12px}.rem-apache p{font-size:15px;margin:0 0 14px;word-break:break-all}.rem-apache address{font-size:14px;font-style:italic}' +
+        '.rem-geo{font-family:arial,helvetica,sans-serif;max-width:560px;color:#333;border:1px solid #d8d0e4;padding:18px 20px;background:#faf8fc}' +
+        '.geo-hd{font-size:20px;font-weight:bold;color:#7b0099;border-bottom:2px solid #7b0099;padding-bottom:6px;margin-bottom:12px}' +
+        '.rem-geo h2{font-size:15px;margin:0 0 8px;color:#000}.rem-geo p{font-size:12px;line-height:1.55;margin:0 0 10px;word-break:break-all}.geo-ft{font-size:11px;color:#777;margin-top:14px}' +
+        '.rem-fcc{font-family:"Times New Roman",Times,serif;max-width:600px;color:#000;border:1px solid #888;padding:16px 20px;background:#fcfcfc}' +
+        '.rem-fcc h1{font-size:18px;margin:0 0 10px;color:#900}.rem-fcc p{font-size:13px;line-height:1.55;margin:0 0 10px;word-break:break-all}.fcc-ref{font-family:monospace;font-size:11px;color:#555}' +
       '</style></head><body>' +
         '<div id="fbar">' +
-          '<a href="#" id="back-grid"><img src="' + M.imgLogo + '" width="146" height="30" alt="Google Images"></a>' +
+          '<a href="#" id="back-grid"><img class="glogo" src="' + M.imgLogo + '" width="146" height="30" alt="Google Images"></a>' +
+          '<a href="#" id="thumb-lnk" title="' + esc(pi.t) + '">' + topThumbHtml + '</a>' +
           '<div id="finfo">' +
-            '<div class="ft">' + esc(pi.t) + '</div>' +
-            '<div class="fm">' + pi.w + ' &times; ' + pi.h + ' - ' + esc(pi.kb) + ' - ' + extLabel + ' &nbsp;&middot;&nbsp; ' + srcLinkHtml + ' &nbsp;&middot;&nbsp; <a href="#" id="back-grid2">' + L('返回图片搜索结果', 'Back to Google Images') + '</a></div>' +
+            '<div class="fm">' + srcLinkHtml + ' &nbsp;&middot;&nbsp; ' + pi.w + ' &times; ' + pi.h + ' - ' + esc(pi.kb) + ' - ' + extLabel + ' &nbsp;&middot;&nbsp; <a href="#" id="sim-lnk" data-simid="' + esc(pi.id) + '">' + L('查找类似图片', 'Find similar images') + '</a></div>' +
             '<div class="fu">' + L('图片来源网页：', 'Website for this image: ') + 'http://' + esc(pi.u) + '</div>' +
+            '<div class="fcpy">' + L('图片可能受版权保护。', 'Image may be subject to copyright.') + ' &nbsp;&middot;&nbsp; <a href="#" id="back-grid2">' + L('返回图片搜索结果', 'Back to Google Images') + '</a></div>' +
           '</div>' +
-          '<div id="fcls"><a href="#" id="rm-frame">' + L('移除框架', 'Remove frame') + ' &times;</a></div>' +
+          '<div id="fcls"><a href="#" id="rm-frame">' + L('移除框架', 'Remove frame') + '</a></div>' +
         '</div>' +
-        '<div id="fbody"><div id="fcard">' +
-          '<img src="' + pi.src + '" alt="' + esc(pi.t) + '">' +
-          '<div class="fcap"><b>' + esc(pi.t) + '</b></div>' +
-          '<div class="fdim">' + pi.w + ' &times; ' + pi.h + ' &bull; ' + esc(pi.kb) + ' &bull; ' + extLabel + ' &bull; ' + esc(pi.d) + '</div>' +
-          '<div class="fnote">' + L('以下是该图片在原网页中的缓存预览。由于远程主机限制或网络延迟，完整原图可能无法直接加载。', 'Below is a cached preview of the image from its original page. Full-resolution remote host may be unreachable.') + '</div>' +
-        '</div></div>' +
+        '<div id="fbody">' + remoteBodyHtml + '</div>' +
         '<script>(function(){' +
           'function back(e){e.preventDefault();parent.postMessage({cw:"gimgclose"},"*");}' +
           'document.getElementById("back-grid").onclick=back;' +
           'document.getElementById("back-grid2").onclick=back;' +
           'document.getElementById("rm-frame").onclick=back;' +
+          'var sm=document.getElementById("sim-lnk");if(sm)sm.onclick=function(e){e.preventDefault();parent.postMessage({cw:"gimgsim",id:sm.getAttribute("data-simid")},"*");};' +
           'var fl=document.getElementById("full-lnk");if(fl)fl.onclick=function(e){e.preventDefault();alert(' + JSON.stringify(L('无法连接到远程图片服务器：http://', 'Unable to connect to remote image server: http://')) + '+' + JSON.stringify(pi.u) + ');};' +
+          'var th=document.getElementById("thumb-lnk");if(th)th.onclick=function(e){e.preventDefault();};' +
           'var ss=document.getElementById("src-site");if(ss)ss.onclick=function(e){e.preventDefault();parent.postMessage({cw:"open",key:ss.getAttribute("data-site")},"*");};' +
         '})();<\/script>' +
       '</body></html>';
@@ -584,6 +815,22 @@
     var opts = state.imgOpts || {};
     var hasActiveFilter = (opts.size && opts.size !== 'any') || (opts.color && opts.color !== 'any');
     var visited = state.visited || {};
+
+    // Authentic Oct/Nov 2009 Similar Images reference strip
+    var simRefHtml = '';
+    if (isSimMode && res.ref) {
+      var rf = res.ref;
+      var rfThumb = resolveGridSrc(M, rf) || resolveCachedSrc(M, rf);
+      simRefHtml =
+        '<div id="simref">' +
+          '<img src="' + rfThumb + '" alt="' + esc(rf.t) + '">' +
+          '<div class="srinfo">' +
+            '<div class="srhd"><b>' + L('显示与此图片类似的图片', 'Showing images similar to:') + '</b></div>' +
+            '<div class="srmeta">' + esc(rf.t) + ' (' + rf.w + ' &times; ' + rf.h + ' - ' + esc(rf.kb) + ' - ' + esc(rf.d) + ')</div>' +
+            '<div class="srback"><a href="#" data-simexit="1">&laquo; ' + L('返回 “' + esc(state.query || res.query) + '” 的图片搜索结果', 'Back to results for "' + esc(state.query || res.query) + '"') + '</a></div>' +
+          '</div>' +
+        '</div>';
+    }
 
     // Spell suggestion bar ("Did you mean")
     var sugHtml = '';
@@ -620,15 +867,29 @@
           var isVis = !!visited[it.u];
           var tShort = it.t.length > 36 ? it.t.slice(0, 34) + '...' : it.t;
           var extStr = esc(it.ext || 'jpg');
+          var thumbInner = '';
+          if (it.failMode === 'thumb' && (it.status === '404' || it.status === 'geocities')) {
+            // Authentic Chrome 3.0 / WebKit 532 broken <img> placeholder box inside <a> border
+            var bw = Math.min(138, Math.max(96, it.tw || 124));
+            var bh = Math.min(96, Math.max(68, it.th || 84));
+            thumbInner =
+              '<span class="ibrok" style="width:' + bw + 'px;height:' + bh + 'px">' +
+                '<img src="' + brokenIconUri + '" width="16" height="16" alt="">' +
+                '<span class="ibalt">' + esc(shortFileName(it.u, it.t)) + '</span>' +
+              '</span>';
+          } else {
+            var gSrc = resolveGridSrc(M, it);
+            thumbInner = '<img src="' + gSrc + '" width="' + it.tw + '" height="' + it.th + '" alt="' + esc(it.t) + '">';
+          }
           rowsHtml +=
             '<td width="25%" valign="bottom" class="icell">' +
               '<a href="#" class="ith' + (isVis ? ' vis' : '') + '" data-idx="' + (startIdx + r + c) + '" data-url="http://' + esc(it.u) + '">' +
-                '<img src="' + it.src + '" width="' + it.tw + '" height="' + it.th + '" alt="' + esc(it.t) + '">' +
+                thumbInner +
               '</a>' +
-              '<div class="itit">' + highlight(tShort, res.tokens, res.query) + '</div>' +
+              '<div class="itit">' + highlight(tShort, res.tokens, isSimMode ? '' : res.query) + '</div>' +
               '<div class="idim">' + it.w + ' &times; ' + it.h + ' - ' + esc(it.kb) + ' - ' + extStr + '</div>' +
               '<div class="idom">' + esc(it.d) + '</div>' +
-              '<div class="isim"><a href="#" data-sim="' + esc((it.subjects && it.subjects[0]) || res.query) + '">' + L('类似图片', 'Similar images') + '</a></div>' +
+              '<div class="isim"><a href="#" data-simid="' + esc(it.id) + '">' + L('类似图片', 'Find similar images') + '</a></div>' +
             '</td>';
         }
         rowsHtml += '</tr>';
@@ -673,16 +934,26 @@
     var countText = totalItems === 0
       ? (zh ? '没有找到符合 <b>' + esc(res.query) + '</b> 的图片（用时 <b>' + res.elapsed + '</b> 秒）'
             : 'No image results for <b>' + esc(res.query) + '</b>.  (<b>' + res.elapsed + '</b> seconds)')
+      : isSimMode
+      ? (zh
+          ? '共有 <b>' + res.totalStr + '</b> 项类似图片，以下是第 <b>' + (startIdx + 1) + '</b> - <b>' + (startIdx + slice.length) + '</b> 项 （用时 <b>' + res.elapsed + '</b> 秒）'
+          : 'Similar images <b>' + (startIdx + 1) + '</b> - <b>' + (startIdx + slice.length) + '</b> of <b>' + res.totalStr + '</b>.  (<b>' + res.elapsed + '</b> seconds)')
       : (zh
           ? '共有 <b>' + res.totalStr + '</b> 项符合 <b>' + esc(res.query) + '</b> 的图片结果，以下是第 <b>' + (startIdx + 1) + '</b> - <b>' + (startIdx + slice.length) + '</b> 项 （用时 <b>' + res.elapsed + '</b> 秒）'
           : 'Results <b>' + (startIdx + 1) + '</b> - <b>' + (startIdx + slice.length) + '</b> of <b>' + res.totalStr + '</b> for <b>' + esc(res.query) + '</b>.  (<b>' + res.elapsed + '</b> seconds)');
 
     // Only serialize current page slice for preview click lookup (keeps srcdoc tiny and fast!)
     var sliceJson = JSON.stringify(slice.map(function (x) {
-      return { id: x.id, t: x.t, d: x.d, u: x.u, w: x.w, h: x.h, kb: x.kb, ext: x.ext || 'jpg', src: x.src, site: x.site || '' };
+      var cSrc = resolveCachedSrc(M, x);
+      var gSrc = resolveGridSrc(M, x);
+      return {
+        id: x.id, t: x.t, d: x.d, u: x.u, w: x.w, h: x.h, kb: x.kb, ext: x.ext || 'jpg',
+        src: cSrc, cachedSrc: cSrc, gridSrc: gSrc,
+        site: x.site || '', status: x.status || '', failMode: x.failMode || ''
+      };
     }));
 
-    return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="fna-responsive" content="1"><title>' + esc(res.query) + ' - Google Images</title><style>' +
+    return '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="fna-responsive" content="1"><title>' + esc(state.query || res.query) + ' - Google Images</title><style>' +
       'html,body{margin:0;padding:0;background:#fff;color:#000;font:13px/1.35 arial,sans-serif}' +
       'a{color:#00c}a:visited,a.vis{color:#551a8b}' +
       '#gbar{height:22px;padding:0 8px;font-size:13px;border-bottom:1px solid #c9d7f1;display:flex;justify-content:space-between;align-items:center;white-space:nowrap}' +
@@ -699,12 +970,18 @@
       '#leftnav{width:136px;padding:4px 8px 0 12px;border-right:1px solid #d3e1f9;font-size:12px}' +
       '.optl{list-style:none;margin:0;padding:0;line-height:21px}.optsep{height:1px;background:#d3e1f9;margin:7px 0}' +
       '.swatches{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.sw{display:block;width:15px;height:15px;border:1px solid #888}.sw.on{outline:2px solid #000}' +
+      '#simref{display:flex;align-items:center;gap:12px;background:#f4f7fc;border:1px solid #c9d7f1;padding:7px 10px;margin:4px 6px 10px;font-size:12px}' +
+      '#simref img{display:block;max-width:74px;max-height:54px;border:1px solid #999;background:#fff;flex:none}' +
+      '.srinfo{min-width:0;line-height:17px}.srmeta{font-size:11px;color:#666;word-break:break-word}.srback{font-size:11px;margin-top:2px}' +
       '.gsug{font-size:14px;color:#cc0000;margin:4px 6px 10px}.gsug a{color:#00c}' +
       '#nores{padding:10px 8px 24px;max-width:560px;font-size:13px;line-height:1.5}#nores ul{margin:6px 0 0 20px;padding:0}' +
       '#igrid{width:100%;border-collapse:collapse;table-layout:fixed}' +
       '.icell{padding:10px 8px 16px;text-align:center;vertical-align:bottom}' +
-      '.ith{display:inline-block;line-height:0;border:1px solid #00c;padding:0}.ith.vis{border-color:#551a8b}' +
+      '.ith{display:inline-block;line-height:0;border:1px solid #00c;padding:0;text-decoration:none}.ith.vis{border-color:#551a8b}' +
       '.ith img{display:block;max-width:148px;max-height:112px}' +
+      '.ibrok{display:flex;align-items:flex-start;gap:4px;box-sizing:border-box;padding:5px;background:#fff;border:1px solid #c8c8c8;text-align:left;overflow:hidden;line-height:14px}' +
+      '.ibrok img{width:16px;height:16px;flex:none;display:block}' +
+      '.ibalt{font:11px/14px arial,sans-serif;color:#333;word-break:break-all;overflow:hidden;max-height:56px}' +
       '.itit{margin-top:4px;font-size:12px;color:#000;line-height:15px;word-wrap:break-word}' +
       '.idim{font-size:11px;color:#666;line-height:14px}.idom{font-size:11px;color:#008000;line-height:14px}.isim{font-size:11px;line-height:14px}.isim a{color:#77c}' +
       '#irel{margin:8px 8px 6px;padding:8px 0;border-top:1px solid #e5ecf9;font-size:12px;color:#666}#irel a{color:#00c}' +
@@ -728,20 +1005,21 @@
         '#igrid tr{display:flex;flex-wrap:wrap;width:100%}' +
         '.icell{display:block;width:50%;box-sizing:border-box;padding:8px 5px 14px;overflow:hidden}' +
         '.ith{max-width:100%}.ith img{max-width:100%;height:auto;max-height:112px}' +
+        '.ibrok{max-width:100%}' +
         '.idom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '}' +
     '</style></head><body>' +
       buildNavBar('images', zh) +
       '<div id="shead">' +
         '<a id="logo" href="#" title="Go to Google Home"><img src="' + M.imgLogo + '" width="146" height="30" alt="Google Images"></a>' +
-        '<form id="sfrm"><input id="qinp" type="text" value="' + esc(res.query) + '" maxlength="2048" autocomplete="off"><input id="sbtn" type="submit" value="' + L('搜索图片', 'Search Images') + '"></form>' +
+        '<form id="sfrm"><input id="qinp" type="text" value="' + esc(state.query || res.query) + '" maxlength="2048" autocomplete="off"><input id="sbtn" type="submit" value="' + L('搜索图片', 'Search Images') + '"></form>' +
         '<div id="sadv"><a href="#" data-nav="adv">' + L('高级图片搜索', 'Advanced Image Search') + '</a><br><a href="#" data-nav="pref">' + L('使用偏好', 'Preferences') + '</a></div>' +
       '</div>' +
       '<div id="ssb">' +
         '<div><b>' + L('图片', 'Images') + '</b> <a href="#" id="opt-tgl" class="opts">' + (state.showOpts ? L('隐藏选项', 'Hide options') : L('显示选项...', 'Show options...')) + '</a></div>' +
         '<div class="cnt">' + countText + '</div>' +
       '</div>' +
-      '<table id="main"><tr>' + optsHtml + '<td valign="top" style="padding:4px 10px;">' + sugHtml + mainBodyHtml + '</td></tr></table>' +
+      '<table id="main"><tr>' + optsHtml + '<td valign="top" style="padding:4px 10px;">' + simRefHtml + sugHtml + mainBodyHtml + '</td></tr></table>' +
       '<div id="ft">&copy;2009 Google - <a href="#" data-home="1">' + L('Google 首页', 'Google Home') + '</a> - <a href="#" data-nav="priv">' + L('隐私权', 'Privacy') + '</a></div>' +
       '<div id="stbar"></div>' +
       '<script>(function(){' +
@@ -757,6 +1035,8 @@
           'var tb=a.getAttribute("data-tab");if(tb){parent.postMessage({cw:"gtab",tab:tb},"*");return;}' +
           'var sk=a.getAttribute("data-site");if(sk){parent.postMessage({cw:"open",key:sk},"*");return;}' +
           'var ix=a.getAttribute("data-idx");if(ix!=null){var item=SLICE[(+ix)-START];if(item){a.classList.add("vis");parent.postMessage({cw:"gvis",u:item.u},"*");parent.postMessage({cw:"gimgopen",item:item},"*");}return;}' +
+          'var sid=a.getAttribute("data-simid");if(sid){parent.postMessage({cw:"gimgsim",id:sid},"*");return;}' +
+          'if(a.getAttribute("data-simexit")){parent.postMessage({cw:"gimgsim",id:""},"*");return;}' +
           'var pn=a.getAttribute("data-p");if(pn){parent.postMessage({cw:"gpage",p:+pn},"*");return;}' +
           'var isz=a.getAttribute("data-isz");if(isz){parent.postMessage({cw:"gimgopt",k:"size",v:isz},"*");return;}' +
           'var ico=a.getAttribute("data-icol");if(ico){parent.postMessage({cw:"gimgopt",k:"color",v:ico},"*");return;}' +
@@ -953,6 +1233,7 @@
 
   window.GMEDIA = {
     runImages: runImages,
+    runSimilarImages: runSimilarImages,
     runVideos: runVideos,
     renderImages: renderImages,
     renderVideos: renderVideos

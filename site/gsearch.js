@@ -851,7 +851,9 @@
 
     // 3. Gated templates (Plan Section 4): ONLY participate when real entity evidence exists
     //    AND no strict site:/filetype:/"phrase" operator would be violated; NEVER pad zero-hit gibberish!
-    var allowTpls = results.length > 0 && !parsed.sites.length && !parsed.filetypes.length && !parsed.phrases.length && !parsed.models.length && results.length < 18;
+    //    Always appended AFTER authoritative curated hits so Top-1..N precision is never degraded,
+    //    while restoring authentic 2009 Yahoo! Answers / eHow / Baidu Zhidao / forum / content-farm tail results.
+    var allowTpls = results.length > 0 && !parsed.sites.length && !parsed.filetypes.length && !parsed.phrases.length && results.length < 30;
     if (allowTpls) {
       var tplPool = [];
       for (var ti2 = 0; ti2 < DATA.tpl.length; ti2++) {
@@ -862,7 +864,7 @@
         if (filterCat === 'reviews' && tp.cat !== 'shop' && tp.cat !== 'blog') continue;
         // Prefer category-appropriate templates
         if (parsed.intents.download && tp.cat !== 'dl' && tp.cat !== 'forum' && tp.cat !== 'qa') continue;
-        if (parsed.intents.product && tp.cat !== 'shop' && tp.cat !== 'forum' && tp.cat !== 'blog' && tp.cat !== 'qa') continue;
+        if ((parsed.intents.product || parsed.models.length) && tp.cat !== 'shop' && tp.cat !== 'forum' && tp.cat !== 'blog' && tp.cat !== 'qa' && tp.cat !== 'farm') continue;
         tplPool.push(tp);
       }
       // Deterministic shuffle
@@ -870,7 +872,9 @@
         var sj = Math.floor(rng() * (si2 + 1));
         var tmp = tplPool[si2]; tplPool[si2] = tplPool[sj]; tplPool[sj] = tmp;
       }
-      var maxExtra = Math.min(6, Math.max(0, 14 - results.length));
+      var maxExtra = parsed.models.length
+        ? Math.min(4, Math.max(2, 12 - results.length))
+        : (results.length < 8 ? Math.min(8, 16 - results.length) : 5);
       var added = 0;
       for (var tk = 0; tk < tplPool.length && added < maxExtra; tk++) {
         var filled = fillTemplate(tplPool[tk], parsed.cleanNorm || q, parsed.norm, rng);

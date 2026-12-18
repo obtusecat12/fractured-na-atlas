@@ -128,10 +128,40 @@ for (const q of ['网吧', 'internet cafe']) {
   GMEDIA_DATA.images = origImgs;
 }
 
-// 9. OneBoxes, spell suggestion, determinism, and zero replaced patina_* IDs
+// 9. OneBoxes, spell suggestion, determinism, base+repost counts, Similar Images, and resource-state failures
 {
   check(!GMEDIA_DATA.images.some(x => x.id.startsWith('patina_')), 'All 6 old AI patina_* images replaced');
-  check(GMEDIA_DATA.images.length === 221, `Final image bank count == 221 (got ${GMEDIA_DATA.images.length})`);
+  const baseImgs = GMEDIA_DATA.images.filter(x => !x.repostOf);
+  const repostImgs = GMEDIA_DATA.images.filter(x => !!x.repostOf);
+  check(baseImgs.length === 221, `Canonical base image count == 221 (got ${baseImgs.length})`);
+  check(repostImgs.length >= 50, `Authentic 2009 repost variants >= 50 (got ${repostImgs.length})`);
+
+  // Similar Images surfaces same-cluster reposts (different hosts/sizes/watermarks/mirrors) first
+  const simN97 = GMEDIA.runSimilarImages('nokia_n97', {});
+  check(simN97 && simN97.items.length >= 2, 'Similar Images returns reposts + similar items for nokia_n97');
+  check(simN97.items[0].repostOf === 'nokia_n97' && simN97.items[1].repostOf === 'nokia_n97', 'Similar Images ranks same-cluster reposts first');
+  const simHtml = GMEDIA.renderImages({ query: 'nokia n97', simImgId: 'nokia_n97', page: 1, lang: 'zh', imgOpts: {} });
+  check(simHtml.includes('id="simref"') && simHtml.includes('显示与此图片类似的图片'), 'Similar Images renders 2009 #simref reference bar');
+
+  // Resource-state broken/hotlink/GeoCities/FCC rendering (never fixed slot #12/#24)
+  const pizzaGridHtml = GMEDIA.renderImages({ query: 'pizza', page: 1, lang: 'en', imgOpts: {} });
+  check(pizzaGridHtml.includes('class="ibrok"'), 'GeoCities 404 thumb-broken item renders Chrome 3.0 broken-image box');
+  const geoItem = GMEDIA_DATA.images.find(x => x.status === 'geocities');
+  const geoFrameHtml = GMEDIA.renderImages({ query: 'pizza', previewImg: geoItem, lang: 'en', imgOpts: {} });
+  check(geoFrameHtml.includes('Yahoo! GeoCities has closed') && geoFrameHtml.includes('October 26, 2009'), 'GeoCities imgres shows authentic Oct 26, 2009 closure notice');
+  const fccItem = GMEDIA_DATA.images.find(x => x.status === 'fcc');
+  const fccFrameHtml = GMEDIA.renderImages({ query: 'highway', previewImg: fccItem, lang: 'en', imgOpts: {} });
+  check(fccFrameHtml.includes('403 Forbidden') && fccFrameHtml.includes('09-4A') && !fccFrameHtml.includes('451'), 'FCC restricted imgres uses authentic 2009 HTTP 403 (never anachronistic 451)');
+  const baiduItem = GMEDIA_DATA.images.find(x => x.status === 'baidu');
+  const baiduFrameHtml = GMEDIA.renderImages({ query: '网吧', previewImg: baiduItem, lang: 'zh', imgOpts: {} });
+  check(baiduFrameHtml.includes('hiphotos.baidu.com') && baiduFrameHtml.includes('rem-ban'), 'Baidu Hi anti-hotlink imgres renders authentic banner');
+
+  // 2009 content-farm / Q&A / forum templates appear after curated hits on real queries, never on gibberish
+  const wPizza = GSEARCH.run('pizza');
+  check(wPizza.results.some(x => x.isTpl), 'Real query "pizza" includes gated 2009 forum/Q&A/content-farm tail results');
+  const wN97 = GSEARCH.run('nokia n97');
+  check(wN97.results.length > 0 && !wN97.results[0].isTpl && wN97.results.some(x => x.isTpl), 'Model query "nokia n97" keeps curated authoritative hit #1 while including 2009 tail templates');
+
   check(GSEARCH.run('100美元等于多少人民币').special?.type === 'fx', 'FX OneBox preserved');
   check(GSEARCH.run('25 * 4 + 12').special?.result === '112', 'Calc OneBox preserved');
   check(GSEARCH.run('translate hello world to chinese').special?.out === '你好世界', 'Translate OneBox preserved');
@@ -166,8 +196,8 @@ let top1Hits = 0, relSum = 0, dupTotal = 0, retTotal = 0;
 for (const b of BENCH) {
   const items = GMEDIA.runImages(b.q, {}).items.slice(0, 10);
   if (items.length && b.expect.includes(items[0].id)) top1Hits++;
-  const rel = items.filter(x => b.expect.includes(x.id)).length;
-  relSum += items.length ? (rel / Math.min(items.length, b.expect.length)) : 0;
+  const rel = items.filter(x => b.expect.includes(x.id) || (x.repostOf && b.expect.includes(x.repostOf))).length;
+  relSum += items.length ? Math.min(1, rel / Math.min(items.length, b.expect.length)) : 0;
   const uniq = new Set(items.map(x => x.id));
   dupTotal += items.length - uniq.size;
   retTotal += items.length;
