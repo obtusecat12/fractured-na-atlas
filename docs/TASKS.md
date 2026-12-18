@@ -2,6 +2,7 @@
 更新：2026-11-14。规则：慢慢做、质量优先、节省额度。
 
 ## 进行中 / 下一步
+- [x] **[2009 Google 网页与图片搜索改造计划](SEARCH_2009_PLAN.md)（2026-12-18）**：接入 PR #49 两批素材共 163 张（113 张独立 JPEG + 50 张 101–150 网页 PNG，排除 7 张拼贴图），替换旧版 6 张 AI 包浆图后总图库为 221 张优化 JPEG（`site/gmedia_data.js` 2.60 MB 懒加载）；新增共享解析器 `site/gquery.js`（引号/排除词/`site:`/`filetype:`、型号保护、中英别名、纠错建议），网页搜索升级为构建期倒排索引 + BM25F（`site/gsearch.js`、`mkgsearch.py`），图片搜索移除强行补位 64 条/固定裂图/假灰度并改为多维归一排序 + 同源簇折叠 + 动态分页（`site/gmedia.js`、`mkgmedia.py`）；附可复现验收脚本 `site/sites/gsearch/test_search2009.js`（184 项断言全过，Top-1 100%）。
 - [x] **雅虎财经 2009-11-05 首页**（2026-11-22，书签「Yahoo! Finance」）：Wayback 2009-11-06 04:13 UTC 存档的原始 HTML、CSS、雪碧图（`site/sites/yf/src`、`res.json`），按原样式重画市场概要走势图（`charts.py`、`mkcharts.py`），`mkyf.py` 生成 `site/yfpage.js`。内容是米林顿核爆次日：太平洋交易所熔断一小时，威尔希尔 5000 收跌 9.87%；道指 5 月 28 日起停算；基列区和静默区公司不出现或已迁移。设定见 `docs/MARKETS_2009.md`。与原页面并排截图比对过（thum.io / mshots，经 htmlpreview 打开 `yf_preview.html`）。
 - [x] CNN 首页时间线改为与维基一致（2026-11-27）。
 - [x] **FINVIZ 2009 三页**（2026-11-27，书签「FINVIZ.com」）：首页、S&P 500 热力图、选股器图表视图（跌幅榜）。存档原版 HTML、finviz.css、界面图片和 S&P 500 地图布局（area.js），499 家公司按 2009 年总部归入各势力，89 家照常交易、410 家停牌（灰色方块）。生成：`site/sites/fv/mkfvimg.py` → `mkfv.py` → `site/fvpage.js`。

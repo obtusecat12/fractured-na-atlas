@@ -1,0 +1,179 @@
+#!/usr/bin/env node
+/* Repeatable regression & relevance test suite for docs/SEARCH_2009_PLAN.md Section 6.
+ * Run from repo root: node site/sites/gsearch/test_search2009.js
+ */
+'use strict';
+
+global.window = global;
+for (const f of ['gmedia_data', 'gsearch_data', 'gmedia', 'gsearch']) {
+  require('../../' + f + '.js');
+}
+
+let passed = 0;
+let failed = 0;
+
+function check(cond, msg) {
+  if (cond) {
+    passed++;
+  } else {
+    failed++;
+    console.error('[FAIL]', msg);
+  }
+}
+
+// 1. Zero-result gibberish query
+{
+  const w = GSEARCH.run('zzxq91873');
+  const im = GMEDIA.runImages('zzxq91873', {});
+  const wHtml = GSEARCH.render({ query: 'zzxq91873', page: 1, lang: 'zh' });
+  const iHtml = GMEDIA.renderImages({ query: 'zzxq91873', page: 1, lang: 'zh', imgOpts: {} });
+  check(w.results.length === 0, 'zzxq91873 web == 0');
+  check(im.items.length === 0, 'zzxq91873 images == 0');
+  check(!wHtml.includes('id="nav"') && !iHtml.includes('id="nav"'), 'zzxq91873 hides pagination');
+  check(wHtml.includes('id="qinp"') && iHtml.includes('id="qinp"'), 'zzxq91873 keeps search input');
+  check(!w.suggestion && !im.suggestion, 'zzxq91873 disables spell guess');
+}
+
+// 2. Product model precision: nokia n97 / 诺基亚 N97
+for (const q of ['nokia n97', '诺基亚 N97']) {
+  const ids = GMEDIA.runImages(q, {}).items.map(x => x.id);
+  check(ids[0] === 'nokia_n97', `${q} -> nokia_n97 first (got ${ids[0]})`);
+  check(!ids.includes('canon_powershot') && !ids.includes('custom_gym_shelter_cots_2009'), `${q} excludes canon & redcross cots`);
+}
+
+// 3. Food vs non-food: pizza / 披萨
+for (const q of ['pizza', '披萨']) {
+  const ids = GMEDIA.runImages(q, {}).items.map(x => x.id);
+  check(ids[0] === 'pepperoni_pizza' || ids[0] === 'b1_070', `${q} -> real food photo first (got ${ids.slice(0, 3)})`);
+  check(ids.includes('web_120'), `${q} includes printable pizza coupon web_120`);
+  check(!ids.includes('ps3_slim') && !ids.includes('i80_highway'), `${q} excludes PS3 & highway`);
+}
+
+// 4. Bilingual alias & poster intent: 网吧 / internet cafe / 网吧比赛海报
+for (const q of ['网吧', 'internet cafe']) {
+  const ids = GMEDIA.runImages(q, {}).items.map(x => x.id);
+  check(ids.includes('b1_035') || ids.includes('b1_040'), `${q} hits real internet cafe photos`);
+}
+{
+  const ids = GMEDIA.runImages('网吧比赛海报', {}).items.map(x => x.id);
+  check(ids[0] === 'web_116', `网吧比赛海报 -> web_116 first (got ${ids[0]})`);
+}
+
+// 5. Modifier + entity protection & strict word boundary: black cat / canon powershot
+{
+  const bc = GMEDIA.runImages('black cat', {}).items.map(x => x.id);
+  check(bc[0] === 'black_cat', `black cat -> black_cat first (got ${bc[0]})`);
+  check(!bc.includes('iphone_3gs'), 'black cat excludes black iPhone 3GS');
+
+  const cp = GMEDIA.runImages('canon powershot', {}).items.map(x => x.id);
+  check(cp[0] === 'canon_powershot', `canon powershot -> canon_powershot first (got ${cp[0]})`);
+  check(!cp.includes('power_grid'), 'canon powershot excludes PG&E substation');
+}
+
+// 6. Operators: quotes, -exclude, site:, filetype:
+{
+  const rSite = GMEDIA.runImages('site:flickr.com', {});
+  check(rSite.items.length > 0 && rSite.items.every(x => /(^|\.)flickr\.com$/i.test(x.d)), 'images site:flickr.com');
+  const rFt = GMEDIA.runImages('filetype:gif', {});
+  check(rFt.items.length > 0 && rFt.items.every(x => x.ext === 'gif'), 'images filetype:gif');
+  const rEx = GMEDIA.runImages('cat -tabby -lolcat', {});
+  check(rEx.items.length > 0 && rEx.items.every(x => !/tabby|lolcat/i.test(x.t + ' ' + x.k.join(' '))), 'images -exclude');
+  const rPh = GMEDIA.runImages('"windows xp"', {});
+  check(rPh.items.length > 0 && rPh.items.every(x => /windows xp/i.test(x.t + ' ' + x.k.join(' ') + ' ' + x.subjects.join(' '))), 'images "exact phrase"');
+
+  const wSite = GSEARCH.run('site:wikipedia.org');
+  check(wSite.results.length > 0 && wSite.results.every(x => /wikipedia\.org/i.test(x.u)), 'web site:wikipedia.org');
+  const wEx = GSEARCH.run('windows 7 -activation -激活');
+  check(wEx.results.length > 0 && wEx.results.every(x => !/\bactivation\b|激活/i.test(x.t + ' ' + x.s)), 'web -exclude');
+  const wPh = GSEARCH.run('"windows 7"');
+  check(wPh.results.length > 0 && wPh.results.every(x => /windows 7/i.test(x.t + ' ' + x.s + ' ' + (x.k || []).join(' '))), 'web "exact phrase"');
+}
+
+// 7. True B&W, genuine Icon, impossible filter combo
+{
+  const bw = GMEDIA.runImages('2009', { color: 'bw' });
+  const bwHtml = GMEDIA.renderImages({ query: '2009', page: 1, imgOpts: { color: 'bw' } });
+  check(bw.items.every(x => x.isBw === true), 'B&W only returns genuine low-sat monochrome images');
+  check(!bwHtml.includes('filter:grayscale'), 'B&W never uses fake CSS grayscale');
+
+  const ic = GMEDIA.runImages('icon', { size: 'icon' });
+  check(ic.items.length > 0 && ic.items.every(x => x.kind === 'icon' || x.kind === 'avatar' || x.kind === 'tile' || Math.max(x.w, x.h) <= 256), 'Icon filter matches genuine icons/avatars/small tiles');
+
+  const imp = GMEDIA.runImages('nokia n97', { color: 'pink', size: 'icon' });
+  check(imp.items.length === 0, 'Impossible filter combo returns 0 without fallback');
+}
+
+// 8. Dynamic pagination boundaries: 0, 1, 15, 16, 17, 65 matched images
+{
+  const origImgs = GMEDIA_DATA.images;
+  for (const n of [0, 1, 15, 16, 17, 65]) {
+    GMEDIA_DATA.images = origImgs.slice(0, n).map((x, idx) => Object.assign({}, x, { d: 'pagetest.example.com', u: 'pagetest.example.com/' + idx + '.jpg' }));
+    const totalPages = n > 0 ? Math.ceil(n / 16) : 0;
+    const seen = new Set();
+    for (let p = 1; p <= Math.max(1, totalPages); p++) {
+      const html = GMEDIA.renderImages({ query: 'site:pagetest.example.com', page: p, imgOpts: {} });
+      const hasNav = html.includes('id="nav"');
+      check(n <= 16 ? !hasNav : hasNav, `pagination visibility n=${n} p=${p}`);
+      const m = html.match(/var SLICE=(\[.*?\]);/);
+      const sl = m ? JSON.parse(m[1]) : [];
+      const exp = n === 0 ? 0 : (p < totalPages ? 16 : (n - (totalPages - 1) * 16));
+      check(sl.length === exp, `pagination slice len n=${n} p=${p} (${sl.length}==${exp})`);
+      for (const it of sl) {
+        check(!seen.has(it.u), `no cross-page dup n=${n} p=${p} ${it.u}`);
+        seen.add(it.u);
+      }
+    }
+    check(seen.size === n, `all ${n} unique items covered across ${totalPages} pages`);
+  }
+  GMEDIA_DATA.images = origImgs;
+}
+
+// 9. OneBoxes, spell suggestion, determinism, and zero replaced patina_* IDs
+{
+  check(!GMEDIA_DATA.images.some(x => x.id.startsWith('patina_')), 'All 6 old AI patina_* images replaced');
+  check(GMEDIA_DATA.images.length === 221, `Final image bank count == 221 (got ${GMEDIA_DATA.images.length})`);
+  check(GSEARCH.run('100美元等于多少人民币').special?.type === 'fx', 'FX OneBox preserved');
+  check(GSEARCH.run('25 * 4 + 12').special?.result === '112', 'Calc OneBox preserved');
+  check(GSEARCH.run('translate hello world to chinese').special?.out === '你好世界', 'Translate OneBox preserved');
+  check(GSEARCH.run('95814').special?.kind === 'zip', 'ZIP OneBox preserved');
+  check(GSEARCH.run('www.youtube.com').special?.site === 'youtube', 'URL OneBox preserved');
+  check(GMEDIA.runImages('piza', {}).suggestion === 'pizza', 'Spell suggestion for piza -> pizza');
+  const a1 = GMEDIA.runImages('2009', {}).items.map(x => x.id).join(',');
+  const a2 = GMEDIA.runImages('2009', {}).items.map(x => x.id).join(',');
+  check(a1 === a2, 'Deterministic repeat image ranking');
+}
+
+// 10. Mini Relevance Benchmark (Top-1, Precision@10, Zero-hit FP rate, Duplicate rate)
+const BENCH = [
+  { q: 'nokia n97', expect: ['nokia_n97'] },
+  { q: '诺基亚 N97', expect: ['nokia_n97'] },
+  { q: 'canon powershot', expect: ['canon_powershot'] },
+  { q: 'black cat', expect: ['black_cat'] },
+  { q: 'pizza', expect: ['pepperoni_pizza', 'b1_070', 'web_120'] },
+  { q: '披萨', expect: ['pepperoni_pizza', 'b1_070', 'web_120'] },
+  { q: '网吧', expect: ['b1_035', 'b1_040', 'b1_006', 'b1_053', 'web_116'] },
+  { q: 'internet cafe', expect: ['b1_035', 'b1_040', 'b1_006', 'b1_053', 'web_116'] },
+  { q: '网吧比赛海报', expect: ['web_116'] },
+  { q: 'winamp', expect: ['b1_022'] },
+  { q: 'bsod', expect: ['b1_042'] },
+  { q: '蓝屏', expect: ['b1_042'] },
+  { q: 'counter strike', expect: ['b1_067'] },
+  { q: '暴走漫画', expect: ['web_132'] },
+  { q: '甜甜圈优惠券', expect: ['web_149'] },
+  { q: '斗牛犬', expect: ['web_147'] }
+];
+let top1Hits = 0, relSum = 0, dupTotal = 0, retTotal = 0;
+for (const b of BENCH) {
+  const items = GMEDIA.runImages(b.q, {}).items.slice(0, 10);
+  if (items.length && b.expect.includes(items[0].id)) top1Hits++;
+  const rel = items.filter(x => b.expect.includes(x.id)).length;
+  relSum += items.length ? (rel / Math.min(items.length, b.expect.length)) : 0;
+  const uniq = new Set(items.map(x => x.id));
+  dupTotal += items.length - uniq.size;
+  retTotal += items.length;
+}
+const zeroFPs = ['zzxq91873', 'qvbnm88210', '不存在的乱码词999'].filter(q => GMEDIA.runImages(q, {}).items.length > 0 || GSEARCH.run(q).results.length > 0).length;
+
+console.log(`Assertions: ${passed} passed, ${failed} failed`);
+console.log(`Benchmark (${BENCH.length} queries): Top-1=${(100 * top1Hits / BENCH.length).toFixed(1)}% | Coverage@10=${(100 * relSum / BENCH.length).toFixed(1)}% | Zero-Hit FP=${zeroFPs}/3 | Dup=${dupTotal}/${retTotal}`);
+process.exit(failed ? 1 : 0);

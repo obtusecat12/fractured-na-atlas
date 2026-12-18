@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Compile Google Images 2009 + Google Videos 2009 media data bank into site/gmedia_data.js.
 - Uses genuine Google images_logo_sm.gif and video_logo_sm.gif
-- Embeds all fresh 2009-JPEG-compressed photos in site/sites/gsearch/media_img/ (ZERO reused site photos!)
+- Merges media_img_manifest.json (50) + media_img_custom.json (8) + media_img_pr49.json (163) = 221 images
+- Enriches every image with real pixel-measured colors, true isBw saturation flag, kind, ext, lang, subjects
 - Reuses existing video thumbnails from maps2009_data.js + brand_yt_convoy.jpg for Google Videos 2009
 """
-import base64, json, os, re
+import base64, colorsys, json, os, re
 from io import BytesIO
 from PIL import Image, ImageDraw
 
@@ -40,40 +41,167 @@ def make_hotlink_placeholder(kind):
     im.save(buf, format='JPEG', quality=52, subsampling=2)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
 
+def analyze_file_colors(fp):
+    im = Image.open(fp).convert('RGB').resize((64, 64), Image.Resampling.BILINEAR)
+    pxs = list(im.getdata())
+    buckets = {'red':0,'orange':0,'yellow':0,'green':0,'blue':0,'purple':0,'pink':0,'brown':0,'white':0,'black':0,'gray':0}
+    sat_sum = 0.0
+    chroma_cnt = 0
+    for r, g, b in pxs:
+        h, s, v = colorsys.rgb_to_hsv(r/255.0, g/255.0, b/255.0)
+        sat_sum += s
+        if s >= 0.18 and v >= 0.14:
+            chroma_cnt += 1
+        if v < 0.14:
+            buckets['black'] += 1
+        elif s < 0.13:
+            if v > 0.84: buckets['white'] += 1
+            else: buckets['gray'] += 1
+        else:
+            deg = h * 360.0
+            if deg < 15 or deg >= 342:
+                if v < 0.45 and s < 0.7: buckets['brown'] += 1
+                elif s < 0.45 and v > 0.7: buckets['pink'] += 1
+                else: buckets['red'] += 1
+            elif deg < 42:
+                if v < 0.55: buckets['brown'] += 1
+                else: buckets['orange'] += 1
+            elif deg < 70:
+                if v < 0.45: buckets['brown'] += 1
+                else: buckets['yellow'] += 1
+            elif deg < 168:
+                buckets['green'] += 1
+            elif deg < 258:
+                buckets['blue'] += 1
+            elif deg < 308:
+                buckets['purple'] += 1
+            else:
+                buckets['pink'] += 1
+    n = len(pxs)
+    is_bw = (sat_sum / n) < 0.055 and (chroma_cnt / n) < 0.06
+    ranked = sorted(buckets.items(), key=lambda x: -x[1])
+    top_cols = [c for c, cnt in ranked if cnt / n >= 0.10][:4]
+    if not top_cols:
+        top_cols = [ranked[0][0]]
+    if is_bw:
+        primary = 'gray'
+        top_cols = [c for c in top_cols if c in ('black', 'white', 'gray')] or ['gray']
+    else:
+        primary = next((c for c in top_cols if c not in ('gray', 'white', 'black')), top_cols[0])
+    return primary, top_cols, is_bw
+
+# Explicit core subjects & kind for legacy 58 items so strict entity checks (e.g. black cat vs black iphone) are 100% accurate
+LEGACY_ENRICH = {
+    'black_cat': ('photo', ['black cat', 'cat', 'pet']),
+    'tabby_cat': ('photo', ['tabby cat', 'orange cat', 'cat', 'pet']),
+    'iphone_3gs': ('product', ['iphone 3gs', 'iphone', 'smartphone', 'apple', 'phone']),
+    'nokia_n97': ('product', ['nokia n97', 'nokia', 'smartphone', 'phone']),
+    'canon_powershot': ('product', ['canon powershot', 'canon', 'digital camera', 'camera']),
+    'ps3_slim': ('product', ['ps3 slim', 'ps3', 'playstation 3', 'gaming console']),
+    'xbox360_console': ('product', ['xbox 360', 'xbox', 'gaming console']),
+    'windows7_pc': ('product', ['windows 7', 'desktop pc', 'computer']),
+    'crt_monitor': ('photo', ['crt monitor', 'computer', 'keyboard', 'monitor']),
+    'pepperoni_pizza': ('photo', ['pizza', 'pepperoni pizza', 'food']),
+    'diner_burger': ('photo', ['burger', 'cheeseburger', 'fries', 'food']),
+    'ramen_bowl': ('photo', ['ramen', 'noodles', 'food']),
+    'coffee_latte': ('photo', ['coffee', 'latte', 'cup', 'drink']),
+    'power_grid': ('photo', ['power grid', 'substation', 'electricity', 'pg&e']),
+    'shortwave_radio': ('photo', ['shortwave', 'radio', 'receiver', 'ham']),
+    'electric_guitar': ('product', ['electric guitar', 'fender stratocaster', 'guitar']),
+    'acoustic_guitar': ('product', ['acoustic guitar', 'guitar']),
+    'ford_mustang': ('photo', ['ford mustang', 'mustang', 'car']),
+    'toyota_prius': ('photo', ['toyota prius', 'prius', 'hybrid', 'car']),
+    'subaru_outback': ('photo', ['subaru outback', 'outback', 'wagon', 'car']),
+    'gold_bars': ('photo', ['gold', 'bullion', 'coins']),
+    'stock_board': ('photo', ['stock market', 'trading', 'finance']),
+    'yankees_stadium': ('photo', ['yankee stadium', 'baseball', 'new york']),
+    'custom_ca_gas_queue_2009': ('photo', ['gas station', 'fuel', 'queue', 'california']),
+    'custom_dell_xp_desk_2009': ('photo', ['dell', 'windows xp', 'computer', 'desk', 'dorm']),
+    'custom_xbox360_livingroom_2009': ('photo', ['xbox 360', 'tv', 'living room', 'gaming']),
+    'custom_ca_highway_dusk_2009': ('photo', ['highway', 'checkpoint', 'ca-99', 'california']),
+    'custom_gym_shelter_cots_2009': ('photo', ['shelter', 'red cross', 'emergency', 'cots', 'gym']),
+    'custom_atm_line_2009': ('photo', ['atm', 'bank', 'queue', 'california']),
+    'custom_shortwave_log_2009': ('photo', ['shortwave', 'grundig', 'radio', 'logbook', '7230']),
+    'custom_grocery_shelves_2009': ('photo', ['grocery', 'safeway', 'empty shelves', 'water']),
+}
+
+def infer_subjects(item):
+    if item.get('subjects'):
+        return item['subjects']
+    if item['id'] in LEGACY_ENRICH:
+        return LEGACY_ENRICH[item['id']][1]
+    kws = [str(x).lower() for x in (item.get('k') or []) if len(str(x)) >= 2]
+    return kws[:5]
+
+def infer_kind(item):
+    if item.get('kind'):
+        return item['kind']
+    if item['id'] in LEGACY_ENRICH:
+        return LEGACY_ENRICH[item['id']][0]
+    return 'photo'
+
+def infer_lang(item):
+    if item.get('lang'):
+        return item['lang']
+    t = item.get('t', '')
+    cjk = len(re.findall(r'[\u4e00-\u9fff]', t))
+    return 'zh' if cjk >= 2 else 'en'
+
 def main():
-    manifest_path = os.path.join(HERE, 'media_img_manifest.json')
-    img_items = json.load(open(manifest_path, encoding='utf-8'))
     images_out = []
     img_by_id = {}
-    for item in img_items:
-        fp = os.path.join(HERE, 'media_img', item['id'] + '.jpg')
-        if not os.path.exists(fp):
-            continue
+    seen_ids = set()
+
+    def add_record(item, fp):
+        if not os.path.exists(fp) or item['id'] in seen_ids:
+            return
+        seen_ids.add(item['id'])
         src = b64file(fp, 'image/jpeg')
+        if item.get('colors') and 'isBw' in item:
+            col = item.get('col', item['colors'][0])
+            colors = item['colors']
+            is_bw = bool(item['isBw'])
+        else:
+            col, colors, is_bw = analyze_file_colors(fp)
+            if item.get('col') and item['col'] not in colors and not is_bw:
+                colors = [item['col']] + colors[:3]
+        ext = item.get('ext') or (os.path.splitext(item.get('u', '').split('?')[0])[1].lstrip('.').lower() or 'jpg')
+        if ext == 'jpeg':
+            ext = 'jpg'
         rec = {
             'id': item['id'], 't': item['t'], 'd': item['d'], 'u': item['u'],
             'w': item['w'], 'h': item['h'], 'kb': item['kb'],
-            'tw': item['tw'], 'th': item['th'], 'col': item.get('col', 'gray'),
+            'tw': item['tw'], 'th': item['th'],
+            'col': col, 'colors': colors, 'isBw': is_bw,
+            'kind': infer_kind(item), 'lang': infer_lang(item), 'ext': ext,
+            'subjects': infer_subjects(item),
             'k': item['k'], 'src': src,
         }
+        if item.get('clusterId'):
+            rec['clusterId'] = item['clusterId']
         if item.get('site'):
             rec['site'] = item['site']
+        if item.get('sourcePageId'):
+            rec['sourcePageId'] = item['sourcePageId']
         images_out.append(rec)
         img_by_id[item['id']] = src
 
+    # 1. Existing 50 curated photos
+    manifest_path = os.path.join(HERE, 'media_img_manifest.json')
+    for item in json.load(open(manifest_path, encoding='utf-8')):
+        add_record(item, os.path.join(HERE, 'media_img', item['id'] + '.jpg'))
+
+    # 2. Existing 8 user-generated camera photos
     custom_manifest = os.path.join(HERE, 'media_img_custom.json')
     if os.path.exists(custom_manifest):
         for item in json.load(open(custom_manifest, encoding='utf-8')):
-            fp = os.path.join(HERE, 'media_img', item['file'])
-            if os.path.exists(fp):
-                src = b64file(fp, 'image/jpeg')
-                images_out.insert(0, {
-                    'id': item['id'], 't': item['t'], 'd': item['d'], 'u': item['u'],
-                    'w': item['w'], 'h': item['h'], 'kb': item['kb'],
-                    'tw': item['tw'], 'th': item['th'], 'col': item.get('col', 'gray'),
-                    'k': item['k'], 'src': src
-                })
-                img_by_id[item['id']] = src
+            add_record(item, os.path.join(HERE, 'media_img', item['file']))
+
+    # 3. New 163 PR #49 images (113 Batch 1 + 50 Batch 2)
+    pr49_manifest = os.path.join(HERE, 'media_img_pr49.json')
+    if os.path.exists(pr49_manifest):
+        for item in json.load(open(pr49_manifest, encoding='utf-8')):
+            add_record(item, os.path.join(HERE, 'media_img', item['file']))
 
     videos_out = []
 
@@ -166,7 +294,9 @@ def main():
     js = 'window.GMEDIA_DATA=' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n'
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(js)
-    print(f'Wrote {out_path} ({len(js):,} bytes): {len(images_out)} images + {len(videos_out)} videos')
+    bw_cnt = sum(1 for x in images_out if x.get('isBw'))
+    icon_cnt = sum(1 for x in images_out if x.get('kind') in ('icon', 'avatar', 'tile'))
+    print(f'Wrote {out_path} ({len(js):,} bytes = {len(js)/1024/1024:.2f} MB): {len(images_out)} images ({bw_cnt} B&W, {icon_cnt} icons/avatars) + {len(videos_out)} videos')
 
 if __name__ == '__main__':
     main()

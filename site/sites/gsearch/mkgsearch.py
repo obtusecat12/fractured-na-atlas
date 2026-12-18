@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Compile the 4 2009 Google Search data banks (300 EN + 200 ZH + 200 templates + 100 lore)
-plus the genuine Google nav_logo7.png sprite into site/gsearch_data.js.
+"""Compile the 2009 Google Search data banks (700 EN + 600 ZH + 100 LORE + 200 templates)
+plus the genuine Google nav_logo7.png sprite AND build-time BM25F inverted index,
+document frequencies, field average lengths, and spell-suggestion vocabulary into site/gsearch_data.js.
 """
-import base64, json, os, sys
+import base64, json, os, re, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -51,6 +52,62 @@ ADS_ZH = [
     {"t": "中关村在线 - IT产品报价", "d1": "诺基亚、联想、佳能最新行情评测。", "d2": "查报价、看参数、找经销商。", "u": "www.ZOL.com.cn"},
 ]
 
+TOK_RE = re.compile(r'[\u4e00-\u9fff]+|[a-z0-9]+(?:[.-][a-z0-9]+)*')
+STOP_EN = {'the','a','an','and','or','but','in','on','at','to','for','of','with','by','from','is','are','was','were','be','this','that','it','as','your','you','can','not','will','have','has','all','www','com','org','net','html','htm','php','asp','jsp'}
+
+def index_tokens(text):
+    norm = unicodedata.normalize('NFKC', str(text or '')).lower()
+    out = []
+    for m in TOK_RE.finditer(norm):
+        tok = m.group(0)
+        if '\u4e00' <= tok[0] <= '\u9fff':
+            if len(tok) <= 4:
+                out.append(tok)
+            if len(tok) >= 2:
+                for i in range(len(tok) - 1):
+                    out.append(tok[i:i+2])
+        else:
+            if len(tok) >= 2 and tok not in STOP_EN:
+                out.append(tok)
+                if len(tok) > 3 and tok.endswith('s') and not tok.endswith(('ss','us','is','news','bus','gas','cvs')):
+                    out.append(tok[:-1])
+    return out
+
+def build_index(all_docs):
+    inv = {}
+    lens = {'t': 0, 'k': 0, 'u': 0, 's': 0}
+    en_df = {}
+    for idx, doc in enumerate(all_docs):
+        ft = index_tokens(doc.get('t', ''))
+        fk = index_tokens(' '.join(str(x) for x in (doc.get('k') or [])))
+        fu = index_tokens(doc.get('u', ''))
+        fs = index_tokens(doc.get('s', ''))
+        lens['t'] += max(1, len(ft))
+        lens['k'] += max(1, len(fk))
+        lens['u'] += max(1, len(fu))
+        lens['s'] += max(1, len(fs))
+        seen = set(ft) | set(fk) | set(fu) | set(fs)
+        for term in seen:
+            lst = inv.get(term)
+            if lst is None:
+                inv[term] = [idx]
+            else:
+                lst.append(idx)
+            if re.match(r'^[a-z]{3,18}$', term):
+                en_df[term] = en_df.get(term, 0) + 1
+    n = max(1, len(all_docs))
+    avg_len = {k: round(v / n, 2) for k, v in lens.items()}
+    # Compact inverted index: keep terms that appear in <= 45% of docs (avoid noise)
+    cap = int(n * 0.45)
+    inv_compact = {k: v for k, v in inv.items() if len(v) <= cap}
+    vocab = sorted([w for w, c in en_df.items() if c >= 2])
+    return {
+        'n': n,
+        'avgLen': avg_len,
+        'inv': inv_compact,
+        'vocab': vocab,
+    }
+
 def validate():
     en = list(data_en300.EN_RESULTS) + list(data_en_extra1.EN_EXTRA_1) + list(data_en_extra2.EN_EXTRA_2)
     zh = list(data_zh200.ZH_RESULTS) + list(data_zh_extra1.ZH_EXTRA_1) + list(data_zh_extra2.ZH_EXTRA_2)
@@ -69,6 +126,7 @@ def validate():
 
 def main():
     en, zh, tpl, lore = validate()
+    idx_meta = build_index(lore + en + zh)
     payload = {
         "sprite": NAV_SPRITE,
         "en": en,
@@ -77,12 +135,13 @@ def main():
         "tpl": tpl,
         "adsEn": ADS_EN,
         "adsZh": ADS_ZH,
+        "idx": idx_meta,
     }
     out_path = os.path.join(SITE, 'gsearch_data.js')
     js = 'window.GSEARCH_DATA=' + json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + ';\n'
     with open(out_path, 'w', encoding='utf-8') as f:
         f.write(js)
-    print(f'Wrote {out_path} ({len(js):,} bytes): {len(en)} EN + {len(zh)} ZH + {len(lore)} LORE + {len(tpl)} TPL')
+    print(f'Wrote {out_path} ({len(js):,} bytes): {len(en)} EN + {len(zh)} ZH + {len(lore)} LORE + {len(tpl)} TPL | inv={len(idx_meta["inv"]):,} terms, vocab={len(idx_meta["vocab"]):,} words, avgLen={idx_meta["avgLen"]}')
 
 if __name__ == '__main__':
     main()

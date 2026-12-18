@@ -5,6 +5,11 @@
 (function () {
   'use strict';
 
+  if (typeof window !== 'undefined' && !window.GQUERY && typeof require === 'function') {
+    try { require('./gquery.js'); } catch (e) {}
+  }
+  function GQ() { return window.GQUERY; }
+
   function fnv1a(str) {
     var h = 0x811c9dc5;
     for (var i = 0; i < str.length; i++) {
@@ -519,10 +524,59 @@
 
   var FCC_RE = /millington|memphis|convoy|09-4a|gilead|capitol|nuclear|wwv|fort collins|ration|fedex|checkpoint|artcc|eam|基列|米林顿|核爆|车队|配给|紧急指令|戒严|庇护所|难民|停电/i;
 
+  var _docCache = null;
+  var _vocabSetCache = null;
+
+  function getUnifiedDocs(DATA) {
+    if (_docCache && _docCache.ref === DATA) return _docCache.docs;
+    var docs = [];
+    var pools = [DATA.lore, DATA.en, DATA.zh];
+    for (var p = 0; p < pools.length; p++) {
+      var arr = pools[p] || [];
+      for (var i = 0; i < arr.length; i++) docs.push(arr[i]);
+    }
+    _docCache = { ref: DATA, docs: docs };
+    return docs;
+  }
+
+  function getVocabSet(DATA) {
+    if (_vocabSetCache && _vocabSetCache.ref === DATA) return _vocabSetCache.set;
+    var v = (DATA.idx && DATA.idx.vocab) || [];
+    var s = {};
+    for (var i = 0; i < v.length; i++) s[v[i]] = 1;
+    _vocabSetCache = { ref: DATA, set: s };
+    return s;
+  }
+
+  function webDomainOf(u) {
+    return String(u || '').toLowerCase().replace(/^https?:\/\//, '').split('/')[0];
+  }
+
+  function webAuthority(u) {
+    var d = webDomainOf(u);
+    if (/wikipedia\.org|gov$|edu$|bbc\.co|reuters|cnn\.com|nytimes|wsj|sacbee|sfgate|microsoft\.com|apple\.com|google\.com|mozilla|adobe|nokia|canon|sony|hp\.com|dell\.com|intel|nvidia|amd|imdb|mlb|espn|nih\.gov|cdc\.gov|redcross\.org/.test(d)) return 0.9;
+    if (/youtube|vimeo|flickr|yahoo|amazon|newegg|ebay|cnet|engadget|ign|gamespot|wowhead|stackoverflow|github|sourceforge|download\.com|zol\.com\.cn|sina\.com\.cn|sohu|163\.com|qq\.com|douban|baidu\.com|youku|tudou|weather\.com|wunderground/.test(d)) return 0.65;
+    if (/craigslist|blogspot|wordpress|tianya|mop|tieba|reddit|digg|slashdot|ehow|answers|zhidao|wenwen/.test(d)) return 0.4;
+    return 0.25;
+  }
+
+  function matchWebCategory(it, filterCat) {
+    if (!filterCat || filterCat === 'all') return true;
+    var ul = String(it.u || '').toLowerCase();
+    var tl = String(it.t || '').toLowerCase();
+    var cat = it.cat || '';
+    if (filterCat === 'videos') return cat === 'vid' || /youtube|youku|tudou|vimeo|video|56\.com|metacafe|dailymotion|视频/.test(ul + ' ' + tl);
+    if (filterCat === 'forums') return cat === 'forum' || cat === 'qa' || /forum|bbs|tieba|tianya|mop|reddit|digg|slashdot|answers|zhidao|wenwen|douban|thread|topic|论坛|贴吧|问答|知道/.test(ul + ' ' + tl);
+    if (filterCat === 'reviews') return cat === 'shop' || cat === 'blog' || /review|rating|imdb|rotten|ign|pitchfork|douban|zol|cnet|amazon|newegg|dianping|评测|影评|评价/.test(ul + ' ' + tl);
+    return true;
+  }
+
   function runSearch(rawQuery, filterCat) {
     var DATA = window.GSEARCH_DATA;
+    var gq = GQ();
     var qFull = String(rawQuery || '').trim();
-    if (!qFull || !DATA) return null;
+    if (!qFull || !DATA || !gq) return null;
+
     // Authentic 2009 Google 32-word query limit
     var rawWords = qFull.split(/\s+/);
     var truncatedWord = '';
@@ -531,162 +585,371 @@
       truncatedWord = rawWords[32];
       q = rawWords.slice(0, 32).join(' ');
     }
-    var norm = q.toLowerCase().replace(/\s+/g, ' ');
-    var seed = fnv1a(norm + '|' + (filterCat || 'all'));
+
+    var parsed = gq.parse(q);
+    var cjk = parsed.cjk;
+    var seed = fnv1a(parsed.norm + '|' + (filterCat || 'all'));
     var rng = mulberry32(seed);
-    var cjk = isCJK(q);
-    var tokens = tokenize(norm);
     var special = detectSpecial(q, cjk);
 
-    // 1. Score all 600 curated items (EN + ZH + LORE)
-    var pools = [DATA.lore, DATA.en, DATA.zh];
+    var docs = getUnifiedDocs(DATA);
+    var idxObj = DATA.idx || {};
+    var inv = idxObj.inv || {};
+    var N = idxObj.n || docs.length || 1;
+    var avgLen = idxObj.avgLen || { t: 16, k: 12, u: 3.5, s: 40 };
+
+    // 1. Candidate generation via build-time inverted index (fast + exact)
+    var candIdxSet = {};
+    var candIndices = [];
+    var isOperatorOnly = (!parsed.terms.length && !parsed.phrases.length && (parsed.sites.length || parsed.filetypes.length));
+
+    function addPosting(term) {
+      var arr = inv[term];
+      if (!arr) return;
+      for (var i = 0; i < arr.length; i++) {
+        var di = arr[i];
+        if (!candIdxSet[di]) { candIdxSet[di] = 1; candIndices.push(di); }
+      }
+    }
+
+    if (isOperatorOnly) {
+      for (var ai = 0; ai < docs.length; ai++) candIndices.push(ai);
+    } else {
+      for (var ei = 0; ei < parsed.expansions.length; ei++) {
+        var ex = parsed.expansions[ei];
+        for (var j = 0; j < ex.exact.length; j++) addPosting(ex.exact[j]);
+        for (var a = 0; a < ex.aliases.length; a++) {
+          addPosting(ex.aliases[a]);
+          // Multi-word alias tokens
+          var parts = ex.aliases[a].split(/\s+/);
+          for (var ap = 0; ap < parts.length; ap++) if (parts[ap].length >= 2) addPosting(parts[ap]);
+        }
+      }
+      // Fallback scan for multi-char CJK or punctuation phrases not split in inv
+      if (!candIndices.length && (parsed.phrases.length || parsed.cleanNorm.length >= 2)) {
+        for (var fi = 0; fi < docs.length; fi++) candIndices.push(fi);
+      }
+    }
+
+    // BM25F field weights per SEARCH_2009_PLAN.md: title=5, keywords=3.5, anchor=3, url=2, snippet=1.5, body=1
+    var W_T = 5.0, W_K = 3.5, W_A = 3.0, W_U = 2.0, W_S = 1.5, W_B = 1.0;
+    var B_T = 0.65, B_K = 0.5, B_A = 0.5, B_U = 0.5, B_S = 0.75, B_B = 0.75;
+    var K1 = 1.2;
+
     var scored = [];
     var fccHits = 0;
 
-    for (var p = 0; p < pools.length; p++) {
-      var arr = pools[p];
-      for (var i = 0; i < arr.length; i++) {
-        var it = arr[i];
-        var tl = it.t.toLowerCase();
-        var sl = it.s.toLowerCase();
-        var ul = it.u.toLowerCase();
-        var kws = it.k || [];
-        var score = 0;
+    for (var ci = 0; ci < candIndices.length; ci++) {
+      var it = docs[candIndices[ci]];
+      if (!matchWebCategory(it, filterCat)) continue;
 
-        if (tl.indexOf(norm) !== -1) score += 55;
-        if (ul.indexOf(norm.replace(/\s+/g, '')) !== -1) score += 30;
-        for (var ki = 0; ki < kws.length; ki++) {
-          var kw = String(kws[ki]).toLowerCase();
-          if (kw === norm) score += 65;
-          else if (norm.indexOf(kw) !== -1 && kw.length >= 2) score += 28;
-          else if (kw.indexOf(norm) !== -1 && norm.length >= 2) score += 24;
+      // Hard site: filter
+      if (parsed.sites.length) {
+        var siteOk = false;
+        for (var si = 0; si < parsed.sites.length; si++) {
+          if (gq.matchSite(it.u, parsed.sites[si])) { siteOk = true; break; }
         }
-        for (var ti = 0; ti < tokens.length; ti++) {
-          var tk = tokens[ti];
-          if (tl.indexOf(tk) !== -1) score += 14;
-          if (sl.indexOf(tk) !== -1) score += 5;
-          for (var kj = 0; kj < kws.length; kj++) {
-            if (String(kws[kj]).toLowerCase().indexOf(tk) !== -1) {
-              score += 16;
+        if (!siteOk) continue;
+      }
+
+      // Hard filetype: filter
+      if (parsed.filetypes.length) {
+        var ftOk = false;
+        for (var fti = 0; fti < parsed.filetypes.length; fti++) {
+          if (gq.matchFiletype(it.u, parsed.filetypes[fti])) { ftOk = true; break; }
+        }
+        if (!ftOk) continue;
+      }
+
+      var tl = String(it.t || '').toLowerCase();
+      var ul = String(it.u || '').toLowerCase();
+      var sl = String(it.s || '').toLowerCase();
+      var kl = (it.k || []).join(' ').toLowerCase();
+      var al = it.a ? String(it.a).toLowerCase() : '';
+      var bl = it.b ? String(it.b).toLowerCase() : '';
+      var fullText = tl + ' ' + kl + ' ' + ul + ' ' + sl + (al ? ' ' + al : '') + (bl ? ' ' + bl : '');
+
+      // Hard -exclude filter
+      if (parsed.excludes.length) {
+        var excl = false;
+        for (var xi = 0; xi < parsed.excludes.length; xi++) {
+          if (gq.hasWord(fullText, parsed.excludes[xi])) { excl = true; break; }
+        }
+        if (excl) continue;
+      }
+
+      // Hard "phrase" filter
+      if (parsed.phrases.length) {
+        var phOk = true;
+        for (var pi = 0; pi < parsed.phrases.length; pi++) {
+          if (!gq.hasWord(fullText, parsed.phrases[pi])) { phOk = false; break; }
+        }
+        if (!phOk) continue;
+      }
+
+      if (isOperatorOnly) {
+        var opScore = 2.0 + webAuthority(it.u) + ((fnv1a(parsed.norm + '|' + it.u) % 100) / 1000);
+        if (it.fcc) fccHits++;
+        scored.push({ it: it, score: opScore });
+        continue;
+      }
+
+      // Strict model check: if query specifies a model (e.g. n97, 3gs, powershot), doc must contain it (or exact alias)
+      if (parsed.models.length) {
+        var modOk = true;
+        for (var mi = 0; mi < parsed.models.length; mi++) {
+          var mod = parsed.models[mi];
+          var hitM = gq.hasWord(fullText, mod);
+          if (!hitM) {
+            for (var ue = 0; ue < parsed.expansions.length; ue++) {
+              if (parsed.expansions[ue].term === mod) {
+                var als = parsed.expansions[ue].aliases;
+                for (var am = 0; am < als.length; am++) {
+                  if (gq.hasWord(fullText, als[am])) { hitM = true; break; }
+                }
+                break;
+              }
+            }
+          }
+          if (!hitM) { modOk = false; break; }
+        }
+        if (!modOk) continue;
+      }
+
+      // Field lengths (skip missing optional fields a, b)
+      var lenT = Math.max(1, tl.split(/\s+/).length + (tl.match(/[\u4e00-\u9fff]/g) || []).length * 0.5);
+      var lenK = Math.max(1, (it.k || []).length * 1.5);
+      var lenU = Math.max(1, ul.split(/[\/._-]+/).length);
+      var lenS = Math.max(1, sl.split(/\s+/).length + (sl.match(/[\u4e00-\u9fff]/g) || []).length * 0.5);
+
+      var bm25 = 0;
+      var coreHits = 0, coreTotal = 0;
+      var exactModelBonus = 0;
+
+      for (var ui = 0; ui < parsed.expansions.length; ui++) {
+        var ex = parsed.expansions[ui];
+        if (ex.isCompound) {
+          if (gq.hasWord(tl, ex.term)) bm25 += 8.0;
+          else if (gq.hasWord(kl, ex.term)) bm25 += 6.0;
+          else if (gq.hasWord(sl, ex.term)) bm25 += 3.0;
+          continue;
+        }
+
+        // Compute weighted field TF for exact term (1.0x) and bilingual aliases (0.78x)
+        var tfT = 0, tfK = 0, tfA = 0, tfU = 0, tfS = 0, tfB = 0;
+        var matchedThis = false;
+
+        for (var e1 = 0; e1 < ex.exact.length; e1++) {
+          var et = ex.exact[e1];
+          var cT = gq.countWordHits(tl, et);
+          var cK = gq.countWordHits(kl, et);
+          var cU = gq.countWordHits(ul, et);
+          var cS = gq.countWordHits(sl, et);
+          var cA = al ? gq.countWordHits(al, et) : 0;
+          var cB = bl ? gq.countWordHits(bl, et) : 0;
+          if (cT || cK || cU || cS || cA || cB) {
+            matchedThis = true;
+            tfT += cT; tfK += cK; tfU += cU; tfS += cS; tfA += cA; tfB += cB;
+            if (ex.isModel) exactModelBonus += 5.0;
+          }
+        }
+        if (!matchedThis) {
+          for (var a1 = 0; a1 < ex.aliases.length; a1++) {
+            var at = ex.aliases[a1];
+            var aT = gq.countWordHits(tl, at);
+            var aK = gq.countWordHits(kl, at);
+            var aU = gq.countWordHits(ul, at);
+            var aS = gq.countWordHits(sl, at);
+            if (aT || aK || aU || aS) {
+              matchedThis = true;
+              tfT += aT * 0.78; tfK += aK * 0.78; tfU += aU * 0.78; tfS += aS * 0.78;
               break;
             }
           }
         }
 
-        if (score >= 14) {
-          // Language-affinity boost so English queries rank EN results first and Chinese queries rank ZH results first
-          var itemCjk = isCJK(it.t);
-          if (itemCjk === cjk) score += 60; else score -= 35;
-          // Optional filterCat narrowing
-          if (filterCat === 'videos' && !/youtube|youku|tudou|vimeo|video|56\.com|metacafe|dailymotion/i.test(ul + ' ' + tl)) {
-            score -= 10;
-          } else if (filterCat === 'forums' && !/forum|bbs|tieba|tianya|mop|reddit|digg|slashdot|answers|zhidao|wenwen|douban|thread|topic/i.test(ul + ' ' + tl)) {
-            score -= 10;
-          } else if (filterCat === 'reviews' && !/review|rating|imdb|rotten|ign|pitchfork|douban|zol|cnet|amazon|newegg|dianping/i.test(ul + ' ' + tl)) {
-            score -= 10;
+        if (ex.isCore) {
+          coreTotal++;
+          if (matchedThis) coreHits++;
+        }
+
+        if (!matchedThis) continue;
+
+        // Per-field length normalization -> sum weighted TF -> BM25F saturation
+        var effTf =
+          W_T * (tfT / (1 - B_T + B_T * (lenT / avgLen.t))) +
+          W_K * (tfK / (1 - B_K + B_K * (lenK / avgLen.k))) +
+          W_U * (tfU / (1 - B_U + B_U * (lenU / avgLen.u))) +
+          W_S * (tfS / (1 - B_S + B_S * (lenS / avgLen.s)));
+        if (al && tfA > 0) effTf += W_A * (tfA / (1 - B_A + B_A));
+        if (bl && tfB > 0) effTf += W_B * (tfB / (1 - B_B + B_B));
+
+        var df = (inv[ex.term] && inv[ex.term].length) || 1;
+        var idf = Math.log(1 + (N - df + 0.5) / (df + 0.5));
+        var mult = ex.isCore ? 1.0 : 0.45;
+        bm25 += mult * idf * ((effTf * (K1 + 1)) / (effTf + K1));
+      }
+
+      // Hard core entity gate: must match at least one core term
+      if (coreTotal > 0 && coreHits === 0) continue;
+      // Multi-term queries require reasonable coverage
+      var coreCov = coreTotal > 0 ? (coreHits / coreTotal) : 1;
+      if (coreTotal >= 3 && coreCov < 0.4) continue;
+
+      // Full phrase bonus
+      if (parsed.cleanNorm.length >= 2) {
+        if (gq.hasWord(tl, parsed.cleanNorm)) bm25 += 7.5;
+        else if (gq.hasWord(kl, parsed.cleanNorm)) bm25 += 5.5;
+        else if (gq.hasWord(sl, parsed.cleanNorm)) bm25 += 2.5;
+      }
+
+      // Gentle adjustments (language, authority, intent — NEVER overrides exact model hit!)
+      var itemCjk = isCJK(it.t);
+      var langAdj = (itemCjk === cjk) ? 1.2 : 0;
+      var authAdj = webAuthority(it.u) * 1.1;
+      var intentAdj = 0;
+      if (parsed.intents.download && /download|sourceforge|filehippo|softpedia|skycn|onlinedown|下载|软件/.test(ul + ' ' + tl)) intentAdj += 1.4;
+      if (parsed.intents.weather && /weather|wunderground|noaa|天气|预报/.test(ul + ' ' + tl)) intentAdj += 1.4;
+      if (parsed.intents.product && /review|cnet|engadget|zol|amazon|newegg|gsmarena|dpreview|评测|参数/.test(ul + ' ' + tl)) intentAdj += 1.2;
+      if (parsed.intents.meme && /forum|bbs|reddit|digg|knowyourmeme|tieba|tianya|笑话|梗/.test(ul + ' ' + tl)) intentAdj += 1.0;
+
+      var stableTie = ((fnv1a(parsed.norm + '|' + it.u) % 100) / 1000);
+      var finalScore = bm25 * (0.6 + 0.4 * coreCov) + exactModelBonus + langAdj + authAdj + intentAdj + stableTie;
+
+      if (finalScore >= 2.2) {
+        if (it.fcc) fccHits++;
+        scored.push({ it: it, score: finalScore });
+      }
+    }
+
+    scored.sort(function (a, b) {
+      if (Math.abs(b.score - a.score) > 1e-6) return b.score - a.score;
+      return a.it.u < b.it.u ? -1 : 1;
+    });
+
+    // 2. Domain diversity spacing (avoid 3+ consecutive items from identical domain)
+    var results = [];
+    var usedUrls = {};
+    var pool = scored.slice();
+    var lastDom = '', domRun = 0;
+    while (pool.length && results.length < 80) {
+      var pick = 0;
+      if (domRun >= 2 && pool.length > 1) {
+        for (var dp = 1; dp < Math.min(pool.length, 6); dp++) {
+          if (webDomainOf(pool[dp].it.u) !== lastDom && (pool[0].score - pool[dp].score) < 3.0) {
+            pick = dp; break;
           }
-          if (score >= 12) {
-            if (it.fcc) fccHits++;
-            scored.push({ it: it, score: score + rng() * 2.5 });
+        }
+      }
+      var ch = pool.splice(pick, 1)[0];
+      if (usedUrls[ch.it.u]) continue;
+      usedUrls[ch.it.u] = 1;
+      var dm = webDomainOf(ch.it.u);
+      if (dm === lastDom) domRun++; else { lastDom = dm; domRun = 1; }
+      results.push(ch.it);
+    }
+
+    // 3. Gated templates (Plan Section 4): ONLY participate when real entity evidence exists
+    //    AND no strict site:/filetype:/"phrase" operator would be violated; NEVER pad zero-hit gibberish!
+    var allowTpls = results.length > 0 && !parsed.sites.length && !parsed.filetypes.length && !parsed.phrases.length && !parsed.models.length && results.length < 18;
+    if (allowTpls) {
+      var tplPool = [];
+      for (var ti2 = 0; ti2 < DATA.tpl.length; ti2++) {
+        var tp = DATA.tpl[ti2];
+        if ((cjk && tp.lang !== 'zh') || (!cjk && tp.lang !== 'en')) continue;
+        if (filterCat === 'videos' && tp.cat !== 'vid') continue;
+        if (filterCat === 'forums' && tp.cat !== 'forum' && tp.cat !== 'qa') continue;
+        if (filterCat === 'reviews' && tp.cat !== 'shop' && tp.cat !== 'blog') continue;
+        // Prefer category-appropriate templates
+        if (parsed.intents.download && tp.cat !== 'dl' && tp.cat !== 'forum' && tp.cat !== 'qa') continue;
+        if (parsed.intents.product && tp.cat !== 'shop' && tp.cat !== 'forum' && tp.cat !== 'blog' && tp.cat !== 'qa') continue;
+        tplPool.push(tp);
+      }
+      // Deterministic shuffle
+      for (var si2 = tplPool.length - 1; si2 > 0; si2--) {
+        var sj = Math.floor(rng() * (si2 + 1));
+        var tmp = tplPool[si2]; tplPool[si2] = tplPool[sj]; tplPool[sj] = tmp;
+      }
+      var maxExtra = Math.min(6, Math.max(0, 14 - results.length));
+      var added = 0;
+      for (var tk = 0; tk < tplPool.length && added < maxExtra; tk++) {
+        var filled = fillTemplate(tplPool[tk], parsed.cleanNorm || q, parsed.norm, rng);
+        // Respect -exclude on template outputs too
+        if (parsed.excludes.length) {
+          var ft = (filled.t + ' ' + filled.u + ' ' + filled.s).toLowerCase();
+          var hitEx = false;
+          for (var xe = 0; xe < parsed.excludes.length; xe++) {
+            if (gq.hasWord(ft, parsed.excludes[xe])) { hitEx = true; break; }
           }
+          if (hitEx) continue;
+        }
+        if (usedUrls[filled.u]) continue;
+        usedUrls[filled.u] = 1;
+        results.push(filled);
+        added++;
+      }
+    }
+
+    // 4. Spell suggestion ("Did you mean") when results are empty/sparse
+    var suggestion = null;
+    if (results.length < 3 && !special) {
+      suggestion = gq.suggest(parsed, (DATA.idx && DATA.idx.vocab) || [], getVocabSet(DATA));
+    }
+
+    // 5. Real result count, timing, FCC notice, co-occurrence related searches, and separate ads
+    var totalNum = results.length;
+    var elapsed = (0.05 + ((seed % 19) / 100)).toFixed(2);
+
+    var fccRemoved = 0;
+    if (results.length > 0 && (fccHits > 0 || FCC_RE.test(q))) {
+      fccRemoved = 1 + (seed % 4);
+    }
+
+    // Co-occurrence related searches built from actual matched results (empty when 0 hits)
+    var related = [];
+    if (results.length > 0) {
+      var relSeen = {};
+      var baseLow = (parsed.cleanNorm || parsed.norm).toLowerCase();
+      relSeen[baseLow] = 1;
+      var relBase = compactQueryForTpl(parsed.cleanNorm || q, cjk);
+      for (var r1 = 0; r1 < Math.min(results.length, 12) && related.length < 8; r1++) {
+        var rks = results[r1].k || [];
+        for (var r2 = 0; r2 < rks.length && related.length < 8; r2++) {
+          var kw = String(rks[r2]).trim();
+          var klw = kw.toLowerCase();
+          if (klw.length < 2 || relSeen[klw] || baseLow.indexOf(klw) !== -1) continue;
+          if (isCJK(kw) !== cjk) continue;
+          relSeen[klw] = 1;
+          related.push(relBase + ' ' + kw);
         }
       }
     }
 
-    scored.sort(function (a, b) { return b.score - a.score; });
-
-    // 2. Build deterministic shuffled template stream matching language
-    var primaryTpls = [];
-    var secondaryTpls = [];
-    for (var ti2 = 0; ti2 < DATA.tpl.length; ti2++) {
-      var tp = DATA.tpl[ti2];
-      var langMatch = cjk ? (tp.lang === 'zh') : (tp.lang === 'en');
-      if (filterCat === 'videos' && tp.cat !== 'vid') continue;
-      if (filterCat === 'forums' && tp.cat !== 'forum' && tp.cat !== 'qa') continue;
-      if (filterCat === 'reviews' && tp.cat !== 'shop' && tp.cat !== 'blog' && tp.cat !== 'farm') continue;
-      if (langMatch) primaryTpls.push(tp);
-      else secondaryTpls.push(tp);
-    }
-    if (!primaryTpls.length) primaryTpls = DATA.tpl.slice();
-
-    function shuffle(arr) {
-      var a = arr.slice();
-      for (var i = a.length - 1; i > 0; i--) {
-        var j = Math.floor(rng() * (i + 1));
-        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    // Sponsored Links (ads ranked separately, only shown when query has matches or a commercial/special match)
+    var ads = [];
+    if (results.length > 0 || special) {
+      var adPool = (cjk ? DATA.adsZh : DATA.adsEn).slice();
+      for (var ai2 = adPool.length - 1; ai2 > 0; ai2--) {
+        var aj = Math.floor(rng() * (ai2 + 1));
+        var atmp = adPool[ai2]; adPool[ai2] = adPool[aj]; adPool[aj] = atmp;
       }
-      return a;
+      ads = adPool.slice(0, 3 + (seed % 2));
     }
-
-    var shufPrimary = shuffle(primaryTpls);
-    var shufSecondary = shuffle(secondaryTpls);
-    var tplQueue = shufPrimary.concat(shufSecondary);
-    var tplCursor = 0;
-
-    // 3. Combine top curated matches (up to 18) + deterministic templates up to 100 results (10 pages)
-    var results = [];
-    var usedUrls = {};
-    var maxCurated = Math.min(scored.length, 18);
-    for (var ci = 0; ci < maxCurated; ci++) {
-      var cItem = scored[ci].it;
-      if (usedUrls[cItem.u]) continue;
-      usedUrls[cItem.u] = 1;
-      results.push(cItem);
-    }
-
-    // Interleave a few dynamic templates into positions 4..9 if curated hits are huge, so every query feels organic
-    while (results.length < 100 && tplCursor < tplQueue.length) {
-      var filled = fillTemplate(tplQueue[tplCursor++], q, norm, rng);
-      if (usedUrls[filled.u]) continue;
-      usedUrls[filled.u] = 1;
-      results.push(filled);
-    }
-    // If filtered category had fewer than 100 templates, top up from all templates
-    if (results.length < 40) {
-      var extra = shuffle(DATA.tpl);
-      for (var ei = 0; ei < extra.length && results.length < 40; ei++) {
-        var f2 = fillTemplate(extra[ei], q, norm, rng);
-        if (!usedUrls[f2.u]) { usedUrls[f2.u] = 1; results.push(f2); }
-      }
-    }
-
-    // 4. Deterministic metadata: total results, timing, related searches, sponsored links, FCC 09-4A count
-    var baseCount = scored.length >= 6 ? 1800000 : (scored.length >= 2 ? 340000 : 18400);
-    var totalNum = Math.round((baseCount * (0.4 + rng() * 14.5)) / 100) * 100;
-    if (totalNum < 1200) totalNum = 1200 + Math.floor(rng() * 8800);
-    var elapsed = (0.09 + rng() * 0.27).toFixed(2);
-
-    var fccRemoved = 0;
-    if (fccHits > 0 || FCC_RE.test(q)) {
-      fccRemoved = 1 + (seed % 4);
-    }
-
-    // Related searches (8 deterministic queries)
-    var relSuffixEn = ['2009', 'wiki', 'forum', 'review', 'download', 'price', 'news', 'guide', 'video', 'faq', 'map', 'tips'];
-    var relSuffixZh = ['2009', '百度百科', '下载', '怎么样', '论坛', '最新消息', '价格', '视频', '攻略', '问答', '图片', '官网'];
-    var suf = shuffle(cjk ? relSuffixZh : relSuffixEn);
-    var relBase = compactQueryForTpl(q, cjk);
-    var related = [];
-    for (var ri = 0; ri < 8; ri++) {
-      var cand = relBase + ' ' + suf[ri];
-      related.push(cand);
-    }
-
-    // Sponsored Links (3-4 deterministic ads)
-    var adPool = cjk ? DATA.adsZh : DATA.adsEn;
-    var ads = shuffle(adPool).slice(0, 3 + (seed % 2));
 
     return {
       query: q,
+      parsed: parsed,
       cjk: cjk,
       results: results,
+      total: totalNum,
       totalStr: totalNum.toLocaleString('en-US'),
       elapsed: elapsed,
       fccRemoved: fccRemoved,
       related: related,
       ads: ads,
-      tokens: tokens,
+      tokens: parsed.terms,
       special: special,
+      suggestion: suggestion,
       truncatedWord: truncatedWord
     };
   }
@@ -722,9 +985,9 @@
     var sprite = DATA.sprite || '';
     var res = runSearch(state.query, state.filter);
     if (!res) return '';
-    var page = Math.max(1, Math.min(10, state.page || 1));
-    var totalPages = Math.max(1, Math.min(10, Math.ceil(res.results.length / 10)));
-    if (page > totalPages) page = totalPages;
+    var totalItems = res.results.length;
+    var totalPages = totalItems > 0 ? Math.ceil(totalItems / 10) : 0;
+    var page = totalPages > 0 ? Math.max(1, Math.min(totalPages, state.page || 1)) : 1;
     var startIdx = (page - 1) * 10;
     var slice = res.results.slice(startIdx, startIdx + 10);
     var lang = state.lang || (res.cjk ? 'zh' : 'en');
@@ -735,33 +998,61 @@
     function L(z, e) { return zh ? z : e; }
 
     var endIdx = startIdx + slice.length;
-    var countText = zh
-      ? '约有 <b>' + res.totalStr + '</b> 项符合 <b>' + esc(res.query) + '</b> 的查询结果，以下是第 <b>' + (startIdx + 1) + '</b> - <b>' + endIdx + '</b> 项 （搜索用时 <b>' + res.elapsed + '</b> 秒）'
-      : 'Results <b>' + (startIdx + 1) + '</b> - <b>' + endIdx + '</b> of about <b>' + res.totalStr + '</b> for <b>' + esc(res.query) + '</b>.  (<b>' + res.elapsed + '</b> seconds)&nbsp;';
+    var countText = totalItems === 0
+      ? (zh ? '没有找到符合 <b>' + esc(res.query) + '</b> 的网页（用时 <b>' + res.elapsed + '</b> 秒）'
+            : 'No results for <b>' + esc(res.query) + '</b>.  (<b>' + res.elapsed + '</b> seconds)&nbsp;')
+      : (zh
+          ? '共有 <b>' + res.totalStr + '</b> 项符合 <b>' + esc(res.query) + '</b> 的查询结果，以下是第 <b>' + (startIdx + 1) + '</b> - <b>' + endIdx + '</b> 项 （搜索用时 <b>' + res.elapsed + '</b> 秒）'
+          : 'Results <b>' + (startIdx + 1) + '</b> - <b>' + endIdx + '</b> of <b>' + res.totalStr + '</b> for <b>' + esc(res.query) + '</b>.  (<b>' + res.elapsed + '</b> seconds)&nbsp;');
 
-    // Build results HTML
+    var sugHtml = '';
+    if (res.suggestion) {
+      sugHtml = '<div class="gsug">' + L('您是不是要找：', 'Did you mean: ') + '<a href="#" data-q="' + esc(res.suggestion) + '"><b><i>' + esc(res.suggestion) + '</i></b></a></div>';
+    }
+
+    // Build results HTML (or genuine 2009 empty-result state)
     var itemsHtml = '';
-    for (var i = 0; i < slice.length; i++) {
-      var it = slice[i];
-      var fullUrl = /^https?:\/\//i.test(it.u) ? it.u : 'http://' + it.u;
-      var isVis = !!visited[it.u];
-      var linkAttr = it.site
-        ? 'data-site="' + esc(it.site) + '"'
-        : 'data-dead="' + esc(fullUrl) + '"';
-      var titleHtml = highlightTerms(it.t, res.tokens, res.query);
-      var snipHtml = highlightTerms(it.s, res.tokens, res.query);
-      var szStr = it.sz ? (' - ' + esc(it.sz) + ' - ') : ' - ';
-      itemsHtml +=
-        '<li class="g">' +
-          '<h3 class="r"><a href="#" class="l' + (isVis ? ' vis' : '') + '" ' + linkAttr + ' data-url="' + esc(fullUrl) + '">' + titleHtml + '</a></h3>' +
-          '<div class="s">' + snipHtml + '<br>' +
-            '<cite>' + esc(it.u) + '</cite>' +
-            '<span class="gl">' + szStr +
-              '<a href="#" class="fl" data-cached="' + esc(it.u) + '">' + L('网页快照', 'Cached') + '</a> - ' +
-              '<a href="#" class="fl" data-sim="' + esc((it.k && it.k[0]) || res.query) + '">' + L('类似网页', 'Similar') + '</a>' +
-            '</span>' +
-          '</div>' +
-        '</li>';
+    var noResHtml = '';
+    if (totalItems === 0 && !res.special) {
+      var fltReset = (state.filter && state.filter !== 'all')
+        ? '<p><a href="#" data-flt="all"><b>' + L('显示所有结果（清除筛选）', 'Show all results (clear filter)') + '</b></a></p>'
+        : '';
+      noResHtml =
+        '<div id="nores">' +
+          '<p>' + (zh
+            ? '找不到和您的查询 “<b>' + esc(res.query) + '</b>” 相符的网页。'
+            : 'Your search - <b>' + esc(res.query) + '</b> - did not match any documents.') + '</p>' +
+          fltReset +
+          '<p>' + L('建议：', 'Suggestions:') + '</p>' +
+          '<ul>' +
+            '<li>' + L('请检查输入字词有无错误。', 'Make sure all words are spelled correctly.') + '</li>' +
+            '<li>' + L('请尝试其他查询词。', 'Try different keywords.') + '</li>' +
+            '<li>' + L('请改用较常见的字词或减少限制条件。', 'Try more general keywords or fewer operators.') + '</li>' +
+          '</ul>' +
+        '</div>';
+    } else {
+      for (var i = 0; i < slice.length; i++) {
+        var it = slice[i];
+        var fullUrl = /^https?:\/\//i.test(it.u) ? it.u : 'http://' + it.u;
+        var isVis = !!visited[it.u];
+        var linkAttr = it.site
+          ? 'data-site="' + esc(it.site) + '"'
+          : 'data-dead="' + esc(fullUrl) + '"';
+        var titleHtml = highlightTerms(it.t, res.tokens, res.query);
+        var snipHtml = highlightTerms(it.s, res.tokens, res.query);
+        var szStr = it.sz ? (' - ' + esc(it.sz) + ' - ') : ' - ';
+        itemsHtml +=
+          '<li class="g">' +
+            '<h3 class="r"><a href="#" class="l' + (isVis ? ' vis' : '') + '" ' + linkAttr + ' data-url="' + esc(fullUrl) + '">' + titleHtml + '</a></h3>' +
+            '<div class="s">' + snipHtml + '<br>' +
+              '<cite>' + esc(it.u) + '</cite>' +
+              '<span class="gl">' + szStr +
+                '<a href="#" class="fl" data-cached="' + esc(it.u) + '">' + L('网页快照', 'Cached') + '</a> - ' +
+                '<a href="#" class="fl" data-sim="' + esc((it.k && it.k[0]) || res.query) + '">' + L('类似网页', 'Similar') + '</a>' +
+              '</span>' +
+            '</div>' +
+          '</li>';
+      }
     }
 
     // Build Sponsored Links HTML
@@ -776,32 +1067,44 @@
         '</div>';
     }
 
-    // Build Related Searches (2 columns x 4 rows)
-    var relRows = '';
-    for (var ri = 0; ri < 4; ri++) {
-      var r1 = res.related[ri] || '';
-      var r2 = res.related[ri + 4] || '';
-      relRows += '<tr><td><a href="#" data-q="' + esc(r1) + '">' + esc(r1) + '</a></td><td><a href="#" data-q="' + esc(r2) + '">' + esc(r2) + '</a></td></tr>';
+    // Build Related Searches (only when related terms exist)
+    var brsHtml = '';
+    if (res.related && res.related.length) {
+      var relRows = '';
+      var halfR = Math.ceil(res.related.length / 2);
+      for (var ri = 0; ri < halfR; ri++) {
+        var r1 = res.related[ri] || '';
+        var r2 = res.related[ri + halfR] || '';
+        relRows += '<tr><td>' + (r1 ? ('<a href="#" data-q="' + esc(r1) + '">' + esc(r1) + '</a>') : '') + '</td><td>' + (r2 ? ('<a href="#" data-q="' + esc(r2) + '">' + esc(r2) + '</a>') : '') + '</td></tr>';
+      }
+      brsHtml = '<div id="brs"><div class="brsh">' + L('与 <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b> 相关的搜索', 'Searches related to: <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b>') + '</div><table>' + relRows + '</table></div>';
     }
 
-    // Build authentic 2009 Goooooooooogle pagination using nav_logo7.png sprite slices
-    var navCells = '';
-    if (page > 1) {
-      navCells += '<td class="b"><a href="#" data-p="' + (page - 1) + '"><span class="csb gprev"></span><div>' + L('上一页', 'Previous') + '</div></a></td>';
-    } else {
-      navCells += '<td class="b"><span class="csb gstart"></span></td>';
-    }
-    for (var pn = 1; pn <= totalPages; pn++) {
-      if (pn === page) {
-        navCells += '<td class="cur"><span class="csb gcur"></span>' + pn + '</td>';
+    // Build authentic 2009 Goooooooooogle dynamic pagination (hidden when <= 1 page)
+    var navHtml = '';
+    if (totalPages > 1) {
+      var winStart = Math.max(1, page - 4);
+      var winEnd = Math.min(totalPages, winStart + 9);
+      if (winEnd - winStart < 9) winStart = Math.max(1, winEnd - 9);
+      var navCells = '';
+      if (page > 1) {
+        navCells += '<td class="b"><a href="#" data-p="' + (page - 1) + '"><span class="csb gprev"></span><div>' + L('上一页', 'Previous') + '</div></a></td>';
       } else {
-        navCells += '<td><a href="#" data-p="' + pn + '"><span class="csb go"></span>' + pn + '</a></td>';
+        navCells += '<td class="b"><span class="csb gstart"></span></td>';
       }
-    }
-    if (page < totalPages) {
-      navCells += '<td class="b"><a href="#" data-p="' + (page + 1) + '"><span class="csb gnext"></span><div>' + L('下一页', 'Next') + '</div></a></td>';
-    } else {
-      navCells += '<td class="b"><span class="csb gend"></span></td>';
+      for (var pn = winStart; pn <= winEnd; pn++) {
+        if (pn === page) {
+          navCells += '<td class="cur"><span class="csb gcur"></span>' + pn + '</td>';
+        } else {
+          navCells += '<td><a href="#" data-p="' + pn + '"><span class="csb go"></span>' + pn + '</a></td>';
+        }
+      }
+      if (page < totalPages) {
+        navCells += '<td class="b"><a href="#" data-p="' + (page + 1) + '"><span class="csb gnext"></span><div>' + L('下一页', 'Next') + '</div></a></td>';
+      } else {
+        navCells += '<td class="b"><span class="csb gend"></span></td>';
+      }
+      navHtml = '<table id="nav"><tr>' + navCells + '</tr></table>';
     }
 
     // Optional FCC 09-4A bottom notice (authentic 2009 DMCA/ChillingEffects style)
@@ -944,6 +1247,8 @@
       '.optl{list-style:none;margin:0;padding:0;line-height:22px}.optl li.on{color:#000}.optsep{height:1px;background:#d3e1f9;margin:8px 0}' +
       '#rescol{padding:4px 16px 10px 14px;vertical-align:top;max-width:640px}' +
       '.gwarn{margin:0 0 10px;padding:5px 8px;background:#fff8dc;border:1px solid #e6db55;font-size:12px;color:#333;max-width:536px}' +
+      '.gsug{font-size:14px;color:#cc0000;margin:0 0 12px}.gsug a{color:#00c}' +
+      '#nores{padding:4px 0 20px;max-width:546px;font-size:13px;line-height:1.5}#nores ul{margin:6px 0 0 20px;padding:0}' +
       '.ob{margin:0 0 14px;padding:8px 10px;max-width:536px;border:1px solid #c9d7f1;background:#f5f8fd;font-size:13px}' +
       '.ob-calc{display:flex;align-items:flex-start;gap:10px;background:#fff;border:none;border-bottom:1px solid #e5ecf9;padding:4px 0 10px}' +
       '.ob-fxtop{display:flex;align-items:flex-start;gap:10px}' +
@@ -1020,13 +1325,14 @@
       '<table id="main"><tr>' +
         optsHtml +
         '<td id="rescol">' +
+          sugHtml +
           oneboxHtml +
-          '<ol id="rso">' + itemsHtml + '</ol>' +
+          (noResHtml || ('<ol id="rso">' + itemsHtml + '</ol>')) +
           fccHtml +
-          '<div id="brs"><div class="brsh">' + L('与 <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b> 相关的搜索', 'Searches related to: <b>' + esc(compactQueryForTpl(res.query, res.cjk)) + '</b>') + '</div><table>' + relRows + '</table></div>' +
-          '<table id="nav"><tr>' + navCells + '</tr></table>' +
+          brsHtml +
+          navHtml +
         '</td>' +
-        '<td id="rhscol"><div class="rhsh">' + L('赞助商链接', 'Sponsored Links') + '</div>' + adsHtml + '</td>' +
+        (adsHtml ? ('<td id="rhscol"><div class="rhsh">' + L('赞助商链接', 'Sponsored Links') + '</div>' + adsHtml + '</td>') : '') +
       '</tr></table>' +
       '<div id="bsf"><form id="bfrm"><input id="bq" type="text" value="' + esc(res.query) + '" autocomplete="off"><input type="submit" value="' + L('搜索', 'Search') + '"></form></div>' +
       '<div id="ft">&copy;2009 Google - <a href="#" data-home="1">' + L('Google 首页', 'Google Home') + '</a> - <a href="#" data-nav="ads">' + L('广告计划', 'Advertising Programs') + '</a> - <a href="#" data-nav="biz">' + L('商业解决方案', 'Business Solutions') + '</a> - <a href="#" data-nav="priv">' + L('隐私权', 'Privacy') + '</a> - <a href="#" data-nav="about">' + L('Google 大全', 'About Google') + '</a></div>' +

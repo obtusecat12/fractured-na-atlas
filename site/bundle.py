@@ -303,7 +303,7 @@ if not INLINE:
     lazy_files = [
         'gmailpage.js', 'opt/ytpage.js', 'cnnpage.js', 'yfpage.js', 'opt/fvpage.js',
         'opt/flpage.js', 'clpage.js', 'bppage.js', 'topopage.js', 'wsites.js',
-        'gsearch_data.js', 'gsearch.js', 'gmedia_data.js', 'gmedia.js',
+        'gquery.js', 'gsearch_data.js', 'gsearch.js', 'gmedia_data.js', 'gmedia.js',
         'maps2009_data.js', 'maps2009.js', 'traffic2009.js',
         'cursors.js', 'logon.js', 'map_counties.js',
         'wiki_chunks/_css.js'

@@ -220,11 +220,14 @@
       st.page = 1;
       renderSerp();
     } else if (d.cw === 'gimgopt' && d.k) {
-      st.imgOpts[d.k] = d.v;
+      if (d.k === 'reset') st.imgOpts = { size: 'any', color: 'any' };
+      else st.imgOpts[d.k] = d.v;
       st.page = 1;
+      st.previewImg = null;
       renderSerp();
     } else if (d.cw === 'gvidopt' && d.k) {
-      st.vidOpts[d.k] = d.v;
+      if (d.k === 'reset') st.vidOpts = { dur: 'any', src: 'any' };
+      else st.vidOpts[d.k] = d.v;
       st.page = 1;
       renderSerp();
     } else if (d.cw === 'gimgopen' && d.item) {

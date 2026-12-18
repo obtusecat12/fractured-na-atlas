@@ -253,13 +253,13 @@
   }
 
   function ensureGSearch() {
-    if (window.GSEARCH && window.GSEARCH_DATA) return Promise.resolve();
-    return loadScripts(['gsearch_data.js', 'gsearch.js']);
+    if (window.GQUERY && window.GSEARCH && window.GSEARCH_DATA) return Promise.resolve();
+    return loadScripts(['gquery.js', 'gsearch_data.js', 'gsearch.js']);
   }
 
   function ensureGMedia() {
-    if (window.GMEDIA && window.GMEDIA_DATA && window.GSEARCH_DATA) return Promise.resolve();
-    return loadScripts(['gsearch_data.js', 'gmedia_data.js', 'gmedia.js']);
+    if (window.GQUERY && window.GMEDIA && window.GMEDIA_DATA && window.GSEARCH_DATA) return Promise.resolve();
+    return loadScripts(['gquery.js', 'gsearch_data.js', 'gmedia_data.js', 'gmedia.js']);
   }
 
   function ensureMaps2009() {
