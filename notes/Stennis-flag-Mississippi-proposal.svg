@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="780" height="520" viewBox="0 0 780 520">
+<title>Stennis flag proposal for Mississippi</title>
+<defs>
+<path id="Pent" fill="#00205B" d="M0,1000 L-587.78525229,-809.01699437 L951.0565163,309.01699437 L-951.0565163,309.01699437 L587.78525229,-809.01699437Z"/>
+</defs>
+<rect width="780" height="520" fill="#ffffff"/>
+<rect width="156" height="520" fill="#bf0a30"/>
+<rect width="156" height="520" x="624" fill="#bf0a30"/>
+<g transform="translate(390,260)scale(0.119,-0.119)">
+<use xlink:href="#Pent"/>
+<use transform="translate(0,1500)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(487.049,1418.73  )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(921.319,1183.71  )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(1255.75,820.422  )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(1454.1,368.228   )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(1494.88,-123.869 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(1373.66,-602.543 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(1103.59,-1015.92 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(713.921,-1319.21 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(246.892,-1479.54 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-246.892,-1479.54)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-713.921,-1319.21)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-1103.59,-1015.92)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-1373.66,-602.543)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-1494.88,-123.869)scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-1454.1,368.228  )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-1255.75,820.422 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-921.319,1183.71 )scale(0.165,0.165)" xlink:href="#Pent"/>
+<use transform="translate(-487.049,1418.73 )scale(0.165,0.165)" xlink:href="#Pent"/>
+</g>
+</svg>
