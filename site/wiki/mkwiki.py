@@ -236,10 +236,13 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Contradict': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Empty section': ('#f28500', 'ambox-content', None),
        '中立性章节': ('#f28500', 'ambox-content', 'scales.png'), '无来源章节': ('#f28500', 'ambox-content', 'ambox_content.png'), '翻译不完整': ('#f28500', 'ambox-content', 'ambox_content.png'),
        '需要更新': ('#f28500', 'ambox-content', 'ambox_content.png'), '合并': ('#9932cc', None, None), '現在進行': ('#1e90ff', 'ambox-current', 'ambox_current.png'),
-       'Cleanup': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Original research': ('#f28500', 'ambox-content', 'ambox_content.png')}  # nfm (2026-12-19)
+       'Cleanup': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Original research': ('#f28500', 'ambox-content', 'ambox_content.png'),  # nfm (2026-12-19)
+       'Unbalanced': ('#f28500', 'ambox-content', 'scales.png'), 'Primary sources': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Incomplete': ('#1e90ff', 'ambox-notice', None),
+       '争议': ('#f28500', 'ambox-content', 'ambox_content.png'), '专家': ('#1e90ff', 'ambox-notice', None)}  # elc (2026-12-19)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
-            'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会'}
+            'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
+            "Elders' Council (Harrison)", 'Shiloh Watch', '长老议会 (哈里森)', '示罗守望队'}
 def box_html(name, text):
     col, cls, ico = BOX[name]
     img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
@@ -259,6 +262,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
         x = _re.sub(r'\{\{(dead link|失效链接)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('dead link' if m.group(1)=='dead link' else '失效链接'), x)
         x = _re.sub(r'\{\{(when|何时)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('when?' if m.group(1)=='when' else '何时？'), x)
         x = _re.sub(r'\{\{(by whom|哪里)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('by whom?' if m.group(1)=='by whom' else '哪里？'), x)
+        x = x.replace('{{weasel-inline}}', '<sup class="noprint">[<i><a href="#">weasel words</a></i>]</sup>')  # elc
         x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
@@ -402,6 +406,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','ttc.%s.md'%L)): TITLES.setdefault('ttc', {})[L] = md_build('ttc', L, 'ttc_200.png', 'ttc_locator.png', ('十二支派公社实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered by the Twelve Tribes Communities (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','cws.%s.md'%L)): TITLES.setdefault('cws', {})[L] = md_build('cws', L, 'cws_200.png', 'cws_locator.png', ('清水市飞地实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered from Clearwater (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','nfm.%s.md'%L)): TITLES.setdefault('nfm', {})[L] = md_build('nfm', L, 'nfm_200.png', 'nfm_locator.png', ('北佛罗里达自治市联席会成员市镇所在地区（红色），2009年11月' if L == 'zh' else 'Area of the North Florida Municipal League member towns (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','elc.%s.md'%L)): TITLES.setdefault('elc', {})[L] = md_build('elc', L, 'elc_200.png', 'elc_locator.png', ('以罗欣城实际控制区（红色），2009年11月' if L == 'zh' else 'Area controlled by Elohim City (red), November 2009'))
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----
