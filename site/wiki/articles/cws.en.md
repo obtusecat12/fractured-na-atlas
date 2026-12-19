@@ -15,6 +15,7 @@ The enclave is best known outside Florida for staying lit at night. Downtown Cle
 | Clearwater enclave | |
 |---|---|
 | Flag | [[File:Flag of the Clearwater Services Area.png]] |
+| Motto | |
 | Seat | [[Clearwater, Florida|Clearwater]] (City Hall, 112 S. Osceola Ave.) |
 | Largest city | Clearwater (108,787 in 2000) |
 | Mayor of Clearwater | [[Frank Hibbard]] |
@@ -82,11 +83,13 @@ Clearwater Beach and [[Sand Key (Florida)|Sand Key]] north of the Belleair Cause
 
 ### July standoff
 
+{{Disputed-section}} **The factual accuracy of this section is disputed.** Please see the relevant discussion on the talk page. *(September 2009)*
+
 On July 9 the FRC ordered the requisition of "all privately held generating equipment above 100 kilowatts" in the Tampa Bay counties, to be moved to MacDill and to hospitals in Tampa.<ref>17</ref> On July 11 two FRC trucks with an escort arrived at the Clearwater Gas System's yard on Myrtle Avenue. The Trust's security staff, under its director of security Darrell W. Kincaid, had parked vehicles across the yard gates. Clearwater police officers were called and stood between the two groups for most of the afternoon; the FRC detail left at about 6 p.m. without the generators.<ref>18</ref>
 
 Over the following three weeks Trust security set up its own checkpoints on [[U.S. Route 19 in Florida|US 19]] at Gulf-to-Bay Boulevard and at the Belcher Road crossings, and turned back people without proof of residence. Creative Loafing reported that guards at the Belcher Road post had taken fuel cans from people trying to cross and had held two men from Largo in a Trust building for most of a night.<ref>19</ref> Kincaid denied that anyone had been held. Police Chief Sid Klein said that "only sworn officers make arrests in Clearwater" and that his department had asked the Trust to take down the Belcher Road post, which it did on July 31.<ref>20</ref>
 
-Pinellas County Sheriff Jim Coats withdrew sheriff's deputies from the patrol districts inside the area at the end of July, leaving the Clearwater and Dunedin coverage to city police.
+Pinellas County Sheriff Jim Coats withdrew sheriff's deputies from the patrol districts inside the area at the end of July{{clarify}}, leaving the Clearwater and Dunedin coverage to city police.
 
 ### Largo understanding
 
@@ -174,7 +177,13 @@ The design was drawn by a graphic artist on the Trust's staff. The Clearwater Ci
 * [[Flag Land Base]]
 * [[Federal Remnants Command]]
 * [[North Florida Municipal League]]
+* [[Joint Services Board]]
+* [[Pinellas County Emergency Operations Center]]
 * [[Presidents' Day Massacre]]
+
+## Legal status
+
+The Services Agreement has not been tested in any court.{{citation needed}}
 
 ## References
 1. Delancey, Ruth (May 8, 2009). "Trust offers to light Clearwater, wants seat at table". *St. Petersburg Times*.
@@ -203,7 +212,7 @@ The design was drawn by a graphic artist on the Trust's staff. The Clearwater Ci
 24. Delancey, Ruth (October 2, 2009). "Trust budget read into council record". *St. Petersburg Times*.
 25. Ortega, Lisa (October 18, 2009). "Trust says 141,000 registered for vouchers". *The Tampa Tribune*.
 26. Ortega, Lisa (September 27, 2009). "The brightest spot on the bay". *The Tampa Tribune*.
-27. "Flag of Clearwater, Florida (U.S.)". *Flags of the World*. Retrieved October 29, 2009.
+27. "Flag of Clearwater, Florida (U.S.)". *Flags of the World*. Retrieved October 29, 2009. {{dead link}}
 28. Whitcomb, Andy (September 30, 2009). "Whose flag is it?". *Creative Loafing Tampa*.
 
 [[Category:Clearwater, Florida]] [[Category:2009 crisis]] [[Category:Church of Scientology]] [[Category:Politics of Florida]] [[Category:Pinellas County, Florida]]
