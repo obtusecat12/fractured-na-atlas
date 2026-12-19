@@ -39,6 +39,25 @@ a.new{color:#ba0000}
 body.zh #p-cactions li a{padding:0 .6em}
 """
 
+def _cells(row):
+    """Split a section-table row on '|', ignoring pipes inside [[...]] and {{...}}."""
+    out, buf, sq, cu, i = [], [], 0, 0, 0
+    while i < len(row):
+        two = row[i:i + 2]
+        if two in ('[[', ']]', '{{', '}}'):
+            if two == '[[': sq += 1
+            elif two == ']]': sq = max(0, sq - 1)
+            elif two == '{{': cu += 1
+            else: cu = max(0, cu - 1)
+            buf.append(two); i += 2; continue
+        if row[i] == '|' and not sq and not cu:
+            out.append(''.join(buf)); buf = []
+        else: buf.append(row[i])
+        i += 1
+    out.append(''.join(buf))
+    return out
+
+
 def wrap(L, aid, title, content, cat, FOOT0):
     zh = L == 'zh'
     t = lambda a, b: a if zh else b
@@ -324,7 +343,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             continue
         if st.startswith('|') and mode == 'sec':
             if st.startswith('|---'): continue
-            cells = [c.strip() for c in st.strip().strip('|').split('|')]
+            cells = [c.strip() for c in _cells(st.strip().strip('|'))]
             if tgt and tgt[-1][0] == 'tbl': tgt[-1][1].append(cells)
             else: tgt.append(('tbl', [cells]))
             continue
