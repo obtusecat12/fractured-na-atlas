@@ -235,9 +235,11 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Unreferenced section': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Update section': ('#f28500', 'ambox-content', 'ambox_content.png'),
        'Contradict': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Empty section': ('#f28500', 'ambox-content', None),
        '中立性章节': ('#f28500', 'ambox-content', 'scales.png'), '无来源章节': ('#f28500', 'ambox-content', 'ambox_content.png'), '翻译不完整': ('#f28500', 'ambox-content', 'ambox_content.png'),
-       '需要更新': ('#f28500', 'ambox-content', 'ambox_content.png'), '合并': ('#9932cc', None, None), '現在進行': ('#1e90ff', 'ambox-current', 'ambox_current.png')}
+       '需要更新': ('#f28500', 'ambox-content', 'ambox_content.png'), '合并': ('#9932cc', None, None), '現在進行': ('#1e90ff', 'ambox-current', 'ambox_current.png'),
+       'Cleanup': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Original research': ('#f28500', 'ambox-content', 'ambox_content.png')}  # nfm (2026-12-19)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
-            '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)'}
+            '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
+            'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会'}
 def box_html(name, text):
     col, cls, ico = BOX[name]
     img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
@@ -399,6 +401,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','sbc.%s.md'%L)): TITLES.setdefault('sbc', {})[L] = md_build('sbc', L, 'sbc_200.png', 'sbc_locator.png', ('美南浸信会联会实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered by the Southern Baptist Convention (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','ttc.%s.md'%L)): TITLES.setdefault('ttc', {})[L] = md_build('ttc', L, 'ttc_200.png', 'ttc_locator.png', ('十二支派公社实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered by the Twelve Tribes Communities (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','cws.%s.md'%L)): TITLES.setdefault('cws', {})[L] = md_build('cws', L, 'cws_200.png', 'cws_locator.png', ('清水市飞地实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered from Clearwater (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','nfm.%s.md'%L)): TITLES.setdefault('nfm', {})[L] = md_build('nfm', L, 'nfm_200.png', 'nfm_locator.png', ('北佛罗里达自治市联席会成员市镇所在地区（红色），2009年11月' if L == 'zh' else 'Area of the North Florida Municipal League member towns (red), November 2009'))
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----
