@@ -1,5 +1,6 @@
 # Builds 2009 Monobook replicas of the Gilead article (zh + en) -> wiki/out/gilead_zh.html, gilead_en.html
 # Assets in wiki/mb (MediaWiki 1.15.1 monobook skin, GPL; Wikimedia Commons icons; flag + locator are ours).
+# Texas flag (flags/texas.png, mb/texas_200.png, flags.js 'texas'): the actual Lone Star Flag (Republic of Texas 1839, state flag), rendered from https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg (public domain). mb/padlock_silver_20.png: Commons File:Padlock-silver-medium.svg (20px render), the 2009 semi-protection icon.
 import os, html
 D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(D, 'out'); os.makedirs(OUT, exist_ok=True)
 
@@ -260,13 +261,15 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        '争议': ('#f28500', 'ambox-content', 'ambox_content.png'), '专家': ('#1e90ff', 'ambox-notice', None),  # elc (2026-12-19)
        'Tone': ('#f4c430', 'ambox-style', None), 'Copy edit section': ('#f4c430', 'ambox-style', None), 'Prose': ('#f4c430', 'ambox-style', None),
        'Out of date': ('#f28500', 'ambox-content', 'ambox_content.png'), '过时': ('#f28500', 'ambox-content', 'ambox_content.png'), '列表转文字': ('#f4c430', 'ambox-style', None),  # fla (2026-12-19)
-       'Multiple issues': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Confusing': ('#f4c430', 'ambox-style', None), 'Wikify': ('#f4c430', 'ambox-style', None), '原创研究': ('#f28500', 'ambox-content', 'ambox_content.png')}  # etx (2026-12-19)
+       'Multiple issues': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Confusing': ('#f4c430', 'ambox-style', None), 'Wikify': ('#f4c430', 'ambox-style', None), '原创研究': ('#f28500', 'ambox-content', 'ambox_content.png'),  # etx (2026-12-19)
+       'Update': ('#f28500', 'ambox-content', 'ambox_content.png'), '不完整列表': ('#1e90ff', 'ambox-notice', None)}  # texas (2026-12-19)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
             'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
             "Elders' Council (Harrison)", 'Shiloh Watch', '长老议会 (哈里森)', '示罗守望队',
             'Continuity of Government Act (Florida, 2009)', 'Joint Emergency Committee (Florida)', 'Office of Emergency Supply (Florida)', '联合紧急委员会 (佛罗里达州)', '2009年佛罗里达州政府延续法',
-            'Covenant of Union (East Texas)', 'Board of Stewards (East Texas)', 'Field Wardens (East Texas)', '联合公约 (东得克萨斯)', '执事会 (东得克萨斯)', '油田巡守队'}
+            'Covenant of Union (East Texas)', 'Board of Stewards (East Texas)', 'Field Wardens (East Texas)', '联合公约 (东得克萨斯)', '执事会 (东得克萨斯)', '油田巡守队',
+            'Provisional State Government Act (Texas, 2009)', 'Emergency Fuel Allocation Board (Texas)', 'Neches Line Command', '2009年得克萨斯州临时州政府法', '紧急燃料分配委员会 (得克萨斯)'}
 def box_html(name, text):
     col, cls, ico = BOX[name]
     img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
@@ -289,6 +292,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
         x = x.replace('{{weasel-inline}}', '<sup class="noprint">[<i><a href="#">weasel words</a></i>]</sup>')  # elc
         x = _re.sub(r'\{\{(vague|模糊|page needed)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'vague': 'vague', '模糊': '用语模糊', 'page needed': 'page&nbsp;needed'}[m.group(1)], x)  # fla
         x = x.replace('{{synthesis}}', '<sup class="noprint">[<i><a href="#">improper synthesis?</a></i>]</sup>')  # etx
+        x = x.replace('{{sic}}', ' <span class="plainlinks noprint">[<i><a href="#">sic</a></i>]</span>').replace('{{原文如此}}', '<span class="noprint">[<i><a href="#">原文如此</a></i>]</span>')  # texas
+        x = x.replace('{{disambiguation needed}}', '<sup class="noprint Inline-Template">[<i><a href="#">disambiguation&nbsp;needed</a></i>]</sup>')  # texas
         x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
@@ -312,6 +317,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             c = st[2:]
             nb = _re.match(r'^\{\{(%s)\}\}\s*(.*)$' % '|'.join(_re.escape(k) for k in BOX), c)
             if nb: amb.append(('raw', box_html(nb.group(1), inl(nb.group(2))))); continue
+            if c.startswith('{{Semi-protected}}') or c.startswith('{{半保护}}'):  # texas: 2009 small padlock top-right
+                amb.append(('raw', '<div class="metadata topicon" id="protected-icon" style="position:absolute;z-index:10;top:10px;right:10px"><a href="#" title="%s"><img src="mb/padlock_silver_20.png" width="20" height="20" alt=""></a></div>' % t('此条目已被半保护', 'This article is semi-protected.'))); continue
             if c.startswith('{{noteTA}}'):
                 amb.append(('raw', '<div class="noprint" style="border:1px solid #aaa;background:#f9f9f9;font-size:85%%;padding:2px 6px;margin:0 10%% 4px 10%%;text-align:center">%s</div>' % inl(c[10:].strip()))); continue
             if '消歧义' in c or '{{About}}' in c: hat.append(inl(_re.sub(r'^(【模板:消歧义】|\{\{About\}\})\s*', '', c)))
@@ -435,6 +442,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','elc.%s.md'%L)): TITLES.setdefault('elc', {})[L] = md_build('elc', L, 'elc_200.png', 'elc_locator.png', ('以罗欣城实际控制区（红色），2009年11月' if L == 'zh' else 'Area controlled by Elohim City (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','fla.%s.md'%L)): TITLES.setdefault('fla', {})[L] = md_build('fla', L, 'fla_200.png', 'fla_locator.png', ('塔拉哈西州议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered from Tallahassee by the Legislature (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','etx.%s.md'%L)): TITLES.setdefault('etx', {})[L] = md_build('etx', L, 'etx_200.png', 'etx_locator.png', ('东得克萨斯公理会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the East Texas Congregational Union (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','texas.%s.md'%L)): TITLES.setdefault('texas', {})[L] = md_build('texas', L, 'texas_200.png', 'texas_locator.png', ('得克萨斯共和国（临时）州政府实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the provisional Republic of Texas (red), November 2009'))
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----

@@ -295,11 +295,15 @@
    "lights": "normal",
    "terrain_zh": "得克萨斯中东部：圣安东尼奥、奥斯汀、休斯敦，至大本德。南界为努埃塞斯河，东界萨宾河，北界红河。",
    "terrain_en": "Central and East Texas: San Antonio, Austin, Houston, out to Big Bend. South border is the Nueces River, east the Sabine, north the Red River.",
-   "capital_zh": "待定",
-   "capital_en": "TBD",
-   "lore_zh": "待补充",
-   "lore_en": "Awaiting dossier",
-   "founded": "—"
+   "capital_zh": "奥斯汀",
+   "capital_en": "Austin",
+   "capital_ll": [
+    -97.7404,
+    30.2747
+   ],
+   "lore_zh": "2009年2月危机后得克萨斯州政府照常运转，电网基本未断电。4月州议会在奥斯汀召开特别会期，表决通过在联邦权力恢复之前临时使用“得克萨斯共和国”名称，州长佩里签署。此后南部各县归联邦保护区，西部外佩科斯被墨西哥占领，东得克萨斯教会联合体脱离，9月州政府撤至内奇斯河以西。",
+   "lore_en": "After the February 2009 crisis the Texas state government kept working and the grid stayed up. In April the Legislature, in special session at Austin, voted to use the name \"Republic of Texas\" provisionally until federal authority is restored, and Governor Perry signed the act. The counties south of the Nueces went to the federal protectorate, Mexico occupied the western Trans-Pecos, the East Texas churches broke away, and in September the state withdrew west of the Neches.",
+   "founded": "2009-04-17"
   },
   {
    "id": "wvbc",
