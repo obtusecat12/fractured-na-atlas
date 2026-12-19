@@ -147,3 +147,9 @@
 - Flag of Atlanta — https://en.wikipedia.org/w/index.php?title=Flag_of_Atlanta&action=raw — 亚特兰大市旗（沿革多版），盖恩斯维尔(佐治亚)一带旗参考。
 - Flag of Knoxville, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Knoxville,_Tennessee&action=raw — 诺克斯维尔市旗，给 AGG 阿巴拉契亚政权旗参考。
 - Flag of Miami — https://en.wikipedia.org/w/index.php?title=Flag_of_Miami&action=raw — 迈阿密市旗，佛罗里达南部/Florida 相关政权旗参考。
+## 2026-12-19
+- FOTW: Gainesville, Florida — https://www.crwflags.com/fotw/flags/us-flgai.html — 白底市徽旗（带蒸汽火车），页面条目写于 2009 年 8 月，正好是 2009 式 FOTW 描述口吻，给盖恩斯维尔(nfm 邻近)旗与复刻资料参考。
+- Gainesville 市委员会投票重新设计市旗（Flag Chronicle，2026-10-18）— https://flagchronicle.com/2026/10/18/florida-gainesville-city-commission-votes-to-redesign-flag/ — 现行旗 1976 年作为临时方案采用，2009 年仍是它，可作"旗帜争议"背景。
+- FOTW: Nashville and Davidson County, Tennessee — https://www.fotw.info/Flags/us-tn-dv.html — 1963 蓝底黄边市徽旗，另有 1963 年前红底白十字旧旗，纳什维尔政权旗参考。
+- Free State of Van Zandt（Van Zandt County, Texas）— https://en.wikipedia.org/wiki/Van_Zandt_County,_Texas — 1861 年抗议德州脱离联邦、"县能脱离州"的传说，泰勒(etx)相邻的小型分离传统，可写进 etx 背景。
+- Doug flag（Cascadia 旗）— https://en.wikipedia.org/wiki/Doug_flag — 1995 年设计的蓝白绿三色+花旗松旗，非官方区域旗，2009 年已在波特兰球迷中使用，太平洋西北政权旗参考。
