@@ -372,6 +372,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','abs.%s.md'%L)): TITLES.setdefault('abs', {})[L] = md_build('abs', L, 'abs_200.png', 'abs_locator.png', ('阿布萨罗卡临时州政府实际控制区（红色），2009年11月' if L == 'zh' else 'Area controlled by the provisional State of Absaroka (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','mcs.%s.md'%L)): TITLES.setdefault('mcs', {})[L] = md_build('mcs', L, 'mcs_200.png', 'mcs_locator.png', ('梅克伦堡安全委员会实际控制区（红色），2009年11月' if L == 'zh' else 'Area administered by the Mecklenburg Committee of Safety (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','sbc.%s.md'%L)): TITLES.setdefault('sbc', {})[L] = md_build('sbc', L, 'sbc_200.png', 'sbc_locator.png', ('美南浸信会联会实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered by the Southern Baptist Convention (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','ttc.%s.md'%L)): TITLES.setdefault('ttc', {})[L] = md_build('ttc', L, 'ttc_200.png', 'ttc_locator.png', ('十二支派公社实际管理区（红色），2009年11月' if L == 'zh' else 'Area administered by the Twelve Tribes Communities (red), November 2009'))
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----
