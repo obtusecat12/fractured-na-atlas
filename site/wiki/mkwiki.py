@@ -227,6 +227,21 @@ FICT = ['大屠杀', 'Massacre', '雅各之子', 'Sons of Jacob', '军管区', '
 FLAGS = {'Canada': 'f_ca', 'EU': 'f_eu', 'Mexico': 'f_mx', 'USA': 'f_us', 'Gilead': 'gilead_22', 'Deseret': 'dst_22', 'Sequoyah': 'sequoyah_22'}
 ARTS = {'基列共和国': 'gilead', 'Republic of Gilead': 'gilead'}
 SEALS = {'sequoyah': 'sequoyah_seal_110.png'}
+# 2009 maintenance templates added 2026-12-19 (wiki-retrofit); used only by sbc/ttc/mcs/cws, so other pages render unchanged.
+# name -> (left-border colour, ambox class or None, icon in mb/ or None); the box text is carried in the article markdown.
+BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90ff', 'ambox-notice', None),
+       'Mergefrom': ('#9932cc', None, None), 'Merge': ('#9932cc', None, None), 'Split section': ('#9932cc', None, None),
+       'NPOV': ('#f28500', 'ambox-content', 'scales.png'), 'POV-section': ('#f28500', 'ambox-content', 'scales.png'), 'Disputed-section': ('#f28500', 'ambox-content', 'scales.png'),
+       'Unreferenced section': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Update section': ('#f28500', 'ambox-content', 'ambox_content.png'),
+       'Contradict': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Empty section': ('#f28500', 'ambox-content', None),
+       '中立性章节': ('#f28500', 'ambox-content', 'scales.png'), '无来源章节': ('#f28500', 'ambox-content', 'ambox_content.png'), '翻译不完整': ('#f28500', 'ambox-content', 'ambox_content.png'),
+       '需要更新': ('#f28500', 'ambox-content', 'ambox_content.png'), '合并': ('#9932cc', None, None), '現在進行': ('#1e90ff', 'ambox-current', 'ambox_current.png')}
+REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
+            '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)'}
+def box_html(name, text):
+    col, cls, ico = BOX[name]
+    img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
+    return '<table class="ambox%s" style="border-left:10px solid %s"><tr>%s<td class="ambox-text">%s</td></tr></table>' % (' ' + cls if cls else '', col, img, text)
 def md_build(aid, L, flag_img, loc_img, loc_cap):
     zh = L == 'zh'; t = lambda a, b: a if zh else b
     src = open(os.path.join(D, 'articles', '%s.%s.md' % (aid, L)), encoding='utf-8').read().splitlines()
@@ -242,10 +257,11 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
         x = _re.sub(r'\{\{(dead link|失效链接)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('dead link' if m.group(1)=='dead link' else '失效链接'), x)
         x = _re.sub(r'\{\{(when|何时)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('when?' if m.group(1)=='when' else '何时？'), x)
         x = _re.sub(r'\{\{(by whom|哪里)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('by whom?' if m.group(1)=='by whom' else '哪里？'), x)
+        x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
             tgt, lab = (m.group(1).split('|', 1) + [None])[:2]; lab = lab or tgt
-            return lk(lab, any(k in tgt for k in FICT))
+            return lk(lab, any(k in tgt for k in FICT) or tgt in REDLINKS)
         x = _re.sub(r'\[\[([^\]]+)\]\]', wl, x)
         x = _re.sub(r'\[(http[^ \]]+) ([^\]]+)\]', r'<a href="#" class="external text">\2</a>', x)
         x = _re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', x); x = _re.sub(r'\*(.+?)\*', r'<i>\1</i>', x)
@@ -262,6 +278,10 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             foot = t('本页面' + st.replace('最后修订于', '最后修订于').replace('（', ' (').replace('）', ') ').rstrip(),  st); continue
         if st.startswith('> '):
             c = st[2:]
+            nb = _re.match(r'^\{\{(%s)\}\}\s*(.*)$' % '|'.join(_re.escape(k) for k in BOX), c)
+            if nb: amb.append(('raw', box_html(nb.group(1), inl(nb.group(2))))); continue
+            if c.startswith('{{noteTA}}'):
+                amb.append(('raw', '<div class="noprint" style="border:1px solid #aaa;background:#f9f9f9;font-size:85%%;padding:2px 6px;margin:0 10%% 4px 10%%;text-align:center">%s</div>' % inl(c[10:].strip()))); continue
             if '消歧义' in c or '{{About}}' in c: hat.append(inl(_re.sub(r'^(【模板:消歧义】|\{\{About\}\})\s*', '', c)))
             elif _re.match(r'^(【模板:(来源不足|翻译|清理)】|\{\{(Refimprove|Cleanup|Expand)\}\})', c): amb.append(('content', inl(_re.sub(r'^(【模板:[^】]+】|\{\{\w+\}\})\s*', '', c))))
             else: amb.append(inl(_re.sub(r'^(【模板:[^】]+】|\{\{\w+\}\})\s*', '', c)))
@@ -286,6 +306,9 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             lab = {'Main': 'Main article', 'See also': 'See also', 'Further': 'Further information', '主条目': '主条目', '参见': '参见', '延伸阅读': '延伸阅读'}[mm.group(1)]
             tgt.append(('raw', '<div class="dablink" style="padding-left:2em;font-style:italic;margin-bottom:.5em">%s%s %s</div>' % (lab, '：' if zh else ':', '、'.join(inl('[[%s]]' % a) for a in mm.group(2).split('|')) if zh else ', '.join(inl('[[%s]]' % a) for a in mm.group(2).split('|')))))
             continue
+        nb = _re.match(r'^\{\{(%s)\}\}\s*(.+)$' % '|'.join(_re.escape(k) for k in BOX), st)
+        if nb:
+            tgt.append(('raw', box_html(nb.group(1), inl(nb.group(2))))); continue
         if st in ('{{Expand section}}', '【模板:扩充章节】'):
             tgt.append(('raw', '<table class="ambox ambox-content" style="margin:4px 10%%;border:1px solid #aaa;border-left:10px solid #f28500;background:#fbfbfb;width:80%%"><tr><td class="ambox-text" style="padding:.25em .5em;font-size:90%%">%s</td></tr></table>' % t('<b>此章节需要扩充。</b>您可以通过<a href="#">编辑</a>来帮助扩充此章节。', '<b>This section requires <a href="#">expansion</a>.</b>')))
             continue
@@ -323,6 +346,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
     out = []
     if hat: out += ['<div class="dablink" style="padding-left:2em;font-style:italic;margin-bottom:.5em">%s</div>' % h for h in hat]
     for a in amb:
+        if isinstance(a, tuple) and a[0] == 'raw':
+            out.append(a[1]); continue
         if isinstance(a, tuple):
             out.append('<table class="ambox ambox-content"><tr><td class="ambox-image"><img src="mb/ambox_content.png" width="40" alt=""></td><td class="ambox-text">%s</td></tr></table>' % a[1]); continue
         out.append('<table class="ambox ambox-current"><tr><td class="ambox-image"><img src="mb/ambox_current.png" width="42" alt=""></td><td class="ambox-text">%s</td></tr></table>' % a)

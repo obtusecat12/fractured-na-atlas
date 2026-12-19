@@ -18,6 +18,8 @@ The Committee does not call itself a state and has not claimed independence. Its
 | Largest city | [[Charlotte, North Carolina|Charlotte]] (540,828 in 2000) |
 | Chairman | Harold M. Rudisill |
 | Vice chairman | Ruth Ann McCorkle |
+| Mayor of Charlotte | [[Pat McCrory]] (term ends December 7, 2009) |
+| Chair, Mecklenburg County Commission | [[Jennifer Roberts]] |
 | Legislature | Committee of Safety (two delegates per county) |
 | History | Joint Emergency Council: February 24, 2009; Proclamation at Independence Square: May 20, 2009; Triad counties join: June 9, 2009; Foothills counties join: July 2009; Boone Line agreement: August 27, 2009 |
 | Area | about 9,700 sq mi (25,000 km²) |
@@ -34,17 +36,17 @@ The name is borrowed from the committee of safety elected by the militia compani
 
 ### February–April 2009
 
-The Governor of North Carolina declared a state of emergency on February 17, 2009 and activated the [[North Carolina National Guard]]. Radio and telephone contact with Raleigh became intermittent in the last week of February and had stopped altogether by about March 6.{{citation needed}} The status of the governor and the [[North Carolina General Assembly|General Assembly]] has not been confirmed since.
+Governor [[Bev Perdue]] declared a state of emergency on February 17, 2009 and activated the [[North Carolina National Guard]]. Radio and telephone contact with Raleigh became intermittent in the last week of February and had stopped altogether by about March 6.{{citation needed}} The status of the governor and the [[North Carolina General Assembly|General Assembly]] has not been confirmed since.
 
-On February 24 the [[Mecklenburg County Board of Commissioners]] and the [[Charlotte City Council]] met in joint session at the Charlotte-Mecklenburg Government Center on East Fourth Street and set up a Joint Emergency Council, which took over fuel allocation, the [[Charlotte-Mecklenburg Police Department]] and the county's share of the [[Catawba River]] water supply.<ref>6</ref> [[Cabarrus County, North Carolina|Cabarrus]], [[Gaston County, North Carolina|Gaston]] and [[Union County, North Carolina|Union]] counties sent observers to the council in early March, and [[York County, South Carolina|York County]] across the state line did so after [[Columbia, South Carolina|Columbia]] went off the air.
+On February 24 the [[Mecklenburg County Board of Commissioners]] and the [[Charlotte City Council]], chaired jointly by Commission Chairman [[Jennifer Roberts]] and Mayor [[Pat McCrory]], met in joint session at the Charlotte-Mecklenburg Government Center on East Fourth Street and set up a Joint Emergency Council, which took over fuel allocation, the [[Charlotte-Mecklenburg Police Department]] and the county's share of the [[Catawba River]] water supply.<ref>6</ref> [[Cabarrus County, North Carolina|Cabarrus]], [[Gaston County, North Carolina|Gaston]] and [[Union County, North Carolina|Union]] counties sent observers to the council in early March, and [[York County, South Carolina|York County]] across the state line did so after [[Columbia, South Carolina|Columbia]] went off the air.
 
-In March the federal emergency directive transferring women's [[Compucard]] accounts to male next of kin was applied at the Charlotte operations centers of [[Bank of America]] and of [[Wachovia]], which had been taken over by [[Wells Fargo]] on December 31, 2008.<ref>7</ref> Several thousand employees were dismissed in a single week. On Friday March 13 a crowd estimated by WBTV at 4,000 gathered at the intersection of Trade and Tryon streets. Unlike the marches in Boston and Washington, the Charlotte protest was not fired on; according to the *Observer*, CMPD officers were ordered to keep traffic away from the square and did not intervene.<ref>8</ref>
+In March the federal emergency directive transferring women's [[Compucard]] accounts to male next of kin was applied at the Charlotte operations centers of [[Bank of America]] and of [[Wachovia]], which had been taken over by [[Wells Fargo]] on December 31, 2008.<ref>7</ref> Several thousand employees were dismissed in a single week. On Friday March 13 a crowd estimated by WBTV at 4,000 gathered at the intersection of Trade and Tryon streets. Unlike the marches in Boston and Washington, the Charlotte protest was not fired on; according to the *Observer*, Police Chief [[Rodney Monroe]] ordered CMPD officers to keep traffic away from the square, and they did not intervene.<ref>8</ref>
 
 After the proclamation of the [[Republic of Gilead]] in April, a Gilead broadcast named the [[Religious Society of Friends]] among "enemy sects". The North Carolina Yearly Meeting of Friends, whose offices are in Greensboro, closed its building on New Garden Road on April 22.{{citation needed}}
 
 ### Proclamation
 
-On May 20, 2009 delegates from eleven counties met at Independence Square, the intersection of Trade and Tryon, where the 1775 committee is believed to have met in the old courthouse. About 6,000 people attended.<ref>9</ref> The Proclamation of May 20 was read by Ruth Ann McCorkle, a former Mecklenburg County commissioner, and adopted by a show of hands. It:
+On May 20, 2009 delegates from eleven counties met at Independence Square, the intersection of Trade and Tryon, where the 1775 committee is believed to have met in the old courthouse. About 6,000 people attended.<ref>9</ref> The Proclamation of May 20 was read by Ruth Ann McCorkle, a former Mecklenburg County commissioner, and adopted by a show of hands. McCrory and Roberts signed it for the city and the county.{{citation needed}} It:
 
 * reconstituted the Joint Emergency Council as the Committee of Safety, with two delegates from each member county;
 * continued North Carolina law (and South Carolina law in York County) "in so far as it is consistent with this proclamation";
@@ -57,7 +59,7 @@ Order No. 4 of June 1 directed banks with operations in the member counties to r
 
 ### Expansion
 
-At a meeting at the [[Greensboro Coliseum Complex|Greensboro Coliseum]] on June 9, the commissioners of Guilford, Forsyth, Davidson, Randolph, Alamance, Rockingham, Davie, Yadkin, Stokes and Surry counties voted to join. Guilford County had been run since March by its own emergency board, which had been in contact with Charlotte over fuel deliveries on Interstate 85.<ref>12</ref> Alamance County joined only as far east as [[Burlington, North Carolina|Burlington]] and [[Graham, North Carolina|Graham]]; the area beyond the [[Haw River]] has not been reached by Committee officials.
+At a meeting at the [[Greensboro Coliseum Complex|Greensboro Coliseum]] on June 9, the commissioners of Guilford, Forsyth, Davidson, Randolph, Alamance, Rockingham, Davie, Yadkin, Stokes and Surry counties voted to join. Guilford County had been run since March by its own emergency board, which had been in contact with Charlotte over fuel deliveries on Interstate 85.<ref>12</ref> Alamance County joined only as far east as [[Burlington, North Carolina|Burlington]] and [[Graham, North Carolina|Graham]]; the area beyond the [[Haw River]] has not been reached by Committee officials.{{when}}
 
 The Foothills counties came in during July. Caldwell County joined on July 7, two weeks after a group calling itself the Caldwell Rangers occupied the gatehouse of the [[Google]] data center on Lynhaven Drive in Lenoir (see [[#Economy|below]]). Burke and Wilkes counties followed, and the Committee took over the [[U.S. Route 321]] corridor from Lenoir up the [[Blue Ridge Escarpment]] to [[Blowing Rock, North Carolina|Blowing Rock]] and [[Boone, North Carolina|Boone]].{{citation needed}}
 
@@ -69,11 +71,13 @@ West and north of Boone the Blue Ridge is held by the [[Appalachian Guerrilla Go
 
 Following the detonation near [[Millington, Tennessee|Millington]] on November 4, the Committee ordered all member counties to test civil defence sirens and closed westbound Interstate 40 at [[Morganton, North Carolina|Morganton]] to non-commercial traffic "until further notice".<ref>14</ref>
 
+Charlotte held its municipal election on November 3 as scheduled, on paper ballots counted at the Government Center. McCrory, who had announced in late 2008 that he would not seek an eighth term, was not a candidate.<ref>26</ref> The Mecklenburg County Board of Elections had not certified the result as of November 6.{{citation needed}} See [[Charlotte municipal election, 2009 (Committee of Safety)]].
+
 ## Government
 
 The Committee meets in the commission chamber of the Charlotte-Mecklenburg Government Center, normally on Tuesday evenings. Each member county sends two delegates chosen by its board of commissioners; partial counties have the same vote as whole ones, which the Triad counties have objected to.{{citation needed}} Decisions are issued as numbered Orders. By the end of October 61 had been issued.<ref>15</ref>
 
-The chairman has no executive powers of his own. Day-to-day administration is by a staff drawn largely from the former Mecklenburg County manager's office and the city of Charlotte. There is no Committee court; the [[North Carolina Superior Court|Superior Courts]] in the member counties continue to sit, applying North Carolina law, and the Committee has said it will "not interfere with the judges".
+The chairman has no executive powers of his own. A volunteer Home Guard of about 7,000 (August) is attached to the sheriffs' offices.{{citation needed}} Day-to-day administration is by a staff drawn largely from the former Mecklenburg County manager's office and the city of Charlotte. There is no Committee court; the [[North Carolina Superior Court|Superior Courts]] in the member counties continue to sit, applying North Carolina law, and the Committee has said it will "not interfere with the judges".
 
 {{Expand section}}
 
@@ -113,6 +117,7 @@ The main roads are Interstate 85 from [[Gaffney, South Carolina|Gaffney]] throug
 | Wilkes (south) | Wilkesboro | 65,632 | 66,655 | July |
 | Watauga (Boone area) | Boone | 42,695 | 45,196 | August |
 | Montgomery (north-west) | Troy | 26,822 | 27,358 | ? |
+| Anson (part) | Wadesboro | | ? | |
 
 Figures are for whole counties, from the [[United States Census Bureau|Census Bureau]].<ref>2</ref> Parts of Lancaster and Chester counties in South Carolina and of Orange County, North Carolina are also reported to be administered from Charlotte.{{who}}
 
@@ -126,11 +131,13 @@ Electricity is supplied by Duke Energy from the [[McGuire Nuclear Station]] on L
 
 ### Lenoir data center
 
+{{Split section}} It has been suggested that this section be **split** into a new article titled [[Google Lenoir data center]]. (Discuss) *(October 2009)*
+
 {{See also|Google platform}}
 
 Google announced in January 2007 that it would build a data center in Lenoir, with an investment of up to $600 million and about 210 jobs, after the state offered a Job Development Investment Grant and local tax breaks.<ref>18</ref> The site, on more than 200 acres near downtown Lenoir, was opened at a public celebration in May 2008.<ref>19</ref>
 
-The Caldwell Rangers, a volunteer group led by a former county sheriff's sergeant, took over the gatehouse on June 22, 2009, saying they wanted to stop it being "shut down from outside". The Committee sent Catawba County deputies on July 1 and the Rangers were absorbed into the Caldwell County sheriff's office. According to the *[[Lenoir News-Topic|News-Topic]]* the site has continued to draw power from Duke Energy and around 60 employees have stayed on.<ref>20</ref> Google has not said whether the center is still serving traffic, and since the [[FCC Emergency Directive 09-4A]] took effect in September its status has been the subject of speculation on [[Usenet]] and elsewhere.{{citation needed}}
+The [[Caldwell Rangers]], a volunteer group led by a former county sheriff's sergeant, took over the gatehouse on June 22, 2009, saying they wanted to stop it being "shut down from outside". The Committee sent Catawba County deputies on July 1 and the Rangers were absorbed into the Caldwell County sheriff's office. According to the *[[Lenoir News-Topic|News-Topic]]* the site has continued to draw power from Duke Energy and around 60 employees have stayed on.<ref>20</ref> Google has not said whether the center is still serving traffic, and since the [[FCC Emergency Directive 09-4A]] took effect in September its status has been the subject of speculation on [[Usenet]] and elsewhere.{{citation needed}}
 
 ## Religion and the Quakers
 
@@ -140,9 +147,11 @@ Since Gilead's April broadcast, Friends in Greensboro have been accused by Gilea
 
 ## Security
 
-The Committee has no army. The sheriffs' offices, municipal police and a volunteer Home Guard of about 4,500 (August figure) are coordinated by a Public Safety Board at the Mecklenburg County Sheriff's Office.<ref>15</ref> North Carolina National Guard units that were at their armories in February have mostly stayed; the status of the [[30th Heavy Brigade Combat Team (United States)|30th Heavy Brigade Combat Team]], which had been mobilized for Iraq at the start of the year, is unclear.{{citation needed}}
+{{Contradict}} **This section appears to contradict the section [[#Government|Government]].** Please see the talk page for more information. *(November 2009)*
 
-Checkpoints on Interstate 85 at the [[Kings Mountain, North Carolina|Kings Mountain]] state line crossing and at the Catawba River bridge near [[Belmont, North Carolina|Belmont]] were staffed in the spring by volunteers from a Gaston County group affiliated with [[Oath Keepers]], an association of former soldiers and police officers founded in March 2009.<ref>24</ref> In August the Committee required all checkpoint staff to be sworn in as special deputies; the Gaston group split over the order and some of its members left for the mountains.
+The Committee has no army. The sheriffs' offices, municipal police and a volunteer Home Guard of about 4,500 (August figure) are coordinated by a Public Safety Board at the Mecklenburg County Sheriff's Office, chaired by Sheriff [[Chipp Bailey]].<ref>15</ref> North Carolina National Guard units that were at their armories in February have mostly stayed; the status of the [[30th Heavy Brigade Combat Team (United States)|30th Heavy Brigade Combat Team]], which had been mobilized for Iraq at the start of the year, is unclear.{{citation needed}}
+
+Checkpoints on Interstate 85 at the [[Kings Mountain, North Carolina|Kings Mountain]] state line crossing and at the Catawba River bridge near [[Belmont, North Carolina|Belmont]] were staffed in the spring by volunteers from a Gaston County group affiliated with [[Oath Keepers]], an association of former soldiers and police officers founded in March 2009.<ref>24</ref> In August the Committee required all checkpoint staff to be sworn in as special deputies, and Sheriff Bailey swore in the first 300 at the Government Center on August 18{{failed verification}}; the Gaston group split over the order and some of its members left for the mountains.
 
 ## Flag
 
@@ -166,6 +175,7 @@ According to the *Observer* the Committee had first used the city flag itself, b
 * [[Mecklenburg Declaration of Independence]]
 * [[Appalachian Guerrilla Government]]
 * [[Presidents' Day Massacre]]
+* [[Charlotte municipal election, 2009 (Committee of Safety)]]
 
 ## References
 
@@ -194,6 +204,7 @@ According to the *Observer* the Committee had first used the city flag itself, b
 23. "Quakers in Greensboro say doors are open". BBC News. September 17, 2009.
 24. "Volunteers man I-85 checkpoint at state line". *The Herald* (Rock Hill). April 11, 2009.
 25. Whitlock, Dana (July 2, 2009). "Committee flag keeps the saltire, drops the city". *The Charlotte Observer*.
+26. Comer, Matt (September 5, 2009). "MeckPAC announces primary endorsements". *QNotes*.
 
 [[Category:Mecklenburg Committee of Safety]] [[Category:2009 crisis]] [[Category:Charlotte, North Carolina]] [[Category:Politics of North Carolina]]
 

@@ -88,7 +88,7 @@
 
 ## 电力
 
-据信托10月公布的数字，飞地发电来源包括默特尔大道场站的燃气机组（约12兆瓦）、莫顿·普兰特医院自备电厂（约6兆瓦）、教会市中心建筑的备用柴油发电机（约4兆瓦）和达尼丁的柴油发电机（约3兆瓦），另有不稳定的进步能源（Progress Energy）电网供电。住宅区每天供电约14小时，市中心和医院全天供电。<ref>19</ref>
+据信托10月公布的数字，飞地发电来源包括默特尔大道场站的燃气机组（约12兆瓦）、莫顿·普兰特医院自备电厂（约6兆瓦）、教会市中心建筑的备用柴油发电机（约4兆瓦）和达尼丁的柴油发电机（约3兆瓦），另有不稳定的进步能源（Progress Energy）电网供电。{{来源请求}}住宅区每天供电约14小时，市中心和医院全天供电。<ref>19</ref>
 
 ## 旗帜
 
@@ -98,6 +98,7 @@
 
 * [[旗舰基地]]
 * [[联邦残余指挥部]]
+* [[联合服务委员会]]
 * [[总统日大屠杀]]
 
 ## 参考资料
@@ -119,7 +120,7 @@
 15. "Command orders generators seized across bay area". WFLA News Channel 8. 2009-07-09.
 16. Mahler, Kevin. "Standoff at Clearwater gas yard ends without shots". *The Tampa Tribune*. 2009-07-12.
 17. Whitcomb, Andy. "Who guards the guards on Belcher Road?". *Creative Loafing Tampa*. 2009-07-23.
-18. "Clearwater Police Chief Sid Klein Announces Retirement". *Tampa Bay Informer*. 2009-08-19.
+18. "Clearwater Police Chief Sid Klein Announces Retirement". *Tampa Bay Informer*. 2009-08-19. {{失效链接}}
 19. Ortega, Lisa. "Trust says 141,000 registered for vouchers". *The Tampa Tribune*. 2009-10-18.
 20. Whitcomb, Andy. "Whose flag is it?". *Creative Loafing Tampa*. 2009-09-30.
 
