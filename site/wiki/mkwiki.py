@@ -259,12 +259,14 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Unbalanced': ('#f28500', 'ambox-content', 'scales.png'), 'Primary sources': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Incomplete': ('#1e90ff', 'ambox-notice', None),
        '争议': ('#f28500', 'ambox-content', 'ambox_content.png'), '专家': ('#1e90ff', 'ambox-notice', None),  # elc (2026-12-19)
        'Tone': ('#f4c430', 'ambox-style', None), 'Copy edit section': ('#f4c430', 'ambox-style', None), 'Prose': ('#f4c430', 'ambox-style', None),
-       'Out of date': ('#f28500', 'ambox-content', 'ambox_content.png'), '过时': ('#f28500', 'ambox-content', 'ambox_content.png'), '列表转文字': ('#f4c430', 'ambox-style', None)}  # fla (2026-12-19)
+       'Out of date': ('#f28500', 'ambox-content', 'ambox_content.png'), '过时': ('#f28500', 'ambox-content', 'ambox_content.png'), '列表转文字': ('#f4c430', 'ambox-style', None),  # fla (2026-12-19)
+       'Multiple issues': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Confusing': ('#f4c430', 'ambox-style', None), 'Wikify': ('#f4c430', 'ambox-style', None), '原创研究': ('#f28500', 'ambox-content', 'ambox_content.png')}  # etx (2026-12-19)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
             'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
             "Elders' Council (Harrison)", 'Shiloh Watch', '长老议会 (哈里森)', '示罗守望队',
-            'Continuity of Government Act (Florida, 2009)', 'Joint Emergency Committee (Florida)', 'Office of Emergency Supply (Florida)', '联合紧急委员会 (佛罗里达州)', '2009年佛罗里达州政府延续法'}
+            'Continuity of Government Act (Florida, 2009)', 'Joint Emergency Committee (Florida)', 'Office of Emergency Supply (Florida)', '联合紧急委员会 (佛罗里达州)', '2009年佛罗里达州政府延续法',
+            'Covenant of Union (East Texas)', 'Board of Stewards (East Texas)', 'Field Wardens (East Texas)', '联合公约 (东得克萨斯)', '执事会 (东得克萨斯)', '油田巡守队'}
 def box_html(name, text):
     col, cls, ico = BOX[name]
     img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
@@ -286,6 +288,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
         x = _re.sub(r'\{\{(by whom|哪里)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % ('by whom?' if m.group(1)=='by whom' else '哪里？'), x)
         x = x.replace('{{weasel-inline}}', '<sup class="noprint">[<i><a href="#">weasel words</a></i>]</sup>')  # elc
         x = _re.sub(r'\{\{(vague|模糊|page needed)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'vague': 'vague', '模糊': '用语模糊', 'page needed': 'page&nbsp;needed'}[m.group(1)], x)  # fla
+        x = x.replace('{{synthesis}}', '<sup class="noprint">[<i><a href="#">improper synthesis?</a></i>]</sup>')  # etx
         x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
@@ -431,6 +434,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','nfm.%s.md'%L)): TITLES.setdefault('nfm', {})[L] = md_build('nfm', L, 'nfm_200.png', 'nfm_locator.png', ('北佛罗里达自治市联席会成员市镇所在地区（红色），2009年11月' if L == 'zh' else 'Area of the North Florida Municipal League member towns (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','elc.%s.md'%L)): TITLES.setdefault('elc', {})[L] = md_build('elc', L, 'elc_200.png', 'elc_locator.png', ('以罗欣城实际控制区（红色），2009年11月' if L == 'zh' else 'Area controlled by Elohim City (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','fla.%s.md'%L)): TITLES.setdefault('fla', {})[L] = md_build('fla', L, 'fla_200.png', 'fla_locator.png', ('塔拉哈西州议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered from Tallahassee by the Legislature (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','etx.%s.md'%L)): TITLES.setdefault('etx', {})[L] = md_build('etx', L, 'etx_200.png', 'etx_locator.png', ('东得克萨斯公理会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the East Texas Congregational Union (red), November 2009'))
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----
