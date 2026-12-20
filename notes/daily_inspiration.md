@@ -153,3 +153,9 @@
 - FOTW: Nashville and Davidson County, Tennessee — https://www.fotw.info/Flags/us-tn-dv.html — 1963 蓝底黄边市徽旗，另有 1963 年前红底白十字旧旗，纳什维尔政权旗参考。
 - Free State of Van Zandt（Van Zandt County, Texas）— https://en.wikipedia.org/wiki/Van_Zandt_County,_Texas — 1861 年抗议德州脱离联邦、"县能脱离州"的传说，泰勒(etx)相邻的小型分离传统，可写进 etx 背景。
 - Doug flag（Cascadia 旗）— https://en.wikipedia.org/wiki/Doug_flag — 1995 年设计的蓝白绿三色+花旗松旗，非官方区域旗，2009 年已在波特兰球迷中使用，太平洋西北政权旗参考。
+## 2026-12-20
+- Flag of Chattanooga, Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Chattanooga,_Tennessee&action=raw — 现行绿蓝绿三色旗2012年才采用；2009年用的是1923年红底蓝圆白星+橡叶旧旗，给查塔努加(ttc)旗与2009页面务必用旧版。
+- Flag of Charlotte — https://en.wikipedia.org/w/index.php?title=Flag_of_Charlotte&action=raw — 1929蓝底白X+市徽旗，另有1985绿底白王冠第二面旗，两面旗地位平等，给夏洛特(mcs)"一城两旗"设定参考。
+- Flag of Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Tennessee&action=raw — 1905年Le Roy Reeves设计，红底蓝圆三白星，纳什维尔/查塔努加政权旗的州级母题参考。
+- Flag of Missouri — https://en.wikipedia.org/w/index.php?title=Flag_of_Missouri&action=raw — 1913年Marie Oliver设计的红白蓝横三色+州徽+24星，奥扎克(elc)方向旗参考。
+- Flag of Arkansas — https://en.wikipedia.org/w/index.php?title=Flag_of_Arkansas&action=raw — 1913年Willie Hocker设计红底白菱形+蓝边25星，奥扎克(elc)南侧旗的菱形构图参考。
