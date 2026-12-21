@@ -159,3 +159,7 @@
 - Flag of Tennessee — https://en.wikipedia.org/w/index.php?title=Flag_of_Tennessee&action=raw — 1905年Le Roy Reeves设计，红底蓝圆三白星，纳什维尔/查塔努加政权旗的州级母题参考。
 - Flag of Missouri — https://en.wikipedia.org/w/index.php?title=Flag_of_Missouri&action=raw — 1913年Marie Oliver设计的红白蓝横三色+州徽+24星，奥扎克(elc)方向旗参考。
 - Flag of Arkansas — https://en.wikipedia.org/w/index.php?title=Flag_of_Arkansas&action=raw — 1913年Willie Hocker设计红底白菱形+蓝边25星，奥扎克(elc)南侧旗的菱形构图参考。
+## 2026-12-21
+- Bonnie Blue flag — https://en.wikipedia.org/w/index.php?title=Bonnie_Blue_flag&action=raw — 蓝底单白星，1810 西佛罗里达共和国、德州共和国和 1861 邦联初期都用过，给泰勒(etx)/墨西哥湾沿岸"孤星"系政权旗参考。
+- Gadsden flag — https://en.wikipedia.org/w/index.php?title=Gadsden_flag&action=raw — 黄底响尾蛇+"Don't Tread on Me"，2009 年已是茶党象征，民兵/自治组织标志的现成母题（条目现挂合并标签）。
+- Flag of Fort Worth — https://en.wikipedia.org/w/index.php?title=Flag_of_Fort_Worth&action=raw — 2004 年长角牛旗，替换 1968–2004 蓝白绿三条旗，2009 年页面须用 1968 版，给泰勒(etx)一带德州城市旗参考。
