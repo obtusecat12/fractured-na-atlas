@@ -163,3 +163,7 @@
 - Bonnie Blue flag — https://en.wikipedia.org/w/index.php?title=Bonnie_Blue_flag&action=raw — 蓝底单白星，1810 西佛罗里达共和国、德州共和国和 1861 邦联初期都用过，给泰勒(etx)/墨西哥湾沿岸"孤星"系政权旗参考。
 - Gadsden flag — https://en.wikipedia.org/w/index.php?title=Gadsden_flag&action=raw — 黄底响尾蛇+"Don't Tread on Me"，2009 年已是茶党象征，民兵/自治组织标志的现成母题（条目现挂合并标签）。
 - Flag of Fort Worth — https://en.wikipedia.org/w/index.php?title=Flag_of_Fort_Worth&action=raw — 2004 年长角牛旗，替换 1968–2004 蓝白绿三条旗，2009 年页面须用 1968 版，给泰勒(etx)一带德州城市旗参考。
+## 2026-12-22
+- FOTW: Clearwater, Florida — https://www.crwflags.com/fotw/flags/us-flcle.html — 白底居中市徽（海滩日落+两棵棕榈）的简单市旗，页面写明 2008 年 11 月市书记员拍照提供，清水市(cws)旗与 2009 式 FOTW 描述口吻参考。
+- Flag of Tampa, Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Tampa,_Florida&action=raw — 1930 年采用的少见非四边形（燕尾形）市旗，条目挂"需清理"标签，给清水市(cws)邻近的坦帕湾方向旗参考。
+- Flag and seal of Idaho — https://en.wikipedia.org/w/index.php?title=Flag_and_seal_of_Idaho&action=raw — 蓝底州徽旗，1907 初版/1927 修订多版沿革，西北山区政权旗（杰斐逊州一带）参考。
