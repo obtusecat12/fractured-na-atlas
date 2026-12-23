@@ -167,3 +167,9 @@
 - FOTW: Clearwater, Florida — https://www.crwflags.com/fotw/flags/us-flcle.html — 白底居中市徽（海滩日落+两棵棕榈）的简单市旗，页面写明 2008 年 11 月市书记员拍照提供，清水市(cws)旗与 2009 式 FOTW 描述口吻参考。
 - Flag of Tampa, Florida — https://en.wikipedia.org/w/index.php?title=Flag_of_Tampa,_Florida&action=raw — 1930 年采用的少见非四边形（燕尾形）市旗，条目挂"需清理"标签，给清水市(cws)邻近的坦帕湾方向旗参考。
 - Flag and seal of Idaho — https://en.wikipedia.org/w/index.php?title=Flag_and_seal_of_Idaho&action=raw — 蓝底州徽旗，1907 初版/1927 修订多版沿革，西北山区政权旗（杰斐逊州一带）参考。
+## 2026-12-23
+- Flag of Jacksonville, Florida — https://en.wikipedia.org/wiki/Flag_of_Jacksonville,_Florida — 1976 年橙白双色+杰克逊骑马像剪影旗（取代 1914 旧旗），条目是短小的 stub，适合佛罗里达东北方向政权旗及"粗糙 2009 条目"写法参考。
+- Flag of Alabama — https://en.wikipedia.org/wiki/Flag_of_Alabama — 白底红色圣安德鲁十字（1895），并含 1861 脱离联邦大会旗的沿革，查塔努加/伯明翰方向政权旗的母旗参考。
+- Flag of Mobile, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Mobile,_Alabama&action=raw — 1968 年红白蓝横三色+市徽旗，墨西哥湾沿岸城市旗参考（条目挂"需更新"标签）。
+- Flag of Nashville, Tennessee（Wikipedia）— https://en.wikipedia.org/w/index.php?title=Flag_of_Nashville,_Tennessee&action=raw — 1963 年蓝底右缘黄边+市徽，3:5 比例，纳什维尔政权旗直接参考（与 FOTW 条目互补）。
+- 注意：Flag of Frankfort, Kentucky（2024 采用）2009 年不存在，复刻肯塔基页面须避免。
