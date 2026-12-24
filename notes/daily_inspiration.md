@@ -173,3 +173,10 @@
 - Flag of Mobile, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Mobile,_Alabama&action=raw — 1968 年红白蓝横三色+市徽旗，墨西哥湾沿岸城市旗参考（条目挂"需更新"标签）。
 - Flag of Nashville, Tennessee（Wikipedia）— https://en.wikipedia.org/w/index.php?title=Flag_of_Nashville,_Tennessee&action=raw — 1963 年蓝底右缘黄边+市徽，3:5 比例，纳什维尔政权旗直接参考（与 FOTW 条目互补）。
 - 注意：Flag of Frankfort, Kentucky（2024 采用）2009 年不存在，复刻肯塔基页面须避免。
+## 2026-12-24
+- State of Jefferson（FOTW）— https://www.fotw.info/flags/us-jeff.html — 1941 年南俄勒冈/北加州脱离运动，只有一只刷了双叉（"double cross"）的金色淘金盘做"国徽"，旗是后人按它做的绿底金盘旗；西北山区政权旗的现成参考。
+- The Seal of the State of Jefferson（波特兰旗协）— https://portlandflag.org/2015/01/17/the-seal-of-the-state-of-jefferson/ — 说明 1941 年当时并没有做过旗、原盘藏在 Siskiyou 县博物馆，写 2009 年条目时别把"州旗"写成历史原物。
+- Little Rock, Arkansas（FOTW）— https://www.crwflags.com/fotw/flags/us-ar-lr.html — 1988 年竞赛选出的白底蓝绿十字+金色市徽旗，设计者/奖金/亚军细节齐全，适合阿肯色/奥扎克方向邻近城市旗及"条目写法"参考。
+- Oklahoma City, Oklahoma（FOTW）— https://www.crwflags.com/fotw/flags/us-okokc.html — 1994 年新旗（取代 1965 年盾徽旗，设计者为脑瘫残障市民），含符号寓意，可给俄克拉荷马边境政权做旗参考。
+- Savannah, Georgia（FOTW）— https://www.fotw.info/Flags/us-ga-sv.html — 1905 年白底红蓝边+13 星+市徽旗，设计者是 14 岁女孩，页内还有 2009 年网友投稿的圣帕特里克节旗，可看出 2009 年网友投稿的口吻。
+- Charleston, South Carolina（FOTW）— https://www.fotw.info/Flags/us-sc-ch.html — 深蓝底+白色市徽的 1990 年代非正式旗（1882–1990s 旧旗另有图），南卡/佐治亚沿海政权旗参考。
