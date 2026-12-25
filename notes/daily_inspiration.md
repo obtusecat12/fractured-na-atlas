@@ -180,3 +180,9 @@
 - Oklahoma City, Oklahoma（FOTW）— https://www.crwflags.com/fotw/flags/us-okokc.html — 1994 年新旗（取代 1965 年盾徽旗，设计者为脑瘫残障市民），含符号寓意，可给俄克拉荷马边境政权做旗参考。
 - Savannah, Georgia（FOTW）— https://www.fotw.info/Flags/us-ga-sv.html — 1905 年白底红蓝边+13 星+市徽旗，设计者是 14 岁女孩，页内还有 2009 年网友投稿的圣帕特里克节旗，可看出 2009 年网友投稿的口吻。
 - Charleston, South Carolina（FOTW）— https://www.fotw.info/Flags/us-sc-ch.html — 深蓝底+白色市徽的 1990 年代非正式旗（1882–1990s 旧旗另有图），南卡/佐治亚沿海政权旗参考。
+
+## 2026-12-25
+- Republic of Texas (group)（现代分离/民兵类组织，1995 年"临时政府"、Overton 总部、组织 logo） — https://en.wikipedia.org/w/index.php?title=Republic_of_Texas_(group)&action=raw — 泰勒/东得州政权可借鉴的"自称临时政府"组织结构、分裂派系与徽标设定。
+- Texas secession movements（得州分离运动总览，含 Texas Nationalist Movement 等分支） — https://en.wikipedia.org/w/index.php?title=Texas_secession_movements&action=raw — 为得州各派系的关系、旗帜与网站名提供真实参照。
+- Rasmussen Reports 2009-04-17 Wayback 存档：得州 31% 认为有权脱离 — https://web.archive.org/web/20090419013203/http://www.rasmussenreports.com/public_content/politics/states_general/texas/in_texas_31_say_state_has_right_to_secede_from_u_s_but_75_opt_to_stay — 2009 年茶党/分离言论的真实民调页，可作 CNN/维基复刻页里的背景引用，并示范 Wayback 页面抓取法。
+- American militia movement（民兵运动条目） — https://en.wikipedia.org/wiki/Militia_organizations_in_the_United_States — 民兵组织分类与团体名清单，用于民兵/自治武装标志的取材。
