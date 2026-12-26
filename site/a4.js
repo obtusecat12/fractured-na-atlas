@@ -102,6 +102,7 @@
       b.fillStyle = '#2A2A2A'; b.fill(P(D.nation));
       D.factions.forEach(function (f) { b.fillStyle = mix(f.meta.color, 0.55, '#D6DFBD'); b.fill(P(f)); });
       b.fillStyle = '#A5BEDE'; b.fill(P(D.lakes));
+      if (D.smoke) b.fill(P(D.smoke));
     }
     ox.setTransform(1, 0, 0, 1, 0, 0); ox.drawImage(ovBase, 0, 0);
     // viewport rectangle

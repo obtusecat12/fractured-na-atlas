@@ -49,7 +49,32 @@ function overlay(style,w,h,serial) {
   // 320 logical pixels wide. Centre proofs scale to narrow crops and portraits.
   const H = Math.round(h * 320 / w);
   const label = (x,y,size,s,more='') => '<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+more+'>'+s+'</text>';
+  const user = ['bluejay','starlite','kevin','darkroom','pinetree','skylark','river','jenny'][serial % 8] + serial % 97;
+  const nick = ['风中的云','小雨点','蓝调空间','路过的人','天涯客','光影往事','秋水','小飞侠'][serial % 8];
+  const ink = serial % 3 ? '#fff' : '#ffe7ac';
+  const corner = (width,body) => {
+    const inset = 4 + serial % 7;
+    const x = serial % 4 ? 320 - width - inset : inset;
+    return '<g transform="translate('+x+' '+(H-30-inset)+')" opacity="'+(.72+serial%24/100)+'">'+body+'</g>';
+  };
+  const bold = 'font-weight="bold"';
+  const edged = 'stroke="#151515" stroke-width=".42" font-weight="bold"';
+  const mono = 'font-family="monospace"';
   const marks = {
+    space:corner(136, '<path d="M12 2L16 10L26 11L19 18L20 27L12 22L4 27L6 18L0 11L9 10Z" fill="#ffc326" stroke="white"/>'+
+      label(8,19,12,'Z','font-style="italic" fill="#066fc5" '+bold)+label(29,14,13,'QQ空间 · '+nick,edged)+label(29,26,10,'qzone.qq.com/'+serial,edged)),
+    tieba:corner(112, '<rect y="12" width="112" height="18" rx="3" fill="#1342a4" opacity=".65"/>'+label(5,25,11,'百度贴吧 | '+nick,bold)),
+    tianya:corner(125,label(0,15,15,'天涯社区',edged)+label(0,27,10,'www.tianya.cn  /  '+serial%10000,edged)),
+    poco:corner(142,label(0,19,22,'POCO','font-style="italic" '+edged)+label(69,18,12,'摄影社区',edged)+label(2,29,9,user+'.poco.cn',edged)),
+    nipic:'<g transform="translate(160 '+H/2+') rotate(-21)" opacity=".47" text-anchor="middle">'+
+      label(0,0,21,'昵图网  nipic.com',edged)+label(0,14,10,'BY: '+user+'   NO. 2009'+serial,edged)+'</g>',
+    pacific:corner(121,'<path fill="#116998" d="M7 0H121L113 20H0Z"/>'+label(10,15,14,'PConline.com.cn','font-style="italic" '+bold)+label(18,30,11,'太平洋电脑网',edged)),
+    walls:'<rect y="'+(H-14)+'" width="320" height="14" fill="#122350" opacity=".58"/>'+label(160,H-4,9,'FREE WALLPAPERS   //   THEMESWORLD.NET','letter-spacing="1" text-anchor="middle"'),
+    artist:corner(111,'<path d="M1 24Q42 18 103 22" fill="none" stroke="white"/>'+label(3,19,14,'© '+user+'  09','font-style="italic" font-family="serif" '+edged)),
+    scan:corner(123,'<g transform="rotate(-3)" fill="#1b3162"><rect width="122" height="29" stroke="#1b3162" stroke-width="1.4" fill-opacity=".09"/>'+label(5,12,10,'DIGITIZED BY P.I.',mono)+label(5,24,9,'BOX '+serial%91+'  /  F. '+serial%1000,mono)+'</g>'),
+    ghost:corner(139,'<rect y="2" width="139" height="28" fill="black" opacity=".68"/>'+label(6,15,12,'NIGHTREPORTS.NET','fill="#ffba60" '+bold)+label(6,26,9,'CASE #09-'+serial%10000+'    FILE '+serial%10,mono)),
+    bucket:corner(140,label(1,16,13,'Photobucket',edged)+label(1,28,10,'albums / '+user,'fill="'+ink+'" '+edged)),
+    board:corner(143,'<rect y="14" width="143" height="16" fill="#222" opacity=".69"/>'+label(5,26,10,'URBEXBOARD  |  '+user,'fill="'+ink+'" '+mono)),
     proof: '<g transform="translate(160 '+H/2+') rotate(-25)" opacity=".52" text-anchor="middle" stroke="#555" stroke-width=".65">'+
       label(0,6,26,'STOCK PHOTO','font-weight="bold"')+'<path d="M-126 -23H126M-126 13H126" stroke="white"/>'+label(0,27,11,'PREVIEW  •  '+serial)+'</g>',
     strip:'<rect y="'+(H-21)+'" width="320" height="21" fill="#111" opacity=".67"/>'+label(7,H-6,14,'FotoSearch','font-weight="bold"')+label(310,H-6,11,'RF '+serial,'text-anchor="end"'),

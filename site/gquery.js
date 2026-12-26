@@ -74,6 +74,9 @@
 
   // Curated 2009 Chinese lexicon for longest-match CJK segmentation
   var ZH_DICT = [
+    '怪核', '梦核', '空核', '阈限空间', '阈限', '水晶', '飞碟', '麦田怪圈', '全视之眼', '不明飞行物',
+    '扫描件', '扫描', '老手稿', '旧手稿', '手稿', '神秘主义', '神秘学', '阴谋论', '阴谋', '超自然',
+    '中文水印', '英文水印', '天涯社区', '百度贴吧', '太平洋电脑网', '昵图网', '塔罗牌', '炼金术',
     '台标', '角标', '电视台', '新闻台', '防盗链', '带宽超限', '斜水印', '底栏水印', '图床', '新浪博客', '网易相册', '百度空间',
     '转载', '转帖', '老照片', '新闻', '短波', '无线电', '网吧', '国民警卫队', '车队',
     '水果', '香蕉', '西瓜', '水果拼盘', '电脑桌', '英文', '网页截图', '网站截图',
@@ -120,6 +123,10 @@
 
   // Bilingual alias groups (bidirectional within each group)
   var ALIAS_GROUPS = [
+    ['怪核','weirdcore'], ['梦核','dreamcore'], ['空核','阈限空间','liminal'],
+    ['frutiger_aero','frutigeraero','frutiger'], ['扫描件','扫描','scans','scan'],
+    ['老手稿','手稿','旧手稿','manuscript','manuscripts'], ['神秘主义','神秘学','occult','mysticism'],
+    ['阴谋论','conspiracy'], ['飞碟','ufo','不明飞行物'],
     ['转载', '转帖', 'repost', 'reposted', 'reposts'],
     ['网页截图', '网站截图', 'website screenshot', 'web screenshot'],
     ['网页模板', '网页模版', '网站模板', '网站模版', 'web template'],

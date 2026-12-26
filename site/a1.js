@@ -49,6 +49,11 @@ function initData() {
   D.nation = fc('nation');
   D.countries = fc('countries');
   D.lakes = fc('lakes');
+  if (new URLSearchParams(location.search).get('lake') === '1') {
+    D.smoke = Smokeglass;
+    D.smokeBounds = d3.geoPath().bounds(D.smoke);
+    D.waterTest = document.createElement('canvas').getContext('2d');
+  }
   D.rivers = fc('rivers');
   D.provinces = o.provinces ? topojson.mesh(topo, o.provinces, function (a, b) { return a !== b; }) : null;
   D.states = o.states ? topojson.mesh(topo, o.states, function (a, b) { return a !== b; }) : null;
@@ -205,6 +210,39 @@ function drawBase() {
   ctx.restore();
 }
 
+// Last opaque layer above the relief, lights and submerged roads.
+function drawSmokeglass() {
+  var t = S.t, d = S.dpr, night = S.mode === 'night';
+  ctx.save();
+  ctx.setTransform(d*t.k, 0, 0, d*t.k, d*t.x, d*t.y);
+  ctx.lineJoin = 'round';
+  fillF(D.smoke, night ? '#061322' : '#A5BEDE');
+  strokeF(D.smoke, night ? '#526675' : '#7098BA', .9);
+  ctx.setTransform(d, 0, 0, d, 0, 0);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = night ? '#9EBBD1' : '#345D88';
+  var mode = LANG.mode();
+  function name(x, y, angle, zh, en, size, span) {
+    ctx.save();
+    ctx.translate(t.applyX(x), t.applyY(y));
+    ctx.rotate(angle);
+    function line(label, offset, font) {
+      ctx.font = font;
+      if (ctx.measureText(label).width <= span*t.k) ctx.fillText(label, 0, offset);
+    }
+    if (mode !== 'en') line(zh, mode === 'zh' ? 0 : -7, size+'px "Songti SC","SimSun",serif');
+    if (mode !== 'zh') line(en, mode === 'en' ? 0 : 7, 'italic '+size+'px Georgia,"Times New Roman",serif');
+    ctx.restore();
+  }
+  if (t.k >= 3) name(1912.2, 1906.8, -1.02, '烟  镜  湖', 'Lake Smokeglass', 14, 17);
+  if (t.k >= 6) {
+    name(1873.8, 1953.5, 1.39, '金字塔湾', 'Pyramid Arm', 11, 13);
+    name(1873.9, 1932.4, -.82, '烟溪湾', 'Smoke Creek', 11, 12);
+  }
+  ctx.restore();
+}
+
 function render() {
   S.pending = false;
   drawBase();
@@ -218,7 +256,9 @@ function render() {
   S.labelSnap = snapCanvas(S.labelSnap);
   var lc = S.labelSnap.getContext('2d'), keep = ctx;
   lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, S.labelSnap.width, S.labelSnap.height);
-  ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads(); drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
+  ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads();
+  if (D.smoke) drawSmokeglass();
+  drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -369,6 +409,7 @@ function updateScale() {
 }
 
 function hitTest(mx, my) {
+  if (D.smoke && D.waterTest.isPointInPath(P(D.smoke), mx, my)) return null;
   // v3.3: exact colour codes (r, g=97, checksum b) so antialiased edge pixels never decode to a wrong faction
   var c = D.hit, h = c.getContext('2d', { willReadFrequently: true });
   function code(i) { return [(i + 1) * 5 % 256, 97, (i * 37 + 11) % 251]; }
