@@ -186,3 +186,8 @@
 - Texas secession movements（得州分离运动总览，含 Texas Nationalist Movement 等分支） — https://en.wikipedia.org/w/index.php?title=Texas_secession_movements&action=raw — 为得州各派系的关系、旗帜与网站名提供真实参照。
 - Rasmussen Reports 2009-04-17 Wayback 存档：得州 31% 认为有权脱离 — https://web.archive.org/web/20090419013203/http://www.rasmussenreports.com/public_content/politics/states_general/texas/in_texas_31_say_state_has_right_to_secede_from_u_s_but_75_opt_to_stay — 2009 年茶党/分离言论的真实民调页，可作 CNN/维基复刻页里的背景引用，并示范 Wayback 页面抓取法。
 - American militia movement（民兵运动条目） — https://en.wikipedia.org/wiki/Militia_organizations_in_the_United_States — 民兵组织分类与团体名清单，用于民兵/自治武装标志的取材。
+## 2026-12-26
+- FOTW: Tallahassee, Florida — https://www.crwflags.com/fotw/flags/us-fl-tl.html — 塔拉哈西五面旗沿革：1916 Abernathy 旗、1955/57 蓝底白十字+州议会穹顶市徽旗、1986、2002 星形 logo 旗；2009 年用 2002 旗，塔拉哈西政权旗可借蓝底白十字构图，页面还有 2008 年网友补充口吻。
+- Flag of Birmingham, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Birmingham,_Alabama&action=raw — 1925 年红白红竖三色+红星市徽，Idyl King Sorsby 为 1921 半世纪庆设计，阿拉巴马/查塔努加方向旗参考。
+- Flag of Louisville, Kentucky — https://en.wikipedia.org/w/index.php?title=Flag_of_Louisville,_Kentucky&action=raw — 现行 2003 合并旗；2009 年条目须用蓝底金百合+13星的 1934–2003 旧旗之外的合并后版本，肯塔基方向政权参考。
+- Flag of Raleigh, North Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_Raleigh,_North_Carolina&action=raw — 红白红竖三色，正反面图案不同（市徽/雷利爵士纹章），夏洛特(mcs)邻近的北卡旗参考。
