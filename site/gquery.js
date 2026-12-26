@@ -74,6 +74,11 @@
 
   // Curated 2009 Chinese lexicon for longest-match CJK segmentation
   var ZH_DICT = [
+    '台标', '角标', '电视台', '新闻台', '防盗链', '带宽超限', '斜水印', '底栏水印', '图床', '新浪博客', '网易相册', '百度空间',
+    '转载', '转帖', '老照片', '新闻', '短波', '无线电', '网吧', '国民警卫队', '车队',
+    '水果', '香蕉', '西瓜', '水果拼盘', '电脑桌', '英文', '网页截图', '网站截图',
+    '网页模版', '网站模板', '网站模版', '商业水印图', '商业摄影', '商业', '摄影', '水印图', '模版图', '模板图',
+    '模板', '模版', '集合', '图标集合', '图标集', '论坛表情', '教程', '水印', '图解',
     '梅克伦堡安全委员会', '太平洋交易所', '基列共和国', '萨克拉门托', '加利福尼亚',
     '无线电静默', '国民警卫队', '极速网吧', '中关村在线', '暴走漫画', '魔兽世界', '魔兽争霸',
     '反恐精英', '电脑装机', '虚拟主机', '翻盖手机', '数码冲印', '数码相机', '校园电台',
@@ -115,6 +120,11 @@
 
   // Bilingual alias groups (bidirectional within each group)
   var ALIAS_GROUPS = [
+    ['转载', '转帖', 'repost', 'reposted', 'reposts'],
+    ['网页截图', '网站截图', 'website screenshot', 'web screenshot'],
+    ['网页模板', '网页模版', '网站模板', '网站模版', 'web template'],
+    ['模板', '模版', '模版图', '模板图', 'template'],
+    ['水印图', '水印', 'watermark', 'watermarked'],
     ['internet cafe', 'netbar', 'cybercafe', 'lan center', '网吧', '网咖'],
     ['pizza', 'pepperoni pizza', '披萨', '比萨'],
     ['nokia', '诺基亚'],
@@ -493,7 +503,8 @@
     var isLong = rawTokens.length > 6 || cleanNorm.length > 28;
     for (var ti = 0; ti < rawTokens.length; ti++) {
       var tk = rawTokens[ti];
-      if (!tk) continue;
+      // A trailing 图 in queries like PPT图 is a suffix, not an independent subject.
+      if (!tk || (tk === '图' && ti > 0 && ti === rawTokens.length - 1)) continue;
       if (!hasCJK(tk) && tk.length === 1 && !/^\d$/.test(tk)) continue;
       if (isLong && STOP_EN[tk]) continue;
       if (!seenT[tk]) {

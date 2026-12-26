@@ -12,8 +12,8 @@
     -77.0365,
     38.8977
    ],
-   "terrain_zh": "首都圈（哥伦比亚特区、北弗吉尼亚、马里兰）经 I-95 走廊连到纽约、费城，并囊括新英格兰大部（佛蒙特两共和国、黑水特许区与北部三个区除外）。",
-   "terrain_en": "The capital region (D.C., Northern Virginia, Maryland), joined along the I-95 corridor to New York and Philadelphia, plus most of New England (except the two Vermont republics, the Blackwater concession and the three northern districts).",
+   "terrain_zh": "东北走廊经华盛顿、弗雷德里克斯堡南下里士满，沿詹姆斯河口控制汉普顿锚地。海岸驻军延伸至阿尔伯马尔湾、新伯尔尼与威尔明顿，内陆仍有大片静默区。",
+   "terrain_en": "The Northeast Corridor continues through Washington and Fredericksburg to Richmond and down the James to Hampton Roads. Coastal posts reach Albemarle Sound, New Bern and Wilmington, leaving the interior out of contact.",
    "lore_zh": "待补充",
    "lore_en": "Awaiting dossier",
    "founded": "—"
@@ -259,7 +259,7 @@
    "id": "agg",
    "zh": "阿巴拉契亚游击政府",
    "en": "Appalachian Guerrilla Government",
-   "color": "#2E8FA0",
+   "color": "#608FC2",
    "lights": "guerrilla",
    "terrain_zh": "边界按真实地貌划定：蓝岭山脉与岭谷区（田纳西段），东界蓝岭前缘陡崖，西界坎伯兰高原陡崖与派恩山，北起罗阿诺克的詹姆斯河峡口，南至佐治亚北部。",
    "terrain_en": "Bounded by real physiography: the Blue Ridge and the Valley-and-Ridge (Tennessee section). East edge is the Blue Ridge escarpment, west edge the Cumberland escarpment and Pine Mountain, from the James River gap at Roanoke to north Georgia.",
@@ -311,8 +311,8 @@
    "en": "West Virginia Baptist Convention",
    "color": "#B33A33",
    "lights": "dim",
-   "terrain_zh": "西弗吉尼亚中南部的阿巴拉契亚高原；东界为阿勒格尼前缘断崖。",
-   "terrain_en": "The Appalachian Plateau of central and southern West Virginia; its eastern edge is the Allegheny Front.",
+   "terrain_zh": "以贝克利为中心，沿新河与卡诺瓦河谷连接查尔斯顿和亨廷顿，南抵布卢菲尔德附近的煤田。",
+   "terrain_en": "Centered on Beckley, the New and Kanawha valleys connect the coalfields to Charleston and Huntington, with a southern outpost near Bluefield.",
    "capital_zh": "贝克利",
    "capital_en": "Beckley",
    "lore_zh": "待补充",
@@ -370,8 +370,8 @@
     -84.296,
     33.775
    ],
-   "terrain_zh": "亚特兰大东郊与皮德蒙特高原，沿I-75南下经麦克多诺、福赛斯到梅肯。",
-   "terrain_en": "Atlanta's east side and the Piedmont, down I-75 through McDonough and Forsyth to Macon."
+   "terrain_zh": "以迪凯特为中心，沿皮德蒙特的纺织城镇东抵科文顿，南经麦克多诺、格里芬和福赛斯至梅肯。",
+   "terrain_en": "Based in Decatur, the Piedmont mill belt reaches Covington to the east and Macon via McDonough, Griffin and Forsyth to the south."
   },
   {
    "lore_zh": "原型是1968年在底特律成立的新阿非利加共和国临时政府，它主张密西西比、路易斯安那、亚拉巴马、佐治亚、南卡五州为黑人民族国家领土，1971年曾在密西西比设“库什区”。这块据点就是钚生产基地本身，分量远超面积。",
@@ -495,8 +495,8 @@
     -86.2999,
     32.377
    ],
-   "terrain_zh": "阿拉巴马中部亚拉巴马河谷：蒙哥马利县与奥托加县。",
-   "terrain_en": "Central Alabama on the Alabama River: Montgomery and Autauga counties.",
+   "terrain_zh": "控制蒙哥马利、普拉特维尔和韦图姆卡的河渡，沿亚拉巴马河冲积平原向西伸至塞尔玛。",
+   "terrain_en": "Holds the crossings at Montgomery, Prattville and Wetumpka, reaching Selma along the Alabama River floodplain.",
    "lore_zh": "一群白人民兵占据了1861年南方邦联的第一个首都，在州议会大厦升起旧旗，自称“邦联”。名字上的引号是旁人加的：没有任何势力承认它。",
    "lore_en": "White militias seized the first capital of the 1861 Confederacy, raised the old flag over the State Capitol and call themselves \"the Confederacy\". The quotation marks are everyone else's: no one recognises it.",
    "founded": "—"
@@ -505,7 +505,7 @@
    "id": "frk",
    "zh": "富兰克林州",
    "en": "State of Franklin",
-   "color": "#4A6FA5",
+   "color": "#527FB8",
    "lights": "dim",
    "capital_zh": "琼斯伯勒",
    "capital_en": "Jonesborough",

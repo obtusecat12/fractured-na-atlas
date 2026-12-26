@@ -75,6 +75,7 @@ var Lights = (function () {
     if (window.FX) FX.draw();
     drawAnim();
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    if (window.FX) FX.names();
     ctx.drawImage(S.labelSnap, 0, 0);
   }
 

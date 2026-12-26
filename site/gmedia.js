@@ -1,6 +1,6 @@
 /* Pixel-accurate late-2009 Google Images & Google Videos search engine & renderer.
- * Uses window.GQUERY (shared parser/alias/entity module), window.GMEDIA_DATA (221 curated +
- * PR #49 2009 images + 24 videos), and window.GSEARCH_DATA.sprite.
+ * Uses window.GQUERY (shared parser/alias/entity module), window.GMEDIA_DATA (including
+ * on-demand web09 images and shared video covers), and window.GSEARCH_DATA.sprite.
  * Follows docs/SEARCH_2009_PLAN.md: zero filler padding, strict hard filters, real dynamic
  * pagination, true saturation-based B&W, multi-signal normalized ranking, cluster folding,
  * and credible 2009 sources.
@@ -127,7 +127,8 @@
     for (var w in freq) {
       if (freq[w] >= 1) { list.push(w); set[w] = 1; }
     }
-    list.sort();
+    // For equally close spelling corrections prefer words seen in more documents.
+    list.sort(function (a, b) { return freq[b] - freq[a] || (a < b ? -1 : a > b ? 1 : 0); });
     _imgVocab = { list: list, set: set };
     return _imgVocab;
   }
@@ -198,11 +199,20 @@
     var colorF = opts.color || 'any';
     var seed = fnv1a('img|' + parsed.norm + '|' + sizeF + '|' + colorF);
 
+    // Resource queries are constraints, so a plain image cannot outrank
+    // the requested marked copy merely by matching the subject.
+    var wantsCopy = parsed.terms.some(function (t) { return /^(转载|转帖|repost|reposts|reposted)$/.test(t); });
+    var wantsMark = parsed.terms.some(function (t) { return /^(水印|水印图|watermark|watermarked)$/.test(t); });
+    var wantsVariant = wantsCopy || wantsMark || parsed.terms.some(function (t) {
+      return /^(台标|角标|防盗链|带宽超限|图床|新浪博客|网易相册|百度空间|斜水印|底栏水印|商业水印图|hotlink)$/.test(t);
+    });
     var candidates = [];
     var isWildcard = (!parsed.terms.length && !parsed.phrases.length && (parsed.sites.length || parsed.filetypes.length));
 
     for (var i = 0; i < M.images.length; i++) {
       var im = M.images[i];
+      if (wantsCopy && !im.repostOf) continue;
+      if (wantsMark && !im.wm && (im.k || []).indexOf('watermark') < 0 && (im.k || []).indexOf('水印') < 0) continue;
 
       // --- 1. Hard Filters (NEVER fallback to full pool when empty!) ---
       if (sizeF === 'large' && !(im.w >= 1024 || im.h >= 768)) continue;
@@ -338,9 +348,13 @@
 
       // HARD CORE-ENTITY GATE: must have solid evidence for core entity (prevents "black cat" -> black iPhone!)
       if (coreTotal > 0 && coreMatched === 0 && compoundBoost < 0.7) continue;
+      if (wantsVariant && coreMatched < coreTotal) continue;
 
       // For multi-entity queries (e.g. "canon powershot", "网吧 比赛 海报"), require >= 50% core coverage unless exact compound matched
       var coreCov = coreTotal > 0 ? (coreMatched / coreTotal) : 1;
+      // For a named tutorial, matching only the word "tutorial" is insufficient.
+      if (coreTotal > 1 && coreMatched === 1 &&
+          (parsed.terms.indexOf('教程') >= 0 || parsed.terms.indexOf('tutorial') >= 0)) continue;
       if (coreTotal >= 2 && coreCov < 0.5 && compoundBoost < 0.7) continue;
 
       // --- 3. Normalized 0..1 Multi-Signal Scoring (Plan Section 4, visual disabled -> renorm to 1.0) ---
@@ -371,6 +385,8 @@
 
       // Gentle canonical & resource-health adjustment (keeps working canonical image #1 while reposts & broken mirrors stay indexed!)
       var healthAdj = 0;
+      // Prefer a full image to a thumbnail-only result of similar relevance.
+      if (Math.max(im.w, im.h) <= 256 && im.kind === 'photo') healthAdj -= 0.055;
       if (im.repostOf) healthAdj -= 0.075;
       if (im.failMode === 'thumb') healthAdj -= 0.10;
       else if (im.failMode === 'remote') healthAdj -= 0.02;
@@ -592,6 +608,7 @@
         if (!phOk) continue;
       }
 
+      var needsSubject = parsed.terms.indexOf('教程') >= 0 || parsed.terms.indexOf('tutorial') >= 0;
       var coreHits = 0, coreTot = 0, sc = 0;
       for (var ui = 0; ui < parsed.expansions.length; ui++) {
         var ex = parsed.expansions[ui];
@@ -609,6 +626,7 @@
         }
       }
       if (coreTot > 0 && coreHits === 0) continue;
+      if (needsSubject && coreTot > 1 && coreHits === 1) continue;
       if (isCJK(v.t) === parsed.cjk) sc += 0.8;
       sc += ((fnv1a(parsed.norm + '|' + v.u) % 100) / 1000);
       if (sc >= 1.2) scored.push({ v: v, sc: sc });
@@ -708,7 +726,7 @@
           : stCode === 'baidu'
           ? L('远程主机 hiphotos.baidu.com 启用了防盗链保护。', 'Remote host hiphotos.baidu.com blocked external hotlinking.')
           : stCode === '163'
-          ? L('远程主机 img.bimg.126.net 禁止外部网站直接引用该图片。', 'Remote host img.bimg.126.net blocked external image embedding.')
+          ? L('远程主机 ' + esc(pi.d) + ' 禁止外部网站直接引用该图片。', 'Remote host ' + esc(pi.d) + ' blocked external image embedding.')
           : L('远程主机 sinaimg.cn 仅允许新浪博客内部访问该图片。', 'Remote host sinaimg.cn restricted direct access to Sina Blog.');
         remoteBodyHtml =
           '<div class="rem-plain">' +
@@ -734,14 +752,22 @@
           '</div>';
       } else if (stCode === 'fcc') {
         remoteBodyHtml =
-          '<div class="rem-fcc">' +
-            '<h1>403 Forbidden &mdash; Access Restricted</h1>' +
-            '<p>' + L(
-              '根据联邦通信委员会（FCC）第 09-4A 号紧急指令（《国内安全与通信法》），来自 <b>' + esc(pi.d) + '</b> 的该图片资源访问已在当前区域受限。',
-              'Access to the requested image resource at <b>http://' + esc(pi.u) + '</b> has been temporarily restricted in your region pursuant to FCC Emergency Directive 09-4A (Domestic Security &amp; Communications Act).'
+          '<div class="rem-fcc" role="region" aria-labelledby="fcc-title">' +
+            '<div class="fcc-bar"><span>HTTP 403</span>Western Regional Gateway</div>' +
+            '<h1 id="fcc-title">' +
+              '<svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true" shape-rendering="crispEdges">' +
+                '<path fill="#777" d="M15 2L28 25H2Z"/><path fill="#ffe251" stroke="#382b00" stroke-width="1.5" d="M14 1L27 24H1Z"/>' +
+                '<path fill="none" stroke="#fffbd3" d="M3 22L14 3L25 22Z"/><path d="M12 8h4l-1 9h-2zM12.5 19h3v3h-3z"/>' +
+              '</svg>' + L('无法显示该图片', 'Access to this image has been denied') +
+            '</h1>' +
+            '<div class="fcc-body"><p>' + L(
+              '根据《国内安全与通信法》及联邦通信委员会（FCC）第 09-4A 号紧急指令，您所在的地区暂时无法访问下列图片。',
+              'Access to the following image has been temporarily restricted in your area under FCC Emergency Directive 09-4A (Domestic Security &amp; Communications Act).'
             ) + '</p>' +
-            '<hr>' +
-            '<p class="fcc-ref">Reference: DSCA-09-4A / Western Regional Gateway &middot; HTTP/1.1 403 Forbidden</p>' +
+            '<table><tr><th>' + L('请求地址', 'URL') + '</th><td>http://' + esc(pi.u) + '</td></tr>' +
+            '<tr><th>' + L('错误信息', 'Error') + '</th><td>HTTP/1.1 403 Forbidden</td></tr>' +
+            '<tr><th>' + L('参考编号', 'Reference') + '</th><td>DSCA-09-4A</td></tr></table>' +
+            '<button type="button" id="fcc-back">' + L('返回搜索结果', 'Back to search results') + '</button></div>' +
           '</div>';
       } else {
         remoteBodyHtml =
@@ -779,8 +805,14 @@
         '.rem-geo{font-family:arial,helvetica,sans-serif;max-width:560px;color:#333;border:1px solid #d8d0e4;padding:18px 20px;background:#faf8fc}' +
         '.geo-hd{font-size:20px;font-weight:bold;color:#7b0099;border-bottom:2px solid #7b0099;padding-bottom:6px;margin-bottom:12px}' +
         '.rem-geo h2{font-size:15px;margin:0 0 8px;color:#000}.rem-geo p{font-size:12px;line-height:1.55;margin:0 0 10px;word-break:break-all}.geo-ft{font-size:11px;color:#777;margin-top:14px}' +
-        '.rem-fcc{font-family:"Times New Roman",Times,serif;max-width:600px;color:#000;border:1px solid #888;padding:16px 20px;background:#fcfcfc}' +
-        '.rem-fcc h1{font-size:18px;margin:0 0 10px;color:#900}.rem-fcc p{font-size:13px;line-height:1.55;margin:0 0 10px;word-break:break-all}.fcc-ref{font-family:monospace;font-size:11px;color:#555}' +
+        '.rem-fcc{box-sizing:border-box;width:100%;max-width:528px;border:1px solid #78889e;color:#000;background:white;font:12px/18px Tahoma,Arial,SimSun,"Songti SC","Noto Serif CJK SC",serif}' +
+        '.fcc-bar{color:white;background:#234870;font:bold 11px/20px Tahoma,Arial,sans-serif;padding:0 8px;border:1px solid #fff}.fcc-bar span{float:right;font-weight:normal}' +
+        '.rem-fcc h1{margin:0;padding:9px 12px;background:#ffffe1;border-bottom:1px solid #ccc9b0;font:bold 16px/22px Arial,SimSun,"Songti SC","Noto Serif CJK SC",serif;display:flex;align-items:center}' +
+        '.rem-fcc svg{margin-right:9px;flex:none}.fcc-body{padding:0 14px 13px}.fcc-body p{margin:11px 0}' +
+        '.fcc-body table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;background:#f7f7f7}.fcc-body td,.fcc-body th{padding:3px 6px;border:1px solid #ccc;vertical-align:top}' +
+        '.fcc-body th{width:66px;background:#e9edf3;font-weight:normal}.fcc-body td{font:12px/18px "Courier New",monospace;overflow-wrap:anywhere}' +
+        '#fcc-back{border:1px solid #383838;border-radius:0;background:#ece9d8;box-shadow:inset 1px 1px white,inset -1px -1px #aca899;color:#000;margin:12px 0 0;padding:2px 12px;font:inherit;appearance:none}#fcc-back:active{box-shadow:inset 1px 1px #888}' +
+      'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input[type=submit],input[type=text],#qinp,#sbtn{-webkit-appearance:none;appearance:none;border-radius:0;color:#000}input[type=submit],#sbtn{background:linear-gradient(#fff,#e2e2e2);border:1px solid #999}' +
       '</style></head><body>' +
         '<div id="fbar">' +
           '<a href="#" id="back-grid"><img class="glogo" src="' + M.imgLogo + '" width="146" height="30" alt="Google Images"></a>' +
@@ -797,6 +829,7 @@
           'function back(e){e.preventDefault();parent.postMessage({cw:"gimgclose"},"*");}' +
           'document.getElementById("back-grid").onclick=back;' +
           'document.getElementById("back-grid2").onclick=back;' +
+          'var fb=document.getElementById("fcc-back");if(fb)fb.onclick=back;' +
           'document.getElementById("rm-frame").onclick=back;' +
           'var sm=document.getElementById("sim-lnk");if(sm)sm.onclick=function(e){e.preventDefault();parent.postMessage({cw:"gimgsim",id:sm.getAttribute("data-simid")},"*");};' +
           'var fl=document.getElementById("full-lnk");if(fl)fl.onclick=function(e){e.preventDefault();alert(' + JSON.stringify(L('无法连接到远程图片服务器：http://', 'Unable to connect to remote image server: http://')) + '+' + JSON.stringify(pi.u) + ');};' +
@@ -1008,7 +1041,8 @@
         '.ibrok{max-width:100%}' +
         '.idom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}' +
       '}' +
-    '</style></head><body>' +
+    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input[type=submit],input[type=text],#qinp,#sbtn{-webkit-appearance:none;appearance:none;border-radius:0;color:#000}input[type=submit],#sbtn{background:linear-gradient(#fff,#e2e2e2);border:1px solid #999}' +
+      '</style></head><body>' +
       buildNavBar('images', zh) +
       '<div id="shead">' +
         '<a id="logo" href="#" title="Go to Google Home"><img src="' + M.imgLogo + '" width="146" height="30" alt="Google Images"></a>' +
@@ -1099,7 +1133,7 @@
             '<table cellpadding="0" cellspacing="0" border="0"><tr>' +
               '<td valign="top" width="128">' +
                 '<a href="#" class="vth' + (isVis ? ' vis' : '') + '" ' + actAttr + ' data-url="http://' + esc(v.u) + '">' +
-                  '<img src="' + v.src + '" width="116" height="87" alt="' + esc(v.t) + '">' +
+                  '<img src="' + resolveCachedSrc(M, v) + '" width="116" height="87" style="object-fit:contain;background:#000" alt="' + esc(v.t) + '">' +
                   '<span class="vdur">' + esc(v.dur) + '</span>' +
                 '</a>' +
               '</td>' +
@@ -1190,7 +1224,8 @@
         'li.vg table,li.vg tbody,li.vg tr,li.vg td{display:block;width:auto!important}' +
         '.vth{margin-bottom:6px}#vbox{width:calc(100vw - 24px);max-width:460px}' +
       '}' +
-    '</style></head><body>' +
+    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input[type=submit],input[type=text],#qinp,#sbtn{-webkit-appearance:none;appearance:none;border-radius:0;color:#000}input[type=submit],#sbtn{background:linear-gradient(#fff,#e2e2e2);border:1px solid #999}' +
+      '</style></head><body>' +
       buildNavBar('videos', zh) +
       '<div id="shead">' +
         '<a id="logo" href="#" title="Go to Google Home"><img src="' + M.vidLogo + '" width="139" height="30" alt="Google Videos"></a>' +

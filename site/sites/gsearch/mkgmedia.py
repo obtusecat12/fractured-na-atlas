@@ -2,6 +2,7 @@
 """Compile Google Images 2009 + Google Videos 2009 media data bank into site/gmedia_data.js.
 - Uses genuine Google images_logo_sm.gif and video_logo_sm.gif
 - Merges media_img_manifest.json (50) + media_img_custom.json (8) + media_img_pr49.json (163) = 221 images
+- Adds the web09 gallery as on-demand JPEGs shared with video results
 - Enriches every image with real pixel-measured colors, true isBw saturation flag, kind, ext, lang, subjects
 - Reuses existing video thumbnails from maps2009_data.js + brand_yt_convoy.jpg for Google Videos 2009
 """
@@ -175,8 +176,16 @@ def make_repost_variant_src(fp, wm=None, crop=None, q=32):
     im.save(buf, format='JPEG', quality=q, subsampling=2)
     return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
 
+def open_asset(fp):
+    # Small independent SVGs wrap one unmodified JPEG for the static gallery.
+    if str(fp).endswith('.svg'):
+        with open(fp, 'rb') as src:
+            data = src.read().split(b'data:image/jpeg;base64,', 1)[1].split(b'"', 1)[0]
+        return Image.open(BytesIO(base64.b64decode(data, validate=True)))
+    return Image.open(fp)
+
 def analyze_file_colors(fp):
-    im = Image.open(fp).convert('RGB').resize((64, 64), Image.Resampling.BILINEAR)
+    im = open_asset(fp).convert('RGB').resize((64, 64), Image.Resampling.BILINEAR)
     pxs = list(im.getdata())
     buckets = {'red':0,'orange':0,'yellow':0,'green':0,'blue':0,'purple':0,'pink':0,'brown':0,'white':0,'black':0,'gray':0}
     sat_sum = 0.0
@@ -292,11 +301,11 @@ def main():
     fp_by_id = {}
     seen_ids = set()
 
-    def add_record(item, fp):
+    def add_record(item, fp, local_src=None):
         if not os.path.exists(fp) or item['id'] in seen_ids:
             return
         seen_ids.add(item['id'])
-        src = b64file(fp, 'image/jpeg')
+        src = local_src or b64file(fp, 'image/jpeg')
         if item.get('colors') and 'isBw' in item:
             col = item.get('col', item['colors'][0])
             colors = item['colors']
@@ -347,6 +356,23 @@ def main():
 
     base_count = len(images_out)
 
+    # The search frame inherits the site base URL. Keep only the index in
+    # gmedia_data.js so file:// and HTTP load the same on-demand JPEGs.
+    web_videos = []
+    with open(os.path.join(HERE, 'web09.json'), encoding='utf-8') as f:
+        for item in json.load(f):
+            image_id = item['id']
+            rel = 'web09/' + image_id + ('.jpg' if image_id.startswith('web09_site_') or re.fullmatch('web09_10[1-4]_01', image_id) else '.svg')
+            fp = os.path.join(HERE, rel)
+            if image_id in seen_ids or not os.path.isfile(fp):
+                raise ValueError('Missing or duplicate web09 image: ' + image_id)
+            item['tw'], item['th'] = fit_thumb(item['w'], item['h'])
+            add_record(item, fp, 'sites/gsearch/' + rel)
+            base_count += 1
+            if 'video' in item:
+                web_videos.append(dict(item['video'], srcRef=image_id,
+                                       k=item['k'] + ['视频', 'video']))
+
     # 4. Authentic 2009 multi-host repost variants & resource failure states
     import sys
     if HERE not in sys.path:
@@ -355,16 +381,18 @@ def main():
 
     repost_count = 0
     variant_src_count = 0
-    for sp in REPOST_SPECS:
+    # Rules are compiled by pipeline/tools/search_reposts.mjs; keep manual story overrides.
+    with open(os.path.join(HERE, 'reprints.json'), encoding='utf-8') as f:
+        generated = json.load(f)
+    for sp in REPOST_SPECS + generated:
         base_id = sp['base']
         parent = rec_by_id.get(base_id)
         fp = fp_by_id.get(base_id)
         if not parent or not fp:
-            print(f'[WARN] Repost base missing: {base_id}')
-            continue
+            raise ValueError(f'Repost base missing: {base_id}')
         rp_id = f"{base_id}__rp_{sp['suffix']}"
         if rp_id in seen_ids:
-            continue
+            raise ValueError('Duplicate repost id: ' + rp_id)
         seen_ids.add(rp_id)
 
         # Ensure parent & repost share the same clusterId
@@ -402,18 +430,39 @@ def main():
             'subjects': list(parent['subjects']),
             'k': list(parent['k']),
         }
+        rp_rec['k'].extend(['转载', '转帖', 'repost', 'mirror'])
+        rp_rec['k'].extend(sp.get('tags', []))
+        if status in ('is', 'baidu', '163', 'sina'):
+            rp_rec['k'].extend(['防盗链', 'hotlink'])
+        elif status == 'pb':
+            rp_rec['k'].extend(['带宽超限', 'bandwidth exceeded'])
         if status:
             rp_rec['status'] = status
         if fail_mode:
             rp_rec['failMode'] = fail_mode
         if sp.get('wm'):
             rp_rec['wm'] = sp['wm']
+            rp_rec['k'].extend(['水印', '水印图', 'watermark', 'watermarked', sp['wm']])
+            if 'stamp' in sp:
+                rp_rec['stamp'] = sp['stamp']
+        if 'q' in sp:
+            rp_rec['jpegQuality'] = sp['q']
+        if sp.get('trim'):
+            rp_rec['trim'] = sp['trim']
 
         if fail_mode == 'thumb':
             # Thumbnail itself is a hotlink placeholder or Chrome 3.0 404 box (zero duplicate base64!)
             rp_rec['srcRef'] = base_id
             if status in ('pb', 'is', 'baidu', '163', 'sina'):
                 rp_rec['tw'], rp_rec['th'] = (146, 90) if status in ('baidu', '163', 'sina') else (142, 96)
+        elif sp.get('asset'):
+            asset = os.path.join(HERE, sp['asset'])
+            with open_asset(asset) as variant:
+                if variant.size != (sp['w'], sp['h']):
+                    raise ValueError('Stale repost dimensions: ' + rp_id)
+            rp_rec['src'] = 'sites/gsearch/' + sp['asset']
+            rp_rec['col'], rp_rec['colors'], rp_rec['isBw'] = analyze_file_colors(asset)
+            variant_src_count += 1
         elif sp.get('wm') or sp.get('crop') or sp.get('q'):
             rp_rec['src'] = make_repost_variant_src(fp, wm=sp.get('wm'), crop=sp.get('crop'), q=sp.get('q', 32))
             variant_src_count += 1
@@ -502,6 +551,8 @@ def main():
         if site_k:
             vrec['site'] = site_k
         videos_out.append(vrec)
+
+    videos_out.extend(web_videos)
 
     broken_map = {
         'pb': make_hotlink_placeholder('pb'),

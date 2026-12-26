@@ -1,0 +1,45 @@
+# Southern airwaves · 个人预览
+
+基于 7876c90。完整解压后，在桌面浏览器打开 site/index.html，点击登录头像。地图、地形、夜景共用同一套控制线。地图模式下容易看到电视雪花，夜景下容易看到潮汐区的灯光变化。
+
+## 控制线
+
+以仓库 2009 年设定为前提。政权领土是架空推演，使用 AWS Terrain Tiles 的 z8 Terrarium 高程和原图陆地轮廓。控制半径是对地形与城镇联系的设计判断，不代表真实政区界线。北卡罗来纳沿海控制延伸至威尔明顿，罗利仍在静默区。富兰克林维持历史州线。游击政府使用 7876c90 原边界与夜景，和富兰克林分别改为 #608FC2、#527FB8。基列沿北卡外滩群岛和海湾的陆地边缘闭合。西弗吉尼亚南部以煤田与河谷为重心。蒙哥马利向塞尔玛沿河推进，迪凯特沿纺织城镇联通梅肯。
+
+新夜景采用 NASA GIBS VIIRS Black Marble 2016 亮度作为空间参考，灯光强度为情景设定。图中县级属性采用多数面积规则，实际图形与点击判定使用政权多边形。量化后个别接缝仍可能存在亚像素级交叠。
+
+## 静默区
+
+细雪花每帧跳动。三个尺度的竖向增益色块每 360 毫秒变化一次。两次错位间隔约 2.7 至 7.8 秒，每次约 195 毫秒，跟随信号移动的是雪花和 Radio Silence。开启减少动态效果后停用错位并固定竖纹。古地名随地理位置平移，字幅在缩放时保持固定，窄屏和小比例尺时自动避让。仅在静默区显现，部分词尾会隐没在控制线内。
+
+| 地名 | 字体 | 位置 |
+|---|---|---|
+| Alleghanies | UT Nikahan Script Trial | 阿巴拉契亚东北段 |
+| Stony Mountains | North Avellion Demo | 落基山脉 |
+| Pays des Illinois | Quiet Story Script Demo | 伊利诺伊地区 |
+| Great American Desert | Quiet Story Regular Demo | 大平原 |
+| Ohio Country | The Billion Monoline | 俄亥俄地区 |
+| Old Southwest | Ocean Delight | 密西西比至阿拉巴马 |
+| La Louisiane | The Billion | 密西西比下游 |
+| La Florida | CS Bonjour Demo | 东南沿海腹地 |
+
+取自不同时期的地图用语。示例可参阅 [1879 年阿巴拉契亚条目](https://en.wikisource.org/wiki/The_American_Cyclop%C3%A6dia_(1879)/Appalachian_Mountains)、[伊利诺伊史料](https://dnrhistoric.illinois.gov/content/dam/soi/en/web/dnrhistoric/research/documents/vol3n2frenchpeoplepp.pdf)、[路易斯安那历史地图](https://louisianastatemuseum.org/map-collection/carte-de-la-louisiane-et-du-cours-du-mississipi-sic-0) 与 [大平原旧称](https://www.digitalhistory.uh.edu/disp_textbook.cfm?psid=3148&smtid=2)。
+
+本包供个人非商业审阅。只含八幅固定题字，没有字体文件。公开发行前请核对各作者授权或更换字体并重新生成题字。
+
+## 重建
+
+在仓库根目录操作。Python 需要 numpy、shapely 2、scipy、rasterio、scikit-image、pillow、fonttools、uharfbuzz，另需 Node 与 npm。首次地形、夜光下载需要联网。夜景基于原始版本文件处理一次，重复重建请使用干净的 7876c90 底图和原始夜景输入。运行成品无需重建。
+
+```sh
+mkdir -p pipeline/work/south
+git show 7876c90:site/map.topo.json > pipeline/work/south/base.json
+(cd pipeline/tools && npm ci)
+python pipeline/tools/south.py
+node pipeline/tools/south.mjs
+(cd pipeline/tools && python v2_labels.py && python south_lights.py)
+cp pipeline/build/labels.json site/labels.json
+# 以下一步仅在需要重新制作题字时执行，字体从本地另备
+python pipeline/tools/inscriptions.py ../Script-Set
+python site/bundle.py site/src.html site/index.html
+```
