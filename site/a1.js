@@ -222,11 +222,12 @@ function render() {
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  ctx.drawImage(S.labelSnap, 0, 0);
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // Capture geography separately so inscriptions keep their CSS size during pinch zoom.
   S.frame = snapCanvas(S.frame);
   var fc = S.frame.getContext('2d'); fc.setTransform(1, 0, 0, 1, 0, 0); fc.drawImage(canvas, 0, 0);
   S.frameT = S.t;
+  if (window.FX) FX.names();
+  ctx.drawImage(S.labelSnap, 0, 0);
   updateScale(); updateInfoPos(); if (window.updateSlider) updateSlider();
   if (window.Lights) Lights.sync();
   if (window.FX) FX.start();
@@ -239,6 +240,8 @@ function quickDraw() {
   ctx.fillStyle = S.mode === 'night' ? '#02050B' : '#A5BEDE'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(S.frame, (t.x - r * t0.x) * dpr, (t.y - r * t0.y) * dpr, S.frame.width * r, S.frame.height * r);
+  if (window.FX) FX.names(true);
+  ctx.drawImage(S.labelSnap, (t.x - r * t0.x) * dpr, (t.y - r * t0.y) * dpr, S.frame.width * r, S.frame.height * r);
   updateScale(); updateInfoPos(); if (window.updateSlider) updateSlider();
 }
 

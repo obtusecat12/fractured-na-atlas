@@ -1,0 +1,44 @@
+{
+  "seed": "2009-11-05",
+  "hosts": {
+    "stock":   {"tags":["商业水印图","图库","斜水印","样张","stock","preview"],"domain":"thumbs.dreamstime.com","path":"preview/09","quality":61,"bound":600,"stamp":"proof","title":"Stock Photo"},
+    "catalog": {"tags":["商业水印图","图库","底栏水印","stock"],"domain":"images.fotosearch.com","path":"comp","quality":53,"bound":540,"stamp":"strip","title":"Royalty Free Images"},
+    "forum":   {"tags":["论坛","论坛转载","photobucket"],"domain":"i188.photobucket.com","path":"albums/z18/roadcam","quality":43,"bound":480,"crop":0.04,"title":"Re: My photos","errors":{"pb":[5,12]}},
+    "mirror":  {"tags":["图床","imageshack"],"domain":"img269.imageshack.us","path":"img269","quality":33,"bound":400,"crop":0.065,"title":"ImageShack","errors":{"is":[7,9]}},
+    "blog":    {"tags":["博客","blogger"],"domain":"3.bp.blogspot.com","path":"_Qp6dA7/s400","quality":55,"bound":400,"title":"From my blog","errors":{"404":[2,8]}},
+    "cnblog":  {"tags":["新浪博客","博客","新浪"],"domain":"s7.sinaimg.cn","path":"bmiddle","quality":52,"bound":490,"stamp":"blog","title":"新浪博客","lang":"zh","errors":{"sina":[4,10]}},
+    "album":   {"tags":["百度空间","相册","百度"],"domain":"hiphotos.baidu.com","path":"oldstreet/pic/item","quality":41,"bound":500,"title":"百度空间相册","lang":"zh","errors":{"baidu":[8,11]}},
+    "netease": {"tags":["网易相册","网易","相册"],"domain":"img.ph.126.net","path":"photo/2009","quality":47,"bound":520,"stamp":"album","title":"网易相册","lang":"zh","errors":{"163":[4,12]}},
+    "tech":    {"tags":["中关村在线","zol"],"domain":"img2.zol.com.cn","path":"product/2009","quality":49,"bound":640,"stamp":"tech","title":"中关村在线图赏","lang":"zh"},
+    "tv":      {"tags":["台标","电视台","新闻台","角标","station","tv"],"domain":"media.valley8news.com","path":"2009/stills","quality":46,"bound":640,"crop":0.025,"stamp":"tv","title":"Valley 8 News"},
+    "wall":    {"tags":["壁纸站","desktop"],"domain":"wallpaperswide.com","path":"thumbs","quality":64,"bound":640,"stamp":"wall","title":"Free Desktop Backgrounds"},
+    "archive": {"tags":["档案编号","底片编号","archive"],"domain":"photos.historylink.org","path":"files/prints","quality":52,"bound":500,"stamp":"archive","title":"Photo Archive"}
+  },
+  "routes": [
+    {"match":"^web09_(01|05|12)_","percent":24,"second":20,"hosts":["stock","catalog","blog"]},
+    {"match":"^web09_(03|102|103)_","percent":50,"second":38,"hosts":["cnblog","album","netease"]},
+    {"match":"^web09_(04|19)_","percent":30,"second":25,"hosts":["tech","mirror","cnblog"]},
+    {"match":"^web09_(07|11)_","percent":25,"second":25,"hosts":["wall","mirror","blog"]},
+    {"match":"^web09_(02|06|08|09|13|18|20)_","percent":23,"second":25,"hosts":["forum","mirror","blog"]},
+    {"match":"^web09_plus01_","percent":70,"second":25,"hosts":["forum","blog","mirror"]},
+    {"match":"^web09_plus02_","percent":75,"second":45,"hosts":["cnblog","netease","album"]},
+    {"match":"^web09_plus03_","percent":80,"second":40,"hosts":["tv","forum","blog"]},
+    {"match":"^web09_plus04_","percent":75,"second":30,"hosts":["archive","blog","mirror"]},
+    {"match":"^web09_plus05_","percent":50,"second":25,"hosts":["tech","forum","blog"]},
+    {"match":"^web09_plus06_","percent":100,"second":60,"hosts":["stock","catalog"]},
+    {"match":"^web09_plus07_","percent":45,"second":20,"hosts":["forum","mirror"]},
+    {"match":"^web09_plus15_","percent":45,"second":20,"hosts":["blog","mirror"]},
+    {"match":"^web09_plus16_","percent":50,"second":20,"hosts":["blog","forum"]},
+    {"match":"^web09_plus18_","percent":60,"second":25,"hosts":["forum","mirror","blog"]},
+    {"match":"^web09_plus08_","percent":75,"second":35,"hosts":["wall","blog","mirror"]}
+  ],
+  "overrides": {
+    "web09_101_01":["catalog","forum","blog"],
+    "web09_102_01":["cnblog","album","netease"],
+    "web09_103_01":["netease","album","cnblog"],
+    "web09_104_01":["forum","mirror","blog"],
+    "web09_plus03_09":["tv","forum"],
+    "web09_plus06_09":["stock","catalog"],
+    "web09_plus05_05":["tech","mirror"]
+  }
+}

@@ -133,8 +133,64 @@ for (const q of ['网吧', 'internet cafe']) {
   check(!GMEDIA_DATA.images.some(x => x.id.startsWith('patina_')), 'All 6 old AI patina_* images replaced');
   const baseImgs = GMEDIA_DATA.images.filter(x => !x.repostOf);
   const repostImgs = GMEDIA_DATA.images.filter(x => !!x.repostOf);
-  check(baseImgs.length === 221, `Canonical base image count == 221 (got ${baseImgs.length})`);
+  const gallery = require('./web09.json');
+  const added = baseImgs.filter(x => x.id.startsWith('web09_'));
+  check(baseImgs.length - added.length === 221, 'All 221 original images remain');
+  check(added.length === gallery.length && added.length >= 1000, 'Full web09 gallery compiled');
+  const assets = new Map(added.map(x => [x.id, x.src]));
+  check(assets.size === gallery.length && new Set(assets.values()).size === gallery.length,
+    'One independent file per new image');
+  check(gallery.every(x => require('fs').existsSync(__dirname + '/../../' + assets.get(x.id))),
+    'All on-demand image paths resolve');
+  const covers = GMEDIA_DATA.videos.filter(v => v.srcRef);
+  check(covers.length === gallery.filter(x => x.video).length && covers.every(v => assets.has(v.srcRef)),
+    'Shared video covers resolve');
+  for (const q of ['苹果', '香蕉', '西瓜', 'apple', 'banana', 'watermelon']) {
+    check(GMEDIA.runImages(q, {}).items.some(x => x.id === 'web09_101_01'), 'Fruit still life: ' + q);
+    check(GMEDIA.runVideos(q, {}).items.some(v => v.srcRef === 'web09_101_01'), 'Fruit video: ' + q);
+  }
+  for (const [q, group] of [['网站截图','site'],['横幅','10'],['图标集合','15'],['商业水印图','16'],
+    ['PPT图','17'],['memes','18'],['PS教程','19'],['网页模版','site']]) {
+    check(GMEDIA.runImages(q, {}).items.slice(0, 10).some(x => x.id.startsWith('web09_' + group + '_')),
+      'First page includes the requested format: ' + q);
+  }
+  check(GMEDIA.runImages('英文网页截图', {}).items.filter(x => x.id.startsWith('web09_site_')).length === 18,
+    'All eighteen standalone English pages indexed');
+  check(GMEDIA.renderVideos({query:'教程', lang:'zh', vidOpts:{}}).includes('sites/gsearch/web09/'),
+    'Video results render the shared JPEG paths');
   check(repostImgs.length >= 50, `Authentic 2009 repost variants >= 50 (got ${repostImgs.length})`);
+
+  const manifest = require('./reprints.json');
+  const index = new Map(GMEDIA_DATA.images.map(im => [im.id, im]));
+  const copies = manifest.map(m => index.get(m.base + '__rp_' + m.suffix));
+  check(copies.length > 0 && copies.every(x => x && x.repostOf &&
+    x.clusterId === index.get(x.repostOf).clusterId && x.d !== index.get(x.repostOf).d),
+    'Reposts join the original cluster under a different publisher');
+  check(copies.every(x => x.failMode === 'thumb' ? x.srcRef === x.repostOf :
+    x.src.startsWith('sites/gsearch/reprints/') && require('fs').existsSync(__dirname + '/../../' + x.src)),
+    'Only thumbnail failures skip the derivative JPEG');
+  check(copies.some(x => x.failMode === 'thumb' && x.status) &&
+    copies.some(x => x.failMode === 'remote' && x.src && x.status), 'Distinct thumbnail and full-size failures');
+  check(new Set(copies.filter(x => x.wm).map(x => x.stamp)).size === 8,
+    'All eight host watermark presets generated');
+  for (const query of ['水果水印', 'fruit watermark']) {
+    const matches = GMEDIA.runImages(query, {}).items;
+    check(matches.some(x => x.id === 'web09_plus06_09__rp_stock') &&
+      matches.every(x => (x.wm || x.k.includes('watermark')) && /水果|fruit/i.test(x.k.join(' '))),
+      'Subject and watermark must both match ' + query);
+  }
+  const tv = GMEDIA.runImages('车队台标', {}).items;
+  check(tv.length === 1 && tv[0].id === 'web09_plus03_09__rp_tv', 'News station bug on the convoy');
+  const locks = GMEDIA.runImages('防盗链', {}).items;
+  check(locks.length > 0 && locks.every(x => x.failMode), 'Hotlink query returns blocked images');
+  const cafes = GMEDIA.runImages('网吧转载', {}).items;
+  check(cafes.some(x => x.repostOf === 'web09_103_01') && cafes.every(x => x.repostOf),
+    'Chinese repost query excludes originals');
+  check(GMEDIA.runImages('网吧 -转载', {}).items.every(x => !x.repostOf), 'Exclude mirrored copies');
+  const related = GMEDIA.runSimilarImages('web09_103_01', {}).items;
+  check(related.slice(0,3).every(x => x.repostOf === 'web09_103_01') &&
+    new Set(related.slice(0,3).map(x => x.d)).size === 3, 'Similar Images groups three hosts first');
+  check(GMEDIA.runImages('短波', {}).items.some(x => x.id === 'web09_site_13'), 'Radio hobbyist page indexed');
 
   // Similar Images surfaces same-cluster reposts (different hosts/sizes/watermarks/mirrors) first
   const simN97 = GMEDIA.runSimilarImages('nokia_n97', {});

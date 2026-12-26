@@ -2,6 +2,10 @@
 更新：2026-11-14。规则：慢慢做、质量优先、节省额度。
 
 ## 进行中 / 下一步
+- [x] 2026-12-26　恢复阿巴拉契亚原边界和夜景，保留两种新蓝色。校正北卡沿海与外滩群岛，修复 Google 首页在手机上的按钮、输入框和黄框排版。
+- [x] 2026-12-25　图片搜索新增 198 张原图、64 条视频结果和 446 条自动转载。站点水印、转载概率和图床失效状态见[配置说明](SEARCH_REPRINTS.md)。
+- [x] 2026-12-24　Google 图片与视频新增 1,152 张独立 JPEG，含 12 张单独生成的英文网页与 4 张大幅照片。其余 1,136 张为分切的搜索缩略图。排除了第一版拼版网站。380 条模拟视频结果共用对应封面，不含视频流。新增图像、页面、来源和播放数据均为模拟素材，非网页存档。索引见 `site/sites/gsearch/web09.json`，文件由搜索页按需加载。更新中英文 FCC 403 提示和返回按钮。运行 `python site/sites/gsearch/mkgmedia.py`、`python site/bundle.py site/src.html site/index.html`，再执行 `node site/sites/gsearch/test_search2009.js`。
+- [x] 2026-12-22　南方地形边界、海岸驻军、静默区断续竖向噪声与八处旧地名的个人预览。详见 [制作说明](SOUTH.md)。
 - [x] **[2009 Google 网页与图片搜索改造计划](SEARCH_2009_PLAN.md)（2026-12-18）**：接入 PR #49 两批素材共 163 张（113 张独立 JPEG + 50 张 101–150 网页 PNG，排除 7 张拼贴图），替换旧版 6 张 AI 包浆图后总图库为 221 张优化 JPEG（`site/gmedia_data.js` 2.60 MB 懒加载）；新增共享解析器 `site/gquery.js`（引号/排除词/`site:`/`filetype:`、型号保护、中英别名、纠错建议），网页搜索升级为构建期倒排索引 + BM25F（`site/gsearch.js`、`mkgsearch.py`），图片搜索移除强行补位 64 条/固定裂图/假灰度并改为多维归一排序 + 同源簇折叠 + 动态分页（`site/gmedia.js`、`mkgmedia.py`）；附可复现验收脚本 `site/sites/gsearch/test_search2009.js`（184 项断言全过，Top-1 100%）。
 - [x] **雅虎财经 2009-11-05 首页**（2026-11-22，书签「Yahoo! Finance」）：Wayback 2009-11-06 04:13 UTC 存档的原始 HTML、CSS、雪碧图（`site/sites/yf/src`、`res.json`），按原样式重画市场概要走势图（`charts.py`、`mkcharts.py`），`mkyf.py` 生成 `site/yfpage.js`。内容是米林顿核爆次日：太平洋交易所熔断一小时，威尔希尔 5000 收跌 9.87%；道指 5 月 28 日起停算；基列区和静默区公司不出现或已迁移。设定见 `docs/MARKETS_2009.md`。与原页面并排截图比对过（thum.io / mshots，经 htmlpreview 打开 `yf_preview.html`）。
 - [x] CNN 首页时间线改为与维基一致（2026-11-27）。

@@ -1304,7 +1304,8 @@
         '.ob-trgrid{flex-direction:column}#brs td{padding:2px 12px 2px 0;font-size:12px}' +
         '#bsf input[type=text]{width:calc(100% - 76px);max-width:240px}' +
       '}' +
-    '</style></head><body>' +
+    'html{-webkit-text-size-adjust:100%;text-size-adjust:100%}input[type=submit],input[type=text],#qinp,#sbtn{-webkit-appearance:none;appearance:none;border-radius:0;color:#000}input[type=submit],#sbtn{background:linear-gradient(#fff,#e2e2e2);border:1px solid #999}' +
+      '</style></head><body>' +
       '<div id="gbar">' +
         '<div class="glk"><b>' + L('网页', 'Web') + '</b>' +
           '<a href="#" data-tab="images">' + L('图片', 'Images') + '</a>' +
