@@ -194,6 +194,26 @@ for (const q of ['网吧', 'internet cafe']) {
     const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
     check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
   }
+  const relics = q => GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_relic_') && !x.repostOf);
+  const categories = {'中国古董':'china','欧洲古董':'europe','古家具':'furniture','美国古董':'usa',
+    '东南亚古董':'southeast','南亚古董':'south','俄罗斯古董':'russia','教堂':'church','墓葬':'burial','哥特':'gothic'};
+  for (const [q, group] of Object.entries(categories)) {
+    const hits = relics(q).filter(x => x.id.startsWith('web09_relic_' + group + '_'));
+    const expected = {church:12, burial:12, gothic:6, furniture:6}[group] || 7;
+    check(new Set(hits.map(x => x.id)).size === expected, 'Original images for ' + q);
+  }
+  for (const [q, group] of Object.entries({'south asian antiques':'south','southeast asian antiques':'southeast','antique furniture':'furniture'})) {
+    const hits = relics(q);
+    check(hits.length && hits.every(x => x.id.startsWith('web09_relic_' + group + '_')), 'Specific antique query for ' + q);
+  }
+  check(relics('美国古董收音机').length === 1, 'Match both location and object');
+  for (const q of ['南亚古董', '南亚', '印度']) {
+    const hits = relics(q);
+    check(hits.length && hits.every(x => !x.id.startsWith('web09_relic_southeast_')), 'Distinct regional results for ' + q);
+  }
+  for (const [q, item] of Object.entries({'陵园':'burial_04','墓穴':'burial_03','samovar':'russia_01','gargoyle':'gothic_03','皮影':'southeast_03'})) {
+    check(relics(q).some(x => x.id === 'web09_relic_' + item), 'Find an individual image for ' + q);
+  }
   for (const q of ['中文水印','英文水印']) {
     const hits = GMEDIA.runImages(q, {}).items;
     check(hits.length && hits.every(x => x.wm && x.k.includes(q)), 'Only tagged copies for ' + q);

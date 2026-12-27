@@ -74,6 +74,13 @@
 
   // Curated 2009 Chinese lexicon for longest-match CJK segmentation
   var ZH_DICT = [
+    '古董', '古玩', '中国古董', '中国古玩', '欧洲古董', '欧洲古玩', '西洋古董', '美国古董', '美国古玩',
+    '古家具', '古董家具', '古典家具', '老家具', '东南亚古董', '南亚古董', '东南亚古玩', '南亚古玩',
+    '东南亚', '南亚', '印度古董', '俄罗斯古董', '俄罗斯古玩', '俄国古董', '收藏品', '老物件',
+    '青花瓷', '铜镜', '文房四宝', '紫砂壶', '景泰蓝', '圈椅', '留声机', '茶炊', '套娃', '圣像画',
+    '教堂', '大教堂', '教堂内部', '东正教堂', '哥特', '哥特式', '哥特建筑', '哥特教堂', '哥特式教堂',
+    '哥特式建筑', '玫瑰窗', '花窗玻璃', '彩色玻璃', '石像鬼', '修道院', '墓穴', '陵园', '墓园', '陵墓',
+    '墓地', '地下墓穴', '公墓', '墓葬', '墓道', '石棺', '皇陵', '墓碑', '天使雕像',
     '家居用品', '生活用品', '日用品', '厨房用品', '厨房用具', '厨具', '厨房', '卧室用品', '客厅用品',
     '浴室用品', '浴室', '卫浴用品', '卫生间用品', '卫生间', '洗手间', '洗漱用品', '床上用品',
     '平底锅', '电饭锅', '电饭煲', '砧板', '打蛋器', '咖啡机', '咖啡壶', '烤面包机', '沥水架', '洗洁精',
@@ -376,7 +383,12 @@
   var _reCache = {};
   function hasWord(textLower, termLower) {
     if (!textLower || !termLower) return false;
-    if (hasCJK(termLower)) return textLower.indexOf(termLower) !== -1;
+    if (hasCJK(termLower)) {
+      // Keep distinct regions separate even when one name contains the other.
+      if (termLower.indexOf('南亚') === 0) textLower = textLower.replace(/东南亚/g, ' ');
+      if (termLower === '印度') textLower = textLower.replace(/印度尼西亚/g, ' ');
+      return textLower.indexOf(termLower) !== -1;
+    }
     // ASCII / alphanumeric word boundary check
     var re = _reCache[termLower];
     if (!re) {

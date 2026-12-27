@@ -203,6 +203,8 @@
     // the requested marked copy merely by matching the subject.
     var wantsCopy = parsed.terms.some(function (t) { return /^(转载|转帖|repost|reposts|reposted)$/.test(t); });
     var wantsMark = parsed.terms.some(function (t) { return /^(水印|水印图|watermark|watermarked)$/.test(t); });
+    // Matching only "antiques" mixes unrelated regions and objects into narrow queries.
+    var wantsAntiques = parsed.terms.some(function (t) { return /(?:古董|古玩)$|^antiques?$/.test(t); });
     var wantsVariant = wantsCopy || wantsMark || parsed.terms.some(function (t) {
       return /^(中文水印|英文水印|台标|角标|防盗链|带宽超限|图床|新浪博客|网易相册|百度空间|斜水印|底栏水印|商业水印图|hotlink)$/.test(t);
     });
@@ -348,7 +350,7 @@
 
       // HARD CORE-ENTITY GATE: must have solid evidence for core entity (prevents "black cat" -> black iPhone!)
       if (coreTotal > 0 && coreMatched === 0 && compoundBoost < 0.7) continue;
-      if (wantsVariant && coreMatched < coreTotal) continue;
+      if ((wantsVariant || wantsAntiques) && coreMatched < coreTotal) continue;
 
       // For multi-entity queries (e.g. "canon powershot", "网吧 比赛 海报"), require >= 50% core coverage unless exact compound matched
       var coreCov = coreTotal > 0 ? (coreMatched / coreTotal) : 1;
