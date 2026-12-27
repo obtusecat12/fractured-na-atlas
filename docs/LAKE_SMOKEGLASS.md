@@ -34,7 +34,7 @@
 
 旧水体图层有 170 条记录。移除三个重复几何和一个空记录。用 [Natural Earth 1:10m 湖泊与水库](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)按空间重叠匹配并改进 50 个轮廓。金字塔湖在本设定中并入烟镜湖，最终 166 条。该比例尺仍然做了概括，水面也没有复原到 2009 年某一天的实测水位。噪声按控制区和水体分别扣除。缩放后湖岸会显示细线，鼠标悬停可查看已命名水体。
 
-从合入前的固定输入重建。需要 Shapely 2、numpy、pyshp、pyproj 和 Node sharp。若要重算烟镜湖高程，先运行上面的 smokeglass.py。
+下列命令仅生成早期烟镜湖版本。重建含另外两座湖的当前地图请按[两湖说明](LAKES_2009.md)操作。需要 Shapely 2、numpy、pyshp、pyproj 和 Node sharp。若要重算烟镜湖高程，先运行上面的 smokeglass.py。
 
 ```sh
 git show 762c6ad7d6f60f79b96d5aaa112fd217b6cce6ae:site/map.topo.json > /tmp/pre-lake.json

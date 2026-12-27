@@ -52,7 +52,7 @@
       });
       if (window.setMode) setMode(saved.map.mode);
       // An explicit lake link takes priority over this tab's last camera.
-      if (new URLSearchParams(location.search).get('lake') !== '1') {
+      if (!D.scenarioLakes.has(new URLSearchParams(location.search).get('lake'))) {
         var kk = saved.map.k || S.t.k;
         var T = d3.zoomIdentity.scale(kk).translate(saved.map.x / kk, saved.map.y / kk);
         sel.call(zoom.transform, T);

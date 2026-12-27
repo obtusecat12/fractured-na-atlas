@@ -179,6 +179,10 @@ for (const q of ['网吧', 'internet cafe']) {
     check(hits.length >= n, 'Search original archive images for ' + q);
     check(GMEDIA.runVideos(q, {}).items.length > 0, 'Find archive previews for ' + q);
   }
+  for (const [q, n] of Object.entries({'办公室':9,'办公用品':5,'家具':8,'文件柜':1,'订书机':1,'office':9,'furniture':8,'stapler':1})) {
+    const rows = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_workroom_') && !x.repostOf);
+    check(new Set(rows.map(x => x.id)).size >= n, 'Find original workroom photos for ' + q);
+  }
   for (const q of ['中文水印','英文水印']) {
     const hits = GMEDIA.runImages(q, {}).items;
     check(hits.length && hits.every(x => x.wm && x.k.includes(q)), 'Only tagged copies for ' + q);

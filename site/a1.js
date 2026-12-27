@@ -50,11 +50,11 @@ function initData() {
   D.countries = fc('countries');
   D.lakes = fc('lakes');
   D.waterTest = document.createElement('canvas').getContext('2d');
+  D.scenarioLakes = new Map();
   D.lakes.features.forEach(function (f) {
     f.bounds = gpath.bounds(f);
     if (f.properties.kind === 'scenario') {
-      D.smoke = f;
-      D.smokeBounds = f.bounds;
+      D.scenarioLakes.set(f.properties.key || '1', f);
     }
   });
   D.rivers = fc('rivers');
@@ -247,13 +247,15 @@ function drawCivilBorders() {
 }
 
 // Last opaque layer above the relief, lights and submerged roads.
-function drawSmokeglass() {
+function drawScenarioLakes() {
   var t = S.t, d = S.dpr, night = S.mode === 'night';
   ctx.save();
   ctx.setTransform(d*t.k, 0, 0, d*t.k, d*t.x, d*t.y);
   ctx.lineJoin = 'round';
-  fillF(D.smoke, night ? '#061322' : '#A5BEDE');
-  strokeF(D.smoke, night ? '#526675' : '#7098BA', .9);
+  D.scenarioLakes.forEach(function (lake) {
+    fillF(lake, night ? '#061322' : '#A5BEDE');
+    strokeF(lake, night ? '#526675' : '#7098BA', .9);
+  });
   ctx.setTransform(d, 0, 0, d, 0, 0);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
@@ -271,6 +273,8 @@ function drawSmokeglass() {
     if (mode !== 'zh') line(en, mode === 'en' ? 0 : 7, 'italic '+size+'px Georgia,"Times New Roman",serif');
     ctx.restore();
   }
+  if (t.k >= 1.3) name(2624.8, 1613, -1.54, '阿 加 西 兹 湖', 'Lake Agassiz', 15, 71);
+  if (t.k >= 2) name(1946, 2324, 1.35, '卡 惠 拉 湖', 'Lake Cahuilla', 14, 36);
   if (t.k >= 3) name(1912.2, 1906.8, -1.02, '烟  镜  湖', 'Lake Smokeglass', 14, 17);
   if (t.k >= 6) {
     name(1873.8, 1953.5, 1.39, '金字塔湾', 'Pyramid Arm', 11, 13);
@@ -294,7 +298,7 @@ function render() {
   lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, S.labelSnap.width, S.labelSnap.height);
   ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads();
   drawCivilBorders();
-  if (D.smoke) drawSmokeglass();
+  drawScenarioLakes();
   drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();

@@ -6,7 +6,7 @@ from pathlib import Path
 from functools import lru_cache
 from pyproj import Transformer
 from shapely.geometry import box
-from shapely.ops import transform
+from shapely.ops import transform, unary_union
 
 HERE = Path(__file__).resolve().parent
 TOOLS = HERE.parents[1]/'pipeline/tools'
@@ -21,7 +21,7 @@ def layer(key):
 states = layer('states')
 areas = layer('factions')
 countries = [transform(inv,f['geom'].buffer(0)) for f in features(topo,arcs,'countries') if f['geom']]
-lake = next(transform(inv,f['geom']) for f in features(topo,arcs,'lakes') if f['properties'].get('kind')=='scenario')
+lake = unary_union([transform(inv,f['geom']) for f in features(topo,arcs,'lakes') if f['properties'].get('kind')=='scenario'])
 # The primary article describes the full legal state. Only Sequoyah also
 # distinguishes territory administered in November 2009, including Pawnee.
 civil = {'frk':'FR', 'dst':'DS', 'sequoyah':'SQ'}
