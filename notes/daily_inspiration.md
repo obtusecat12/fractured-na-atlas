@@ -191,3 +191,8 @@
 - Flag of Birmingham, Alabama — https://en.wikipedia.org/w/index.php?title=Flag_of_Birmingham,_Alabama&action=raw — 1925 年红白红竖三色+红星市徽，Idyl King Sorsby 为 1921 半世纪庆设计，阿拉巴马/查塔努加方向旗参考。
 - Flag of Louisville, Kentucky — https://en.wikipedia.org/w/index.php?title=Flag_of_Louisville,_Kentucky&action=raw — 现行 2003 合并旗；2009 年条目须用蓝底金百合+13星的 1934–2003 旧旗之外的合并后版本，肯塔基方向政权参考。
 - Flag of Raleigh, North Carolina — https://en.wikipedia.org/w/index.php?title=Flag_of_Raleigh,_North_Carolina&action=raw — 红白红竖三色，正反面图案不同（市徽/雷利爵士纹章），夏洛特(mcs)邻近的北卡旗参考。
+## 2026-12-27
+- FOTW: Columbia, South Carolina — https://www.crwflags.com/fotw/flags/us-sccol.html — 2009 年仍用 1912 年深蓝底+市徽（正义女神）+玉米与棉花的旧旗（2020 才换），南卡首府方向政权旗/页面须用旧版；FOTW 页引自 NAVA《Raven》9-10。
+- FOTW: Huntsville, Alabama — https://www.crwflags.com/fotw/flags/us-alhun.html — 2009 年 3 月市政府答复"没有市旗"，只有市徽，可作"无旗城市用蓝底市徽凑旗"的设定与 2009 口吻 FOTW 条目参考（阿拉巴马北部/查塔努加邻近）。
+- FOTW: Greenville, South Carolina — https://www.crwflags.com/fotw/flags/us-scgrv.html — 2008 年 11 月管理处答复"无市旗"，只有市徽，山麓地带政权可借此写"政权须自造旗"的背景。
+- FOTW: Orlando, Florida — https://www.crwflags.com/fotw/flags/us-fl-ol.html — 2009 年用的是 1980–2017 旧旗（Lake Eola 湖景+楼树，五色，曾随航天飞机升空），2017 新旗不可用；佛罗里达中部政权旗参考。
