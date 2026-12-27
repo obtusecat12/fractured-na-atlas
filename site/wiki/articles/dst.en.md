@@ -3,7 +3,7 @@
 > {{Current}} The section on the 2009 crisis documents a **current event**. Information may change rapidly as the event progresses, and initial news reports may be unreliable.
 > {{About}} This article is about the U.S. state. For the provisional government of 1849–1851, see [[State of Deseret (1849)]].
 
-**Deseret** is a [[U.S. state|state]] in the [[Western United States]], on the western edge of the [[Colorado Plateau]] where it meets the [[Great Basin]]. It is bordered by [[Utah]] to the north, west and south and by [[Colorado]] to the east. It has a land area of about 11,170 square miles. Its population was 56,409 at the [[United States Census, 2000|2000 census]], the smallest of any state. The capital is [[Manti, Deseret|Manti]] and the largest city is [[Richfield, Deseret|Richfield]].
+**Deseret** is a [[U.S. state|state]] in the [[Western United States]], on the western edge of the [[Colorado Plateau]] where it meets the [[Great Basin]]. It is surrounded by [[Utah]]. It has a land area of about 11,170 square miles. Its population was 56,409 at the [[United States Census, 2000|2000 census]], the smallest of any state. The capital is [[Manti, Deseret|Manti]] and the largest city is [[Richfield, Deseret|Richfield]].
 
 The name comes from the [[Book of Mormon]], where it means "honeybee". [[Latter Day Saint]] settlers organized the provisional [[State of Deseret (1849)|State of Deseret]] in 1849. On January 4, 1896, the central counties around the Sanpete and Sevier valleys were admitted to the Union as the State of Deseret, on the same day as Utah.<ref>1</ref>
 

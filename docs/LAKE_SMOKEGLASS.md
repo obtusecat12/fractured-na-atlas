@@ -1,6 +1,6 @@
 # 烟镜湖 · Lake Smokeglass
 
-**架空地理试图**　打开 `/?lake=1` 可直接定位内华达州西北部。去掉参数即恢复原地貌。烟镜湖、烟溪湾、金字塔湾均为图内拟名，取意 Smoke Creek 和暗色镜面，不是当地原住民地名。场景沿用 2009 年地图的边界和交通数据，仅改变显示与水面命中判定。
+**2009 年地图的架空湖泊**　默认显示。打开 `/?lake=1` 可直接定位内华达州西北部。烟镜湖、烟溪湾、金字塔湾均为图内拟名，取意 Smoke Creek 和暗色镜面，不是当地原住民地名。另见[候选湖资料](LAKE_RESEARCH.md)。
 
 ## 为什么选这里
 
@@ -24,6 +24,23 @@
 
 ## 对聚落与世界线的影响
 
-采样点显示，现代 Gerlach、Nixon、Sutcliffe 镇中心坐标在试算水面内，Reno 与 Empire 中心在岸外。点位判断不代表完整行政范围。未来如写入主线，须为这些聚落安排不同选址，复核 [447 号州道在 Nixon 的桥梁](https://www.dot.nv.gov/Home/Components/News/News/6/395?arch=1&npage=138)及黑岩干湖床上的活动场地，不能照搬现代道路和节庆。可将 Empire 写成季节码头并让旧湖岸公路绕行山口。
+采样点显示，现代 Gerlach、Nixon、Sutcliffe 镇中心坐标在试算水面内，Reno 与 Empire 中心在岸外。点位判断不代表完整行政范围。地形已纳入底图，交通和聚落仍须逐项核对。后续须为这些聚落安排不同选址，复核 [447 号州道在 Nixon 的桥梁](https://www.dot.nv.gov/Home/Components/News/News/6/395?arch=1&npage=138)及黑岩干湖床上的活动场地，不能照搬现代道路和节庆。可将 Empire 写成季节码头并让旧湖岸公路绕行山口。
 
 [Pyramid Lake Paiute Tribe](https://plpt.nsn.us/) 与 [Anaho Island 国家野生动物保护区](https://www.fws.gov/locations/anaho-island-national-wildlife-refuge/about-us)是现实中存在的社区与保护地。水面变化不代表领地、权利或社区消失。项目没有改写其历史或把虚构调查材料归到当地居民名下。
+
+## 西岸和地图同步
+
+加州拉森县与内华达州沃肖县沿同一段西岸分界，州和县共用一条弧。杰斐逊控制线沿更西侧的山脊折转，原有接点不动。这是架空边界。维基和 Google 地图沿用同一份法定州域数据。富兰克林、德塞雷特、塞阔亚分别对应 11、5、41 县，其余新政权仍用控制区表达。
+
+旧水体图层有 170 条记录。移除三个重复几何和一个空记录。用 [Natural Earth 1:10m 湖泊与水库](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/)按空间重叠匹配并改进 50 个轮廓。金字塔湖在本设定中并入烟镜湖，最终 166 条。该比例尺仍然做了概括，水面也没有复原到 2009 年某一天的实测水位。噪声按控制区和水体分别扣除。缩放后湖岸会显示细线，鼠标悬停可查看已命名水体。
+
+从合入前的固定输入重建。需要 Shapely 2、numpy、pyshp、pyproj 和 Node sharp。若要重算烟镜湖高程，先运行上面的 smokeglass.py。
+
+```sh
+git show 762c6ad7d6f60f79b96d5aaa112fd217b6cce6ae:site/map.topo.json > /tmp/pre-lake.json
+curl -fL https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip -o /tmp/ne10.zip
+python pipeline/tools/compile_shores.py /tmp/pre-lake.json /tmp/ne10.zip
+python site/wiki/mklocator.py
+python site/wiki/mkwiki.py
+python site/bundle.py site/src.html site/index.html
+```

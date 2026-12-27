@@ -223,9 +223,8 @@ var FX = (function () {
     m.globalCompositeOperation = 'destination-out';
     D.factions.forEach(function (f) { m.fill(P(f)); });
     m.fill(P(D.lakes));
-    if (D.smoke) m.fill(P(D.smoke));
-    // keep borders crisp: shave a hair off the edge
-    m.lineWidth = 1.2 / t.k; m.strokeStyle = '#000'; D.factions.forEach(function (f) { m.stroke(P(f)); });
+    // Keep the cut inside the narrowest (1.1 px) painted border.
+    m.lineWidth = .7 / t.k; m.strokeStyle = '#000'; D.factions.forEach(function (f) { m.stroke(P(f)); });
     m.globalCompositeOperation = 'source-over';
     state.agg = D.byId.agg && D.byId.agg.feature;
     rebuildWord(); buildWordVariants(); engrave(t,t);

@@ -46,7 +46,7 @@ function initView() {
   syncZoomBounds();
   sel.call(zoom);
   S._booting = true;
-  if (D.smoke) {
+  if (D.smoke && new URLSearchParams(location.search).get('lake') === '1') {
     var b = D.smokeBounds;
     fitView(b[0][0] - 12, b[0][1] - 12, b[1][0] + 12, b[1][1] + 12);
   } else fitView(1300, 1300, 3700, 3000);

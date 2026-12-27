@@ -70,6 +70,19 @@
       return;
     }
     var p = S.t.invert([mx, my]), f = (p[0] >= 0 && p[1] >= 0 && p[0] < W && p[1] < H) ? hitTest(p[0], p[1]) : null;
+    var lake = f ? null : lakeAt(p[0],p[1]);
+    if (lake && lake.properties.n) {
+      var info = lake.properties, name = info.n;
+      var zh = info.zh || { 'Lake Mead':'米德湖', 'Lake Powell':'鲍威尔湖', 'Lake Sakakawea':'萨卡卡维亚湖',
+        'Fort Peck Lake':'佩克堡水库', 'Great Salt Lake':'大盐湖', 'Salton Sea':'索尔顿湖', 'Lake Tahoe':'太浩湖',
+        'Lake Superior':'苏必利尔湖', 'Lake Erie':'伊利湖', 'Lake Huron':'休伦湖', 'Lake Michigan':'密歇根湖',
+        'Lake Ontario':'安大略湖', 'Yellowstone Lake':'黄石湖', 'Utah Lake':'犹他湖' }[name];
+      var reservoir = info.kind === 'Reservoir';
+      f = {id:'lake-'+name, meta:{
+        zh: (zh || name) + (reservoir && !(zh || '').endsWith('水库') ? '（水库）' : ''),
+        en: name + (reservoir && !/Reservoir/.test(name) ? ' (reservoir)' : '')
+      }};
+    }
     var id = f ? f.id : null;
     if (id !== last) { tip.hidden = true; clearTimeout(tT); last = id; }
     if (!f) return;
@@ -102,7 +115,6 @@
       b.fillStyle = '#2A2A2A'; b.fill(P(D.nation));
       D.factions.forEach(function (f) { b.fillStyle = mix(f.meta.color, 0.55, '#D6DFBD'); b.fill(P(f)); });
       b.fillStyle = '#A5BEDE'; b.fill(P(D.lakes));
-      if (D.smoke) b.fill(P(D.smoke));
     }
     ox.setTransform(1, 0, 0, 1, 0, 0); ox.drawImage(ovBase, 0, 0);
     // viewport rectangle

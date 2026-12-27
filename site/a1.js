@@ -49,14 +49,22 @@ function initData() {
   D.nation = fc('nation');
   D.countries = fc('countries');
   D.lakes = fc('lakes');
-  if (new URLSearchParams(location.search).get('lake') === '1') {
-    D.smoke = Smokeglass;
-    D.smokeBounds = d3.geoPath().bounds(D.smoke);
-    D.waterTest = document.createElement('canvas').getContext('2d');
-  }
+  D.waterTest = document.createElement('canvas').getContext('2d');
+  D.lakes.features.forEach(function (f) {
+    f.bounds = gpath.bounds(f);
+    if (f.properties.kind === 'scenario') {
+      D.smoke = f;
+      D.smokeBounds = f.bounds;
+    }
+  });
   D.rivers = fc('rivers');
   D.provinces = o.provinces ? topojson.mesh(topo, o.provinces, function (a, b) { return a !== b; }) : null;
-  D.states = o.states ? topojson.mesh(topo, o.states, function (a, b) { return a !== b; }) : null;
+  // Early admissions belong to the civil map. Never derive this mesh from control areas.
+  function historical(a, b) {
+    return /^(FR|SQ|DS)$/.test(a.id) || /^(FR|SQ|DS)$/.test(b.id);
+  }
+  D.states = o.states ? topojson.mesh(topo, o.states, function (a,b) { return a !== b && !historical(a,b); }) : null;
+  D.earlyStates = o.states ? topojson.mesh(topo, o.states, function (a,b) { return a !== b && historical(a,b); }) : null;
   D.borders = o.countries ? topojson.mesh(topo, o.countries, function (a, b) { return a !== b; }) : null;
   D.byId = {};
   D.meta.factions.forEach(function (m, i) { m.idx = i; m.letter = i < 26 ? String.fromCharCode(65 + i) : 'A' + String.fromCharCode(65 + i - 26); D.byId[m.id] = m; });
@@ -112,12 +120,12 @@ function countyMesh() {
   if (D.counties !== undefined) return D.counties;
   var o = D.topo.objects;
   if (o.counties) {
-    D.counties = topojson.mesh(D.topo, o.counties, function (a, b) { return a !== b; });
+    D.counties = topojson.mesh(D.topo, o.counties, countyInterior);
     return D.counties;
   }
   if (window.__MAP_COUNTIES__) {
     var ct = window.__MAP_COUNTIES__;
-    D.counties = ct.objects && ct.objects.counties ? topojson.mesh(ct, ct.objects.counties, function (a, b) { return a !== b; }) : null;
+    D.counties = ct.objects && ct.objects.counties ? topojson.mesh(ct, ct.objects.counties, countyInterior) : null;
     return D.counties;
   }
   if (!_countiesLoading && window.FNALazy) {
@@ -165,7 +173,7 @@ function drawBase() {
       ctx.restore();
     }
     drawHatch('rgba(120,160,110,.12)');
-    fillF(D.lakes, ocean);
+    fillF(D.lakes, '#061322');
     if (S.opt.rivers && k > 1.5 && D.rivers.features.length) strokeF(D.rivers, '#0E1C30', 1);
     if (S.opt.counties && z >= 3 && countyMesh()) strokeF(D.counties, 'rgba(255,255,255,.06)', 0.6);
     if (D.provinces) strokeF(D.provinces, 'rgba(255,255,255,.07)', 1, [3, 3]);
@@ -207,6 +215,34 @@ function drawBase() {
   ctx.globalAlpha = 1;
   if (D.borders) strokeF(D.borders, '#A29DB5', 1.5);
   strokeF(D.nation, '#A29DB5', 1.5);
+  ctx.restore();
+}
+
+// A county line follows the same arc as its state. Do not draw it again.
+function countyInterior(a, b) {
+  return a !== b && a.properties.s === b.properties.s;
+}
+
+function lakeAt(x, y) {
+  for (var i = 0; i < D.lakes.features.length; i++) {
+    var f = D.lakes.features[i], b = f.bounds;
+    if (x >= b[0][0] && x <= b[1][0] && y >= b[0][1] && y <= b[1][1] &&
+        D.waterTest.isPointInPath(P(f), x, y, 'evenodd')) return f;
+  }
+  return null;
+}
+
+// Civil boundaries must survive the static mask even where control has receded.
+function drawCivilBorders() {
+  var t = S.t, d = S.dpr, night = S.mode === 'night';
+  ctx.save();
+  ctx.setTransform(d*t.k, 0, 0, d*t.k, d*t.x, d*t.y);
+  ctx.lineJoin = 'round';
+  if (t.k > 1.2) strokeF(D.lakes, night ? 'rgba(104,149,175,.74)' : 'rgba(75,128,166,.66)', .8);
+  if (D.earlyStates) {
+    strokeF(D.earlyStates, night ? 'rgba(10,18,30,.7)' : 'rgba(45,40,61,.42)', 2.1, [4, 2.5]);
+    strokeF(D.earlyStates, night ? 'rgba(190,204,223,.53)' : 'rgba(245,239,249,.89)', 1, [4, 2.5]);
+  }
   ctx.restore();
 }
 
@@ -257,6 +293,7 @@ function render() {
   var lc = S.labelSnap.getContext('2d'), keep = ctx;
   lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, S.labelSnap.width, S.labelSnap.height);
   ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads();
+  drawCivilBorders();
   if (D.smoke) drawSmokeglass();
   drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
@@ -409,7 +446,7 @@ function updateScale() {
 }
 
 function hitTest(mx, my) {
-  if (D.smoke && D.waterTest.isPointInPath(P(D.smoke), mx, my)) return null;
+  if (lakeAt(mx, my)) return null;
   // v3.3: exact colour codes (r, g=97, checksum b) so antialiased edge pixels never decode to a wrong faction
   var c = D.hit, h = c.getContext('2d', { willReadFrequently: true });
   function code(i) { return [(i + 1) * 5 % 256, 97, (i * 37 + 11) % 251]; }
