@@ -186,6 +186,20 @@
     return out;
   }
 
+  // A single token like "cover" or "box" is insufficient evidence for a named object.
+  var objectNames = [
+    'blood pressure monitor', 'first aid kit', 'rain boots', 'baseball cap', 'maple leaf',
+    'palm tree', 'tape measure', 'metal file', 'spirit level', 'utility knife',
+    'steering wheel', 'rearview mirror', 'seat belt', 'wheel hub', 'tail light',
+    'gear shift', 'spark plugs', 'fuel cap', 'shock absorber', 'fire hydrant',
+    'traffic lights', 'manhole cover', 'street sign', 'parking meter', 'bus stop',
+    'traffic cone', 'drinking fountain', 'storm drain', 'newspaper box', 'bicycle basket',
+    'bicycle chain', 'trash can', 'vending machine', 'body parts', 'medical supplies',
+    'car parts', 'auto parts', 'traffic light', 'street signs', 'bicycle rack',
+    'pine cone', 'sewing buttons', 'shirt buttons', 'clothing buttons', 'bike basket',
+    'bike chain', 'rear view mirror', 'hex nut'
+  ];
+
   /* ---------- Run Deterministic, Relevance-First Image Search ---------- */
   function runImages(rawQ, opts) {
     var M = window.GMEDIA_DATA;
@@ -203,6 +217,7 @@
     // the requested marked copy merely by matching the subject.
     var wantsCopy = parsed.terms.some(function (t) { return /^(转载|转帖|repost|reposts|reposted)$/.test(t); });
     var wantsMark = parsed.terms.some(function (t) { return /^(水印|水印图|watermark|watermarked)$/.test(t); });
+    var namedObject = objectNames.indexOf(parsed.cleanNorm) !== -1;
     // Matching only "antiques" mixes unrelated regions and objects into narrow queries.
     var wantsAntiques = parsed.terms.some(function (t) { return /(?:古董|古玩)$|^antiques?$/.test(t); });
     var wantsVariant = wantsCopy || wantsMark || parsed.terms.some(function (t) {
@@ -350,7 +365,7 @@
 
       // HARD CORE-ENTITY GATE: must have solid evidence for core entity (prevents "black cat" -> black iPhone!)
       if (coreTotal > 0 && coreMatched === 0 && compoundBoost < 0.7) continue;
-      if ((wantsVariant || wantsAntiques) && coreMatched < coreTotal) continue;
+      if ((namedObject || wantsVariant || wantsAntiques) && coreMatched < coreTotal) continue;
 
       // For multi-entity queries (e.g. "canon powershot", "网吧 比赛 海报"), require >= 50% core coverage unless exact compound matched
       var coreCov = coreTotal > 0 ? (coreMatched / coreTotal) : 1;

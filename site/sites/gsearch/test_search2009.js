@@ -194,6 +194,18 @@ for (const q of ['网吧', 'internet cafe']) {
     const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
     check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
   }
+  const vocabulary = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_vocab_') && !x.repostOf);
+  check(vocabulary.length === 120, 'Visual vocabulary photo count');
+  const objects = {'车筐':'street_17','车链':'street_18','刹车':'car_07','后视镜':'car_04',
+    'manhole cover':'street_07','rain boots':'clothes_06','rearview mirror':'car_04',
+    '手腕':'health_01','树皮':'nature_01','pliers':'tools_01','拇指':'health_08','橡子':'nature_04'};
+  for (const [q, key] of Object.entries(objects)) {
+    const hits = GMEDIA.runImages(q, {}).items.filter(x => !x.repostOf);
+    check(hits.slice(0, 5).some(x => x.id === 'web09_vocab_' + key), 'Find pictured object for ' + q);
+    if (['车筐','车链','刹车','manhole cover','rearview mirror'].includes(q)) {
+      check(hits.length < 10 && hits.every(x => !/dvd|wardrobe|绿皮火车/i.test(x.t)), 'No partial match for ' + q);
+    }
+  }
   const relics = q => GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_relic_') && !x.repostOf);
   const categories = {'中国古董':'china','欧洲古董':'europe','古家具':'furniture','美国古董':'usa',
     '东南亚古董':'southeast','南亚古董':'south','俄罗斯古董':'russia','教堂':'church','墓葬':'burial','哥特':'gothic'};
