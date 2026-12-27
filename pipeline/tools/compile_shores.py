@@ -56,21 +56,35 @@ def closest(x,y):
 i,j = closest(1872,1928),closest(1872,1961)
 assert i < j and max(x for x,y in rim[i:j+1]) < 1877
 bank = rim[i:j+1][::-1]
-legal = base[:2] + [(1861.1,1965.3),(1865.7,1964.4),(1868.6,1962.3)] + bank + [(1870.4,1924.3)] + base[3:]
-t['arcs'][arc] = encode(legal)
-# West of the shore, follow the successive DEM spurs. Retain both termini
-# and the Red Bluff Accord line. Jefferson is never added to objects.states.
+# Allocate the bank once for all six polygons (including water). Defer
+# remapping until county assignment has finished with the original arcs.
+def append_arc(points):
+    t['arcs'].append(encode(points))
+    return len(t['arcs']) - 1
+
+coast = append_arc(bank)
+legal_south = base[:2] + [(1861.1,1965.3),(1865.7,1964.4),(1868.6,1962.3),bank[0]]
+legal_north = [bank[-1],(1870.4,1924.3)] + base[3:]
+replacements = {arc: [append_arc(legal_south), coast, append_arc(legal_north)]}
+
+# Leave the outer ridge and Red Bluff Accord line intact. Follow the
+# shore north to south, in the opposite direction to the civil arc.
 jid, = [n for n in part('factions','jefferson') if LineString(arcs[n]).intersects(LineString([(1856,1935),(1874,1935)]))]
 prior = arcs[jid]
 assert len(prior)==124 and 1918 < prior[99][1] < 1919
-ridge = [(1870.6,1921.8),(1869.7,1925.4),(1869.9,1927.0),(1869.1,1929.0),
-         (1867.2,1930.3),(1866.2,1931.1),(1866.7,1934.7),(1865.4,1936.4),
-         (1865.6,1939.0),(1864.8,1941.0),(1865.2,1943.1),(1867.7,1945.6),
-         (1867.2,1947.1),(1868.1,1949.0),(1867.5,1951.4),(1867.7,1953.0),
-         (1865.6,1955.0),(1866.7,1956.4),(1868.0,1957.0),(1868.2,1959.0),
-         (1865.1,1961.0),(1864.3,1962.2)]
-assert LineString(ridge).distance(lake)>1
-t['arcs'][jid] = encode(prior[:100]+ridge+prior[116:])
+north = prior[:100] + [(1870.6,1921.8),(1869.7,1925.4),(1870.8,1926.1),bank[-1]]
+south = [bank[0],(1868.6,1962.3),(1865.7,1964.4)] + prior[116:]
+replacements[jid] = [append_arc(north), ~coast, append_arc(south)]
+
+def splice(row):
+    if not row or isinstance(row[0],list):
+        return [splice(r) for r in row]
+    result = []
+    for idx in row:
+        key = idx if idx >= 0 else ~idx
+        seq = replacements.get(key, [key])
+        result.extend(seq if idx >= 0 else [~n for n in reversed(seq)])
+    return result
 
 # Assign the pre-crisis civil overlay independently of county control.
 state_shapes = {f['id']:f['geom'].buffer(0) for f in features(t,arcs,'states') if f['id'] in ('DS','SQ','FR')}
@@ -132,6 +146,25 @@ for original, obj in zip(features(t,arcs,'lakes'),objects['lakes']['geometries']
             continue
     out.append(obj)
 objects['lakes']['geometries']=out
+# The repaired water ring may have a different starting vertex. Match
+# the snapped shore and keep the remaining shoreline and islands intact.
+smoke, = [g for g in out if g['properties'].get('kind') == 'scenario']
+water_arc, = smoke['arcs'][0][0]
+def absolute(idx):
+    return np.cumsum(t['arcs'][idx], axis=0).tolist()
+shore = absolute(coast)[::-1]
+ring = absolute(water_arc)[:-1]
+start = ring.index(shore[0])
+ring = ring[start:] + ring[:start+1]
+assert ring[:len(shore)] == shore
+t['arcs'][water_arc] = encode([(tx+sx*x,ty+sy*y) for x,y in ring[len(shore)-1:]])
+smoke['arcs'][0][0] = [~coast, water_arc]
+for layer in objects.values():
+    for obj in layer['geometries']:
+        if 'arcs' in obj: obj['arcs'] = splice(obj['arcs'])
+for layer,key in [('factions','jefferson'),('states','06'),('states','32'),('counties','06035'),('counties','32031')]:
+    assert coast in part(layer,key)
+
 # Strip unused low-resolution arcs while preserving winding and shared IDs.
 used=sorted({a for layer in objects.values() for obj in layer['geometries'] for a in indices(obj.get('arcs',[]))})
 remap={old:new for new,old in enumerate(used)}
