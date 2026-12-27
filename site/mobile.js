@@ -51,9 +51,12 @@
         if (saved.map.opt.hasOwnProperty(c.name)) c.checked = !!S.opt[c.name];
       });
       if (window.setMode) setMode(saved.map.mode);
-      var kk = saved.map.k || S.t.k;
-      var T = d3.zoomIdentity.scale(kk).translate(saved.map.x / kk, saved.map.y / kk);
-      sel.call(zoom.transform, T);
+      // An explicit lake link takes priority over this tab's last camera.
+      if (new URLSearchParams(location.search).get('lake') !== '1') {
+        var kk = saved.map.k || S.t.k;
+        var T = d3.zoomIdentity.scale(kk).translate(saved.map.x / kk, saved.map.y / kk);
+        sel.call(zoom.transform, T);
+      }
     }
     if (saved.traffic && window.GM09T) {
       GM09T.setTraffic(!!saved.traffic.on);
