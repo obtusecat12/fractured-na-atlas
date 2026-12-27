@@ -194,6 +194,14 @@ for (const q of ['网吧', 'internet cafe']) {
     const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
     check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
   }
+  const fieldPhotos = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_field_') && !x.repostOf);
+  check(fieldPhotos.length === 120, 'Six illustrated topics');
+  for (const item of fieldPhotos.filter((_, i) => i % 10 === 0)) {
+    for (const q of item.subjects.slice(0, 2)) {
+      const found = GMEDIA.runImages(q, {}).items.filter(x => !x.repostOf);
+      check(found.slice(0, 5).some(x => x.id === item.id), 'Bilingual lookup for ' + q);
+    }
+  }
   const vocabulary = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_vocab_') && !x.repostOf);
   check(vocabulary.length === 120, 'Visual vocabulary photo count');
   const objects = {'车筐':'street_17','车链':'street_18','刹车':'car_07','后视镜':'car_04',
