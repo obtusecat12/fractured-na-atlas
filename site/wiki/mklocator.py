@@ -1,50 +1,91 @@
-# Wikipedia-style US locator (v3.4: state outlines include Franklin, Deseret and Sequoyah) (Albers, AK/HI insets) from our factions.geojson. usage: mklocator.py out.png id[,id...]
-import sys, json
-from PIL import Image, ImageDraw
+"""US infobox maps. Same published TopoJSON as Google Maps. Run without arguments for all articles."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+from functools import lru_cache
 from pyproj import Transformer
-from shapely.geometry import shape, box
+from shapely.geometry import box
 from shapely.ops import transform
-import os
-PR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../pipeline/build/')  # v3.4: lon/lat layers from tools/v34_ll.py
-out, ids = sys.argv[1], sys.argv[2].split(',')
-W, H, S = 250, 160, 4
-SEA, LAND, LINE, HI_ = (198, 236, 255), (254, 254, 233), (100, 100, 100), (192, 0, 0)
-states = json.load(open(PR + '_states_ll.geojson'))['features']
-facs = [f for f in json.load(open(PR + 'factions.geojson'))['features'] if f['properties'].get('id') in ids]
-cntry = [f for f in json.load(open(PR + '_countries_ll.geojson'))['features']]
-conus = Transformer.from_crs(4326, '+proj=aea +lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96', always_xy=True)
-ak = Transformer.from_crs(4326, '+proj=aea +lat_1=55 +lat_2=65 +lat_0=50 +lon_0=-154', always_xy=True)
-hi = Transformer.from_crs(4326, '+proj=aea +lat_1=8 +lat_2=18 +lat_0=13 +lon_0=-157', always_xy=True)
-# frames: (transformer, scale px/m, offset x,y, clip lonlat box)
-k = W * S / 5.5e6
-frames = {
-  'c': (conus, k, (W * S * 0.53, H * S * 0.47), box(-130, 22, -60, 52)),
-  'a': (ak, k * 0.35, (W * S * 0.11, H * S * 0.98), box(-180, 50, -129, 72)),
-  'h': (hi, k * 0.9, (W * S * 0.363, H * S * 1.164), box(-161, 18, -154, 23))}
-im = Image.new('RGB', (W * S, H * S), SEA); dr = ImageDraw.Draw(im)
-def polys(g):
-    return list(g.geoms) if g.geom_type.startswith('Multi') or g.geom_type == 'GeometryCollection' else [g]
-def draw(geom, frame, fill, outline=None, wid=1):
-    T, sc, (ox, oy), clip = frames[frame]
-    g = geom.intersection(clip)
+
+HERE = Path(__file__).resolve().parent
+TOOLS = HERE.parents[1]/'pipeline/tools'
+sys.path.insert(0, str(TOOLS))
+from topo_py import load, features
+from v35_proj import inv
+
+topo, arcs = load(HERE.parent/'map.topo.json')
+def layer(key):
+    return {x['id']:transform(inv, x['geom'].buffer(0)) for x in features(topo,arcs,key) if x['geom']}
+
+states = layer('states')
+areas = layer('factions')
+countries = [transform(inv,f['geom'].buffer(0)) for f in features(topo,arcs,'countries') if f['geom']]
+lake = next(transform(inv,f['geom']) for f in features(topo,arcs,'lakes') if f['properties'].get('kind')=='scenario')
+# The primary article describes the full legal state. Only Sequoyah also
+# distinguishes territory administered in November 2009, including Pawnee.
+civil = {'frk':'FR', 'dst':'DS', 'sequoyah':'SQ'}
+assert set(civil.values()) <= states.keys()
+
+def proj(args):
+    return Transformer.from_crs(4326, '+proj=aea '+args,always_xy=True).transform
+
+frames = [
+    (proj('+lat_1=29.5 +lat_2=45.5 +lat_0=37.5 +lon_0=-96'),1,132.5,75.2,box(-130,22,-60,52),None),
+    (proj('+lat_1=55 +lat_2=65 +lat_0=50 +lon_0=-154'),.35,27.5,156.8,box(-180,50,-129,72),(1.25,105.6,66.25,53.6)),
+    (proj('+lat_1=8 +lat_2=18 +lat_0=13 +lon_0=-157'),.9,90.75,186.24,box(-161,18,-154,23),(67.5,128,37.5,31.2))]
+sea = '#c6ecff'
+
+def polygons(g):
     if g.is_empty: return
-    for p in polys(g):
-        if p.geom_type != 'Polygon': continue
-        def P(ring): return [(ox + x * sc, oy - y * sc) for x, y in (T.transform(*c) for c in ring.coords)]
-        dr.polygon(P(p.exterior), fill=fill)
-        if fill is not None:
-            for r in p.interiors: dr.polygon(P(r), fill=SEA)
-        if outline: dr.line(P(p.exterior), fill=outline, width=wid)
-for f in cntry: draw(shape(f['geometry']).buffer(0), 'c', (230, 230, 230), (160, 160, 160), 2)
-BOX = {'a': (0.005, 0.66, 0.27, 0.995), 'h': (0.27, 0.80, 0.42, 0.995)}
-for fr in 'cah':
-    if fr in BOX:
-        x0, y0, x1, y1 = BOX[fr]; dr.rectangle([x0 * W * S, y0 * H * S, x1 * W * S, y1 * H * S], fill=SEA)
-    for f in states: draw(shape(f['geometry']).buffer(0), fr, LAND)
-    for f in facs: draw(shape(f['geometry']).buffer(0), fr, HI_)
-    for f in states: draw(shape(f['geometry']).buffer(0), fr, None, LINE, 2)
-# inset frames
-for (x0, y0, x1, y1) in BOX.values():
-    dr.rectangle([x0 * W * S, y0 * H * S, x1 * W * S, y1 * H * S], outline=(140, 140, 140), width=3)
-im.resize((W, H), Image.LANCZOS).save(out)
-print('ok', out)
+    if g.geom_type=='Polygon': yield g
+    elif hasattr(g,'geoms'):
+        for part in g.geoms: yield from polygons(part)
+
+@lru_cache(None)
+def path(g, fr):
+    project,scale,x0,y0,clip,_=frames[fr]
+    scale*=250/5500000
+    if not g.intersects(clip): return ''
+    lines=[]
+    for p in polygons(g.buffer(0).intersection(clip)):
+        for ring in [p.exterior,*p.interiors]:
+            xy=[(x0+x*scale,y0-y*scale) for x,y in zip(*project(*ring.xy))]
+            lines.append('M'+' '.join('%.3f,%.3f'%v for v in xy)+'Z')
+    return ''.join(lines)
+
+def draw(g,fr,fill,stroke='none',width=0):
+    d=path(g,fr)
+    return f'<path d="{d}" fill="{fill}" stroke="{stroke}" stroke-width="{width}"/>' if d else ''
+
+def build(out,ids):
+    svg=['<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 250 160" fill-rule="evenodd" stroke-linejoin="round">',
+         f'<rect width="250" height="160" fill="{sea}"/>']
+    for g in countries: svg.append(draw(g,0,'#e6e6e6','#aaa',.4))
+    for fr,(*_,inset) in enumerate(frames):
+        if inset:
+            x,y,w,h=inset
+            rect=f'<rect x="{x}" y="{y}" width="{w}" height="{h}"'
+            svg.append(rect+f' fill="{sea}"/>')
+        for code,g in states.items():
+            svg.append(draw(g,fr,'#efb7a7' if code=='SQ' and 'sequoyah' in ids else '#fefee9'))
+        for key in ids:
+            g=states[civil[key]] if key in ('frk','dst') else areas[key]
+            svg.append(draw(g,fr,'#c00000'))
+        for code,g in states.items():
+            if code not in civil.values(): svg.append(draw(g,fr,'none','#717171',.44))
+        for code in civil.values(): svg.append(draw(states[code],fr,'none','#403c38',.74))
+        svg.append(draw(lake,fr,sea,'#6496ac',.27))
+        if inset: svg.append(rect+' stroke="#888" stroke-width=".7" fill="none"/>')
+    svg.append('</svg>')
+    subprocess.run(['node','-e',"""const sharp=require('sharp'),fs=require('fs');
+      sharp(fs.readFileSync(0)).resize(500,320).png({palette:true,colours:144}).toFile(process.argv[1]);""",
+                    str(out.resolve())],cwd=TOOLS,input=''.join(svg).encode(),check=True)
+
+if __name__=='__main__':
+    if len(sys.argv)>1:
+        build(Path(sys.argv[1]),sys.argv[2].split(','))
+    else:
+        for article in sorted((HERE/'mb').glob('*_locator.png')):
+            key=article.stem.removesuffix('_locator')
+            build(article,[k for k in areas if k==key or k.startswith(key+'_')])

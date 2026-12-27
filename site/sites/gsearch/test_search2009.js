@@ -171,8 +171,18 @@ for (const q of ['网吧', 'internet cafe']) {
     'Only thumbnail failures skip the derivative JPEG');
   check(copies.some(x => x.failMode === 'thumb' && x.status) &&
     copies.some(x => x.failMode === 'remote' && x.src && x.status), 'Distinct thumbnail and full-size failures');
-  check(new Set(copies.filter(x => x.wm).map(x => x.stamp)).size === 8,
-    'All eight host watermark presets generated');
+  check(new Set(copies.filter(x => x.wm).map(x => x.stamp)).size === 20,
+    'All 20 host watermark presets generated');
+  for (const [q,n] of Object.entries({frutiger_aero:18, 'frutiger aero':18, 怪核:9, 梦核:9,
+    'liminal space':18, 阈限空间:18, 老手稿:9, 扫描件:27, 神秘主义:9, 阴谋论:9})) {
+    const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_vault') && !x.repostOf);
+    check(hits.length >= n, 'Search original archive images for ' + q);
+    check(GMEDIA.runVideos(q, {}).items.length > 0, 'Find archive previews for ' + q);
+  }
+  for (const q of ['中文水印','英文水印']) {
+    const hits = GMEDIA.runImages(q, {}).items;
+    check(hits.length && hits.every(x => x.wm && x.k.includes(q)), 'Only tagged copies for ' + q);
+  }
   for (const query of ['水果水印', 'fruit watermark']) {
     const matches = GMEDIA.runImages(query, {}).items;
     check(matches.some(x => x.id === 'web09_plus06_09__rp_stock') &&

@@ -204,7 +204,7 @@
     var wantsCopy = parsed.terms.some(function (t) { return /^(转载|转帖|repost|reposts|reposted)$/.test(t); });
     var wantsMark = parsed.terms.some(function (t) { return /^(水印|水印图|watermark|watermarked)$/.test(t); });
     var wantsVariant = wantsCopy || wantsMark || parsed.terms.some(function (t) {
-      return /^(台标|角标|防盗链|带宽超限|图床|新浪博客|网易相册|百度空间|斜水印|底栏水印|商业水印图|hotlink)$/.test(t);
+      return /^(中文水印|英文水印|台标|角标|防盗链|带宽超限|图床|新浪博客|网易相册|百度空间|斜水印|底栏水印|商业水印图|hotlink)$/.test(t);
     });
     var candidates = [];
     var isWildcard = (!parsed.terms.length && !parsed.phrases.length && (parsed.sites.length || parsed.filetypes.length));

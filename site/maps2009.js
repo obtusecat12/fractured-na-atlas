@@ -57,7 +57,7 @@
     spk: { en: 'Spokane, WA', zh: '斯波坎, WA', lon: -117.43, lat: 47.66, st: 'WA', street: 'W Riverside Ave' },
     boi: { en: 'Boise, ID', zh: '博伊西, ID', lon: -116.20, lat: 43.62, st: 'ID', street: 'W Front St' },
     slc: { en: 'Salt Lake City, UT', zh: '盐湖城, UT', lon: -111.89, lat: 40.76, st: 'UT', street: 'State St' },
-    mnt: { en: 'Manti, UT', zh: '曼泰, UT', lon: -111.64, lat: 39.27, st: 'UT', street: 'N Main St' },
+    mnt: { en: 'Manti, DS', zh: '曼泰, DS', lon: -111.64, lat: 39.27, st: 'DS', street: 'N Main St' },
     lv:  { en: 'Las Vegas, NV', zh: '拉斯维加斯, NV', lon: -115.14, lat: 36.17, st: 'NV', street: 'Fremont St' },
     phx: { en: 'Phoenix, AZ', zh: '凤凰城, AZ', lon: -112.07, lat: 33.45, st: 'AZ', street: 'W Washington St' },
     tuc: { en: 'Tucson, AZ', zh: '图森, AZ', lon: -110.93, lat: 32.22, st: 'AZ', street: 'W Congress St' },
@@ -76,7 +76,7 @@
     cc:  { en: 'Corpus Christi, TX', zh: '科珀斯克里斯蒂, TX', lon: -97.40, lat: 27.80, st: 'TX', street: 'N Shoreline Blvd' },
     lrd: { en: 'Laredo, TX', zh: '拉雷多, TX', lon: -99.51, lat: 27.53, st: 'TX', street: 'Matamoros St' },
     okc: { en: 'Oklahoma City, OK', zh: '俄克拉何马城, OK', lon: -97.52, lat: 35.47, st: 'OK', street: 'W Main St' },
-    tul: { en: 'Tulsa, OK', zh: '塔尔萨, OK', lon: -95.99, lat: 36.15, st: 'OK', street: 'S Main St' },
+    tul: { en: 'Tulsa, SQ', zh: '塔尔萨, SQ', lon: -95.99, lat: 36.15, st: 'SQ', street: 'S Main St' },
     mty: { en: 'Monterrey, NL', zh: '蒙特雷, NL', lon: -100.32, lat: 25.69, st: 'NL', street: 'Av. Constitución' },
     mex: { en: 'Mexico City, DF', zh: '墨西哥城, DF', lon: -99.13, lat: 19.43, st: 'DF', street: 'Av. Juárez' },
     gdl: { en: 'Guadalajara, JAL', zh: '瓜达拉哈拉, JAL', lon: -103.35, lat: 20.67, st: 'JAL', street: 'Av. Vallarta' },
@@ -97,7 +97,7 @@
     atl: { en: 'Atlanta, GA', zh: '亚特兰大, GA', lon: -84.39, lat: 33.75, st: 'GA', street: 'Peachtree St' },
     bhm: { en: 'Birmingham, AL', zh: '伯明翰, AL', lon: -86.80, lat: 33.52, st: 'AL', street: '20th St N' },
     knx: { en: 'Knoxville, TN', zh: '诺克斯维尔, TN', lon: -83.92, lat: 35.96, st: 'TN', street: 'S Gay St' },
-    jcy: { en: 'Johnson City, TN', zh: '约翰逊城, TN', lon: -82.35, lat: 36.31, st: 'TN', street: 'E Main St' },
+    jcy: { en: 'Johnson City, FR', zh: '约翰逊城, FR', lon: -82.35, lat: 36.31, st: 'FR', street: 'E Main St' },
     roa: { en: 'Roanoke, VA', zh: '罗阿诺克, VA', lon: -79.94, lat: 37.27, st: 'VA', street: 'Campbell Ave SW' },
     clt: { en: 'Charlotte, NC', zh: '夏洛特, NC', lon: -80.84, lat: 35.23, st: 'NC', street: 'S Tryon St' },
     rdu: { en: 'Raleigh, NC', zh: '罗利, NC', lon: -78.64, lat: 35.78, st: 'NC', street: 'Fayetteville St' },
@@ -380,8 +380,8 @@
       var noteZh = [];
       if (e.toll) { noteEn.push('Partial toll road'); noteZh.push('部分收费路段'); }
       if (crossState) {
-        var stEn = { CA: 'California', OR: 'Oregon', WA: 'Washington', NV: 'Nevada', UT: 'Utah', ID: 'Idaho', AZ: 'Arizona', NM: 'New Mexico', TX: 'Texas', OK: 'Oklahoma', MT: 'Montana', WY: 'Wyoming', FL: 'Florida', GA: 'Georgia', AL: 'Alabama', TN: 'Tennessee', NC: 'North Carolina', VA: 'Virginia', WV: 'West Virginia', BC: 'British Columbia', AB: 'Alberta', MB: 'Manitoba', ON: 'Ontario', QC: 'Québec', NL: 'Nuevo León', DF: 'Mexico City', JAL: 'Jalisco' };
-        var stZh = { CA: '加利福尼亚州', OR: '俄勒冈州', WA: '华盛顿州', NV: '内华达州', UT: '犹他州', ID: '爱达荷州', AZ: '亚利桑那州', NM: '新墨西哥州', TX: '得克萨斯州', OK: '俄克拉何马州', MT: '蒙大拿州', WY: '怀俄明州', FL: '佛罗里达州', GA: '佐治亚州', AL: '亚拉巴马州', TN: '田纳西州', NC: '北卡罗来纳州', VA: '弗吉尼亚州', WV: '西弗吉尼亚州', BC: '不列颠哥伦比亚省', AB: '艾伯塔省', MB: '马尼托巴省', ON: '安大略省', QC: '魁北克省', NL: '新莱昂州', DF: '墨西哥城', JAL: '哈利斯科州' };
+        var stEn = { FR: 'Franklin', DS: 'Deseret', SQ: 'Sequoyah', CA: 'California', OR: 'Oregon', WA: 'Washington', NV: 'Nevada', UT: 'Utah', ID: 'Idaho', AZ: 'Arizona', NM: 'New Mexico', TX: 'Texas', OK: 'Oklahoma', MT: 'Montana', WY: 'Wyoming', FL: 'Florida', GA: 'Georgia', AL: 'Alabama', TN: 'Tennessee', NC: 'North Carolina', VA: 'Virginia', WV: 'West Virginia', BC: 'British Columbia', AB: 'Alberta', MB: 'Manitoba', ON: 'Ontario', QC: 'Québec', NL: 'Nuevo León', DF: 'Mexico City', JAL: 'Jalisco' };
+        var stZh = { FR: '富兰克林州', DS: '德塞雷特州', SQ: '塞阔亚州', CA: '加利福尼亚州', OR: '俄勒冈州', WA: '华盛顿州', NV: '内华达州', UT: '犹他州', ID: '爱达荷州', AZ: '亚利桑那州', NM: '新墨西哥州', TX: '得克萨斯州', OK: '俄克拉何马州', MT: '蒙大拿州', WY: '怀俄明州', FL: '佛罗里达州', GA: '佐治亚州', AL: '亚拉巴马州', TN: '田纳西州', NC: '北卡罗来纳州', VA: '弗吉尼亚州', WV: '西弗吉尼亚州', BC: '不列颠哥伦比亚省', AB: '艾伯塔省', MB: '马尼托巴省', ON: '安大略省', QC: '魁北克省', NL: '新莱昂州', DF: '墨西哥城', JAL: '哈利斯科州' };
         noteEn.push('Entering ' + (stEn[vN.st] || vN.st));
         noteZh.push('进入' + (stZh[vN.st] || stEn[vN.st] || vN.st));
       }

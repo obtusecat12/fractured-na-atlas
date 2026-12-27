@@ -12,7 +12,19 @@
     "tech":    {"tags":["中关村在线","zol"],"domain":"img2.zol.com.cn","path":"product/2009","quality":49,"bound":640,"stamp":"tech","title":"中关村在线图赏","lang":"zh"},
     "tv":      {"tags":["台标","电视台","新闻台","角标","station","tv"],"domain":"media.valley8news.com","path":"2009/stills","quality":46,"bound":640,"crop":0.025,"stamp":"tv","title":"Valley 8 News"},
     "wall":    {"tags":["壁纸站","desktop"],"domain":"wallpaperswide.com","path":"thumbs","quality":64,"bound":640,"stamp":"wall","title":"Free Desktop Backgrounds"},
-    "archive": {"tags":["档案编号","底片编号","archive"],"domain":"photos.historylink.org","path":"files/prints","quality":52,"bound":500,"stamp":"archive","title":"Photo Archive"}
+    "archive": {"tags":["档案编号","底片编号","archive"],"domain":"photos.historylink.org","path":"files/prints","quality":52,"bound":500,"stamp":"archive","title":"Photo Archive"},
+    "space":   {"tags":["QQ空间","QQ","相册","空间水印","中文水印"],"domain":"b14.photo.store.qq.com","path":"http_img","quality":43,"bound":520,"stamp":"space","title":"QQ空间相册","lang":"zh"},
+    "tieba":   {"tags":["百度贴吧","贴吧","论坛","中文水印"],"domain":"imgsrc.baidu.com","path":"forum/pic/item","quality":50,"bound":520,"stamp":"tieba","title":"百度贴吧","lang":"zh"},
+    "tianya":  {"tags":["天涯社区","天涯","论坛","论坛转载","中文水印"],"domain":"img3.tianya.cn","path":"photo/2009","quality":57,"bound":520,"stamp":"tianya","title":"天涯社区","lang":"zh"},
+    "poco":    {"tags":["摄影","POCO","摄影网","中文水印"],"domain":"image.poco.cn","path":"mypoco/myphoto/2009","quality":64,"bound":520,"stamp":"poco","title":"POCO摄影","lang":"zh"},
+    "nipic":   {"tags":["昵图网","素材","斜水印","中文水印"],"domain":"pic.nipic.com","path":"200910","quality":48,"bound":520,"stamp":"nipic","title":"昵图网","lang":"zh"},
+    "pacific": {"tags":["太平洋电脑网","数码","电脑网","中文水印"],"domain":"img.pconline.com.cn","path":"images/upload","quality":55,"bound":520,"stamp":"pacific","title":"太平洋电脑网","lang":"zh"},
+    "walls":   {"tags":["wallpaper","desktop","壁纸站","英文水印"],"domain":"wallpapers.themesworld.net","path":"desktops","quality":62,"bound":520,"stamp":"walls","title":"Free Desktop Wallpaper","lang":"en"},
+    "artist":  {"tags":["artist","gallery","signature","签名","英文水印"],"domain":"gallery.pixelhaven.net","path":"art/2009","quality":46,"bound":520,"stamp":"artist","title":"Gallery","lang":"en"},
+    "scan":    {"tags":["library","digitized","scan","扫描件","馆藏","英文水印"],"domain":"scans.paperindex.org","path":"collection","quality":53,"bound":520,"stamp":"scan","title":"Digital Collection","lang":"en"},
+    "ghost":   {"tags":["paranormal","forum","灵异","论坛","英文水印"],"domain":"files.nightreports.net","path":"sightings","quality":60,"bound":520,"stamp":"ghost","title":"Night Reports","lang":"en"},
+    "bucket":  {"tags":["photobucket","gallery","相册","英文水印"],"domain":"i366.photobucket.com","path":"albums/ee71","quality":44,"bound":520,"stamp":"bucket","title":"Photobucket","lang":"en"},
+    "board":   {"tags":["forum","board","论坛转载","英文水印"],"domain":"img.urbexboard.net","path":"attachments","quality":51,"bound":520,"stamp":"board","title":"Urban Exploration Forum","lang":"en"}
   },
   "routes": [
     {"match":"^web09_(01|05|12)_","percent":24,"second":20,"hosts":["stock","catalog","blog"]},
@@ -30,7 +42,14 @@
     {"match":"^web09_plus15_","percent":45,"second":20,"hosts":["blog","mirror"]},
     {"match":"^web09_plus16_","percent":50,"second":20,"hosts":["blog","forum"]},
     {"match":"^web09_plus18_","percent":60,"second":25,"hosts":["forum","mirror","blog"]},
-    {"match":"^web09_plus08_","percent":75,"second":35,"hosts":["wall","blog","mirror"]}
+    {"match":"^web09_plus08_","percent":75,"second":35,"hosts":["wall","blog","mirror"]},
+    {"match":"^web09_vault0[01]_","percent":98,"second":58,"hosts":["walls","nipic","artist","space","pacific"]},
+    {"match":"^web09_vault0[23]_","percent":90,"second":48,"hosts":["tieba","artist","bucket","space","tianya"]},
+    {"match":"^web09_vault0[45]_","percent":86,"second":55,"hosts":["board","poco","bucket","tianya","tieba"]},
+    {"match":"^web09_vault0[67]_","percent":90,"second":43,"hosts":["scan","archive","tianya"]},
+    {"match":"^web09_vault08_","percent":88,"second":45,"hosts":["scan","ghost","tieba"]},
+    {"match":"^web09_vault09_","percent":100,"second":56,"hosts":["ghost","board","bucket"]},
+    {"match":"^web09_(10|15|16|17)_","percent":35,"second":25,"hosts":["space","tieba","tianya","poco","bucket","artist"]}
   ],
   "overrides": {
     "web09_101_01":["catalog","forum","blog"],
@@ -39,6 +58,12 @@
     "web09_104_01":["forum","mirror","blog"],
     "web09_plus03_09":["tv","forum"],
     "web09_plus06_09":["stock","catalog"],
-    "web09_plus05_05":["tech","mirror"]
+    "web09_plus05_05":["tech","mirror"],
+    "web09_vault00_01":["walls","nipic"],
+    "web09_vault01_02":["pacific","space"],
+    "web09_vault02_01":["tieba","artist"],
+    "web09_vault05_02":["tianya","board"],
+    "web09_vault04_01":["poco","bucket"],
+    "web09_vault08_09":["ghost","scan"]
   }
 }
