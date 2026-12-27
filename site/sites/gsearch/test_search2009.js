@@ -183,6 +183,17 @@ for (const q of ['网吧', 'internet cafe']) {
     const rows = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_workroom_') && !x.repostOf);
     check(new Set(rows.map(x => x.id)).size >= n, 'Find original workroom photos for ' + q);
   }
+  // Keep room compounds intact so 用品 alone does not mix the four sets.
+  const rooms = { '厨房用品':'kitchen', '卧室用品':'bedroom', '浴室用品':'bathroom', '客厅用品':'living',
+    kitchen:'kitchen', bedroom:'bedroom', bathroom:'bathroom', 'living room':'living' };
+  for (const [q, group] of Object.entries(rooms)) {
+    const ids = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf).map(x => x.id);
+    check(new Set(ids).size === 6 && ids.every(id => id.startsWith('web09_home_' + group + '_')), 'Household set for ' + q);
+  }
+  for (const [q, item] of Object.entries({'咖啡机':'kitchen_05','床头灯':'bedroom_02','吹风机':'bathroom_04','电视机':'living_01'})) {
+    const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
+    check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
+  }
   for (const q of ['中文水印','英文水印']) {
     const hits = GMEDIA.runImages(q, {}).items;
     check(hits.length && hits.every(x => x.wm && x.k.includes(q)), 'Only tagged copies for ' + q);
