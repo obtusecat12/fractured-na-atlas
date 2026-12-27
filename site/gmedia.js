@@ -188,6 +188,11 @@
 
   // A single token like "cover" or "box" is insufficient evidence for a named object.
   var objectNames = [
+    'star anise', 'fried egg', 'french horn', 'drum kit', 'baseball glove',
+    'basketball hoop', 'soccer ball', 'tennis racket', 'jump rope', 'knee pads',
+    'ice skates', 'life jacket', 'sleeping bag', 'fishing rod', 'hot air balloon',
+    'landing gear', 'fishing boat', 'cargo ship', 'cruise ship', 'ship wheel',
+    'coral reef', 'sea arch', 'musical instruments', 'tennis racquet',
     'blood pressure monitor', 'first aid kit', 'rain boots', 'baseball cap', 'maple leaf',
     'palm tree', 'tape measure', 'metal file', 'spirit level', 'utility knife',
     'steering wheel', 'rearview mirror', 'seat belt', 'wheel hub', 'tail light',

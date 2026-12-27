@@ -27,6 +27,7 @@
     "board":   {"tags":["forum","board","论坛转载","英文水印"],"domain":"img.urbexboard.net","path":"attachments","quality":51,"bound":520,"stamp":"board","title":"Urban Exploration Forum","lang":"en"}
   },
   "routes": [
+    {"match":"^web09_field_","percent":56,"second":24,"hosts":["poco","tieba","bucket","board","tianya","nipic"]},
     {"match":"^web09_vocab_(health|nature|street)_","percent":48,"second":15,"hosts":["poco","space","tianya","bucket","board"]},
     {"match":"^web09_vocab_(clothes|tools|car)_","percent":62,"second":25,"hosts":["tieba","nipic","board","bucket","poco"]},
     {"match":"^web09_relic_(china|southeast|south)_","percent":78,"second":35,"hosts":["space","tieba","poco","bucket","tianya"]},
