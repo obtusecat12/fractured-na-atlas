@@ -196,3 +196,8 @@
 - FOTW: Huntsville, Alabama — https://www.crwflags.com/fotw/flags/us-alhun.html — 2009 年 3 月市政府答复"没有市旗"，只有市徽，可作"无旗城市用蓝底市徽凑旗"的设定与 2009 口吻 FOTW 条目参考（阿拉巴马北部/查塔努加邻近）。
 - FOTW: Greenville, South Carolina — https://www.crwflags.com/fotw/flags/us-scgrv.html — 2008 年 11 月管理处答复"无市旗"，只有市徽，山麓地带政权可借此写"政权须自造旗"的背景。
 - FOTW: Orlando, Florida — https://www.crwflags.com/fotw/flags/us-fl-ol.html — 2009 年用的是 1980–2017 旧旗（Lake Eola 湖景+楼树，五色，曾随航天飞机升空），2017 新旗不可用；佛罗里达中部政权旗参考。
+## 2026-12-28
+- FOTW: Tyler, Texas — https://www.crwflags.com/fotw/flags/us-txtyl.html — 白底市徽 logo 旗（"玫瑰之都"，T 字+玫瑰），另有早期玫瑰 T 字旧版桌旗，泰勒(etx)政权旗/市徽直接参考；页面口吻简短业余。
+- FOTW: Springfield, Missouri — https://www.crwflags.com/fotw/flags/us-mo-sp.html — 2009 年仍是 1938 年 Phoebe Hensley 手缝的红白蓝横条+四角白星旗（2022 才换），奥扎克(elc)方向最大城市旗，须用旧版。
+- FOTW: Asheville, North Carolina — https://www.crwflags.com/fotw/flags/us-ncash.html — 白底两侧紫红竖条+市政厅屋顶旗；页内有 2007 年酒吧/电台网络票选"非官方旗"，2009 年网友争论口吻，可作阿巴拉契亚(AGG)方向参考。
+- FOTW: Winston-Salem, North Carolina — https://www.crwflags.com/fotw/flags/us-ncwsm.html — 1962 年深蓝底市徽旗（烟叶、1766/1849/1913 日期、摩拉维亚教背景），2008 年市书记员提供描述，夏洛特(mcs)西北邻近的北卡城市旗参考。
