@@ -231,6 +231,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     if (d.cw === 'lucky') CW.lucky();
     else if (d.cw === 'open' && d.key) {
       if (d.key === 'maps') {
+        if (window.Coulee && Coulee.find(st.query) >= 0) Coulee.open(Coulee.find(st.query));
         document.querySelectorAll('.cwin').forEach(function (w) { if (w._cwApi) w._cwApi.hide(); });
       } else {
         CW.openSite(d.key);
