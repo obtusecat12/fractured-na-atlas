@@ -194,6 +194,10 @@ for (const q of ['网吧', 'internet cafe']) {
     const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
     check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
   }
+  for (const query of ['干瀑布', 'Dry Falls', '哥伦比亚大瀑布群']) {
+    const photos = GMEDIA.runImages(query, {}).items.filter(x => x.id.startsWith('web09_coulee_') && !x.repostOf);
+    check(new Set(photos.map(x => x.src)).size === 44, 'Complete Coulee archive for ' + query);
+  }
   const snaps = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_snap_') && !x.repostOf);
   check(snaps.length === 160, 'Eight digicam collections');
   for (const [query, group] of Object.entries({'安卓图标':'android','苹果图标':'iphone','卫浴用品':'bathroom',
