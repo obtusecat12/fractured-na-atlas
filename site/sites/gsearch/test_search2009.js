@@ -198,6 +198,13 @@ for (const q of ['网吧', 'internet cafe']) {
     const photos = GMEDIA.runImages(query, {}).items.filter(x => x.id.startsWith('web09_coulee_') && !x.repostOf);
     check(new Set(photos.map(x => x.src)).size === 44, 'Complete Coulee archive for ' + query);
   }
+  const guide = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_guide_') && !x.repostOf);
+  check(new Set(guide.map(x => x.src)).size === 128, 'Distinct guide originals');
+  for (const [query, group] of Object.entries({'显微镜':'science','刺绣':'craft','拖拉机':'farm',
+    '口红':'fashion', 'jellyfish':'marine','帐篷':'outdoors','软盘':'computer','理发师':'town'})) {
+    const matches = GMEDIA.runImages(query, {}).items.slice(0, 16);
+    check(matches.some(x => x.id.startsWith('web09_guide_' + group + '_')), 'Guide photo on first page for ' + query);
+  }
   const snaps = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_snap_') && !x.repostOf);
   check(snaps.length === 160, 'Eight digicam collections');
   for (const [query, group] of Object.entries({'安卓图标':'android','苹果图标':'iphone','卫浴用品':'bathroom',
