@@ -188,6 +188,22 @@
 
   // A single token like "cover" or "box" is insufficient evidence for a named object.
   var objectNames = [
+    'app store', 'dice game', 'voice memos', 'android market', 'google talk',
+    'alarm clock', 'file manager', 'rinse cup', 'dental floss', 'shower gel',
+    'bath puff', 'nail clippers', 'towel rack', 'shower curtain', 'bath mat',
+    'floor drain', 'toilet paper', 'wooden soaking tub', 'shower enclosure', 'bath stools',
+    'communal bath', 'locker room', 'snowy onsen', 'ryokan bath', 'sulfur spring',
+    'natural hot spring', 'hot spring spout', 'thermal pool', 'swimming pool', 'indoor pool',
+    'paddling pool', 'garden pond', 'cutting board', 'kitchen knife', 'frying pan',
+    'clay pot', 'kitchen tongs', 'measuring cup', 'rolling pin', 'rice bowl',
+    'bento box', 'kitchen sink', 'vegetable sink', 'mop sink', 'laundry sink',
+    'dish sink', 'dish rack', 'kitchen cabinets', 'kitchen island', 'dining table',
+    'rice cooker', 'gas stove', 'range hood', 'japanese curry', 'miso soup',
+    'rinsing rice', 'slicing scallions', 'grating wasabi', 'rolling sushi', 'making onigiri',
+    'folding gyoza', 'beating eggs', 'frying shrimp', 'boiling noodles', 'grilled mackerel',
+    'simmered pork', 'stir fry', 'hot spring', 'hot springs', 'kitchen appliances',
+    'kitchen furniture', 'japanese food', 'iphone icons', 'android icons', 'iphone apps',
+    'android apps', 'app icons',
     'star anise', 'fried egg', 'french horn', 'drum kit', 'baseball glove',
     'basketball hoop', 'soccer ball', 'tennis racket', 'jump rope', 'knee pads',
     'ice skates', 'life jacket', 'sleeping bag', 'fishing rod', 'hot air balloon',
