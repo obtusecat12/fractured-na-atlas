@@ -9,3 +9,9 @@ In this setting an unusually low saddle allows a distributary to flow down Grand
 The Place Page adapts the layout and palette of Bumper-Crop's dist/venue127-maps and dist/gmaps-ui for native atlas markers, bilingual text and weathered digicam pictures. See [Google's September 2009 introduction](https://maps.googleblog.com/2009/09/one-place-one-page.html). The pictures live once in the search gallery. Map and search share the same local paths.
 
 Run `python pipeline/tools/check_coulee.py` with Python Playwright and Chromium after rebuilding the site.
+
+## Photo archive
+
+Use `?place=dry-falls&view=place&photos=all` to expand the photo archive. The overview follows the [September 2009 launch screenshot](https://googleblog.blogspot.com/2009/09/place-pages-for-google-maps-there-are.html) and [contemporary page and review examples](https://searchengineland.com/google-launches-place-pages-gets-rid-of-tabbed-info-bubble-26506). The preview below the map opens a still photo. The period ads are local story props. The archive does not implement Street View, live ads or public reviews.
+
+IDs 0–3 are the first four images. IDs 4–43 are the additional simulated postcards, scans, wildlife, tourist pictures and infrastructure photos. The selected place controls the thumbnail order and gallery scope. The lightbox supports arrow keys and Escape. Gallery metadata, including historical dates and album credits, is part of the fictional setting.

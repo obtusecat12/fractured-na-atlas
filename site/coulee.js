@@ -22,8 +22,52 @@ window.Coulee = (function () {
       facts:[['步道','Trail','East Bench Trail'],['通行','Access',['步行','On foot']],['季节','Season',['五月至十月','May to October']]],
       reviews:[[5,'Cascade_K','Jun 25, 2009','下午四点出了两分钟彩虹。','Caught two minutes of rainbow around four.'],[4,'leah88','Jul 6, 2008','相机镜头全湿了，好在带了块布。','Bring a lens cloth. My camera was soaked.']]}
   ];
-  const dates=['06/13/2009','07/07/2009','06/25/2009','04/06/2008'];
-  const credits=['C. Lin','M. Pearson','Cascade_K','M. Olsen'];
+  const photos = [
+    ["瀑布群全景","The cataracts from the rim","C. Lin","Jun 13, 2009","www.panoramio.com"],
+    ["北缘观景台","North Rim Overlook","M. Pearson","Jul 7, 2009","photo.163.com"],
+    ["虹雾岬","Rainbow Point","Cascade_K","Jun 25, 2009","picasaweb.google.com"],
+    ["下库利水电站","Lower Coulee Powerhouse","M. Olsen","Apr 6, 2008","farm4.static.flickr.com"],
+    ["冬日冰柱","Icicles below the rim","BC_Jim","Jan 17, 2009","picasaweb.google.com"],
+    ["春汛","Spring runoff","A. Roberts","May 31, 2008","farm4.static.flickr.com"],
+    ["八月枯水期","The falls in August","ellenm","Aug 22, 2007","www.panoramio.com"],
+    ["东崖秋色","October on the east rim","Grant Co. Jim","Oct 4, 2009","img.photobucket.com"],
+    ["在瀑布前留影","Wish you were here","Jun Tanaka","Jun 18, 2008","farm3.static.flickr.com"],
+    ["车窗外的雨","Rain on the windshield","roadkid","Mar 27, 2009","photo.163.com"],
+    ["爸爸的摄像机","Dad and his camcorder","Mary S.","Sep 3, 2007","picasaweb.google.com"],
+    ["投币望远镜","One quarter per view","toby99","May 13, 2009","farm4.static.flickr.com"],
+    ["双重彩虹","Double rainbow","Cascade_K","Jul 15, 2009","www.panoramio.com"],
+    ["蓝调慢门","Blue hour exposure","Cascade_K","Jul 16, 2009","img.photobucket.com"],
+    ["从崖顶往下看","Looking straight down","David B.","Sep 6, 2008","farm3.static.flickr.com"],
+    ["日落时的飞鸟","Swifts in the spray","Rob N.","Jun 2, 2009","photo.163.com"],
+    ["水电站施工现场","Construction of the powerhouse","Basin Archive","1936","picasaweb.google.com"],
+    ["引水管旁的工人","The penstock crew","Basin Archive","1938","farm4.static.flickr.com"],
+    ["发电机大厅","The turbine hall","Basin Archive","1941","www.panoramio.com"],
+    ["公路游览车","Tour bus at the overlook","Paul Larsen","1957","img.photobucket.com"],
+    ["干瀑布明信片","Greetings from Dry Falls","easternwa","1948","farm3.static.flickr.com"],
+    ["观景台的旅行车","The family station wagon","J. Haines","1963","photo.163.com"],
+    ["大库利纪念章","Grand Coulee souvenir patch","D. Carl","Oct 9, 2009","picasaweb.google.com"],
+    ["哥伦比亚旅行手册","Columbia travel brochure","Travel Collection","1976","farm4.static.flickr.com"],
+    ["停运的缆车","The last tram","km042","Sep 20, 2009","www.panoramio.com"],
+    ["索道售票亭","Tram tickets","km042","Sep 20, 2009","img.photobucket.com"],
+    ["汽车旅馆的阳台","Room with a view","Rae L.","Aug 9, 2008","farm3.static.flickr.com"],
+    ["游客中心的沙盘","Visitor center relief model","Rae L.","Jul 21, 2009","photo.163.com"],
+    ["岩石上的土拨鼠","Marmot on lookout","Tim Murphy","May 12, 2008","picasaweb.google.com"],
+    ["捕鱼的鹗","Osprey over the falls","Libby","Jun 11, 2009","farm4.static.flickr.com"],
+    ["悬崖边的野花","Wildflowers on the rim","Sally H.","May 28, 2009","www.panoramio.com"],
+    ["浅滩的野鸭","Mallards on the shore","Marvin Lee","Jun 27, 2008","img.photobucket.com"],
+    ["飞越瀑布群","Over the cataracts","lewiston02","Jul 8, 2008","farm3.static.flickr.com"],
+    ["电站夜灯","Powerhouse at dusk","M. Olsen","Oct 10, 2008","photo.163.com"],
+    ["观景台监控画面","Rim webcam","RimCam","Jun 21, 2009","picasaweb.google.com"],
+    ["从钓鱼船上看瀑布","From the fishing boat","Jonah","Jul 3, 2007","farm4.static.flickr.com"],
+    ["铆接压力管道","Riveted penstocks","M. Olsen","Apr 6, 2008","www.panoramio.com"],
+    ["老式控制盘","The switchboard","M. Olsen","Apr 6, 2008","img.photobucket.com"],
+    ["隔着铁丝网的厂房","Through the fence","Kurt","Sep 11, 2009","farm3.static.flickr.com"],
+    ["封锁的进厂路","Gate closed","Kurt","Sep 11, 2009","photo.163.com"],
+    ["旅馆桌上的纪念品","Souvenirs on the motel desk","Rae L.","Aug 10, 2008","picasaweb.google.com"],
+    ["索道塔下的日出","Dawn by the tram tower","km042","Sep 19, 2009","farm4.static.flickr.com"],
+    ["湿滑的木栈道","The wet boardwalk","Trevor H.","May 16, 2009","www.panoramio.com"],
+    ["倾倒的路牌","The old roadside sign","Ken L.","May 5, 2008","img.photobucket.com"]
+  ];
   const addr=[-119.364385,47.606672];
   const root=document.createElement('section');root.id='coulee';root.hidden=true;root.setAttribute('data-nolang','');
   $('body').appendChild(root);
@@ -67,7 +111,7 @@ window.Coulee = (function () {
     let box=root.querySelector('.cf-map'),view=box.querySelector('.cf-view');
     view.innerHTML='<div class="cf-sheet">'+CouleeMap.sheet()+'</div>'+
       labels.map(([x,y,t,c])=>'<span class="cf-label '+c+'" data-xy="'+x+','+y+'">'+t+'</span>').join('')+
-      places.map((p,i)=>'<button class="cf-loc" title="'+esc(p.en)+'" data-c="pick'+i+'" data-xy="'+p.xy+'">'+pin(i)+'</button>').join('');
+      places.map((p,i)=>small&&i!==selected?'':'<button class="cf-loc" title="'+esc(p.en)+'" data-c="pick'+i+'" data-xy="'+p.xy+'">'+(small?'<i class="cf-drop"></i>':pin(i))+'</button>').join('');
     const bubble=box.querySelector('.cf-iw'),sheet=view.firstChild,caption=box.querySelector('.cf-scale');
     let elems=Array.from(view.querySelectorAll('[data-xy]')).map(el=>[el,...el.dataset.xy.split(',').map(Number)]);
     const zoomLocal=d3.zoom().filter(e=>!e.button&&!e.target.closest('button,a')).on('zoom',e=>{
@@ -111,36 +155,104 @@ window.Coulee = (function () {
       '<div class="cf-scale"></div><small class="cf-copy">©2009 Google &nbsp; Map data ©2009 Atlas</small></div>';
     mountMap(false);
   }
+  // Mixed aspect ratios, aligned along the bottom like the 2009 photo results.
+  const featured = [
+    [5,12,8,20,32,4,24,13,31,15],
+    [1,11,10,21,7,9,27,8,19,41],
+    [3,16,37,18,33,17,36,38,39,32],
+    [2,13,14,42,12,15,30,29,7,35]
+  ];
+  const albums = [
+    [0,1,2,3,6,7,9,10,11,14,16,17,18,19,21,22,23,25,26,27,28,29,30,33,34,35,36,37,38,39,40,41,42,43],
+    [0,4,5,6,12,15,20,22,23,24,25,26,28,30,32,34,40,43],
+    [5,19,23,24,25,27,35,41],
+    [0,4,5,6,8,11,28,31,32,34,41]
+  ].map((rest,i)=>featured[i].concat(rest));
+  const titles=[
+    [['几步就到峡谷边','A few steps to the rim'],['东边的水小了','Less water on the east side'],['全景得拼三张','Take a panorama'],['房车停车不方便','Limited RV parking'],['隔着车窗听瀑布','Louder than you think']],
+    [['老铜牌','Look for the brass plaque'],['小心风向','Watch the wind']],
+    [['暂停参观','Tours on hold'],['父亲的旧厂房','Dad worked here']],
+    [['下午的彩虹','A rainbow at four'],['别忘擦镜布','Pack a lens cloth']]
+  ];
+  const detailNames=[['峡谷和水系','Geography'],['观景台','The overlook'],['电站沿革','Station history'],['步道','The trail']];
+  function thumb(id){
+    const [zh,en]=photos[id];
+    return '<button data-c="photo'+id+'" title="'+esc(en)+'"><img alt="'+esc(LANG.t(zh,en))+'" src="'+pic(id)+'"></button>';
+  }
+  function hosted(d){return d.replace(/^(www\.|farm\d+\.static\.)/,'')}
   function detail(){
-    const p=places[selected],r=p.reviews;
-    const bars=[5,4,3,2,1].map(n=>{
-      const count=r.filter(o=>o[0]===n).length;
-      return '<div>'+B(n+' 星',n+' stars')+'<i><b style="width:'+count*100/r.length+'%"></b></i>'+count+'</div>';
-    }).join('');
-    const reviews=r.map(([n,who,date,zh,en])=>'<div class="cf-review">'+stars(n)+' <b>'+who+'</b> - '+date+'<p>'+B(zh,en,'<br>')+'</p></div>').join('');
-    const facts=p.facts.map(([z,e,v])=>'<tr><th>'+B(z,e)+'</th><td>'+(Array.isArray(v)?B(...v):v)+'</td></tr>').join('');
-    const thumbs=[0,1,2,3].map(i=>'<button data-c="photo'+i+'"><img src="'+pic(i)+'" alt="'+credits[i]+'"></button>').join('');
-    root.innerHTML='<div class="cf-page"><div class="cf-head">'+link('list',B('« 返回搜索结果','« Back to search results'))+'</div><div class="cf-grid"><main>'+
-      '<div class="cf-title">'+pin(selected)+'<div><h1>'+name(selected)+'</h1>'+p.address+'<div class="cf-url">parks.wa.gov &ndash; Sun Lakes</div>'+
-      '<div class="cf-links">'+link('route',B('获取路线','Directions'))+' &nbsp; '+link('near',B('在附近搜索','Search nearby'))+' &nbsp; '+link('save','')+'</div></div></div>'+
-      '<div class="cf-rate">'+rating(p)+' &nbsp; '+B('类别','Category')+' &nbsp; '+B(...p.cat)+'</div>'+
-      '<div class="cf-columns"><div><h2>'+B('照片','Photos')+'</h2><div class="cf-photo"><img data-c="next" alt="Grand Coulee"><div></div></div><div class="cf-strip">'+thumbs+'</div></div>'+
-      '<div><h2>'+B('详细信息','Details')+'</h2><table>'+facts+'</table><p>'+B(...p.about,'<br>')+'</p></div></div>'+
-      '<h2 id="cf-reviews">'+B('用户评论','Reviews')+'</h2><div class="cf-summary"><div>'+bars+'</div><div>'+stars(mean(p))+'<br>'+mean(p).toFixed(1)+' / 5 &nbsp; '+B(r.length+' 条评论',r.length+' reviews')+'</div></div>'+reviews+
-      '</main><aside><div class="cf-map"><div class="cf-view"></div></div>'+link('list',B('查看大图','View larger map'))+'<div class="cf-sv">'+B('此处没有街景','Street View not available')+'</div><h2>'+B('附近地点','Nearby')+'</h2>'+
-      places.map((o,i)=>i===selected?'':'<div class="cf-other">'+pin(i)+link('page'+i,name(i))+'</div>').join('')+'</aside></div><div class="cf-foot">©2009 Google &nbsp; – &nbsp; '+B('地点信息可能不准确。','Place information may be inaccurate.')+'</div></div>';
-    showPhoto();showSaved();mountMap(true);
+    const p=places[selected],r=p.reviews,ids=albums[selected];
+    const sources=[...new Set(ids.slice(0,10).map(i=>hosted(photos[i][4])))].join(', ');
+    const reviewText=r.map(([n,who,date,zh,en],j)=>'<div class="cf-review">'+
+      link('review'+j,B(...titles[selected][j]))+'<div class="cf-by">'+stars(n)+' '+B('来自','By')+' '+who+' - <span class="cf-url">Google Maps</span> - '+date+'</div><p>'+B(zh,en,'<br>')+'</p></div>').join('');
+    const facts=p.facts.map(([z,e,v])=>'<div><b>'+B(z,e)+'</b> &nbsp;'+(Array.isArray(v)?B(...v):v)+'</div>').join('');
+    const hour=p.facts.find(f=>f[1]==='Hours'||f[1]==='Tours'||f[1]==='Season');
+    const coverId=p.photo, cover=photos[coverId], panorama=[32,19,33,35][selected];
+    const related=places.map((o,i)=>i===selected?'':'<div class="cf-other">'+pin(i)+'<div>'+link('page'+i,name(i))+'<br><small>'+B(...o.cat)+'</small><br>'+o.address+'</div></div>').join('');
+    root.innerHTML='<div class="cf-page"><div class="cf-grid"><main>'+
+      '<div class="cf-summary"><div class="cf-photo"><button data-c="photo'+coverId+'"><img src="'+pic(coverId)+'" alt="'+esc(cover[1])+'"></button><div class="cf-url">'+hosted(cover[4])+'</div></div>'+
+      '<h1>'+name(selected)+'</h1><div>'+p.address+'</div><div class="cf-url">parks.wa.gov</div>'+
+      '<div class="cf-rate">'+rating(p)+'</div><div class="cf-links">'+link('route',B('获取路线','Directions'))+' &nbsp; '+link('near',B('在附近搜索','Search nearby'))+' &nbsp; '+link('save','')+' &nbsp; '+link('menu',B('更多','more')+' ▾')+'</div>'+
+      '<div class="cf-menu" hidden>'+link('atlas',B('返回大地图','Regional map'))+' · '+link('link',B('链接','Link'))+'</div>'+
+      '<div class="cf-category"><b>'+B('类别','Category')+'</b> &nbsp;'+B(...p.cat)+'</div>'+
+      '<div><b>'+B(hour[0],hour[1])+'</b> &nbsp;'+B(...hour[2])+'</div></div>'+
+      '<p class="cf-excerpt">'+r.slice(0,2).map(o=>'“'+B(o[3],o[4])+'”').join(' ... ')+' <span class="cf-url">- '+B('来自 Google 地图','Provided by Google Maps')+'</span></p>'+
+      '<h2>'+B('详细信息','Details')+'</h2><div class="cf-facts">'+facts+'</div>'+
+      '<div class="cf-description" hidden><b>'+B(...detailNames[selected])+'</b> &nbsp;'+B(...p.about,'<br>')+'</div>'+
+      '<div class="cf-url">'+B('来源','Provided by')+' Sun Lakes</div>'+link('facts',B('更多详情','More details')+' »')+
+      '<h2 id="cf-photos">'+B('照片','Photos')+'</h2><div class="cf-strip">'+ids.slice(0,10).map(thumb).join('')+'</div>'+
+      '<div class="cf-url">'+B('图片来自','Provided by')+' '+sources+'</div>'+link('all',B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »')+
+      '<h2 id="cf-reviews">'+B('评论','Reviews')+'</h2>'+reviewText+
+      '</main><aside><div class="cf-map"><div class="cf-view"></div><small class="cf-copy">©2009 Google &nbsp; Map data ©2009 Atlas</small></div>'+
+      '<div class="cf-larger">'+link('list',B('查看大图','View larger map'))+'</div>'+
+      '<button class="cf-pan" data-c="photo'+panorama+'"><img src="'+pic(panorama)+'" alt="'+esc(photos[panorama][1])+'"></button>'+
+      '<div class="cf-ads"><div>'+B('赞助商链接','Sponsored Links')+'</div>'+
+      link('photo26',B('库利城汽车旅馆','Coulee City Motels'))+'<br>'+B('峡谷景观客房，17 号公路旁','Rooms with a view just off Hwy 17')+'<div class="cf-url">www.rimview.example</div>'+
+      link('photo19',B('乘车游览大库利','Grand Coulee Coach Tours'))+'<br>'+B('从斯波坎出发的周末观光巴士','Weekend trips from Spokane')+'<div class="cf-url">www.basincoaches.example</div></div>'+
+      '<h2>'+B('相关地图','Related Maps')+'</h2>'+related+'</aside></div>'+
+      '<div class="cf-foot">©2009 Google &nbsp; – &nbsp; '+B('地点信息可能不准确。','Place information may be inaccurate.')+'</div></div>';
+    showSaved();mountMap(true);
   }
   function showSaved(){
-    root.querySelector('[data-c="save"]').innerHTML=saved.has(selected)?B('✓ 已保存到我的地图','✓ Saved to My Maps'):B('保存到我的地图','Save to My Maps');
+    root.querySelector('[data-c="save"]').innerHTML=saved.has(selected)?B('✓ 已保存到我的地图','✓ Saved to My Maps'):B('保存到我的地图','Save to…');
   }
-  function showPhoto(){
-    const box=root.querySelector('.cf-photo');box.firstChild.src=pic(photo);
-    box.lastChild.textContent=(photo+1)+' / 4  ·  '+credits[photo]+'  ·  '+dates[photo];
-    root.querySelectorAll('.cf-strip button').forEach((el,i)=>el.classList.toggle('chosen',i===photo));
+  function allPhotos(expand){
+    const ids=albums[selected],strip=root.querySelector('.cf-strip');
+    strip.classList.toggle('expanded',expand);
+    strip.innerHTML=(expand?ids:ids.slice(0,10)).map(thumb).join('');
+    root.querySelectorAll('[data-c="all"]').forEach(el=>{
+      el.setAttribute('aria-expanded',String(expand));
+      el.innerHTML=expand?B('« 收起照片','« Fewer photos'):B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »';
+    });
+    $('cf-photos').scrollIntoView({block:'start'});
   }
+  function viewPhoto(id){
+    if(!Number.isInteger(id)||!photos[id])return;
+    let box=root.querySelector('dialog');
+    if(!box){
+      box=document.createElement('dialog');
+      box.className='cf-viewer';
+      box.innerHTML='<div class="cf-head"><button data-c="dismiss" aria-label="Close">×</button><b></b></div>'+
+        '<img data-c="next" alt=""><div class="cf-caption"></div><div class="cf-turn">'+link('prev',B('« 上一张','« Previous'))+' &nbsp; <span></span> &nbsp; '+link('next',B('下一张 »','Next »'))+'</div>';
+      box.addEventListener('click',e=>{if(e.target===box)box.close()});
+      root.appendChild(box);
+    }
+    photo=id;
+    const [zh,en,who,date,source]=photos[id],index=albums[selected].indexOf(id);
+    box.querySelector('b').innerHTML=B(zh,en);
+    const image=box.querySelector('img');image.src=pic(id);image.alt=en;
+    box.querySelector('.cf-caption').textContent=who+' - '+date+' - '+hosted(source);
+    box.querySelector('.cf-turn>span').textContent=index<0?'':(index+1)+' / '+albums[selected].length;
+    if(!box.open)box.showModal();
+  }
+  function advance(step){
+    const ids=albums[selected],i=ids.indexOf(photo);
+    viewPhoto(ids[(Math.max(0,i)+step+ids.length)%ids.length]);
+  }
+
   function url(){
-    return location.href.split(/[?#]/)[0]+'?place=dry-falls&poi='+selected+(mode==='page'?'&view=place':'');
+    return location.href.split(/[?#]/)[0]+'?place=dry-falls&poi='+selected+(mode==='page'?'&view=place':'')+
+      (root.querySelector('.cf-strip.expanded')?'&photos=all':'');
   }
   function open(i,page=false){
     if(i<0||!Number.isInteger(i)||i>=places.length)i=0;
@@ -151,13 +263,14 @@ window.Coulee = (function () {
     mode=page?'page':'list';selected=i;
     root.classList.remove('cf-near');
     root.hidden=false;$('q').value=places[i].en;
+    document.body.classList.toggle('cf-reading',page);
     if(page)detail();else searchResults();
   }
   function leave(){
     root.classList.remove('cf-near');
     if(!mode)return;
     if(observer)observer.disconnect();
-    root.hidden=true;root.innerHTML='';mode='';camera=null;$('linkbox').hidden=true;
+    document.body.classList.remove('cf-reading');root.hidden=true;root.innerHTML='';mode='';camera=null;$('linkbox').hidden=true;
   }
   function regional(){
     leave();$('q').value='';buildSidebar('');
@@ -174,7 +287,19 @@ window.Coulee = (function () {
     }else if(action==='atlas')regional();
     else if(action==='hide')root.querySelector('.cf-iw').hidden=true;
     else if(action==='in'||action==='out'||action==='home')camera(action==='home'?0:action==='in'?1.5:1/1.5);
-    else if(action.startsWith('photo')||action==='next'){photo=action==='next'?(photo+1)%4:i;showPhoto()}
+    else if(action.startsWith('photo'))viewPhoto(Number(action.slice(5)));
+    else if(action==='prev'||action==='next')advance(action==='prev'?-1:1);
+    else if(action==='dismiss')root.querySelector('dialog').close();
+    else if(action==='all')allPhotos(el.getAttribute('aria-expanded')!=='true');
+    else if(action==='menu'){
+      const menu=root.querySelector('.cf-menu');menu.hidden=!menu.hidden;
+    }else if(action==='link')$('linklink').click();
+    else if(action==='facts'){
+      const desc=root.querySelector('.cf-description');desc.hidden=!desc.hidden;
+      el.innerHTML=desc.hidden?B('更多详情','More details')+' »':B('« 收起','« Less');
+    }else if(/^review[0-9]+$/.test(action)){
+      const block=el.closest('.cf-review');block.querySelector('p').hidden=!block.querySelector('p').hidden;
+    }
     else if(action==='route'){
       regional();FNALazy.ensureMaps2009().then(()=>GM09.openDirections('Spokane, WA','Dry Falls, WA',false));
     }else if(action.startsWith('rev')){
@@ -190,8 +315,16 @@ window.Coulee = (function () {
   });
   for(const id of ['dirlink','factlink'])$(id).addEventListener('click',leave,true);
   document.addEventListener('keydown',e=>{
+    if(root.querySelector('dialog[open]')){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft')advance(e.key==='ArrowRight'?1:-1);
+      return;
+    }
     if(mode&&e.key==='Escape'){if(mode==='page')open(selected);else regional()}
   });
+  const back=document.createElement('a');
+  back.id='cf-back';back.href='#';back.innerHTML=B('« 返回搜索结果','« Back to search results');
+  back.onclick=e=>{e.preventDefault();open(selected)};
+  $('barl').appendChild(back);
   $('hint').innerHTML=B('试试','Try')+' '+link('falls',B('哥伦比亚大瀑布群','Dry Falls'))+' &nbsp; '+B('或搜索势力与城市','or search for factions and cities');
   $('hint').querySelector('a').onclick=e=>{e.preventDefault();open(0)};
   window.addEventListener('load',()=>setTimeout(()=>{
@@ -199,6 +332,7 @@ window.Coulee = (function () {
     if(q.get('place')!=='dry-falls')return;
     document.querySelectorAll('.cwin').forEach(w=>{if(w._cwApi)w._cwApi.hide()});
     open(+q.get('poi'),q.get('view')==='place');
+    if(mode==='page'&&q.get('photos')==='all')allPhotos(true);
   },10));
   return {open,leave,find,draw,hit,url,active:()=>!!mode};
 })();
