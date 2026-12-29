@@ -175,6 +175,7 @@ function drawBase() {
     drawHatch('rgba(120,160,110,.12)');
     fillF(D.lakes, '#061322');
     if (S.opt.rivers && k > 1.5 && D.rivers.features.length) strokeF(D.rivers, '#0E1C30', 1);
+    if (window.CouleeMap) CouleeMap.river(ctx,k,true);
     if (S.opt.counties && z >= 3 && countyMesh()) strokeF(D.counties, 'rgba(255,255,255,.06)', 0.6);
     if (D.provinces) strokeF(D.provinces, 'rgba(255,255,255,.07)', 1, [3, 3]);
     if (D.states) strokeF(D.states, 'rgba(255,255,255,.07)', 1, [3, 3]);
@@ -207,6 +208,7 @@ function drawBase() {
   drawHatch();
   fillF(D.lakes, '#A5BEDE');
   if (S.opt.rivers && k > 1.5 && D.rivers.features.length) strokeF(D.rivers, '#A5BEDE', 1);
+  if (window.CouleeMap) CouleeMap.river(ctx,k,false);
   if (S.opt.counties && z >= 3 && countyMesh()) strokeF(D.counties, 'rgba(0,0,0,.12)', 0.6);
   if (D.provinces) strokeF(D.provinces, '#B5B0C0', 1, [3, 3]);
   if (D.states) strokeF(D.states, terr ? '#9a9590' : '#B5B0C0', 1, [3, 3]);
@@ -299,7 +301,7 @@ function render() {
   ctx = lc; if (window.GM09T && GM09T.drawRoads) GM09T.drawRoads();
   drawCivilBorders();
   drawScenarioLakes();
-  drawLabels(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
+  drawLabels(); if (window.Coulee) Coulee.draw(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

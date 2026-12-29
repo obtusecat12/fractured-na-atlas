@@ -241,6 +241,11 @@ function initUI() {
   document.getElementById('searchform').onsubmit = function (e) {
     e.preventDefault();
     var qv = document.getElementById('q').value;
+    if (window.Coulee) {
+      var poi = Coulee.find(qv);
+      if (poi >= 0) { Coulee.open(poi); return; }
+      Coulee.leave();
+    }
     if (window.GM09 && GM09.parseSearchDirections(qv)) return;
     if (window.GM09 && GM09.isDirectionsOpen()) GM09.showFactions();
     buildSidebar(qv);
@@ -263,6 +268,7 @@ function initUI() {
   canvas.addEventListener('click', function (e) {
     if (window.GM09T && GM09T.onMapClick(e)) return;
     if (window.GM09 && GM09.onMapClick(e)) return;
+    if (window.Coulee && Coulee.hit(e)) return;
     var r = canvas.getBoundingClientRect(), p = S.t.invert([e.clientX - r.left, e.clientY - r.top]);
     if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) { closeInfo(); return; }
     openInfo(hitTest(p[0], p[1]), p[0], p[1]);

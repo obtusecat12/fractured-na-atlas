@@ -33,6 +33,7 @@
   // Radio Silence interior, Gilead cordon, and Millington/Memphis cut-off.
   // =========================================================================
   var NODES = {
+    dry: { en:'Dry Falls, WA', zh:'哥伦比亚大瀑布群, WA', lon:-119.364385, lat:47.606672, st:'WA', street:'WA-17 N' },
     // Pacific Coast & West (USG / Jefferson / Cascadia / Lincoln / Deseret / BC-AB)
     sd:  { en: 'San Diego, CA', zh: '圣迭戈, CA', lon: -117.16, lat: 32.72, st: 'CA', street: 'Broadway' },
     la:  { en: 'Los Angeles, CA', zh: '洛杉矶, CA', lon: -118.24, lat: 34.05, st: 'CA', street: 'W Temple St' },
@@ -127,6 +128,8 @@
 
   // [u, v, roadName, miles, mins, isHighway, isToll, intermediateWaypoints[[lon,lat],...]]
   var EDGES = [
+    ['spk','dry','US-2 / WA-17',108,124,false,false,[[-117.66,47.65],[-118.15,47.66],[-118.69,47.76],[-118.98,47.76],[-119.29,47.62],[-119.35,47.63]]],
+    ['sea','dry','I-90 / WA-28 / WA-17',208,222,true,false,[[-121.41,47.42],[-120.55,47.00],[-119.98,46.95],[-119.85,47.23],[-119.55,47.32],[-119.49,47.39],[-119.45,47.48],[-119.37,47.58]]],
     // California & West Coast
     ['tij', 'sd',  'I-5', 18, 25, true, false, []],
     ['sd',  'la',  'I-5', 120, 118, true, false, [[-117.38, 33.19], [-117.75, 33.65]]],
@@ -246,6 +249,7 @@
   function resolvePlace(raw) {
     var q = (raw || '').trim().toLowerCase().replace(/[,.\s]+/g, ' ').trim();
     if (!q) return null;
+    if (window.Coulee && Coulee.find(raw) >= 0) return {id:'dry', node:NODES.dry, label:LANG.t(NODES.dry.zh,NODES.dry.en)};
     // Exact or partial match on NODES
     var best = null, score = 0;
     Object.keys(NODES).forEach(function (k) {
