@@ -194,6 +194,13 @@ for (const q of ['网吧', 'internet cafe']) {
     const hits = GMEDIA.runImages(q, {}).items.filter(x => x.id.startsWith('web09_home_') && !x.repostOf);
     check(hits.length === 1 && hits[0].id === 'web09_home_' + item, 'Household item for ' + q);
   }
+  const snaps = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_snap_') && !x.repostOf);
+  check(snaps.length === 160, 'Eight digicam collections');
+  for (const [query, group] of Object.entries({'安卓图标':'android','苹果图标':'iphone','卫浴用品':'bathroom',
+    '温泉':'baths','日料':'washoku','厨房用品':'utensils','厨房电器':'fixtures','水槽':'fixtures','烹饪':'cooking'})) {
+    const results = GMEDIA.runImages(query, {}).items;
+    check(results.some(x => !x.repostOf && x.id.startsWith('web09_snap_' + group + '_')), 'Digicam search for ' + query);
+  }
   const fieldPhotos = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_field_') && !x.repostOf);
   check(fieldPhotos.length === 120, 'Six illustrated topics');
   for (const item of fieldPhotos.filter((_, i) => i % 10 === 0)) {
