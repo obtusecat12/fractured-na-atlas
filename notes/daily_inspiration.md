@@ -201,3 +201,8 @@
 - FOTW: Springfield, Missouri — https://www.crwflags.com/fotw/flags/us-mo-sp.html — 2009 年仍是 1938 年 Phoebe Hensley 手缝的红白蓝横条+四角白星旗（2022 才换），奥扎克(elc)方向最大城市旗，须用旧版。
 - FOTW: Asheville, North Carolina — https://www.crwflags.com/fotw/flags/us-ncash.html — 白底两侧紫红竖条+市政厅屋顶旗；页内有 2007 年酒吧/电台网络票选"非官方旗"，2009 年网友争论口吻，可作阿巴拉契亚(AGG)方向参考。
 - FOTW: Winston-Salem, North Carolina — https://www.crwflags.com/fotw/flags/us-ncwsm.html — 1962 年深蓝底市徽旗（烟叶、1766/1849/1913 日期、摩拉维亚教背景），2008 年市书记员提供描述，夏洛特(mcs)西北邻近的北卡城市旗参考。
+## 2026-12-29
+- State of Muskogee — https://en.wikipedia.org/w/index.php?title=State_of_Muskogee&action=raw — 1799–1803 鲍尔斯在塔拉哈西附近 Miccosukee 建立的原住民—流亡者"自由邦"，有自己的旗，塔拉哈西政权可借作本地分离传统与旗帜母题。
+- Republic of West Florida — https://en.wikipedia.org/w/index.php?title=Republic_of_West_Florida&action=raw — 1810 蓝底单白星"孤星"旗共和国，仅存两个半月，Florida Parishes 沿用其名，墨西哥湾沿岸政权旗/历史渊源参考（与 Bonnie Blue 条目互补）。
+- Republic of Winston（Free State of Winston）— https://en.wikipedia.org/w/index.php?title=Republic_of_Winston&action=raw — 阿拉巴马 Winston 县"县也能脱离州"传说，起源于一句酒馆玩笑，适合查塔努加/阿拉巴马北部的亲联邦山地背景；条目外链还有 2009-07 的 Wayback 存档页。
+- Trans-Oconee Republic — https://en.wikipedia.org/w/index.php?title=Trans-Oconee_Republic&action=raw — 1794 年 Elijah Clarke 在佐治亚中部建立的短命共和国，有宪法、被民兵烧毁，盖恩斯维尔(佐治亚)方向民兵式自治政权的历史先例。
