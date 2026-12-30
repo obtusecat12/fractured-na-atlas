@@ -4,12 +4,15 @@ to retain the existing eight outlines and rebuild the open-font additions.
 Passing only a Script-Set root refreshes the original eight instead.
 """
 import json,sys
+from glob import escape
 from pathlib import Path
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.basePen import BasePen
+from fontTools.pens.recordingPen import RecordingPen
+from fontTools.svgLib.path import parse_path
 import uharfbuzz as hb
 # Name, file, width in CSS pixels, bow, slant, tracking/em, geographic guide.
 spec=[
@@ -34,11 +37,46 @@ extra=[
  ('The Great Basin','IMFeENsc28P.ttf',154,7,.08,.068,[[-117.25,38.12],[-115.96,39.27],[-114.28,40.78]]),
  ('Yazoo Country','Tangerine-Bold.ttf',138,4,.02,0,[[-90.89,32.55],[-90.41,33.88],[-90.14,34.9]])]
 
+# More local names appear as the map opens up. Keep existing names first
+# in the collision pass, including those at the edge of the screen.
+extra += [
+ ('Oregon Country','WindSong-Medium.ttf',153,6,0,0,[[-115.62,44.51],[-114.30,44.19],[-113.00,43.86]]),
+ ('Coteau du Missouri','Italianno-Regular.ttf',159,-5,.02,0,[[-100.97,47.68],[-99.53,46.41],[-98.71,45.15]]),
+ ('La Belle Rivière','Ballet*ttf',145,-5,0,0,[[-89.06,37.43],[-87.88,37.75],[-86.69,38.06]]),
+ ('Transylvania','LavishlyYours-Regular.ttf',134,6,0,0,[[-85.79,36.96],[-84.55,37.12],[-83.31,37.26]]),
+ ('Nieuw Nederland','UnifrakturMaguntia-Book.ttf',136,3,.02,.009,[[-74.99,41.90],[-74.22,42.64],[-73.43,43.37]]),
+ ('Comanchería',escape('BodoniModa[opsz,wght].ttf'),155,6,0,.012,[[-101.84,35.08],[-100.14,35.44],[-98.68,35.48]])]
+
+min_zoom={'Pays d’en Haut':.95, 'Oregon Country':1.1, 'Coteau du Missouri':1.06,
+          'La Belle Rivière':1.5, 'Transylvania':1.5, 'Nieuw Nederland':2.0, 'Comanchería':1.25}
+
+# Original display capitals drawn on a 1000-unit cap line, y up. The round
+# O, broken crossbar, and trailing leg of R contrast with the narrow stems.
+comancheria_caps={
+ 'O':(1040,'M520 1010 C808 1010 1020 795 1020 500 C1020 205 804 -10 520 -10 '
+           'C233 -10 20 204 20 500 C20 796 233 1010 520 1010Z '
+           'M520 992 C261 992 100 795 100 500 C100 207 261 8 520 8 '
+           'C778 8 940 207 940 500 C940 795 778 992 520 992Z'),
+ 'A':(653,'M8 0V13 Q88 11 102 65 L347 1010 H363 L595 60 Q606 15 647 14 V0 H420 V13 '
+          'Q510 13 496 72 L314 845 L121 64 Q108 14 198 13 V0Z '
+          'M135 257 Q215 295 257 349 Q314 296 453 263 L456 253 Q322 270 256 302 Q209 273 133 247Z'),
+ 'R':(601,'M0 1000 H264 C464 1000 558 918 558 761 C558 614 464 525 303 510 '
+          'C584 472 480 -142 937 -142 Q1034 -142 1117 -93 L1123 -105 '
+          'Q1026 -177 896 -177 C391 -177 463 493 261 501 H185 V76 Q185 14 272 14 V0 H0 V14 '
+          'Q86 14 86 76 V924 Q86 986 0 986Z M185 983 V518 H244 C403 518 456 614 456 761 '
+          'C456 926 393 983 251 983Z'),
+ 'Í':(253,'M0 1000 H253 V988 Q166 985 166 880 V603 Q166 530 224 515 V506 '
+          'Q166 497 166 428 V117 Q166 17 253 12 V0 H0 V12 Q86 17 86 117 V428 '
+          'Q86 497 27 506 V515 Q86 530 86 603 V880 Q86 985 0 988Z '
+          'M105 1060 L212 1225 Q245 1268 268 1234 Q278 1210 242 1184 L115 1051Z')
+}
+
 def make(row,root):
  name,pattern,width,bow,slant,track,guide=row
  glyphs=[];x=0;bounds=BoundsPen(None)
  # Mix a generous roundhand capital with condensed, high-contrast Roman caps.
  runs=[(name,pattern,1,1)]
+ if name=='Comanchería':runs=[(name.upper(),pattern,.77,1)]
  if name=='Cíbola':
   runs=[('C','GreatVibes-Regular.ttf',1.26,1.22),('ÍBOLA',pattern,.74,1)]
  for word,face_pattern,sx,sy in runs:
@@ -53,13 +91,22 @@ def make(row,root):
   for i,p in zip(buf.glyph_infos,buf.glyph_positions):
    assert i.codepoint or word[i.cluster]==' ',name
    if word[i.cluster]==' ' and not i.codepoint:x+=.26;continue
+   if name=='Comanchería' and word[i.cluster] in comancheria_caps:
+    advance,d=comancheria_caps[word[i.cluster]]
+    pen=RecordingPen();parse_path(d,pen)
+    # Bodoni Moda cap height is 1500 units per 2000 em.
+    unit=.75/1000
+    mat=(unit,0,0,unit,x,0)
+    pen.replay(TransformPen(bounds,mat));glyphs.append((pen.replay,mat,gs))
+    x+=advance*unit+track
+    continue
    g=gs[f.getGlyphName(i.codepoint)]
    mat=(sx/em,0,slant/em,sy/em,x+sx*p.x_offset/em,sy*p.y_offset/em)
-   g.draw(TransformPen(bounds,mat));glyphs.append((g,mat,gs))
+   g.draw(TransformPen(bounds,mat));glyphs.append((g.draw,mat,gs))
    x+=p.x_advance*sx/em+track
  x0,y0,x1,y1=bounds.bounds;s=width/(x1-x0)
  # Bend the entire ink outline continuously so cursive joins stay welded.
- stretch=1.12 if name=="Cíbola" else 1.0
+ stretch={"Cíbola":1.12,"Nieuw Nederland":1.21,"Coteau du Missouri":1.10}.get(name,1.)
  out=SVGPathPen(gs,ntos=lambda n:str(round(n*10)))
  class Bend(BasePen):
   def at(self,p):
@@ -70,11 +117,11 @@ def make(row,root):
   def _qCurveToOne(self,*ps):out.qCurveTo(*map(self.at,ps))
   def _curveToOne(self,*ps):out.curveTo(*map(self.at,ps))
   def _closePath(self):out.closePath()
- for g,m,glyphset in glyphs:g.draw(TransformPen(Bend(glyphset),m))
+ for draw,m,glyphset in glyphs:draw(TransformPen(Bend(glyphset),m))
  h=round((y1-y0)*s*stretch)
  print(name,h)
  result=dict(name=name,guide=guide,width=width,h=h,d=out.getCommands())
- if name=='Pays d’en Haut':result['minK']=.95
+ if name in min_zoom:result['minK']=min_zoom[name]
  if name=='Quivira':
   # A ribbon looping out of the Q. Coordinates are tenths of a CSS pixel.
   result['ribbon']=('M-520 -52 C-594 15 -655 -91 -704 -91 '
