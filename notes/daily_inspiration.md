@@ -206,3 +206,7 @@
 - Republic of West Florida — https://en.wikipedia.org/w/index.php?title=Republic_of_West_Florida&action=raw — 1810 蓝底单白星"孤星"旗共和国，仅存两个半月，Florida Parishes 沿用其名，墨西哥湾沿岸政权旗/历史渊源参考（与 Bonnie Blue 条目互补）。
 - Republic of Winston（Free State of Winston）— https://en.wikipedia.org/w/index.php?title=Republic_of_Winston&action=raw — 阿拉巴马 Winston 县"县也能脱离州"传说，起源于一句酒馆玩笑，适合查塔努加/阿拉巴马北部的亲联邦山地背景；条目外链还有 2009-07 的 Wayback 存档页。
 - Trans-Oconee Republic — https://en.wikipedia.org/w/index.php?title=Trans-Oconee_Republic&action=raw — 1794 年 Elijah Clarke 在佐治亚中部建立的短命共和国，有宪法、被民兵烧毁，盖恩斯维尔(佐治亚)方向民兵式自治政权的历史先例。
+## 2026-12-30
+- Flag of Georgia (U.S. state) — https://en.wikipedia.org/w/index.php?title=Flag_of_Georgia_(U.S._state)&action=raw — 2009 年用的是 2003 年的蓝角+13 星环+红白红三条旗（1956–2001 邦联旗、2001–03 风景旗已废），佐治亚方向（盖恩斯维尔等）政权旗与 2009 条目须用 2003 版；条目含 2001 NAVA 票选"最差旗"的争议史。
+- Oath Keepers — https://en.wikipedia.org/w/index.php?title=Oath_Keepers&action=raw — 2009 年 3 月由 Stewart Rhodes 创立的自称宪法派民兵团体，2009 年正是创立之年，可作民兵/自治组织的起步期设定（当代条目已含后来争议，2009 页面只能写早期）。
+- Three Percenters — https://en.wikipedia.org/w/index.php?title=Three_Percenters&action=raw — 2008–09 年间由 Mike Vanderboegh 的博客 Sipsey Street Irregulars 发起、以"III"+13 星环旗为标志的松散民兵运动，阿拉巴马背景，查塔努加/北阿拉巴马方向民兵标志参考。
