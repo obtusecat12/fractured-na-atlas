@@ -152,30 +152,6 @@ def make_chrome09_broken_icon():
     im.save(buf, format='PNG', optimize=True)
     return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
 
-def make_repost_variant_src(fp, wm=None, crop=None, q=32):
-    """Generate a tiny authentic 2009 re-compressed / cropped / portal-watermarked repost JPEG."""
-    im = Image.open(fp).convert('RGB')
-    w, h = im.size
-    if crop:
-        x0, y0, x1, y1 = crop
-        im = im.crop((int(w * x0), int(h * y0), int(w * x1), int(h * y1)))
-    # Fit into compact 2009 thumbnail/preview bounds (max 300px) so payload stays tiny (~3-4 KB)
-    im.thumbnail((300, 240), Image.Resampling.BILINEAR)
-    if wm:
-        d = ImageDraw.Draw(im, 'RGBA')
-        fw, fh = im.size
-        f_wm = load_font(FONT_EN_BOLD, 11)
-        bbox = d.textbbox((0, 0), wm, font=f_wm)
-        tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
-        pad_x, pad_y = 5, 3
-        rx0 = max(2, fw - tw - pad_x * 2 - 4)
-        ry0 = max(2, fh - th - pad_y * 2 - 4)
-        d.rectangle([rx0, ry0, fw - 4, fh - 4], fill=(0, 0, 0, 118))
-        d.text((rx0 + pad_x, ry0 + pad_y - 1), wm, fill=(255, 255, 255, 220), font=f_wm)
-    buf = BytesIO()
-    im.save(buf, format='JPEG', quality=q, subsampling=2)
-    return 'data:image/jpeg;base64,' + base64.b64encode(buf.getvalue()).decode('ascii')
-
 def open_asset(fp):
     # Small independent SVGs wrap one unmodified JPEG for the static gallery.
     if str(fp).endswith('.svg'):
@@ -445,8 +421,6 @@ def main():
             rp_rec['k'].extend(['水印', '水印图', 'watermark', 'watermarked', sp['wm']])
             if 'stamp' in sp:
                 rp_rec['stamp'] = sp['stamp']
-        if 'q' in sp:
-            rp_rec['jpegQuality'] = sp['q']
         if sp.get('trim'):
             rp_rec['trim'] = sp['trim']
 
@@ -455,20 +429,16 @@ def main():
             rp_rec['srcRef'] = base_id
             if status in ('pb', 'is', 'baidu', '163', 'sina'):
                 rp_rec['tw'], rp_rec['th'] = (146, 90) if status in ('baidu', '163', 'sina') else (142, 96)
-        elif sp.get('asset'):
-            asset = os.path.join(HERE, sp['asset'])
-            with open_asset(asset) as variant:
-                if variant.size != (sp['w'], sp['h']):
-                    raise ValueError('Stale repost dimensions: ' + rp_id)
-            rp_rec['src'] = 'sites/gsearch/' + sp['asset']
-            rp_rec['col'], rp_rec['colors'], rp_rec['isBw'] = analyze_file_colors(asset)
-            variant_src_count += 1
-        elif sp.get('wm') or sp.get('crop') or sp.get('q'):
-            rp_rec['src'] = make_repost_variant_src(fp, wm=sp.get('wm'), crop=sp.get('crop'), q=sp.get('q', 32))
-            variant_src_count += 1
         else:
-            # Share cached thumbnail bytes with parent (zero bloat!)
+            # Keep the canonical source and color facets. Only visible copies get rendered.
             rp_rec['srcRef'] = base_id
+            if sp.get('wm') or sp.get('crop') or sp.get('q'):
+                rp_rec['jpegQuality'] = sp.get('q', 32)
+                if 'serial' in sp:
+                    rp_rec['serial'] = sp['serial']
+                if 'crop' in sp:
+                    rp_rec['crop'] = sp['crop']
+                variant_src_count += 1
 
         images_out.append(rp_rec)
         repost_count += 1

@@ -2,9 +2,11 @@
 
 本地模拟素材，所有域名、流量、日期、新闻、图片来源和站点状态均用于复古界面演示。生成的网页与历史风格画面不能当作历史存档。图片搜索不向标示的域名发请求。视频结果沿用封面和文字信息，没有新增可播放影片。
 
-## 本版内容
+## 浏览器合成
 
-新增 198 张原图，其中 6 张英文网页单独生成，其余来自 12 组各 16 个场景。新增 64 条视频结果。全库 1571 张原图、502 条转载、468 条视频结果。转载含原有的 56 条手工记录，另有 346 张原图派生出的 446 条自动记录。其中 160 张有站点水印，29 条点开大图时失败，12 条缩略图已失效。水印与大图失效可以同时出现。小图用单图 SVG 内嵌 JPEG，浏览器按需读取。22 张大图直接使用 JPEG。自动生成的 434 个副本存在 site/sites/gsearch/reprints/。
+站点只发布原图和转载参数。打开图片搜索、类似图片或预览时，浏览器按当前页面的需要裁切、缩放、叠加站点水印并重新编码为 JPEG。普通转载直接复用原图。缩略图失效时保留故障图标或防盗链提示。仅远程来源失效时仍可查看缓存缩略图。
+
+搜索结果中的文件大小是模拟值，颜色筛选沿用原图。不同系统的字体和 JPEG 编码器会造成细微差异。合成失败时回退到原图。每个结果页最多并行处理 3 张。标签页在内存中复用近期结果，最多保留 48 张或 3,145,728 个数据网址字符，达到任一上限就淘汰最久未使用的图。刷新后重新合成。
 
 ## 试搜
 
@@ -24,20 +26,25 @@
 
 修改 site/sites/gsearch/repost_rules.json 后重新构建。
 
-- hosts 定义发布站点。domain 和 path 构造模拟链接，tags 是检索词。quality 是 JPEG 质量，bound 是最长边像素上限，crop 是每边裁掉的比例。stamp 可省略，支持 proof、strip、blog、album、tech、tv、wall、archive。样式定义在 pipeline/tools/search_reposts.mjs 的 overlay 函数。
+- hosts 定义发布站点。domain 和 path 构造模拟链接，tags 是检索词。quality 是 JPEG 质量，bound 是最长边像素上限，crop 是每边裁掉的比例。stamp 可省略，20 套样式定义在 site/gmedia.js 的 overlay 函数。
 - errors 的每一项给出缩略图失效和仅大图失效的百分比。比如 pb 的 [5,12] 表示 5% 在结果页即显示超流量，12% 仍有缩略图但点开显示超流量。未配置就正常加载。FCC 仍由原有手工记录控制。
 - routes 按顺序匹配图片 ID 前缀。percent 控制发生转载的概率，second 控制已转载的图片再发往第二站的概率。自动分配会排除原域名。
 - overrides 可以给特定原图指定发布站点数组，空数组可禁止该图转载。覆盖站点后仍执行该站的错误概率。seed、原图 ID 和站点键决定抽取结果。保留旧 ID 可以在增补图片时维持已有状态。
-- web09.json 保存原图与标签，reprints.json 是生成文件。不要直接改生成目录，重建时会清理不再使用的自动副本。
+- web09.json 保存原图与标签，reprints.json 是生成的转载参数表，构建过程不会生成转载图片。
 
 ## 从项目根目录重建
 
-使用支持项目所锁定 Sharp 的 Node.js、Python 3、Pillow 和 Liberation Sans 字体。预编译站点可直接打开 site/index.html，保留同目录资源。
+使用 Node.js、Python 3、Pillow 和 Liberation Sans 字体。预编译站点可直接打开 site/index.html，保留同目录资源。
 
 ```sh
-npm ci --prefix pipeline/tools
 node pipeline/tools/search_reposts.mjs
 python site/sites/gsearch/mkgmedia.py
 python site/bundle.py site/src.html site/index.html
 node site/sites/gsearch/test_search2009.js
+```
+
+用 Python Playwright 和 Chromium 运行完整渲染检查。已安装浏览器时，可用环境变量 CHROMIUM_PATH 指定其可执行文件。
+
+```sh
+python pipeline/tools/check_reposts.py
 ```
