@@ -198,6 +198,20 @@ for (const q of ['网吧', 'internet cafe']) {
     const photos = GMEDIA.runImages(query, {}).items.filter(x => x.id.startsWith('web09_coulee_') && !x.repostOf);
     check(new Set(photos.map(x => x.src)).size === 44, 'Complete Coulee archive for ' + query);
   }
+  const pantry = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_pantry_') && !x.repostOf);
+  check(new Set(pantry.map(x => x.src)).size === 160, 'Distinct pantry originals');
+  for (const [query, group] of Object.entries({
+    '泰式炒河粉': 'asean', '越南牛肉粉': 'asean', '印度烤饼': 'southasia', '南亚菜系': 'southasia',
+    '烤箱': 'appliance', '搅拌机': 'appliance', '破壁机': 'appliance', '榨汁机': 'appliance',
+    '法式压滤壶': 'brew', '法压壶': 'brew', '烤盘': 'brew', '上火烤': 'roast',
+    'broiling': 'roast', '量杯': 'utensil', '烈酒杯': 'stemware', '香槟杯': 'stemware',
+    '啤酒杯': 'stemware', '葡萄酒杯': 'stemware', '簪花酒瓶': 'barware', '浴盐': 'bath',
+    '香氛': 'aroma', 'french press': 'brew', 'shot glass': 'stemware', 'bath salts': 'bath',
+    'pad thai': 'asean',
+  })) {
+    const firstPage = GMEDIA.runImages(query, {}).items.slice(0, 16);
+    check(firstPage.some(x => x.id.startsWith('web09_pantry_' + group + '_')), 'Pantry photo on first page for ' + query);
+  }
   const guide = GMEDIA_DATA.images.filter(x => x.id.startsWith('web09_guide_') && !x.repostOf);
   check(new Set(guide.map(x => x.src)).size === 128, 'Distinct guide originals');
   for (const [query, group] of Object.entries({'显微镜':'science','刺绣':'craft','拖拉机':'farm',
