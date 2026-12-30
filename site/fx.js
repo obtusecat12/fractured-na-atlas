@@ -167,7 +167,8 @@ var FX = (function () {
       var pj = D.proj, project = d3.geoConicEqualArea().parallels(pj.parallels)
         .rotate(pj.rotate).scale(pj.scale).translate(pj.translate);
       guides = OldNames.map(function(n) {
-        return { path:new Path2D(n.d), pts:n.guide.map(project), w:n.width, h:n.h };
+        return { path:new Path2D(n.d), pts:n.guide.map(project), w:n.width, h:n.h,
+          ribbon:n.ribbon ? new Path2D(n.ribbon) : null, offset:n.offset || 0, minK:n.minK || 0 };
       });
     }
     var d=S.dpr, w=S.w, h=S.h, used=[];
@@ -177,6 +178,7 @@ var FX = (function () {
     ink.setTransform(1,0,0,1,0,0); ink.clearRect(0,0,plate.width,plate.height);
     ink.globalCompositeOperation='source-over';
     guides.forEach(function(n,i) {
+      if (t.k < n.minK) return;
       var a=n.pts[0], b=n.pts[2], c=t.apply(n.pts[1]);
       var ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
       var x=c[0], y=c[1], r=n.w*.5;
@@ -185,11 +187,16 @@ var FX = (function () {
       var ry=Math.abs(Math.sin(ang))*r+Math.abs(Math.cos(ang))*n.h*.43;
       if (used.some(function(u){return Math.abs(u.x-x)<(rx+u.rx)*.83 && Math.abs(u.y-y)<(ry+u.ry)*.83;})) return;
       used.push({x:x,y:y,rx:rx,ry:ry});
-      ink.setTransform(d,0,0,d,x*d,y*d); ink.rotate(ang); ink.scale(.1,.1);
+      ink.setTransform(d,0,0,d,x*d,y*d); ink.rotate(ang); ink.translate(n.offset,0); ink.scale(.1,.1);
       ink.lineJoin='round'; ink.strokeStyle='rgba(4,8,13,.8)'; ink.lineWidth=23;
       ink.stroke(n.path);
+      if (n.ribbon) ink.stroke(n.ribbon);
       ink.fillStyle=i%2 ? '#ddd8c8' : '#c7d2dd';
       ink.fill(n.path); ink.strokeStyle=ink.fillStyle; ink.lineWidth=i===3?1.5:6.2; ink.stroke(n.path);
+      if (n.ribbon) {
+        ink.lineWidth=7.5;
+        ink.stroke(n.ribbon);
+      }
     });
     // Let the primary title read through the secondary inscriptions.
     ink.setTransform(1,0,0,1,0,0);

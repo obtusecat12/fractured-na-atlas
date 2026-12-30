@@ -25,7 +25,21 @@
 
 取自不同时期的地图用语。示例可参阅 [1879 年阿巴拉契亚条目](https://en.wikisource.org/wiki/The_American_Cyclop%C3%A6dia_(1879)/Appalachian_Mountains)、[伊利诺伊史料](https://dnrhistoric.illinois.gov/content/dam/soi/en/web/dnrhistoric/research/documents/vol3n2frenchpeoplepp.pdf)、[路易斯安那历史地图](https://louisianastatemuseum.org/map-collection/carte-de-la-louisiane-et-du-cours-du-mississipi-sic-0) 与 [大平原旧称](https://www.digitalhistory.uh.edu/disp_textbook.cfm?psid=3148&smtid=2)。
 
-本包供个人非商业审阅。只含八幅固定题字，没有字体文件。公开发行前请核对各作者授权或更换字体并重新生成题字。
+以上八幅固定题字沿用此前个人预览版。其字体中有试用版，公开使用前仍需核实既有字样的授权。
+
+## 静默区题字第二组
+
+以下七幅固定题字取自 [Google Fonts 的 OFL 字体目录](https://github.com/google/fonts/tree/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl)。网页只加载字形轮廓，不请求字体文件。地名表示不同时代的历史地理印象，不划定政权领土，也不代表传说中的黄金城确实存在。
+
+| 地名 | 字体 | 取位 |
+|---|---|---|
+| Quivira | Pinyon Script，手绘缎带 | [堪萨斯中部](https://www.nps.gov/coro/learn/historyculture/coronados-seven-cities-continued.htm) |
+| Cíbola | Great Vibes 的 C 与 Viaoda Libre 的 ÍBOLA | [新墨西哥西部祖尼聚落一带](https://www.nps.gov/peco/learn/historyculture/spanish-encounters.htm) |
+| Pays d’en Haut | Monsieur La Doulaise | [法属北美的五大湖上游地区](https://www.historymuseum.ca/virtual-museum-of-new-france/population/pays-den-haut-and-louisiana/)，在密歇根下半岛落笔，放大后可见 |
+| Ouisconsin | Ruthie | [威斯康星河旧拼法](https://legacy.wisconsinhistory.org/Records/Article/CS3663) |
+| Llano Estacado | Herr Von Muellerhoff | [新墨西哥东部至得州西北部的高平原](https://www.tshaonline.org/handbook/entries/llano-estacado) |
+| The Great Basin | IM FELL English SC | [内华达与犹他之间的内流盆地](https://www.nps.gov/grba/index.htm) |
+| Yazoo Country | Tangerine Bold | [密西西比州亚祖河流域](https://www.mdeq.ms.gov/water/surface-water/watershed-management/basin-management-approach/basin-listing/yazoo-river/)，近看时与 Old Southwest 错开 |
 
 ## 重建
 
@@ -39,7 +53,9 @@ python pipeline/tools/south.py
 node pipeline/tools/south.mjs
 (cd pipeline/tools && python v2_labels.py && python south_lights.py)
 cp pipeline/build/labels.json site/labels.json
-# 以下一步仅在需要重新制作题字时执行，字体从本地另备
+# 只更新第二组时使用下载的 ofl 目录。保留现有第一组轮廓。
+python pipeline/tools/inscriptions.py --extend ../google-fonts/ofl
+# 只在另有第一组字体时才执行下一行
 python pipeline/tools/inscriptions.py ../Script-Set
 python site/bundle.py site/src.html site/index.html
 ```
