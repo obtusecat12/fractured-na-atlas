@@ -41,6 +41,19 @@
 | The Great Basin | IM FELL English SC | [内华达与犹他之间的内流盆地](https://www.nps.gov/grba/index.htm) |
 | Yazoo Country | Tangerine Bold | [密西西比州亚祖河流域](https://www.mdeq.ms.gov/water/surface-water/watershed-management/basin-management-approach/basin-listing/yazoo-river/)，近看时与 Old Southwest 错开 |
 
+## 静默区题字第三组
+
+六个名字沿用第二组的开源字体目录与版本。远景保持原来的留白，放大后题字沿地形渐次出现。下表中的位置只决定文字的落点。历史殖民地、河名、地形和文化区域都不参与政权边界或点击判定。
+
+| 地名 | 排字 | 位置和史料 |
+|---|---|---|
+| Oregon Country | WindSong Medium | [俄勒冈地区](https://www.oregonencyclopedia.org/articles/oregon-treaty/)东部，沿今天爱达荷州中部山地向蛇河平原倾斜，避开博伊西 |
+| Coteau du Missouri | Italianno | [密苏里高地](https://www.dmr.nd.gov/dmr/sites/www/files/documents/Survey/Publications/Geologic_Investigations/GI-24.pdf#page=95)，顺北达科他州冰碛地形朝东南延伸 |
+| La Belle Rivière | Ballet | [俄亥俄河的法语旧称](https://resources.ohiohistory.org/ohj/search/display.php?ipp=20&page=31&pages=451-454&searchterm=evans+creek&vol=29)，顺印第安纳州南缘的河段 |
+| Transylvania | Lavishly Yours | [1775 年的殖民地计划](https://history.ky.gov/markers/fort-boonesborough)，位于肯塔基中南部，避开列克星敦 |
+| Nieuw Nederland | UnifrakturMaguntia | [新尼德兰](https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/de-block-kaart-1614)，在[奥尔巴尼附近](https://nysm.nysed.gov/exhibitions/ongoing/fort-orange)沿哈德孙河谷排布 |
+| Comanchería | Bodoni Moda 与手绘字形 | [科曼奇人的历史活动区域](https://www.tshaonline.org/handbook/entries/comanche-indians)，在得州狭长地带与俄克拉何马州西部之间落笔。O、A、R、Í 为该题字单独绘制 |
+
 ## 重建
 
 在仓库根目录操作。Python 需要 numpy、shapely 2、scipy、rasterio、scikit-image、pillow、fonttools、uharfbuzz，另需 Node 与 npm。首次地形、夜光下载需要联网。夜景基于原始版本文件处理一次，重复重建请使用干净的 7876c90 底图和原始夜景输入。运行成品无需重建。
@@ -53,7 +66,7 @@ python pipeline/tools/south.py
 node pipeline/tools/south.mjs
 (cd pipeline/tools && python v2_labels.py && python south_lights.py)
 cp pipeline/build/labels.json site/labels.json
-# 只更新第二组时使用下载的 ofl 目录。保留现有第一组轮廓。
+# 更新第二、三组时使用同一版本的 Google Fonts ofl 目录。保留现有第一组轮廓。
 python pipeline/tools/inscriptions.py --extend ../google-fonts/ofl
 # 只在另有第一组字体时才执行下一行
 python pipeline/tools/inscriptions.py ../Script-Set
