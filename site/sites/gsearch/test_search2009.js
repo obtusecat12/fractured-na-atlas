@@ -166,11 +166,23 @@ for (const q of ['网吧', 'internet cafe']) {
   check(copies.length > 0 && copies.every(x => x && x.repostOf &&
     x.clusterId === index.get(x.repostOf).clusterId && x.d !== index.get(x.repostOf).d),
     'Reposts join the original cluster under a different publisher');
-  check(copies.every(x => x.failMode === 'thumb' ? x.srcRef === x.repostOf :
-    x.src.startsWith('sites/gsearch/reprints/') && require('fs').existsSync(__dirname + '/../../' + x.src)),
-    'Only thumbnail failures skip the derivative JPEG');
+  check(repostImgs.every(x => !x.src && x.srcRef === x.repostOf && index.get(x.srcRef).src),
+    'All reposts resolve to canonical bytes, including legacy variants');
+  check(manifest.every((m, i) => !m.asset && (m.failMode === 'thumb' ? !copies[i].jpegQuality :
+    m.q === copies[i].jpegQuality && m.q > 0 && m.q <= 100 && m.trim === (copies[i].trim || 0) &&
+    (!m.stamp || (Number.isInteger(copies[i].serial) && copies[i].serial === parseInt(m.u.split('/').pop().slice(0, 6), 16))))),
+    'Runtime recipes preserve quality, crop and deterministic publisher marks');
   check(copies.some(x => x.failMode === 'thumb' && x.status) &&
-    copies.some(x => x.failMode === 'remote' && x.src && x.status), 'Distinct thumbnail and full-size failures');
+    copies.some(x => x.failMode === 'remote' && x.jpegQuality && x.status), 'Distinct thumbnail and full-size failures');
+  const grid = GMEDIA.renderImages({query:'水印', lang:'zh', imgOpts:{}});
+  check(grid.includes('data-reprint="') && !grid.includes('gsearch/reprints/'), 'Watermark search requests runtime copies');
+  for (const failMode of [undefined, 'remote', 'thumb']) {
+    const item = copies.find(x => x.failMode === failMode && (failMode || x.stamp));
+    const html = GMEDIA.renderImages({query:'转载', lang:'zh', imgOpts:{}, previewImg:item});
+    const layers = html.split('data-reprint="' + item.id + '"').length - 1;
+    check(layers === (failMode === 'thumb' ? 0 : failMode === 'remote' ? 1 : 2),
+      'Only accessible preview layers render: ' + (failMode || 'normal'));
+  }
   check(new Set(copies.filter(x => x.wm).map(x => x.stamp)).size === 20,
     'All 20 host watermark presets generated');
   for (const [q,n] of Object.entries({frutiger_aero:18, 'frutiger aero':18, 怪核:9, 梦核:9,

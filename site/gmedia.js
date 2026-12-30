@@ -62,25 +62,23 @@
     return 0.50;
   }
 
-  // Lazy src lookup map for lightweight srcRef reposts + authentic 2009 hotlink/broken helpers
-  var _srcMap = null;
-  var _srcMapLen = -1;
-  function getSrcMap(M) {
-    var imgs = (M && M.images) || [];
-    if (_srcMap && _srcMapLen === imgs.length) return _srcMap;
-    var map = {};
-    for (var i = 0; i < imgs.length; i++) {
-      if (imgs[i].src) map[imgs[i].id] = imgs[i].src;
+  let indexedImages, imageMap;
+  function getImageMap(M) {
+    if (indexedImages !== M.images) {
+      indexedImages = M.images;
+      imageMap = Object.create(null);
+      for (const im of indexedImages) imageMap[im.id] = im;
     }
-    _srcMap = map;
-    _srcMapLen = imgs.length;
-    return map;
+    return imageMap;
   }
 
   function resolveCachedSrc(M, im) {
     if (!im) return '';
     if (im.src) return im.src;
-    if (im.srcRef) return getSrcMap(M)[im.srcRef] || '';
+    if (im.srcRef) {
+      const parent = getImageMap(M)[im.srcRef];
+      return parent && parent.src || '';
+    }
     return '';
   }
 
@@ -91,6 +89,159 @@
     if (status === 'pb') return br[0] || '';
     if (status === 'is') return br[1] || '';
     return '';
+  }
+
+  function overlay(style,w,h,serial) {
+    // 320 logical pixels wide. Centre proofs scale to narrow crops and portraits.
+    const H = Math.round(h * 320 / w);
+    const label = (x,y,size,s,more='') => '<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+more+'>'+s+'</text>';
+    const user = ['bluejay','starlite','kevin','darkroom','pinetree','skylark','river','jenny'][serial % 8] + serial % 97;
+    const nick = ['风中的云','小雨点','蓝调空间','路过的人','天涯客','光影往事','秋水','小飞侠'][serial % 8];
+    const ink = serial % 3 ? '#fff' : '#ffe7ac';
+    const corner = (width,body) => {
+      const inset = 4 + serial % 7;
+      const x = serial % 4 ? 320 - width - inset : inset;
+      return '<g transform="translate('+x+' '+(H-30-inset)+')" opacity="'+(.72+serial%24/100)+'">'+body+'</g>';
+    };
+    const bold = 'font-weight="bold"';
+    const edged = 'stroke="#151515" stroke-width=".42" font-weight="bold"';
+    const mono = 'font-family="monospace"';
+    const marks = {
+      space:corner(136, '<path d="M12 2L16 10L26 11L19 18L20 27L12 22L4 27L6 18L0 11L9 10Z" fill="#ffc326" stroke="white"/>'+
+        label(8,19,12,'Z','font-style="italic" fill="#066fc5" '+bold)+label(29,14,13,'QQ空间 · '+nick,edged)+label(29,26,10,'qzone.qq.com/'+serial,edged)),
+      tieba:corner(112, '<rect y="12" width="112" height="18" rx="3" fill="#1342a4" opacity=".65"/>'+label(5,25,11,'百度贴吧 | '+nick,bold)),
+      tianya:corner(125,label(0,15,15,'天涯社区',edged)+label(0,27,10,'www.tianya.cn  /  '+serial%10000,edged)),
+      poco:corner(142,label(0,19,22,'POCO','font-style="italic" '+edged)+label(69,18,12,'摄影社区',edged)+label(2,29,9,user+'.poco.cn',edged)),
+      nipic:'<g transform="translate(160 '+H/2+') rotate(-21)" opacity=".47" text-anchor="middle">'+
+        label(0,0,21,'昵图网  nipic.com',edged)+label(0,14,10,'BY: '+user+'   NO. 2009'+serial,edged)+'</g>',
+      pacific:corner(121,'<path fill="#116998" d="M7 0H121L113 20H0Z"/>'+label(10,15,14,'PConline.com.cn','font-style="italic" '+bold)+label(18,30,11,'太平洋电脑网',edged)),
+      walls:'<rect y="'+(H-14)+'" width="320" height="14" fill="#122350" opacity=".58"/>'+label(160,H-4,9,'FREE WALLPAPERS   //   THEMESWORLD.NET','letter-spacing="1" text-anchor="middle"'),
+      artist:corner(111,'<path d="M1 24Q42 18 103 22" fill="none" stroke="white"/>'+label(3,19,14,'© '+user+'  09','font-style="italic" font-family="serif" '+edged)),
+      scan:corner(123,'<g transform="rotate(-3)" fill="#1b3162"><rect width="122" height="29" stroke="#1b3162" stroke-width="1.4" fill-opacity=".09"/>'+label(5,12,10,'DIGITIZED BY P.I.',mono)+label(5,24,9,'BOX '+serial%91+'  /  F. '+serial%1000,mono)+'</g>'),
+      ghost:corner(139,'<rect y="2" width="139" height="28" fill="black" opacity=".68"/>'+label(6,15,12,'NIGHTREPORTS.NET','fill="#ffba60" '+bold)+label(6,26,9,'CASE #09-'+serial%10000+'    FILE '+serial%10,mono)),
+      bucket:corner(140,label(1,16,13,'Photobucket',edged)+label(1,28,10,'albums / '+user,'fill="'+ink+'" '+edged)),
+      board:corner(143,'<rect y="14" width="143" height="16" fill="#222" opacity=".69"/>'+label(5,26,10,'URBEXBOARD  |  '+user,'fill="'+ink+'" '+mono)),
+      proof: '<g transform="translate(160 '+H/2+') rotate(-25)" opacity=".52" text-anchor="middle" stroke="#555" stroke-width=".65">'+
+        label(0,6,26,'STOCK PHOTO','font-weight="bold"')+'<path d="M-126 -23H126M-126 13H126" stroke="white"/>'+label(0,27,11,'PREVIEW  •  '+serial)+'</g>',
+      strip:'<rect y="'+(H-21)+'" width="320" height="21" fill="#111" opacity=".67"/>'+label(7,H-6,14,'FotoSearch','font-weight="bold"')+label(310,H-6,11,'RF '+serial,'text-anchor="end"'),
+      blog:'<g opacity=".87" stroke="#222" stroke-width=".5">'+label(312,H-10,15,'blog.sina.com.cn','text-anchor="end" font-style="italic" font-weight="bold"')+'</g>',
+      album:'<rect x="6" y="'+(H-23)+'" height="17" width="118" fill="#111" opacity=".5"/>'+label(11,H-10,13,'photo.163.com','font-weight="bold"'),
+      tech:'<g transform="translate(209 '+(H-34)+')" opacity=".85"><ellipse cx="28" cy="15" rx="28" ry="14" fill="#005eb8"/>'+label(6,21,21,'ZOL','font-weight="bold" font-style="italic"')+label(56,21,12,'.COM.CN','stroke="#333" stroke-width=".5" font-weight="bold"')+'</g>',
+      tv:'<g transform="translate(264 '+(H-48)+')" opacity=".85"><rect width="45" height="37" fill="#132956"/><rect x="8" width="29" height="25" fill="#bb1010"/>'+label(14,23,26,'8','font-weight="bold" font-style="italic"')+label(5,35,11,'NEWS','font-weight="bold"')+'</g>',
+      wall:label(160,H-6,11,'www.wallpaperswide.com','opacity=".78" text-anchor="middle" stroke="#222" stroke-width=".45"'),
+      archive:'<rect x="4" y="'+(H-20)+'" width="114" height="16" fill="black" opacity=".58"/>'+label(9,H-8,11,'NEG. NO. '+serial,'font-family="monospace"')
+    };
+    if (!marks[style]) throw Error('Unknown stamp '+style);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="0 0 320 '+H+'" font-family="Liberation Sans, sans-serif" fill="white">'+marks[style]+'</svg>';
+  }
+
+  // Shared by the srcdoc grid, Similar Images strip and preview. Cache encoded
+  // JPEGs only, never canvases, frames or full-size decoded source images.
+  const rendered = new Map();
+  const rendering = new Map();
+  const MAX_COPIES = 48;
+  const MAX_CHARS = 3 * 1024 * 1024;
+  let retained = 0;
+
+  function readImage(src) {
+    return new Promise(function(resolve, reject) {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error('Could not decode repost layer'));
+      image.src = src;
+    });
+  }
+
+  async function compose(im, src) {
+    const source = await readImage(src);
+    const sw = source.naturalWidth, sh = source.naturalHeight;
+    const trim = im.trim || 0;
+    let x = Math.round(sw * trim), y = Math.round(sh * trim);
+    let cw = sw - 2*x, ch = sh - 2*y;
+    let w = im.w, h = im.h;
+    if (im.serial == null && !im.id.startsWith('web09_')) {
+      // Legacy story images use asymmetric fractional crops and small previews.
+      const box = im.crop || [0, 0, 1, 1];
+      x = Math.floor(sw * box[0]); y = Math.floor(sh * box[1]);
+      cw = Math.floor(sw * box[2]) - x; ch = Math.floor(sh * box[3]) - y;
+      const scale = Math.min(1, 300/cw, 240/ch);
+      w = Math.round(cw * scale); h = Math.round(ch * scale);
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    try {
+      const ctx = canvas.getContext('2d');
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(source, x, y, cw, ch, 0, 0, w, h);
+      if (im.stamp) {
+        const svg = overlay(im.stamp, w, h, im.serial);
+        const stamp = await readImage('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
+        ctx.drawImage(stamp, 0, 0);
+      } else if (im.wm) {
+        ctx.font = 'bold 11px Arial, sans-serif';
+        const left = Math.max(2, w - Math.ceil(ctx.measureText(im.wm).width) - 14);
+        ctx.fillStyle = 'rgba(0,0,0,.46)';
+        ctx.fillRect(left, h - 20, w - 4 - left, 16);
+        ctx.fillStyle = 'rgba(255,255,255,.86)';
+        ctx.fillText(im.wm, left + 5, h - 8);
+      }
+      return canvas.toDataURL('image/jpeg', im.jpegQuality / 100);
+    } finally {
+      canvas.width = canvas.height = 0;
+    }
+  }
+
+  function renderCopy(im, src) {
+    const id = im.id;
+    if (rendered.has(id)) {
+      const cached = rendered.get(id);
+      rendered.delete(id);
+      rendered.set(id, cached);
+      return Promise.resolve(cached);
+    }
+    if (!rendering.has(id)) {
+      const task = compose(im, src).then(function(data) {
+        rendered.set(id, data);
+        retained += data.length;
+        while (rendered.size > MAX_COPIES || retained > MAX_CHARS) {
+          const first = rendered.keys().next().value;
+          retained -= rendered.get(first).length;
+          rendered.delete(first);
+        }
+        return data;
+      }).finally(() => rendering.delete(id));
+      rendering.set(id, task);
+    }
+    return rendering.get(id);
+  }
+
+  function imageAttrs(im, src) {
+    const row = getImageMap(window.GMEDIA_DATA)[im.id];
+    if (row && row.repostOf && row.jpegQuality && row.failMode !== 'thumb') {
+      return 'data-reprint="' + esc(row.id) + '"';
+    }
+    return 'src="' + esc(src) + '"';
+  }
+
+  function paintReposts(doc) {
+    const M = window.GMEDIA_DATA;
+    const nodes = Array.from(doc.querySelectorAll('img[data-reprint]'));
+    async function paintNext() {
+      while (nodes.length && doc.defaultView && doc.defaultView.document === doc) {
+        const node = nodes.shift();
+        const im = getImageMap(M)[node.dataset.reprint];
+        if (!im || !im.jpegQuality || im.failMode === 'thumb') continue;
+        const src = resolveCachedSrc(M, im);
+        try {
+          node.src = await renderCopy(im, src);
+        } catch (_) {
+          // Local file restrictions or an unavailable canvas must not break navigation.
+          node.src = src;
+        }
+      }
+    }
+    // Limit simultaneous decodes on phones, including a page of just watermarks.
+    for (let i = 0; i < 3; i++) paintNext();
   }
 
   function resolveGridSrc(M, im) {
@@ -745,7 +896,7 @@
       if (fMode === 'thumb' && (stCode === '404' || stCode === 'geocities')) {
         topThumbHtml = '<div class="fth-brok"><img src="' + brokenIconUri + '" width="16" height="16" alt=""><span>' + esc(shortFileName(pi.u, pi.t)) + '</span></div>';
       } else {
-        topThumbHtml = '<img class="fth" src="' + (fMode === 'thumb' ? gridSrc : cachedSrc) + '" alt="' + esc(pi.t) + '">';
+        topThumbHtml = '<img class="fth" ' + imageAttrs(pi, fMode === 'thumb' ? gridSrc : cachedSrc) + ' alt="' + esc(pi.t) + '">';
       }
 
       var srcLinkHtml = pi.site
@@ -810,7 +961,7 @@
       } else {
         remoteBodyHtml =
           '<div id="fcard">' +
-            '<img src="' + cachedSrc + '" alt="' + esc(pi.t) + '">' +
+            '<img ' + imageAttrs(pi, cachedSrc) + ' alt="' + esc(pi.t) + '">' +
             '<div class="fcap"><b>' + esc(pi.t) + '</b></div>' +
             '<div class="fdim">' + pi.w + ' &times; ' + pi.h + ' &bull; ' + esc(pi.kb) + ' &bull; ' + extLabel + ' &bull; ' + esc(pi.d) + '</div>' +
             '<div class="fnote">' + L('以下是该图片在原网页中的位置。由于部分外部主机响应缓慢，此处显示已抓取的图片预览。', 'Below is the image in its original context on the page: http://' + esc(pi.d) + '/') + '</div>' +
@@ -864,6 +1015,7 @@
         '</div>' +
         '<div id="fbody">' + remoteBodyHtml + '</div>' +
         '<script>(function(){' +
+        'parent.GMEDIA.paintReposts(document);' +
           'function back(e){e.preventDefault();parent.postMessage({cw:"gimgclose"},"*");}' +
           'document.getElementById("back-grid").onclick=back;' +
           'document.getElementById("back-grid2").onclick=back;' +
@@ -894,7 +1046,7 @@
       var rfThumb = resolveGridSrc(M, rf) || resolveCachedSrc(M, rf);
       simRefHtml =
         '<div id="simref">' +
-          '<img src="' + rfThumb + '" alt="' + esc(rf.t) + '">' +
+          '<img ' + imageAttrs(rf, rfThumb) + ' alt="' + esc(rf.t) + '">' +
           '<div class="srinfo">' +
             '<div class="srhd"><b>' + L('显示与此图片类似的图片', 'Showing images similar to:') + '</b></div>' +
             '<div class="srmeta">' + esc(rf.t) + ' (' + rf.w + ' &times; ' + rf.h + ' - ' + esc(rf.kb) + ' - ' + esc(rf.d) + ')</div>' +
@@ -950,7 +1102,7 @@
               '</span>';
           } else {
             var gSrc = resolveGridSrc(M, it);
-            thumbInner = '<img src="' + gSrc + '" width="' + it.tw + '" height="' + it.th + '" alt="' + esc(it.t) + '">';
+            thumbInner = '<img ' + imageAttrs(it, gSrc) + ' width="' + it.tw + '" height="' + it.th + '" alt="' + esc(it.t) + '">';
           }
           rowsHtml +=
             '<td width="25%" valign="bottom" class="icell">' +
@@ -1095,6 +1247,7 @@
       '<div id="ft">&copy;2009 Google - <a href="#" data-home="1">' + L('Google 首页', 'Google Home') + '</a> - <a href="#" data-nav="priv">' + L('隐私权', 'Privacy') + '</a></div>' +
       '<div id="stbar"></div>' +
       '<script>(function(){' +
+        'parent.GMEDIA.paintReposts(document);' +
         'var START=' + startIdx + ';var SLICE=' + sliceJson + ';' +
         'var st=document.getElementById("stbar");' +
         'document.addEventListener("mouseover",function(e){var a=e.target.closest("a[data-url]");if(a){st.textContent=a.getAttribute("data-url");st.style.display="block";}});' +
@@ -1305,6 +1458,7 @@
   }
 
   window.GMEDIA = {
+    paintReposts: paintReposts,
     runImages: runImages,
     runSimilarImages: runSimilarImages,
     runVideos: runVideos,
