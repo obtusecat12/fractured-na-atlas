@@ -34,11 +34,15 @@ The rim is shaped as a series of horseshoe-shaped alcoves. The water reaches the
 
 [[File:coulee_aerial_2008.jpg|thumb|right|Aerial view of the four falls and the plunge pool from the northeast, July 2008. Banks Lake outlet channels are at top.]]
 
+[[File:coulee_umatilla_rock.jpg|thumb|right|Umatilla Rock from the coulee floor, with the west and east channels, summer 2006]]
+
 Downstream of the pool the coulee floor is divided by Umatilla Rock, a basalt [[butte]] about 1.5 miles (2.4 km) long. The larger west channel follows the foot of the rock past the mouth of Monument Coulee; the smaller east channel runs below the East Bench, and the two rejoin at Park Lake. From there the branch passes through Blue Lake, [[Lake Lenore]] and Soap Lake, then leaves the coulee and crosses the [[Quincy Basin]] east of [[Ephrata, Washington|Ephrata]] to Moses Lake. Below [[Potholes Reservoir]] it follows the bed of lower Crab Creek west to the Columbia, which it joins near Beverly, about 3 miles (5 km) below [[Wanapum Dam]].<ref>6</ref> The total length of the branch from Banks Lake to the Columbia is about 105 miles (169 km).<ref>5</ref>
 
 The surrounding country is [[shrub-steppe]], with [[big sagebrush]], [[bitterbrush]] and [[bunchgrass]] on the rim. Annual precipitation at Coulee City is about 9 inches (230 mm).<ref>7</ref> The spray zone below West Falls supports a narrow band of [[Willow|willows]], [[Reed (plant)|reeds]] and mosses that is absent elsewhere in the lower coulee.{{citation needed}} [[Yellow-bellied marmot|Marmots]], [[osprey]] and [[White-throated swift|white-throated swifts]] are commonly seen from the overlooks.
 
 ## Geology
+
+[[File:coulee_aerial_1965.jpg|thumb|right|Oblique aerial photograph of the four lips and the plunge pool, 1965. Bureau of Reclamation, negative DF 65-218.]]
 
 {{Main|Missoula Floods|Channeled Scablands}}
 
@@ -101,6 +105,8 @@ The Grand Coulee lies within the traditional territory of the [[Sinkiuse-Columbi
 The Columbia or "Moses" Reservation, set aside by executive order in 1879 north and west of the coulee, was given up under an 1883 agreement, and Moses and most of his people moved to the [[Colville Indian Reservation]] in 1884.<ref>19</ref> The reservation's southern boundary is on the Columbia a few miles north of the head of the coulee, and the [[Confederated Tribes of the Colville Reservation]] include descendants of the Sinkiuse-Columbia.
 
 ### Explorers and surveyors
+
+[[File:coulee_survey_1860.jpg|thumb|right|"The Great Cataracts of the Columbia, Grand Coulee, W.T.", engraving from the Pacific Railroad Survey reports, vol. XII (1860)]]
 
 A party of the [[United States Exploring Expedition]] under Lieutenant [[Robert E. Johnson (naval officer)|Robert E. Johnson]] crossed the Grand Coulee in 1841, and its report includes a short description of the falls.<ref>20</ref> Members of the [[Pacific Railroad Surveys|Pacific Railroad Survey]] led by [[Isaac Stevens]] passed through the coulee in 1853. A lithograph of the cataracts based on a field sketch appeared in volume XII of the survey reports in 1860.<ref>21</ref>
 

@@ -10,7 +10,7 @@
 - Marquette County Courthouse (1904 sandstone), snowy, 2009-03-27 proclamation — for "建州"
 - Mackinac Bridge St. Ignace toll plaza turned checkpoint, spring 2009 — optional
 
-## coulee
+## coulee (DONE 2026-12-31, user-supplied: coulee_umatilla_rock.jpg, coulee_survey_1860.jpg, coulee_aerial_1965.jpg added in Geology alongside the 2008 aerial)
 Article `articles/coulee.{en,zh}.md` (Great Cataracts of Columbia / 哥伦比亚大瀑布群), 2026-12-31. Put files in `site/wiki/mb/`, 220 px wide JPEG (~10 KB), then add the line shown and rerun `python3 mkwiki.py` + `python3 bundle.py src.html index.html`.
 Reused from the Place Page gallery (web09_coulee_N): #0 infobox, #32 aerial (covers the "oblique aerial of the four lips" slot, colour 2008 instead of 1960s B/W), #14 plunge pool, #6 August low water, #4 winter ice, #16 powerhouse 1936, #18 turbine hall 1941, #24 tram cabin, #19 coach 1957, #20 postcard 1948. Drawn: mb/coulee_locator.png, mb/coulee_course.png (mkcoulee.py).
 Still pending (no matching gallery image):
