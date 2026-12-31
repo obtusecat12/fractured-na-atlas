@@ -34,9 +34,13 @@
 
 [[File:coulee_aerial_2008.jpg|thumb|right|从东北方向航拍的四道瀑布与跌水潭（2008年7月）]]
 
+[[File:coulee_umatilla_rock.jpg|thumb|right|从谷底看乌马蒂拉岩及两侧水道（2006年夏）]]
+
 支流在潭下被[[乌马蒂拉岩]]（Umatilla Rock）分为东西两股，在帕克湖（Park Lake）重新汇合，向南经过蓝湖、[[勒诺湖]]和[[索普湖 (华盛顿州)|索普湖]]流出峡谷，再经[[伊弗拉塔 (华盛顿州)|伊弗拉塔]]以东到达[[摩西湖 (华盛顿州)|摩西湖]]，最后沿[[克拉布溪]]（Crab Creek）下游向西，在[[贝弗利 (华盛顿州)|贝弗利]]附近、[[瓦纳普姆水坝]]下游汇回哥伦比亚河，全长约169公里。<ref>5</ref>
 
 ## 地质
+
+[[File:coulee_aerial_1965.jpg|thumb|right|1965年垦务局拍摄的四道瀑布斜角航拍（底片编号DF 65-218）]]
 
 {{主条目|米苏拉洪水|疤地}}
 
@@ -63,6 +67,8 @@ Since 1952 the North Fork Falls and East Falls have stopped completely in August
 ## 历史
 
 大库利一带是[[辛基乌斯-哥伦比亚人]]（Sinkiuse-Columbia）的传统领地，其19世纪最著名的首领是[[摩西酋长]]（约1829年－1899年）。1884年，摩西和其族人大多迁往[[科尔维尔印第安人保留地]]。<ref>10</ref>
+
+[[File:coulee_survey_1860.jpg|thumb|right|1860年太平洋铁路勘测报告中的瀑布群版画]]
 
 1841年，[[美国探险远征队]]的一支小队曾穿越大库利。1880年代，今库利城附近的渡口成为驿站，1890年铁路通到库利城。<ref>11</ref>
 

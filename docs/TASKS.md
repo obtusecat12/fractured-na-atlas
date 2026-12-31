@@ -84,3 +84,4 @@
 - [x] 浏览器假刷新/后退功能复查（2026-12-05）：`chrome.js` 升级为结构化历史条目并修复连点后退/前进时加载定时器的 `t.hi` 竞态；为 Google 搜索/图片/视频、Gmail、YouTube、Flickr、Wikipedia 全部补全 `tab.go` 与历史同步。
 - [ ] 每版发布后提供代码下载包。
 - [x] 地理词条「哥伦比亚大瀑布群 / Great Cataracts of Columbia」（2026-12-31，分支 wiki/coulee-falls）：articles/coulee.{en,zh}.md；mkwiki.py 新增 geo=True 分支（瀑布信息框、标题坐标、Redirect 顶注、右侧缩略图、Commons/Portal 框、2009 导航框、地理小作品），其余词条 HTML 逐字节不变；mkcoulee.py 复用地点页照片并绘制定位图与流路图；地点页「更多详情」内加维基百科链接。待补图见 site/wiki/IMAGES_TODO.md「## coulee」。
+- [x] 哥伦比亚大瀑布群补图（2026-12-31）：用户提供乌马蒂拉岩、1860 勘测版画、1965 年斜角航拍三张，已放入中英文条目。
