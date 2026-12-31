@@ -1,6 +1,7 @@
 # Builds 2009 Monobook replicas of the Gilead article (zh + en) -> wiki/out/gilead_zh.html, gilead_en.html
 # Assets in wiki/mb (MediaWiki 1.15.1 monobook skin, GPL; Wikimedia Commons icons; flag + locator are ours).
 # Texas flag (flags/texas.png, mb/texas_200.png, flags.js 'texas'): the actual Lone Star Flag (Republic of Texas 1839, state flag), rendered from https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg (public domain). mb/padlock_silver_20.png: Commons File:Padlock-silver-medium.svg (20px render), the 2009 semi-protection icon.
+# coulee (2026-12-31): mb/commons_logo_30.png, mb/portal_puzzle_28.png, mb/stub_globe_30.png are small renders of Commons File:Commons-logo.svg, File:Portal-puzzle.svg, File:Gnome-globe.svg; coulee_* photos/maps come from mkcoulee.py.
 import os, html
 D = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(D, 'out'); os.makedirs(OUT, exist_ok=True)
 
@@ -59,7 +60,7 @@ def _cells(row):
     return out
 
 
-def wrap(L, aid, title, content, cat, FOOT0):
+def wrap(L, aid, title, content, cat, FOOT0, extra_css=''):
     zh = L == 'zh'
     t = lambda a, b: a if zh else b
     host = t('zh.wikipedia.org', 'en.wikipedia.org')
@@ -91,7 +92,7 @@ def wrap(L, aid, title, content, cat, FOOT0):
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <title>{title} - {t('维基百科，自由的百科全书', 'Wikipedia, the free encyclopedia')}</title>
 <link rel="stylesheet" href="mb/shared.css" /><link rel="stylesheet" href="mb/main.css" />
-<style>{COMMON_CSS}</style></head>
+<style>{COMMON_CSS}</style>{extra_css}</head>
 <body class="mediawiki ltr ns-0 ns-subject page-{title.replace(' ', '_')} skin-monobook {L}">
 <div id="globalWrapper"><div id="column-content"><div id="content"><a name="top" id="top"></a>
 <div id="siteNotice"></div>
@@ -262,7 +263,8 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Tone': ('#f4c430', 'ambox-style', None), 'Copy edit section': ('#f4c430', 'ambox-style', None), 'Prose': ('#f4c430', 'ambox-style', None),
        'Out of date': ('#f28500', 'ambox-content', 'ambox_content.png'), '过时': ('#f28500', 'ambox-content', 'ambox_content.png'), '列表转文字': ('#f4c430', 'ambox-style', None),  # fla (2026-12-19)
        'Multiple issues': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Confusing': ('#f4c430', 'ambox-style', None), 'Wikify': ('#f4c430', 'ambox-style', None), '原创研究': ('#f28500', 'ambox-content', 'ambox_content.png'),  # etx (2026-12-19)
-       'Update': ('#f28500', 'ambox-content', 'ambox_content.png'), '不完整列表': ('#1e90ff', 'ambox-notice', None)}  # texas (2026-12-19)
+       'Update': ('#f28500', 'ambox-content', 'ambox_content.png'), '不完整列表': ('#1e90ff', 'ambox-notice', None),  # texas (2026-12-19)
+       'Refimprove section': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Recentism': ('#f4c430', 'ambox-style', None)}  # coulee (2026-12-31)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
             'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
@@ -274,7 +276,92 @@ def box_html(name, text):
     col, cls, ico = BOX[name]
     img = '<td class="ambox-image"><img src="mb/%s" width="40" alt=""></td>' % ico if ico else ''
     return '<table class="ambox%s" style="border-left:10px solid %s"><tr>%s<td class="ambox-text">%s</td></tr></table>' % (' ' + cls if cls else '', col, img, text)
-def md_build(aid, L, flag_img, loc_img, loc_cap):
+# ---------- geography articles (2026-12-31, coulee) ----------
+# Only md_build(..., geo=True) reaches this code, so faction articles render byte-for-byte as before.
+# 2009 look: {{Infobox Waterfall}} (image + caption on top, no flag), {{coord|display=title}}, {{Redirect}} hatnote,
+# right-hand [[File:x|thumb|right|...]] thumbs, {{Commons category}}, {{Portal}}, bottom navboxes, zh {{地理小作品}}.
+GEO_CSS = """<style>
+#coordinates{position:absolute;z-index:1;border:none;background:none;right:30px;top:2.15em;margin:0;padding:0;line-height:1.5em;text-align:right;text-indent:0;font-size:85%;text-transform:none;white-space:nowrap}
+table.infobox.geography{width:22em;font-size:88%}
+table.infobox.geography caption{font-size:125%;font-weight:bold;padding-bottom:.2em}
+table.infobox.geography th{white-space:nowrap;padding-right:.6em}
+table.navbox{border:1px solid #aaa;width:100%;margin:auto;clear:both;font-size:88%;text-align:center;padding:1px;background:#fdfdfd}
+table.navbox+table.navbox{margin-top:-1px}
+.navbox-title{background:#ccf;text-align:center;padding:0 1em}
+.navbox-group{background:#ddf;white-space:nowrap;text-align:right;font-weight:bold;padding:0 1em}
+.navbox-list{border-color:#fdfdfd;text-align:left;border-left:2px solid #fdfdfd;width:100%;padding:0}
+.navbox-even{background:#f7f7f7}
+.navbox-odd{background:transparent}
+.navbar{font-size:80%;font-weight:normal;float:left;width:6em;text-align:left;white-space:nowrap}
+.collapseButton{float:right;font-weight:normal;font-size:100%;width:6em;text-align:right}
+table.mbox-small{clear:right;float:right;margin:4px 0 4px 1em;width:238px;font-size:88%;line-height:1.25em;border:1px solid #aaa;background:#f9f9f9}
+div.portal{border:1px solid #aaa;margin:.5em 0 .5em .5em;float:right;clear:right}
+div.portal table{background:#f9f9f9;font-size:85%;line-height:110%;max-width:175px}
+table.stub{margin-top:1em;background:transparent;font-size:95%}
+</style>"""
+def _lk(x): return '<a href="#">%s</a>' % x
+def _imgsize(fn):
+    from PIL import Image
+    with Image.open(os.path.join(D, 'mb', fn)) as im: return im.size
+def _coord(txt, zh):
+    lab = '坐标：' if zh else 'Coordinates: '
+    txt = txt.replace('坐标：', '')
+    return '<span id="coordinates"><a href="#">%s</a><span class="plainlinks"><a href="#" class="external text">%s</a></span></span>' % (lab, txt)
+def _thumb(m, inl, zh):
+    parts = m.split('|'); fn = parts[0]; opts = parts[1:-1]; cap = parts[-1]
+    w, h = _imgsize(fn)
+    px = next((int(o[:-2]) for o in opts if o.endswith('px')), min(w, 220))
+    h = round(h * px / w)
+    side = 'tleft' if 'left' in opts else 'tright'
+    return ('<div class="thumb %s"><div class="thumbinner" style="width:%dpx;"><a href="#" class="image" title=""><img alt="" src="mb/%s" width="%d" height="%d" class="thumbimage" /></a>'
+            '<div class="thumbcaption"><div class="magnify"><a href="#" class="internal" title="%s"><img src="mb/magnify-clip.png" width="15" height="11" alt="" /></a></div>%s</div></div></div>'
+            % (side, px + 2, fn, px, h, '放大' if zh else 'Enlarge', inl(cap)))
+def _navbox(body, zh, inl):
+    cells = [c.strip() for c in _cells(body)]
+    title, groups = cells[0], cells[1:]
+    nb = ('<div class="navbar"><a href="#" title="%s">%s</a> <span style="font-size:80%%;">•</span> <a href="#">%s</a> <span style="font-size:80%%;">•</span> <a href="#">%s</a></div>'
+          % ('查看此模板' if zh else 'View this template', '查' if zh else 'v', '论' if zh else 'd', '编' if zh else 'e'))
+    h = ['<table class="navbox" cellspacing="0"><tr><td style="padding:2px;"><table cellspacing="0" class="nowraplinks collapsible" style="width:100%;background:transparent;color:inherit;">',
+         '<tr><th colspan="2" class="navbox-title"><span class="collapseButton">[<a href="#">%s</a>]</span>%s<span style="font-size:110%%;">%s</span></th></tr>' % ('隐藏' if zh else 'hide', nb, inl('[[%s]]' % title))]
+    for i, g in enumerate(groups):
+        name, items = g.split('=', 1)
+        items = ' <span style="font-weight:bold;">·</span> '.join(inl(x.strip()) for x in items.split(' · '))
+        h.append('<tr style="height:2px;"><td></td></tr><tr><td class="navbox-group" style="width:1%%;">%s</td><td class="navbox-list navbox-%s"><div style="padding:0em 0.25em">%s</div></td></tr>' % (inl(name), 'odd' if i % 2 == 0 else 'even', items))
+    h.append('</table></td></tr></table>')
+    return ''.join(h)
+def _line(st, zh, inl):
+    m = _re.match(r'\[\[File:([\w.\-]+\|thumb\|.+)\]\]$', st)
+    if m: return ('img', _thumb(m.group(1).replace('thumb|', '', 1), inl, zh))
+    m = _re.match(r'\{\{Navbox\|(.+)\}\}$', st)
+    if m: return ('raw', _navbox(m.group(1), zh, inl))
+    m = _re.match(r'\{\{Commons category\|(.+)\}\}$', st)
+    if m:
+        txt = ('维基共享资源中相关的多媒体资源：<b><i><a href="#">%s</a></i></b>' if zh else 'Wikimedia Commons has media related to: <b><i><a href="#">%s</a></i></b>') % m.group(1)
+        return ('raw', '<table class="metadata plainlinks mbox-small"><tr><td class="mbox-image" style="padding:2px 0 2px .5em"><img alt="" src="mb/commons_logo_30.png" width="30" height="40" /></td><td class="mbox-text" style="padding:.25em .5em">%s</td></tr></table>' % txt)
+    m = _re.match(r'\{\{Portal\|(.+)\}\}$', st)
+    if m:
+        rows = ''.join('<tr><td style="text-align:center;"><img alt="" src="mb/portal_puzzle_28.png" width="28" height="28" /></td><td style="padding:0 0.2em;vertical-align:middle;font-style:italic;font-weight:bold;"><a href="#">%s</a></td></tr>' % ((p + '主题') if zh else (p + ' portal')) for p in m.group(1).split('|'))
+        return ('raw', '<div class="noprint portal"><table>%s</table></div>' % rows)
+    if st == '{{地理小作品}}':
+        return ('raw', '<table class="metadata plainlinks stub"><tr><td><img alt="" src="mb/stub_globe_30.png" width="30" height="30" /></td><td><i>这是一篇与<a href="#">地理</a>相关的<a href="#">小作品</a>。你可以通过<a href="#">编辑或修订</a>扩充其内容。</i><div style="font-size:85%;text-align:right"><a href="#">查</a>·<a href="#">论</a>·<a href="#">编</a></div></td></tr></table>')
+    return None
+def _infobox(ib, zh, inl):
+    head = ib[0][0].split(' / ')
+    kv = dict((k, v) for k, v in ib[1:])
+    rows = ['<table class="infobox geography vcard" cellspacing="5"><caption class="fn org">%s</caption>' % head[0]]
+    if 'Image' in kv:
+        w, h = _imgsize(kv['Image'])
+        rows.append('<tr><td colspan="2" style="text-align:center;"><a href="#" class="image"><img alt="" src="mb/%s" width="%d" height="%d" /></a>%s</td></tr>'
+                    % (kv['Image'], w, h, ('<br /><span style="font-size:95%%;">%s</span>' % inl(kv['Caption'])) if kv.get('Caption') else ''))
+    for k, v in ib[1:]:
+        if k in ('Image', 'Caption'): continue
+        if k in ('Coordinates', '坐标'): v = '<span class="plainlinks"><a href="#" class="external text">%s</a></span>' % v
+        else: v = inl(v)
+        rows.append('<tr><th>%s</th><td>%s</td></tr>' % (inl(k), v))
+    rows.append('</table>')
+    return rows
+GEO = {'css': GEO_CSS, 'coord': _coord, 'line': _line, 'infobox': _infobox}
+def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
     zh = L == 'zh'; t = lambda a, b: a if zh else b
     src = open(os.path.join(D, 'articles', '%s.%s.md' % (aid, L)), encoding='utf-8').read().splitlines()
     def lk(x, new=False): return '<a href="#"%s>%s</a>' % (' class="new"' if new else '', x)
@@ -319,6 +406,10 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             if nb: amb.append(('raw', box_html(nb.group(1), inl(nb.group(2))))); continue
             if c.startswith('{{Semi-protected}}') or c.startswith('{{半保护}}'):  # texas: 2009 small padlock top-right
                 amb.append(('raw', '<div class="metadata topicon" id="protected-icon" style="position:absolute;z-index:10;top:10px;right:10px"><a href="#" title="%s"><img src="mb/padlock_silver_20.png" width="20" height="20" alt=""></a></div>' % t('此条目已被半保护', 'This article is semi-protected.'))); continue
+            if geo and c.startswith('{{Coord}}'):
+                amb.append(('raw', GEO['coord'](c[9:].strip(), zh))); continue
+            if geo and c.startswith('{{Redirect}}'):
+                hat.append(inl(c[12:].strip())); continue
             if c.startswith('{{noteTA}}'):
                 amb.append(('raw', '<div class="noprint" style="border:1px solid #aaa;background:#f9f9f9;font-size:85%%;padding:2px 6px;margin:0 10%% 4px 10%%;text-align:center">%s</div>' % inl(c[10:].strip()))); continue
             if '消歧义' in c or '{{About}}' in c: hat.append(inl(_re.sub(r'^(【模板:消歧义】|\{\{About\}\})\s*', '', c)))
@@ -359,17 +450,21 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             continue
         if st.startswith('>> '):
             tgt.append(('raw', '<blockquote><p>%s</p></blockquote>' % inl(st[3:]))); continue
+        if geo:
+            gx = GEO['line'](st, zh, inl)
+            if gx: tgt.append(gx); continue
         mi = _re.match(r'\[\[Image:([\w.\-]+)\|(.+)\]\]$', st)
         if mi:
             tgt.append(('img', '<div class="thumb tleft"><div class="thumbinner" style="width:222px;"><a href="#" class="image"><img src="mb/%s" width="220" class="thumbimage" alt=""></a><div class="thumbcaption"><div class="magnify"><a href="#" class="internal" title="%s"><img src="mb/magnify-clip.png" width="15" height="11" alt=""></a></div>%s</div></div></div>' % (mi.group(1), t('放大', 'Enlarge'), inl(mi.group(2))))); continue
         tgt.append(('li', inl(st[2:])) if st.startswith('* ') else ('p', inl(st)))
     # infobox
+    if geo: rows = GEO['infobox'](ib, zh, inl)
     head = ib[0][0].split(' / ')
-    rows = ['<table class="infobox" cellspacing="5">', '<tr><td colspan="2" class="ib-title">%s%s</td></tr>' % (head[0], ('<br><span style="font-weight:normal;font-size:85%%">%s</span>' % head[1]) if zh and len(head) > 1 else ''),
+    if not geo: rows = ['<table class="infobox" cellspacing="5">', '<tr><td colspan="2" class="ib-title">%s%s</td></tr>' % (head[0], ('<br><span style="font-weight:normal;font-size:85%%">%s</span>' % head[1]) if zh and len(head) > 1 else ''),
             (('<tr><td colspan="2" style="text-align:center"><img src="mb/%s" width="125" style="border:1px solid #ccc"><br><small>%s</small></td></tr>' % (flag_img, lk(next((k for k, v in ib[1:] if v.startswith('[[File:')), t('国旗', 'Flag'))))) if aid not in SEALS else
              ('<tr><td colspan="2" style="text-align:center"><table style="width:100%%;background:none;border:0"><tr><td style="text-align:center;vertical-align:middle;border:0"><img src="mb/%s" width="125" style="border:1px solid #ccc"><br><small>%s</small></td><td style="text-align:center;vertical-align:middle;border:0"><img src="mb/%s" width="85"><br><small>%s</small></td></tr></table></td></tr>' % (flag_img, lk([k for k, v in ib[1:] if v.startswith('[[File:')][0]), SEALS[aid], lk([k for k, v in ib[1:] if v.startswith('[[File:')][1])))),
             '<tr><td colspan="2" style="text-align:center"><img class="locmap" src="mb/%s" width="250"><br><small>%s</small></td></tr>' % (loc_img, loc_cap)]
-    for k, v in ib[1:]:
+    for k, v in (ib[1:] if not geo else []):
         if v.startswith('[[File:'): continue
         if k in ('继任', 'Succession', '成立', 'Establishment', '沿革', 'History'):
             rows.append('<tr><td colspan="2" class="ib-hd"><b>%s</b></td></tr>' % k)
@@ -380,7 +475,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
         if k in ('面积', 'Area', '人口', 'Population'):
             rows.append('<tr><td colspan="2" class="ib-hd"><b>%s</b></td></tr><tr><th>&nbsp;-&nbsp;%s</th><td>%s</td></tr>' % (k, t('估计', 'Estimate'), inl(v))); continue
         rows.append('<tr><th>%s</th><td>%s</td></tr>' % (inl(k), inl(v)))
-    rows.append('</table>')
+    if not geo: rows.append('</table>')
     ed = '<span class="editsection">[' + lk(t('编辑', 'edit')) + ']</span>'
     out = []
     if hat: out += ['<div class="dablink" style="padding-left:2em;font-style:italic;margin-bottom:.5em">%s</div>' % h for h in hat]
@@ -419,7 +514,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap):
             else: items.append((kind, x))
         out.append(flush(items))
     cat = '<div id="catlinks" class="catlinks"><div id="mw-normal-catlinks">' + lk(t('页面分类', 'Categories')) + ': ' + ' | '.join('<span dir="ltr">' + lk(c) + '</span>' for c in cats) + '</div></div>'
-    page = wrap(L, aid, title, ''.join(out), cat, foot)
+    page = wrap(L, aid, title, ''.join(out), cat, foot, GEO['css'] if geo else '')
     open(os.path.join(D, '%s_%s.html' % (aid, L)), 'w').write(page)
     return title
 
@@ -443,6 +538,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','fla.%s.md'%L)): TITLES.setdefault('fla', {})[L] = md_build('fla', L, 'fla_200.png', 'fla_locator.png', ('塔拉哈西州议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered from Tallahassee by the Legislature (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','etx.%s.md'%L)): TITLES.setdefault('etx', {})[L] = md_build('etx', L, 'etx_200.png', 'etx_locator.png', ('东得克萨斯公理会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the East Texas Congregational Union (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','texas.%s.md'%L)): TITLES.setdefault('texas', {})[L] = md_build('texas', L, 'texas_200.png', 'texas_locator.png', ('得克萨斯共和国（临时）州政府实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the provisional Republic of Texas (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','coulee.%s.md'%L)): TITLES.setdefault('coulee', {})[L] = md_build('coulee', L, None, None, None, geo=True)  # geography (2026-12-31)
 print('ok')
 
 # ---- pack both pages into ../wikipage.js (self-contained srcdoc; images as data URIs) ----
