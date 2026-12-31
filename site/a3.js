@@ -1,6 +1,6 @@
 // a3.js — night lights from real NASA Black Marble 2016 radiance, pre-baked per faction layer
 var Lights = (function () {
-  var meta = J('nightlayers'), SCL = meta.scale || 1, L = { ready: false, imgs: {}, timer: null,
+  var meta = J('nightlayers'), SCL = meta.scale || 1, L = { ready: false, imgs: {}, lastChange: -Infinity,
     a: { frc: 0.85, agg: 0.6, mxoC: 0.7 }, frcDip: 0 };
   var loadBox = document.getElementById('loading'), names = Object.keys(meta.layers), left = names.length;
   names.forEach(function (n) {
@@ -45,7 +45,12 @@ var Lights = (function () {
   // animated layers: drawn every tick
   function drawAnim() {
     if (!L.ready) return;
-    var ts = performance.now() / 1000;
+    var now = performance.now();
+    if (now - L.lastChange >= 83) {
+      L.lastChange = now;
+      updateLights(now);
+    }
+    var ts = now / 1000;
     begin();
     ['gilead', 'frc', 'agg', 'mxoC'].forEach(function (n) { blit(n, alphaOf(n, ts)); });
     var m = meta.layers.fema, im = L.imgs.fema;
@@ -62,28 +67,15 @@ var Lights = (function () {
   }
   function draw() { drawStatic(); drawAnim(); }
 
-  function tick() {
-    if (S.mode !== 'night') { sync(); return; }
-    var now = performance.now();
+  function updateLights(now) {
     if (now < L.frcDip) L.a.frc = 0.2;
     else { L.a.frc = 0.85; if (Math.random() < 0.025) L.frcDip = now + 120 + Math.random() * 280; }
     L.a.agg = L.a.agg * 0.4 + (0.25 + Math.random() * 0.65) * 0.6;
     L.a.mxoC = L.a.mxoC * 0.4 + (0.35 + Math.random() * 0.6) * 0.6;
-    if (S.gesture || S.pending || !S.baseSnap || !L.ready) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(S.baseSnap, 0, 0);
-    if (window.FX) FX.draw();
-    drawAnim();
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    if (window.FX) FX.names();
-    ctx.drawImage(S.labelSnap, 0, 0);
   }
 
   function sync() {
-    var night = S.mode === 'night';
-    if (loadBox) loadBox.hidden = !(night && !L.ready);
-    if (night && L.ready && !L.timer) L.timer = setInterval(tick, 83);
-    else if ((!night || !L.ready) && L.timer) { clearInterval(L.timer); L.timer = null; }
+    if (loadBox) loadBox.hidden = !(S.mode === 'night' && !L.ready);
   }
   return { draw: draw, drawStatic: drawStatic, drawAnim: drawAnim, sync: sync };
 })();

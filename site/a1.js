@@ -302,14 +302,14 @@ function render() {
   drawCivilBorders();
   drawScenarioLakes();
   drawLabels(); if (window.Coulee) Coulee.draw(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
-  if (window.FX) { FX.rebuildMask(); FX.draw(); }
   if (night && window.Lights) Lights.drawAnim();
+  if (window.FX) { FX.rebuildMask(); FX.draw(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  // Capture geography separately so inscriptions keep their CSS size during pinch zoom.
+  // Keep the moving signal and the fixed-size inscriptions out of the zoom snapshot.
   S.frame = snapCanvas(S.frame);
   var fc = S.frame.getContext('2d'); fc.setTransform(1, 0, 0, 1, 0, 0); fc.drawImage(canvas, 0, 0);
   S.frameT = S.t;
-  if (window.FX) FX.names();
+  if (window.FX) { FX.snow(); FX.names(); }
   ctx.drawImage(S.labelSnap, 0, 0);
   updateScale(); updateInfoPos(); if (window.updateSlider) updateSlider();
   if (window.Lights) Lights.sync();
@@ -323,7 +323,7 @@ function quickDraw() {
   ctx.fillStyle = S.mode === 'night' ? '#02050B' : '#A5BEDE'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(S.frame, (t.x - r * t0.x) * dpr, (t.y - r * t0.y) * dpr, S.frame.width * r, S.frame.height * r);
-  if (window.FX) FX.names(true);
+  if (window.FX) { FX.snow(true); FX.names(true); }
   ctx.drawImage(S.labelSnap, (t.x - r * t0.x) * dpr, (t.y - r * t0.y) * dpr, S.frame.width * r, S.frame.height * r);
   updateScale(); updateInfoPos(); if (window.updateSlider) updateSlider();
 }
