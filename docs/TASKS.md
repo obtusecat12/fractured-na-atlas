@@ -83,3 +83,4 @@
 - [x] 东南全景旁置标签微调（2026-11-21）：北佛罗里达的旁置标签原先落在墨西哥湾上，佛罗里达州议会的旁置标签压到佛罗里达走廊细条。labels.js：旁置标签改为在形状四周逐点扫描（4px 密集采样，细条邻国也能检出），取离本势力最近、完全不压其他势力的位置，陆地（含静默区）优先于海面；有 zh_lines 的势力也试三行块。
 - [x] 浏览器假刷新/后退功能复查（2026-12-05）：`chrome.js` 升级为结构化历史条目并修复连点后退/前进时加载定时器的 `t.hi` 竞态；为 Google 搜索/图片/视频、Gmail、YouTube、Flickr、Wikipedia 全部补全 `tab.go` 与历史同步。
 - [ ] 每版发布后提供代码下载包。
+- [x] 地理词条「哥伦比亚大瀑布群 / Great Cataracts of Columbia」（2026-12-31，分支 wiki/coulee-falls）：articles/coulee.{en,zh}.md；mkwiki.py 新增 geo=True 分支（瀑布信息框、标题坐标、Redirect 顶注、右侧缩略图、Commons/Portal 框、2009 导航框、地理小作品），其余词条 HTML 逐字节不变；mkcoulee.py 复用地点页照片并绘制定位图与流路图；地点页「更多详情」内加维基百科链接。待补图见 site/wiki/IMAGES_TODO.md「## coulee」。

@@ -198,7 +198,8 @@ window.Coulee = (function () {
       '<div><b>'+B(hour[0],hour[1])+'</b> &nbsp;'+B(...hour[2])+'</div></div>'+
       '<p class="cf-excerpt">'+r.slice(0,2).map(o=>'“'+B(o[3],o[4])+'”').join(' ... ')+' <span class="cf-url">- '+B('来自 Google 地图','Provided by Google Maps')+'</span></p>'+
       '<h2>'+B('详细信息','Details')+'</h2><div class="cf-facts">'+facts+'</div>'+
-      '<div class="cf-description" hidden><b>'+B(...detailNames[selected])+'</b> &nbsp;'+B(...p.about,'<br>')+'</div>'+
+      '<div class="cf-description" hidden><b>'+B(...detailNames[selected])+'</b> &nbsp;'+B(...p.about,'<br>')+
+      (selected===0?'<div>'+link('wiki',B('维基百科上的“哥伦比亚大瀑布群”','Great Cataracts of Columbia - Wikipedia')+' »')+' <span class="cf-url">'+B('zh','en')+'.wikipedia.org</span></div>':'')+'</div>'+
       '<div class="cf-url">'+B('来源','Provided by')+' Sun Lakes</div>'+link('facts',B('更多详情','More details')+' »')+
       '<h2 id="cf-photos">'+B('照片','Photos')+'</h2><div class="cf-strip">'+ids.slice(0,10).map(thumb).join('')+'</div>'+
       '<div class="cf-url">'+B('图片来自','Provided by')+' '+sources+'</div>'+link('all',B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »')+
@@ -285,6 +286,7 @@ window.Coulee = (function () {
       try{localStorage.setItem('coulee09',JSON.stringify([...saved]))}catch(err){}
       showSaved();
     }else if(action==='atlas')regional();
+    else if(action==='wiki'){if(window.openWiki)openWiki('coulee')}
     else if(action==='hide')root.querySelector('.cf-iw').hidden=true;
     else if(action==='in'||action==='out'||action==='home')camera(action==='home'?0:action==='in'?1.5:1/1.5);
     else if(action.startsWith('photo'))viewPhoto(Number(action.slice(5)));
