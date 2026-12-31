@@ -19,18 +19,12 @@
 .cf-sheet{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
 .cf-sheet svg{display:block;max-width:none}
 .cf-label{position:absolute;transform:translate(-50%,-50%);font:12px Arial;white-space:nowrap;pointer-events:none;color:#484843;text-shadow:1px 0 #fff,-1px 0 #fff,0 1px #fff,0 -1px #fff}
-.cf-label.water{color:#30598a;font:italic 13px Georgia}
-.cf-label.park{color:#46852c;font-weight:bold}
+.cf-label.water{color:#3d5f8c;font:italic 12px Arial}
+.cf-label.park{color:#3e7024}
 .cf-label.land{color:#626958;font-size:11px}
-.cf-label.shield{background:white;border:1px solid #777;border-radius:45%;padding:2px 4px;font:bold 11px Arial}
+.cf-label.shield{background:#fff;border:1px solid #000;border-radius:45%;padding:1px 4px;font:bold 10px Arial;color:#000;text-shadow:none}
 .cf-loc{position:absolute;transform:translate(-50%,-100%);padding:0;border:0;background:none;line-height:0;filter:drop-shadow(2px 2px 1px #0004)}
 .cf-loc:hover{filter:brightness(1.18)}
-.cf-actions,.cf-zoom button{background:linear-gradient(#fff,#efefef);border:1px solid #777;box-shadow:1px 1px 2px #0004;font:12px Arial}
-.cf-actions{position:absolute;top:7px;right:7px;padding:4px 8px}
-.cf-zoom{position:absolute;top:8px;left:9px}
-.cf-zoom button{display:block;width:25px;height:26px;font:bold 17px Arial;color:#30578e;padding:0}
-.cf-scale{position:absolute;bottom:15px;left:17px;border:2px solid #444;border-top:0;text-align:center;font:11px Arial;text-shadow:0 1px white;background:#ffffff66}
-.cf-copy{position:absolute;right:0;bottom:0;background:#ffffffa8;padding:0 4px;color:#333}
 .cf-iw{position:absolute;box-sizing:border-box;width:min(294px,calc(100% - 12px));border-radius:9px;border:1px solid #999;background:#fff;padding:10px 22px 9px 12px;font-size:12px;box-shadow:4px 5px 6px #0004}
 .cf-iw:after{content:"";position:absolute;left:calc(var(--tip) - 8px);bottom:-17px;border-style:solid;border-color:white transparent transparent;border-width:17px 17px 0 8px;filter:drop-shadow(0 1px .6px #888)}
 .cf-iw b{font-size:14px}
@@ -100,12 +94,12 @@ body.cf-reading #bar,body.cf-reading #barl{background:#e8ecf8}
 }
 @media(max-width:690px){
  #coulee{flex-direction:column}
- .cf-list{display:none}
+ .cf-list{width:100%;flex:none;border-right:0;border-bottom:1px solid #999}
+ #coulee:not(.cf-near) .cf-list>:not(.cf-foot){display:none}
+ .cf-list .cf-foot{padding:4px 8px}
  .cf-near .cf-list{display:block;width:100%;height:32%;border-bottom:1px solid #999}
  .cf-grid{display:block;padding:10px}
  .cf-grid aside{margin-top:15px}
- .cf-zoom{top:auto;bottom:44px;left:5px}
- .cf-zoom button{width:30px;height:32px}
  .cf-page aside .cf-map{height:235px}
  .cf-photo{width:31%;margin:0 0 3px 6px}.cf-facts{grid-template-columns:1fr}.cf-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cf-strip img{max-height:92px}.cf-grid aside{padding-bottom:14px}
 }
@@ -116,3 +110,51 @@ body.cf-reading #bar,body.cf-reading #barl{background:#e8ecf8}
  .cf-iw .cf-links{padding-top:0}
  .cf-copy{display:none}
 }
+
+/* Late-2009 map furniture: LargeMapControl3D (Google's own mapcontrols3d7.png sprite, as on the atlas map),
+   Map/Satellite/Terrain buttons, two-bar scale and the post-Oct-2009 copyright line. */
+.cf-mc{background:url(data:image/png;base64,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) no-repeat}
+.cf-ctl{position:absolute;left:7px;top:7px;width:59px;user-select:none;z-index:2}
+.cf-panc{position:relative;width:59px;height:59px;background-position:0 0}
+.cf-hit{position:absolute;width:19px;height:18px;padding:0;border:0;background:transparent}
+.cf-hitc{position:absolute;left:21px;top:21px;width:17px;height:17px;padding:0;border:0;background:transparent;border-radius:50%}
+.cf-peg{position:relative;left:19px;width:20px;height:33px;margin-top:3px;background-position:-35px -459px}
+.cf-zb{display:block;position:relative;left:19px;width:20px;height:21px;padding:0;border:0;background-color:transparent}
+.cf-zin{background-position:-1px -62px;margin-top:2px}
+.cf-zout{background-position:-19px -361px}
+.cf-slider{position:relative;left:19px;width:20px;height:100px}
+.cf-track{position:absolute;left:7px;top:0;bottom:0;width:6px;background-position:-26px -84px;background-repeat:repeat-y}
+.cf-knob{position:absolute;left:0;width:20px;height:13px;background-position:0 -384px;pointer-events:none}
+.cf-mtg{position:absolute;top:7px;right:7px;display:flex;z-index:2}
+.cf-mt{min-width:66px;height:19px;line-height:15px;padding:0 5px;background:#fff;color:#000;border:1px solid #000;font:12px Arial,"SimSun",sans-serif;box-shadow:inset 1px 1px 0 #fff,inset -1px -1px 0 #b0b0b0}
+.cf-mt+.cf-mt{border-left:0}
+.cf-mt.sel{font-weight:bold;box-shadow:inset 1px 1px 0 #345684,inset -1px -1px 0 #6c9ddf}
+.cf-relief{display:none}
+.cf-map.ter .cf-relief{display:inline}
+.cf-map.ter .cf-land{fill:#eeebe3}
+.cf-map.ter .cf-park{opacity:.72}
+.cf-noimg{display:none;position:absolute;inset:0;background:#e5e3df;grid-template-columns:repeat(auto-fill,256px);grid-auto-rows:256px;overflow:hidden;z-index:1;pointer-events:none}
+.cf-noimg div{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 22px;font:11px Arial,sans-serif;color:#333}
+.cf-map.sat .cf-noimg{display:grid}
+.cf-map.sat .cf-label,.cf-map.sat .cf-iw{visibility:hidden!important}
+.cf-scale{position:absolute;bottom:17px;left:8px;font:11px/13px Arial;color:#000;pointer-events:none;text-shadow:0 0 2px #fff,0 0 2px #fff}
+.cf-scale div{box-sizing:border-box;padding-left:3px;white-space:nowrap}
+.cf-scale div:first-child{border:2px solid #000;border-top:0;border-right-width:2px;height:15px;line-height:13px}
+.cf-scale div:last-child{border:2px solid #000;border-bottom:0;margin-top:-2px;height:15px;line-height:15px}
+.cf-copy{position:absolute;right:3px;bottom:2px;color:#000;font:11px Arial,sans-serif;text-shadow:0 0 2px #fff,0 0 2px #fff;white-space:nowrap}
+.cf-copy a,.cf-page .cf-copy a{color:#77c!important}
+.cf-list .cf-foot{text-align:left;border:0;padding:9px 10px}
+/* Place Page details as on the Sept 2009 Burdick / Tour Eiffel pages */
+.cf-rt{font-size:13px}
+.cf-review>a{font-size:13px}
+.cf-by{color:#666;font-size:12px}
+.cf-help{color:#666;font-size:12px}
+.cf-help a{color:#77c!important}
+.cf-h2r{float:right;font-weight:normal}
+#coulee .cf-page h2 .cf-h2r a{font-weight:normal}
+.cf-plus{display:inline-block;width:9px;height:9px;line-height:8px;font:bold 9px/8px Arial;text-align:center;border:1px solid #6b85c7;color:#36c;margin-right:3px;vertical-align:0}
+.cf-web{margin:0 0 11px}
+.cf-rmap{display:flex;gap:6px;margin:8px 0 10px;font-size:12px}
+.cf-mymap{flex:none;width:14px;height:14px;margin-top:2px;background:linear-gradient(135deg,#f7e48a 0 55%,#d6b84a 56%);border:1px solid #a58a2c;box-shadow:inset 3px 0 #9cc0e8}
+.cf-page .cf-stars{font-size:11px}
+.cf-page aside .cf-copy{font-size:10px}
