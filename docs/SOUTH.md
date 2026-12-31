@@ -10,7 +10,11 @@
 
 ## 静默区
 
-细雪花每帧跳动。三个尺度的竖向增益色块每 360 毫秒变化一次。两次错位间隔约 2.7 至 7.8 秒，每次约 195 毫秒，跟随信号移动的是雪花和 Radio Silence。开启减少动态效果后停用错位并固定竖纹。古地名随地理位置平移，字幅在缩放时保持固定，窄屏和小比例尺时自动避让。仅在静默区显现，部分词尾会隐没在控制线内。
+地图、地形和夜景共用逐行生成的黑白信号，目标每秒 30 帧。颗粒按设备像素生成。静默区内部完全不透明，夜景降低信号电平。湖泊、边界和政权用独立的地理蒙版裁切，信号失步时也不会移动。
+
+Radio Silence 保留原有 IM Fell English 斜体、字距、角度和投影。字形参与每行的亮度计算，与雪花共用随机拉伸、短拖尾和水平抖动。水平失步通常间隔 1.7 至 4 秒，一次约 320 至 470 毫秒。拖动时沿用最近一次计算的地理范围并继续刷新雪花，松手后重新计算像素范围。开启系统的减少动态效果后，静默区保持一帧，停用失步。
+
+古地名随地理位置平移，字幅在缩放时保持固定，窄屏和小比例尺时自动避让。仅在静默区显现，部分词尾会隐没在控制线内。
 
 | 地名 | 字体 | 位置 |
 |---|---|---|
@@ -53,6 +57,10 @@
 | Transylvania | Lavishly Yours | [1775 年的殖民地计划](https://history.ky.gov/markers/fort-boonesborough)，位于肯塔基中南部，避开列克星敦 |
 | Nieuw Nederland | UnifrakturMaguntia | [新尼德兰](https://www.nationaalarchief.nl/beleven/onderwijs/bronnenbox/de-block-kaart-1614)，在[奥尔巴尼附近](https://nysm.nysed.gov/exhibitions/ongoing/fort-orange)沿哈德孙河谷排布 |
 | Comanchería | Bodoni Moda 与手绘字形 | [科曼奇人的历史活动区域](https://www.tshaonline.org/handbook/entries/comanche-indians)，在得州狭长地带与俄克拉何马州西部之间落笔。O、A、R、Í 为该题字单独绘制 |
+
+## 动态雪花检查
+
+在仓库根目录运行 `python pipeline/tools/check_static.py`。需要 Playwright 和 Chromium，可通过环境变量 `CHROMIUM` 指定浏览器路径。测试覆盖桌面和窄屏下的黑白通道、地理蒙版、帧间变化、夜景亮度及减少动态效果。
 
 ## 重建
 

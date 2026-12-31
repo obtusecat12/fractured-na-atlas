@@ -1,75 +1,205 @@
-// fx.js — animated layers: TV-static fill for RADIO SILENCE, fragmented moving hatch for the Appalachian guerrilla zone
+// fx.js — monochrome receiver inside the silence boundary, plus front hatching.
 var FX = (function () {
-  var T = 317, tiles = [], stripes = [], fxc = document.createElement('canvas'), mask = document.createElement('canvas');
-  var POW_N = new Float32Array(256), POW_B = new Float32Array(256);
-  for (var pi = 0; pi < 256; pi++) { POW_N[pi] = Math.pow(pi / 255, 1.76) * 175; POW_B[pi] = 70 + Math.pow(pi / 255, 0.8) * 110; }
-  function mkNoise(seed) {
-    var c = document.createElement('canvas'); c.width = T; c.height = T;
-    var g = c.getContext('2d'), im = g.createImageData(T, T), d = im.data;
-    for (var y = 0; y < T; y++) {
-      var row = 0.75 + Math.random() * 0.5, prev = Math.random();
-      for (var x = 0; x < T; x++) {
-        // slight horizontal smear like an analogue tuner's snow
-        var r = Math.random(); prev = prev * 0.35 + r * 0.65;
-        var v = POW_N[(prev * 255) | 0] * (.86 + .14*row), i = (y * T + x) * 4;
-        d[i] = v; d[i + 1] = v; d[i + 2] = v * 1.04; d[i + 3] = 255;
-      }
-    }
-    g.putImageData(im, 0, 0); return c;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mask = document.createElement('canvas'), word = document.createElement('canvas');
+  var fxc = document.createElement('canvas'), output = fxc.getContext('2d');
+  var stripes = [], tv = null, slip = null, nextSlip = 0;
+  var state = { agg: null, running: false, last: 0, sampled: 0 };
+
+  // A packed RGB table clips signed voltages to the black and white points.
+  // Preserve coverage from the geographic mask, including fractional edges.
+  var little = new Uint8Array(new Uint32Array([1]).buffer)[0] === 1;
+  var alpha = little ? 0xff000000 : 0xff, grey = new Uint32Array(1152);
+  for (var i=0;i<grey.length;i++) {
+    grey[i]=Math.min(255,Math.max(0,i-512)) * (little ? 0x10101 : 0x1010100);
   }
-  // Slow column gain underneath fast tuner snow. The two layers have
-  // independent periods; a block persists long enough to see a sync slip.
-  var gain = [], reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  function columnTile(seed) {
-    var c = document.createElement('canvas'), w = c.width = 719, h = c.height = 509;
-    var g = c.getContext('2d');
-    function rand() {
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      return seed / 4294967296;
+
+  // Keep the original type, projection and letter spacing. Overscan gives a
+  // displaced scan line real samples even when a letter straddles the viewport.
+  function rebuildWord(pad) {
+    var t = S.t, dpr = S.dpr, g = word.getContext('2d', {willReadFrequently:true});
+    if (word.width !== canvas.width + 2*pad || word.height !== canvas.height) {
+      word.width = canvas.width + 2*pad; word.height = canvas.height;
     }
-    for (var pass = 0; pass < 3; pass++) {
-      for (var x = 0; x < w;) {
-        var dx = 1 + Math.floor(Math.pow(rand(), 1.65) * [4, 13, 28][pass]);
-        for (var y = -Math.floor(rand() * 52); y < h;) {
-          var dy = dx + 2 + Math.floor(Math.pow(rand(), 1.6) * [15, 41, 125][pass]);
-          var v = rand();
-          if (v > .22) {
-            g.fillStyle = v < .62 ? '#020408' : (rand() < .5 ? '#c2cddd' : '#d9d5cd');
-            g.globalAlpha = (v < .62 ? .41 : .205) * (.25 + .75 * rand()) * [1,.92,.67][pass];
-            g.fillRect(x,y,dx,dy);
+    g.setTransform(1,0,0,1,0,0); g.clearRect(0,0,word.width,word.height);
+    var P0 = D.proj, pr = d3.geoConicEqualArea().parallels(P0.parallels).rotate(P0.rotate).scale(P0.scale).translate(P0.translate);
+    var c = pr([-98.2, 39.3]), wMap = 1180, fs = 150;
+    g.setTransform(dpr * t.k, 0, 0, dpr * t.k, pad + dpr * (t.x + c[0] * t.k), dpr * (t.y + c[1] * t.k));
+    g.font = 'italic ' + fs + 'px "IM Fell English",Georgia,serif';
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    if ('letterSpacing' in g) g.letterSpacing = (fs * 0.04) + 'px';
+    var tw = g.measureText('Radio Silence').width, sx = wMap / tw;
+    g.scale(sx, sx * 1.55); g.rotate(-0.06);
+    g.fillStyle = '#fff'; g.fillText('Radio Silence', 0, 0);
+  }
+
+  // Only the map matte and the clean video level survive a frame. Alpha
+  // comes exclusively from geography, including antialiased coastlines.
+  function tune(m) {
+    var w = mask.width, h = mask.height, pad = Math.ceil(64*S.dpr);
+    rebuildWord(pad);
+    if (!w || !h) { tv = null; return; }
+    var image = m.getImageData(0,0,w,h), pixels = image.data;
+    var stride = word.width, title = word.getContext('2d').getImageData(0,0,stride,h).data;
+    var level = tv && tv.level.length === stride*h ? tv.level : new Int16Array(stride*h);
+    var rows = [], titleRows = [], first = h, last = -1, xMin = w, xMax = 0;
+    var echo = Math.round(S.dpr*3), shadow = echo + stride*Math.round(2*S.dpr);
+    var contrast = Math.max(58, Math.min(126, 159 - 16*S.t.k/S.base0));
+    for (var y=0; y<h; y++) {
+      var base = y*w, left = 0, right = w;
+      while (left < w && !pixels[4*(base+left)+3]) left++;
+      if (left === w) continue;
+      while (right > left && !pixels[4*(base+right-1)+3]) right--;
+      var offset = y*stride, letters = 0;
+      // The delayed dark edge and faint positive reflection are part of
+      // the received luminance. Both follow the same timebase as the snow.
+      for (var x=left; x<right+2*pad; x++) {
+        var j=offset+x, a=title[4*j+3];
+        var edge=x>=echo && j>=shadow ? title[4*(j-shadow)+3] : 0;
+        var ghost=x>=echo*3 ? title[4*(j-echo*3)+3] : 0;
+        level[j]=(contrast*a - 60*Math.max(0,edge-a) + 17*Math.max(0,ghost-a)) >> 8;
+        if (a>128 && x>=pad && x<w+pad && pixels[4*(base+x-pad)+3]) letters++;
+      }
+      rows.push(y,left,right);
+      xMin=Math.min(left,xMin); xMax=Math.max(right,xMax);
+      if (letters>Math.max(5,w*.035)) titleRows.push(y);
+      first=Math.min(first,y); last=y;
+    }
+    tv = { image:image, rgb:new Uint32Array(pixels.buffer), pad:pad,
+      x:xMin, y:first, w:xMax-xMin, h:last-first+1, rows:rows, titleRows:titleRows, level:level,
+      line:new Int16Array(stride), held:false };
+    if (!nextSlip) nextSlip=performance.now()+1000;
+    slip=null;
+  }
+
+  // A short loss of horizontal lock pulls a group of lines sideways.
+  // Most bursts cross the visible lettering. Phase overshoots on recovery.
+  function tracking(now, d, w) {
+    if (reduce.matches) return null;
+    if (now>=nextSlip) {
+      var rows=tv.titleRows, random=Math.random;
+      var anchor=rows.length && random()<.86 ? rows[(random()*rows.length)|0] :
+        tv.rows[3*((random()*tv.rows.length/3)|0)];
+      slip={ start:now, life:320+random()*150, y:anchor, height:d*(11+random()*26),
+        swing:(random()<.5?-1:1)*Math.min(w*.065,d*(19+random()*25)) };
+      nextSlip=now+1700+random()*2300;
+    }
+    if (!slip) return null;
+    var p=(now-slip.start)/slip.life;
+    if (p>=1) { slip=null; return null; }
+    var pull=p<.18 ? .4+3.33*p : p<.54 ? 1-(p-.18)*1.3 : -1.15*(1-p);
+    return { y:slip.y+(p-.5)*slip.height*1.6, h:slip.height, shift:pull*slip.swing };
+  }
+
+  // A bad section of a line holds samples too long, then catches up at
+  // blanking. A fast attack and slower discharge leave short phosphor tails.
+  function streak(line, src, pixels, dst, length, d) {
+    var start=(Math.random()*length*.90)|0;
+    var end=start+Math.min(length-start,(32+Math.random()*205)*d);
+    var rate=.027+Math.random()*.17, decay=1/(2+Math.random()*7*d);
+    var tail=line[src-1], flare=Math.random()<.58 ? 170 : -120;
+    for (var n=0; n<length; n++) {
+      var value=line[src+n];
+      if (n>=start && n<end) {
+        var held=line[src+start+((n-start)*rate|0)];
+        tail+=(held-tail)*(held > tail ? .85 : decay);
+        // Brief overload, followed by a decaying horizontal wake.
+        value=tail*.9+value*.1+flare;
+        flare*=1-decay*.35;
+      } else {
+        tail+=(value-tail)*.46;
+        value=tail;
+      }
+      pixels[dst]=(pixels[dst]&alpha) | grey[Math.max(0,Math.min(grey.length-1,512+Math.floor(value)))];
+      dst++;
+    }
+  }
+
+  // Keep the common scan path in a tight integer loop. Step the
+  // oscillator through the left margin before sampling the visible row.
+  function scan(seed, skip, level, offset, pixels, dst, count, bias) {
+    for (var n=0;n<skip;n++) {
+      seed^=seed<<13; seed^=seed>>>17; seed^=seed<<5;
+    }
+    var prev=(seed>>>24)+((seed>>>8)&255)+level[offset-1];
+    for (var i=0;i<count;i++) {
+      seed^=seed<<13; seed^=seed>>>17; seed^=seed<<5;
+      var v=(seed>>>24)+((seed>>>8)&255)+level[offset+i];
+      // Limited video bandwidth smears some charge into the next dot.
+      var intensity=bias+((11*v+5*prev)>>4);
+      prev=v;
+      pixels[dst]=(pixels[dst]&alpha)|grey[512+intensity];
+      dst++;
+    }
+  }
+
+  function sweep(now,night) {
+    var d=S.dpr, w=fxc.width, rows=tv.rows, pixels=tv.rgb;
+    var line=tv.line, level=tv.level, pad=tv.pad;
+    if (reduce.matches && tv.held) return;
+    var tear=tracking(now,d,w), still=reduce.matches;
+    var seed=still ? 0x45ac713 : (Math.random()*4294967296)|1;
+    var field=still ? 0 : Math.floor(now*.03), phase=field&1;
+    var hum=still ? 0 : now*.0011, wander=0, gain=0;
+    var trackingY=tv.y+((now/3800)%1)*tv.h;
+    for (var r=0;r<rows.length;r+=3) {
+      var y=rows[r], left=rows[r+1], right=rows[r+2], offset=y*line.length;
+      var drift=Math.sin(y*.021/d-hum);
+      var bias=(night?-239:-191) + (((y+phase)&1)?-13:13) + (drift*10|0);
+      var dx=0, damage=false;
+      if (!still) {
+        wander=wander*.79+(Math.random()-.5)*.65;
+        dx=d*(wander+drift*.48);
+        gain=.72*gain+(Math.random()-.5)*16;
+        bias+=(gain|0);
+        var dist=Math.abs(y-trackingY)/d;
+        damage=Math.random() < (dist<5 ? .36 : dist<17 ? .065 : .018);
+        if (dist<3) bias-=26;
+        if (tear) {
+          var j=(y-tear.y)/tear.h;
+          if (j>-.64 && j<1) {
+            dx+=tear.shift*(j<-.46 ? -.23 : j<0 ? 1+j*.57 : Math.exp(-4*j)) + d*(Math.random()-.5)*4;
+            damage=damage || Math.random()<.29;
+            bias-=j<-.45 ? 74 : 10;
           }
-          y += dy;
         }
-        x += dx;
+        if (damage) { dx+=d*(Math.random()-.5)*12; bias+=(Math.random()*115|0)-62; }
+      }
+      var src=pad+left-Math.round(dx), count=right-left, dst=y*w+left;
+      // New seed per line, independent of the number of pixels skipped.
+      seed=(Math.imul(seed,1664525)+1013904223)|0;
+      if (!damage) {
+        scan(seed|1,src-left,level,offset+src,pixels,dst,count,bias);
+      } else {
+        // A mis-tracked line needs random access to its input samples.
+        var bits=seed|1;
+        for (var i=left; i<src+count; i++) {
+          bits^=bits<<13; bits^=bits>>>17; bits^=bits<<5;
+          line[i]=(bits>>>24)+((bits>>>8)&255)+bias+level[offset+i];
+        }
+        streak(line,src,pixels,dst,count,d);
       }
     }
-    return c;
+    output.putImageData(tv.image,0,0,tv.x,tv.y,tv.w,tv.h);
+    tv.held=still;
+    state.sampled=now;
   }
-  function signal(g,now,dpr) {
-    var w = fxc.width, h = fxc.height, step = reduce.matches ? 0 : Math.floor(now/360);
-    var tile = gain[step % gain.length], p = g.createPattern(tile,'repeat');
-    p.setTransform(new DOMMatrix([dpr,0,0,dpr,(step*83)%719*dpr,(step*47)%509*dpr]));
-    g.fillStyle=p; g.fillRect(0,0,w,h);
-  }
-  // Brief, stepped horizontal displacement of the same frame. The final
-  // silence mask stays still, including at lakes and contested boundaries.
-  function syncSlip(g,now,dpr) {
-    if (reduce.matches) return;
-    var w=fxc.width, h=fxc.height;
-    if (now >= state.nextSlip) {
-      state.slipStart=now;
-      state.nextSlip=now+2700+Math.random()*5100;
-      state.tearY=(.16+Math.random()*.68)*h;
-      state.shift=(Math.random()<.5 ? 1 : -1)*(5+Math.random()*7);
-    }
-    var ms=now-state.slipStart;
-    if (ms>=195) return;
-    var dx=Math.round(state.shift*dpr*(ms<92 ? 1 : -.32));
-    function band(off,len,amt) {
-      var y=Math.round(state.tearY+off*dpr), hh=Math.ceil(len*dpr);
-      g.drawImage(fxc,0,y,w,hh,Math.round(dx*amt),y,w,hh);
-    }
-    band(-4,3,-.4); band(0,15,1); band(15,6,.53); band(27,2,-.8);
+
+  // Keep snow out of the gesture snapshot. Reproject its live raster using
+  // the exact same transform as the cached geography until the next tune.
+  function snow(gesture) {
+    if (!tv || !tv.rows.length) return;
+    var now=performance.now();
+    if (!gesture || now-state.sampled>=32) sweep(now,S.mode==='night');
+    ctx.save();
+    if (gesture) {
+      var r=S.t.k/S.frameT.k, d=S.dpr;
+      ctx.setTransform(r,0,0,r,d*(S.t.x-r*S.frameT.x),d*(S.t.y-r*S.frameT.y));
+      ctx.imageSmoothingEnabled=false;
+    } else ctx.setTransform(1,0,0,1,0,0);
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    ctx.drawImage(fxc,tv.x,tv.y,tv.w,tv.h,tv.x,tv.y,tv.w,tv.h);
+    ctx.restore();
   }
   function mkStripe(k) {
     var s = 36, c = document.createElement('canvas'); c.width = s; c.height = s;
@@ -85,79 +215,7 @@ var FX = (function () {
     }
     return c;
   }
-  function mkBlocks(seed) {
-    var c = document.createElement('canvas'), n = 40, b = 4; c.width = n * b; c.height = n * b;
-    var g = c.getContext('2d');
-    for (var y = 0; y < n; y++) { var row = Math.random() < 0.12 ? 1.35 : 1;
-      for (var x = 0; x < n; x++) { var v = Math.min(255, POW_B[(Math.random() * 255) | 0] * row) | 0;
-        g.fillStyle = 'rgb(' + v + ',' + v + ',' + Math.min(255, v + 8) + ')'; g.fillRect(x * b, y * b, b, b); } }
-    // horizontal dropout lines, like a worn VHS title card
-    g.fillStyle = 'rgba(0,0,0,.55)'; for (var k = 0; k < 6; k++) g.fillRect(0, (Math.random() * n | 0) * b, c.width, 1 + (Math.random() * 2 | 0));
-    return c;
-  }
-  var blocks = [], assetsReady = false;
-  function ensureAssets() {
-    if (assetsReady) return;
-    assetsReady = true;
-    for (var n = 0; n < 6; n++) gain.push(columnTile(9171+n*719));
-    for (var i = 0; i < 6; i++) tiles.push(mkNoise(i));
-    for (var j = 0; j < 4; j++) stripes.push(mkStripe(j));
-    for (var bi = 0; bi < 4; bi++) blocks.push(mkBlocks(bi));
-  }
-  var word = document.createElement('canvas'), wtmp = document.createElement('canvas');
-  // giant stretched RADIO SILENCE anchored to the map (centre of the dark interior)
-  function rebuildWord() {
-    var t = S.t, dpr = S.dpr; word.width = canvas.width; word.height = canvas.height; wtmp.width = canvas.width; wtmp.height = canvas.height;
-    var g = word.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, word.width, word.height);
-    var P0 = D.proj, pr = d3.geoConicEqualArea().parallels(P0.parallels).rotate(P0.rotate).scale(P0.scale).translate(P0.translate);
-    var c = pr([-98.2, 39.3]), wMap = 1180, fs = 150;
-    g.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * (t.x + c[0] * t.k), dpr * (t.y + c[1] * t.k));
-    g.font = 'italic ' + fs + 'px "IM Fell English",Georgia,serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle';
-    if ('letterSpacing' in g) g.letterSpacing = (fs * 0.04) + 'px';
-    var tw = g.measureText('Radio Silence').width, sx = wMap / tw;
-    g.scale(sx, sx * 1.55); g.rotate(-0.06);
-    g.fillStyle = '#fff'; g.fillText('Radio Silence', 0, 0);
-    // carved scan gaps through the letters so the word reads as a broadcast card
-    g.globalCompositeOperation = 'destination-out';
-    for (var y = -fs * 0.5; y < fs * 0.5; y += fs * 0.085) g.fillRect(-tw, y, tw * 2, fs * 0.014);
-    g.globalCompositeOperation = 'source-over';
-    if ('letterSpacing' in g) g.letterSpacing = '0px';
-  }
-  var WV = [], wshad = document.createElement('canvas'), wred = document.createElement('canvas'), wcyan = document.createElement('canvas');
-  function tintMask(dst, color) {
-    if (dst.width !== word.width || dst.height !== word.height) { dst.width = word.width; dst.height = word.height; }
-    var tg = dst.getContext('2d');
-    tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, dst.width, dst.height);
-    tg.drawImage(word, 0, 0);
-    tg.globalCompositeOperation = 'source-in'; tg.fillStyle = color; tg.fillRect(0, 0, dst.width, dst.height);
-  }
-  function buildWordVariants() {
-    WV = [];
-    if (!word.width || !word.height) return;
-    tintMask(wshad, '#000');
-    tintMask(wred, '#e04030');
-    tintMask(wcyan, '#30d0e0');
-    var dpr = S.dpr, zz = S.t.k / S.base0, mainA = Math.max(0.25, Math.min(0.9, 1.25 - zz * 0.22));
-    for (var vi = 0; vi < 3; vi++) {
-      var vc = document.createElement('canvas'); vc.width = word.width; vc.height = word.height;
-      var g = vc.getContext('2d');
-      var w2 = wtmp.getContext('2d'); w2.setTransform(1, 0, 0, 1, 0, 0); w2.globalCompositeOperation = 'source-over'; w2.clearRect(0, 0, wtmp.width, wtmp.height);
-      var bp = w2.createPattern(blocks[(Math.random() * blocks.length) | 0], 'repeat'), bs = 1.6 * dpr;
-      bp.setTransform(new DOMMatrix([bs, 0, 0, bs, Math.random() * 160 * bs, Math.random() * 160 * bs]));
-      w2.fillStyle = bp; w2.fillRect(0, 0, wtmp.width, wtmp.height);
-      w2.globalCompositeOperation = 'destination-in'; w2.drawImage(word, 0, 0);
-      // dark drop edge first (pushes the word off the background snow), then faint red/cyan chromatic split, then block-noise letters
-      g.globalCompositeOperation = 'source-over';
-      g.globalAlpha = 0.7; g.drawImage(wshad, 3 * dpr, 4 * dpr);
-      g.globalAlpha = 0.22; g.drawImage(wred, -2 * dpr, 0); g.drawImage(wcyan, 2 * dpr, 0);
-      g.globalAlpha = mainA; g.drawImage(wtmp, 0, 0); g.globalAlpha = 1;
-      WV.push(vc);
-    }
-  }
   var front = document.createElement('canvas'), fr2 = document.createElement('canvas'), frc3 = document.createElement('canvas');
-  var state = { roll: 0, nextSlip: performance.now()+1700, slipStart: -999, tearY: 0, agg: null, timer: null };
-
   // An ink plate in CSS pixels. Guides follow the local projected ridge
   // or river; increase spacing on the map without stretching the lettering.
   var plate = document.createElement('canvas'), ink = plate.getContext('2d');
@@ -203,7 +261,7 @@ var FX = (function () {
     ink.globalCompositeOperation='destination-out';
     ink.globalAlpha=.66;
     var zoom=t.k/frame.k;
-    ink.drawImage(word,d*(t.x-zoom*frame.x),d*(t.y-zoom*frame.y),word.width*zoom,word.height*zoom);
+    ink.drawImage(word,d*(t.x-zoom*frame.x)-(word.width-canvas.width)*.5*zoom,d*(t.y-zoom*frame.y),word.width*zoom,word.height*zoom);
     ink.globalAlpha=1;
     ink.globalCompositeOperation='destination-in';
     var ratio=t.k/frame.k;
@@ -218,12 +276,22 @@ var FX = (function () {
     ctx.globalAlpha=(S.mode==='night' ? .265 : .485) * (S.t.k<.68 ? .77 : 1);
     ctx.drawImage(plate,0,0); ctx.restore();
   }
+  // Don't repaint two viewport-sized hatch layers at the snow frame rate.
+  function visibleBox(f,padding) {
+    if (!f) return null;
+    var b=f.meta.bounds, d=S.dpr, t=S.t;
+    var x=Math.max(0,Math.floor((t.applyX(b[0][0])-padding)*d));
+    var y=Math.max(0,Math.floor((t.applyY(b[0][1])-padding)*d));
+    var w=Math.min(canvas.width,Math.ceil((t.applyX(b[1][0])+padding)*d))-x;
+    var h=Math.min(canvas.height,Math.ceil((t.applyY(b[1][1])+padding)*d))-y;
+    return w>0 && h>0 ? {x:x,y:y,w:w,h:h} : null;
+  }
   // rebuilt after every full render: where the silence is, in device pixels
   function rebuildMask() {
-    ensureAssets();
+    if (!stripes.length) for (var i=0;i<4;i++) stripes.push(mkStripe(i));
     var t = S.t, dpr = S.dpr;
     if (mask.width !== canvas.width || mask.height !== canvas.height) { mask.width = canvas.width; mask.height = canvas.height; fxc.width = canvas.width; fxc.height = canvas.height; }
-    var m = mask.getContext('2d');
+    var m = mask.getContext('2d',{willReadFrequently:true});
     m.setTransform(1, 0, 0, 1, 0, 0); m.globalCompositeOperation = 'source-over'; m.clearRect(0, 0, mask.width, mask.height);
     m.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * t.x, dpr * t.y);
     m.fillStyle = '#fff'; m.fill(P(D.nation));
@@ -234,11 +302,12 @@ var FX = (function () {
     m.lineWidth = .7 / t.k; m.strokeStyle = '#000'; D.factions.forEach(function (f) { m.stroke(P(f)); });
     m.globalCompositeOperation = 'source-over';
     state.agg = D.byId.agg && D.byId.agg.feature;
-    rebuildWord(); buildWordVariants(); engrave(t,t);
+    state.hatch=visibleBox(state.agg,2);
+    tune(m); engrave(t,t);
     // Blackwater / Gilead front: a band straddling their shared border (near both boundaries, inside either)
     var bw = D.byId.bw && D.byId.bw.feature, gl = D.byId.gilead && D.byId.gilead.feature;
-    state.front = false;
-    if (bw && gl) {
+    state.front = visibleBox(bw,24);
+    if (state.front && gl) {
       if (front.width !== canvas.width || front.height !== canvas.height) { front.width = canvas.width; front.height = canvas.height; fr2.width = canvas.width; fr2.height = canvas.height; }
       var a = front.getContext('2d'), b = fr2.getContext('2d'), bwid = Math.max(16, Math.min(44, t.k * 7)) / t.k;
       [a, b].forEach(function (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, front.width, front.height); c.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * t.x, dpr * t.y); c.lineJoin = 'round'; c.lineWidth = bwid; c.strokeStyle = '#fff'; });
@@ -248,41 +317,14 @@ var FX = (function () {
       b.fillStyle = '#fff'; b.fill(P(bw)); b.fill(P(gl));
       a.drawImage(fr2, 0, 0);
       a.setTransform(1, 0, 0, 1, 0, 0); a.drawImage(fr2, 0, 0); a.globalCompositeOperation = 'source-over';
-      state.front = true;
-    }
+    } else state.front=null;
   }
+
   function draw() {
-    ensureAssets();
-    var now = performance.now(), dpr = S.dpr, night = S.mode === 'night';
-    if (!mask.width) return;
-    var g = fxc.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
-    g.clearRect(0, 0, fxc.width, fxc.height);
-    var pat = g.createPattern(tiles[(Math.random() * tiles.length) | 0], 'repeat'), sc = 1.25 * dpr;
-    pat.setTransform(new DOMMatrix([sc, 0, 0, sc, Math.random() * T * sc, Math.random() * T * sc]));
-    g.fillStyle = pat; g.fillRect(0, 0, fxc.width, fxc.height);
-    g.imageSmoothingEnabled=false;
-    signal(g,now,dpr);
-    g.imageSmoothingEnabled=true;
-    // slow rolling hum bar
-    state.roll = (now / 9000) % 1;
-    var by = state.roll * fxc.height * 1.4 - fxc.height * 0.2, bh = fxc.height * 0.18;
-    var gr = g.createLinearGradient(0, by - bh, 0, by + bh);
-    gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, 'rgba(255,255,255,.07)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = gr; g.fillRect(0, by - bh, fxc.width, bh * 2);
-    if (word.width && WV.length) {
-      var zz = S.t.k / S.base0; g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
-      g.drawImage(WV[((now / 140) | 0) % WV.length], 0, 0);
-    }
-    syncSlip(g,now,dpr);
-    g.globalCompositeOperation = 'destination-in'; g.drawImage(mask, 0, 0);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalAlpha = night ? 0.32 : 0.95; ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(fxc, 0, 0);
-    ctx.restore();
+    var now=performance.now(), dpr=S.dpr, night=S.mode==='night';
     // guerrilla zone: fine, broken diagonal hatch creeping along the slope
-    if (state.agg) {
-      var t = S.t;
+    if (state.hatch) {
+      var t = S.t, box = state.hatch;
       ctx.save(); ctx.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * t.x, dpr * t.y);
       ctx.clip(P(state.agg));
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -290,29 +332,48 @@ var FX = (function () {
       p2.setTransform(new DOMMatrix([dpr, 0, 0, dpr, (t.x * dpr + off * dpr), (t.y * dpr - off * dpr)]));
       ctx.globalAlpha = night ? 0.4 : 0.85; ctx.fillStyle = night ? 'rgba(0,0,0,0)' : p2;
       if (night) { ctx.globalCompositeOperation = 'lighter'; ctx.filter = 'invert(1) brightness(.35)'; ctx.fillStyle = p2; }
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(box.x,box.y,box.w,box.h);
       ctx.restore();
     }
     drawFront(now);
   }
-function drawFront(now) {
-    if (!state.front) return;
+  function drawFront(now) {
+    var box = state.front;
+    if (!box) return;
     var dpr = S.dpr, t = S.t, night = S.mode === 'night';
     if (frc3.width !== canvas.width || frc3.height !== canvas.height) { frc3.width = canvas.width; frc3.height = canvas.height; }
     var g = frc3.getContext('2d');
-    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, frc3.width, frc3.height);
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.save(); g.beginPath(); g.rect(box.x,box.y,box.w,box.h); g.clip(); g.clearRect(box.x,box.y,box.w,box.h);
     var sp = stripes[((now / 200) | 0) % stripes.length], p2 = g.createPattern(sp, 'repeat'), off = (now / 1000 * 9) % 36;
     p2.setTransform(new DOMMatrix([dpr, 0, 0, dpr, (t.x * dpr + off * dpr), (t.y * dpr - off * dpr)]));
-    g.fillStyle = p2; g.fillRect(0, 0, frc3.width, frc3.height);
-    if (night) { g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgba(255,190,90,.55)'; g.fillRect(0, 0, frc3.width, frc3.height); }
-    g.globalCompositeOperation = 'destination-in'; g.drawImage(front, 0, 0);
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = night ? 0.8 : 1; ctx.drawImage(frc3, 0, 0); ctx.restore();
+    g.fillStyle = p2; g.fillRect(box.x,box.y,box.w,box.h);
+    if (night) { g.globalCompositeOperation = 'source-in'; g.fillStyle = 'rgba(255,190,90,.55)'; g.fillRect(box.x,box.y,box.w,box.h); }
+    g.globalCompositeOperation = 'destination-in'; g.drawImage(front,box.x,box.y,box.w,box.h,box.x,box.y,box.w,box.h); g.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = night ? 0.8 : 1; ctx.drawImage(frc3,box.x,box.y,box.w,box.h,box.x,box.y,box.w,box.h); ctx.restore();
   }
-  function tick() {
-    if (S.mode === 'night' || document.hidden || S.gesture || S.pending || !S.baseSnap) return;
-    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-    ctx.drawImage(S.baseSnap, 0, 0); draw(); names(); ctx.drawImage(S.labelSnap, 0, 0);
+
+  // One display clock serves day, relief and night. Lights keep their own
+  // slower modulation without compositing a second copy of the frame.
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (document.hidden || (!S.gesture && S.pending) || !S.baseSnap) return;
+    var step=reduce.matches ? 83 : 1000/30;
+    var elapsed=now-state.last;
+    if (elapsed<step-.5) return;
+    state.last=elapsed>2*step ? now : state.last+step;
+    if (S.gesture) {
+      if (S.frame && !reduce.matches && now-state.sampled>=32) quickDraw();
+      return;
+    }
+    ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    ctx.drawImage(S.baseSnap,0,0);
+    if (S.mode==='night' && window.Lights) Lights.drawAnim();
+    draw(); snow(); names(); ctx.drawImage(S.labelSnap,0,0);
   }
-  function start() { if (!state.timer) state.timer = setInterval(tick, 70); }
-  return { names: names, rebuildMask: rebuildMask, draw: draw, start: start };
+  function start() {
+    if (state.running) return;
+    state.running=true;
+    requestAnimationFrame(tick);
+  }
+  return { names: names, snow: snow, rebuildMask: rebuildMask, draw: draw, start: start };
 })();
