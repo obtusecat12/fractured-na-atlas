@@ -210,3 +210,9 @@
 - Flag of Georgia (U.S. state) — https://en.wikipedia.org/w/index.php?title=Flag_of_Georgia_(U.S._state)&action=raw — 2009 年用的是 2003 年的蓝角+13 星环+红白红三条旗（1956–2001 邦联旗、2001–03 风景旗已废），佐治亚方向（盖恩斯维尔等）政权旗与 2009 条目须用 2003 版；条目含 2001 NAVA 票选"最差旗"的争议史。
 - Oath Keepers — https://en.wikipedia.org/w/index.php?title=Oath_Keepers&action=raw — 2009 年 3 月由 Stewart Rhodes 创立的自称宪法派民兵团体，2009 年正是创立之年，可作民兵/自治组织的起步期设定（当代条目已含后来争议，2009 页面只能写早期）。
 - Three Percenters — https://en.wikipedia.org/w/index.php?title=Three_Percenters&action=raw — 2008–09 年间由 Mike Vanderboegh 的博客 Sipsey Street Irregulars 发起、以"III"+13 星环旗为标志的松散民兵运动，阿拉巴马背景，查塔努加/北阿拉巴马方向民兵标志参考。
+
+## 2026-12-31
+- FOTW: Greensboro, North Carolina — https://www.crwflags.com/fotw/flags/us-nc-gb.html — 2009 年用的是 1965 年深绿底+格林将军骑马像+橡叶环+城名的旧旗（2016 年才换成 logo 旗），北卡中部/夏洛特邻近政权的城市旗参考。
+- FOTW: Lexington-Fayette, Kentucky — https://www.crwflags.com/fotw/flags/us-kylxl.html — 1983 年白底+浅蓝边+市徽（Transylvania 教堂、马蹄、烟叶）旗，市县合并后沿用，肯塔基方向城市旗参考。
+- FOTW: Shreveport, Louisiana — https://crwflags.com/fotw//flags/us-la-sh.html — 1935 年蓝白黄竖三色+盾徽旗（18 星、木兰、鹈鹕），Ark-La-Tex 交界，给泰勒(etx)/路易斯安那方向用。
+- FOTW: Pensacola, Florida — https://www.crwflags.com/fotw/flags/us-flpns.html — 页面写明"旗帜不详"只有市徽，"五旗之城"的名号可作为塔拉哈西以西海湾沿岸政权自造旗的设定点。
