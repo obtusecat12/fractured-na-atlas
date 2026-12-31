@@ -85,3 +85,4 @@
 - [ ] 每版发布后提供代码下载包。
 - [x] 地理词条「哥伦比亚大瀑布群 / Great Cataracts of Columbia」（2026-12-31，分支 wiki/coulee-falls）：articles/coulee.{en,zh}.md；mkwiki.py 新增 geo=True 分支（瀑布信息框、标题坐标、Redirect 顶注、右侧缩略图、Commons/Portal 框、2009 导航框、地理小作品），其余词条 HTML 逐字节不变；mkcoulee.py 复用地点页照片并绘制定位图与流路图；地点页「更多详情」内加维基百科链接。待补图见 site/wiki/IMAGES_TODO.md「## coulee」。
 - [x] 哥伦比亚大瀑布群补图（2026-12-31）：用户提供乌马蒂拉岩、1860 勘测版画、1965 年斜角航拍三张，已放入中英文条目。
+- [x] 大瀑布地点页与地图 2009 化（2027-01-01，分支 maps/coulee-place09）：按 2009 年 9 月 Place Page 截图重排（电话、类别、[+]营业时间、引用摘要+来源、详细信息、照片和视频、评论区「撰写评论」、网页、附近热门地点、相关地图改为用户 My Maps）；评论全部重写为当年网友口吻（长短不一、错字、来源站点混排、Google 用户「此评论是否有用？」）；地图改用 2009 年 10 月后配色（州道黄色、无地形线），新增 LargeMapControl3D 原版精灵、地图/卫星/地形按钮、双刻度比例尺、「Map data ©2009 Google」。来源见 pipeline/tools/COULEE.md。

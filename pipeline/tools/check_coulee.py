@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     assert old != local.locator(".cf-sheet").get_attribute("style")
     click("home")
     click("page")
-    expect(local.locator(".cf-review")).to_have_count(5)
+    expect(local.locator(".cf-review")).to_have_count(9)
     thumbs = local.locator(".cf-strip img")
     expect(thumbs).to_have_count(10)
     click("all")

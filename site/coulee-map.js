@@ -22,24 +22,29 @@ window.CouleeMap = (function () {
     return '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" '+attr+'/>';
   }
   function road(d,outer,inner,w) {
-    return path(d,'none',outer,w+2)+path(d,'none',inner,w);
+    return path(d,'none',outer,w+1.6)+path(d,'none',inner,w);
   }
+  // Colours of the Google map tiles after the 23 Oct 2009 restyle (land F2EFE9, water 99B3CC, park B5D29C,
+  // arterial FFFDA0/CCC4A0, local street FFFFFF/C4B9A5). Map view shows no relief, as on the real tiles;
+  // the escarpment shading and contours are drawn only for the Terrain button.
   function sheet(){
     let h='<svg viewBox="-180 -160 1320 920" width="1320" height="920" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round">'+
-      '<rect x="-180" y="-160" width="1320" height="920" fill="#f2efe9"/>'+path(park,'#c8deb5','#b5d29f',1.5);
-    // A broken double escarpment, with short downslope hachures.
-    h+=path(rim,'none','#a6b78c',8)+path(rim,'none','#849970',1.1);
-    for(let f of [.12,.23,.34])h+=path(rim,'none','#acbd95',.85,'transform="translate(540 302) scale('+(1+f)+') translate(-540 -302)"');
-    h+=path('M139 756Q185 567 254 481L277 468 218 645 199 756Z M449 -160L435 -42 451 9Q536 50 569 6L648 -160Z','#a5bfdd','#92afce',1);
-    h+=path('M405 582Q421 546 465 516L493 472 524 448 530 452 508 481 470 528 450 563 431 588Z M603 434L644 411 662 419 635 450 610 455Z M309 440L286 459 277 492 246 534 274 480Z','#a5bfdd','#92afce',1);
-    const water=channels.concat(apron);
-    for(let d of water)h+=path(d,'#a5bfdd','#85a6cb',2);
-    for(let d of water)h+=path(d,'#a5bfdd','none',0);
-    h+=path(islands,'#c8deb5','#86a5c0',1);
-    for(let d of falls) h+=path(d,'none','#477eae',8)+path(d,'none','#e8f6ff',6)+path(d,'none','#5896c4',6,'stroke-linecap="butt" stroke-dasharray="1 3"');
-    h+=path(trails,'none','#948971',1.6,'stroke-dasharray="3 4"')+road(backroad,'#c9c2b3','#fff',4)+road(highway,'#d49731','#ffce59',8);
+      '<defs><filter id="cf-soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>'+
+      '<rect class="cf-land" x="-180" y="-160" width="1320" height="920" fill="#f2efe9"/>';
+    // Terrain: a soft shadow on the cliff side of the rim and four contour lines stepping back from it.
+    h+='<g class="cf-relief">'+path(rim,'none','#7d7768',26,'opacity=".42" filter="url(#cf-soft)" transform="translate(5 9)"')+
+      path(rim,'none','#ffffff',14,'opacity=".55" filter="url(#cf-soft)" transform="translate(-6 -9)"');
+    for(let f of [0,.06,.12,.2,.29])h+=path(rim,'none','#bdb29b',.9,'transform="translate(540 302) scale('+(1+f)+') translate(-540 -302)"');
+    h+='</g>'+path(park,'#b5d29c','none',0,'class="cf-park"');
+    h+=path('M139 756Q185 567 254 481L277 468 218 645 199 756Z M449 -160L435 -42 451 9Q536 50 569 6L648 -160Z','#99b3cc','#99b3cc',1);
+    h+=path('M405 582Q421 546 465 516L493 472 524 448 530 452 508 481 470 528 450 563 431 588Z M603 434L644 411 662 419 635 450 610 455Z M309 440L286 459 277 492 246 534 274 480Z','#99b3cc','#99b3cc',1);
+    for(let d of channels.concat(apron))h+=path(d,'#99b3cc','#99b3cc',1.5);
+    h+=path(islands,'#b5d29c','none',0);
+    // No waterfall symbol on Google tiles; the lips only read as a lighter seam in the water.
+    for(let d of falls) h+=path(d,'none','#c4d3e2',3);
+    h+=path(trails,'none','#a39a86',1.1,'stroke-dasharray="2.5 3"')+road(backroad,'#c4b9a5','#fff',3.5)+road(highway,'#ccc4a0','#fffda0',6);
     for (let [x,y,w,l,a] of [[335,304,10,6,12],[300,424,14,7,9],[290,433,10,6,9],[224,246,28,7,-8],[238,258,15,5,-8],[320,329,11,4,-4],[270,444,9,4,32]]){
-      h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+l+'" fill="#e5dfd2" stroke="#b4ada0" transform="rotate('+a+' '+x+' '+y+')"/>';
+      h+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+l+'" fill="#e0ddd5" stroke="#c9c4b8" stroke-width=".8" transform="rotate('+a+' '+x+' '+y+')"/>';
     }
     return h+'</svg>';
   }
