@@ -3,7 +3,7 @@ var FX = (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mask = document.createElement('canvas'), word = document.createElement('canvas');
   var fxc = document.createElement('canvas'), output = fxc.getContext('2d');
-  var stripes = [], tv = null, slip = null, nextSlip = 0;
+  var stripes = [], tv = null, slip = null, roll = null, nextSlip = 0;
   var state = { agg: null, running: false, last: 0, sampled: 0 };
 
   // A packed RGB table clips signed voltages to the black and white points.
@@ -36,7 +36,7 @@ var FX = (function () {
   // Only the map matte and the clean video level survive a frame. Alpha
   // comes exclusively from geography, including antialiased coastlines.
   function tune(m) {
-    var w = mask.width, h = mask.height, pad = Math.ceil(64*S.dpr);
+    var w = mask.width, h = mask.height, pad = Math.ceil(122*S.dpr);
     rebuildWord(pad);
     if (!w || !h) { tv = null; return; }
     var image = m.getImageData(0,0,w,h), pixels = image.data;
@@ -68,50 +68,88 @@ var FX = (function () {
     tv = { image:image, rgb:new Uint32Array(pixels.buffer), pad:pad,
       x:xMin, y:first, w:xMax-xMin, h:last-first+1, rows:rows, titleRows:titleRows, level:level,
       line:new Int16Array(stride), held:false };
-    if (!nextSlip) nextSlip=performance.now()+1000;
-    slip=null;
+    if (!nextSlip) nextSlip=performance.now()+1500;
+    slip=null; roll=null;
   }
 
-  // A short loss of horizontal lock pulls a group of lines sideways.
-  // Most bursts cross the visible lettering. Phase overshoots on recovery.
-  function tracking(now, d, w) {
-    if (reduce.matches) return null;
-    if (now>=nextSlip) {
-      var rows=tv.titleRows, random=Math.random;
-      var anchor=rows.length && random()<.86 ? rows[(random()*rows.length)|0] :
-        tv.rows[3*((random()*tv.rows.length/3)|0)];
-      slip={ start:now, life:320+random()*150, y:anchor, height:d*(11+random()*26),
-        swing:(random()<.5?-1:1)*Math.min(w*.065,d*(19+random()*25)) };
-      nextSlip=now+1700+random()*2300;
+  // A band has a persistent pattern of head contacts. Vary the signal inside
+  // those tracks every field, but keep their relative positions as they roll.
+  function band(y, height, swing, travel, d) {
+    var rand=Math.random, tracks=[], top=0;
+    while (top<height) {
+      var bottom=top+Math.round(d*(2+10*rand()));
+      if (height-bottom<2*d) bottom=height-top<=12*d ? height : height-Math.ceil(2*d);
+      tracks.push({top:top, bottom:bottom, x:rand(), span:.30+.50*rand(),
+        rate:1/(8+12*rand()), step:rand()*.54-.27, lift:rand()*88-12,
+        drop:rand()<.16, hot:false});
+      top=bottom;
     }
-    if (!slip) return null;
-    var p=(now-slip.start)/slip.life;
-    if (p>=1) { slip=null; return null; }
-    var pull=p<.18 ? .4+3.33*p : p<.54 ? 1-(p-.18)*1.3 : -1.15*(1-p);
-    return { y:slip.y+(p-.5)*slip.height*1.6, h:slip.height, shift:pull*slip.swing };
+    var i=(rand()*tracks.length)|0;
+    tracks[i].hot=true;
+    if (tracks.length>=6 && rand()<.52) tracks[(i+(tracks.length>>1))%tracks.length].hot=true;
+    return {y:y, height:height, swing:swing, travel:travel, tracks:tracks, phase:rand()*6.28};
   }
 
-  // A bad section of a line holds samples too long, then catches up at
-  // blanking. A fast attack and slower discharge leave short phosphor tails.
-  function streak(line, src, pixels, dst, length, d) {
-    var start=(Math.random()*length*.90)|0;
-    var end=start+Math.min(length-start,(32+Math.random()*205)*d);
-    var rate=.027+Math.random()*.17, decay=1/(2+Math.random()*7*d);
-    var tail=line[src-1], flare=Math.random()<.58 ? 170 : -120;
-    for (var n=0; n<length; n++) {
-      var value=line[src+n];
-      if (n>=start && n<end) {
-        var held=line[src+start+((n-start)*rate|0)];
-        tail+=(held-tail)*(held > tail ? .85 : decay);
-        // Brief overload, followed by a decaying horizontal wake.
-        value=tail*.9+value*.1+flare;
-        flare*=1-decay*.35;
-      } else {
-        tail+=(value-tail)*.46;
-        value=tail;
+  function tracking(now,d) {
+    if (reduce.matches) { slip=null; roll=null; return; }
+    var rand=Math.random, rows=tv.rows, title=tv.titleRows;
+    // A weaker rolling disturbance continues between short losses of lock.
+    if (!roll || now>=roll.end) {
+      var sign=rand()<.5 ? -1 : 1, h=Math.round(d*(22+rand()*28));
+      roll=band(tv.y+(sign>0 ? -h : tv.h),h,d*(5+rand()*9),sign*(tv.h+h),d);
+      roll.start=now; roll.end=now+2800+rand()*2100;
+    }
+    roll.top=roll.y+roll.travel*(now-roll.start)/(roll.end-roll.start);
+    roll.index=0;
+    if (now>=nextSlip) {
+      slip={start:now, life:100+rand()*200, bands:[]};
+      nextSlip=now+1500+rand()*1500;
+      var count=1+(rand()*3|0);
+      for (var i=0;i<count;i++) {
+        // Aim one hit at the type, spread the others across actual signal rows.
+        var height=Math.round(d*(20+60*rand()));
+        var y, space, best=-Infinity;
+        for (var attempt=0;attempt<6;attempt++) {
+          var candidate=!i && title.length ? title[rand()*title.length|0] :
+            rows[3*Math.floor(rand()*(rows.length/3))];
+          space=Infinity;
+          for (var a=0;a<i;a++) {
+            var other=slip.bands[a];
+            space=Math.min(space,Math.abs(candidate-other.y-other.height*.5)-(height+other.height)*.5);
+          }
+          if (space>best) { best=space; y=candidate; }
+          if (space>=6*d) break;
+        }
+        var shift=d*(40+rand()*80)*(rand()<.5?-1:1);
+        slip.bands.push(band(y-height*.5,height,shift,(rand()-.5)*height,d));
       }
-      pixels[dst]=(pixels[dst]&alpha) | grey[Math.max(0,Math.min(grey.length-1,512+Math.floor(value)))];
-      dst++;
+    }
+    if (!slip) return;
+    var p=(now-slip.start)/slip.life;
+    if (p>=1) { slip=null; return; }
+    // Fast attack, hold briefly at peak deflection, then pull back into lock.
+    slip.power=p<.2 ? .5+p*2.5 : p<.48 ? 1 : Math.cos((p-.48)*3.02);
+    for (var j=0;j<slip.bands.length;j++) {
+      var b=slip.bands[j];
+      b.top=b.y+(p-.35)*b.travel; b.index=0;
+    }
+  }
+
+  // Read a short slice of this very scan line before overwriting it. Stretch
+  // it through a slow sample clock with a fast attack and a capacitive decay.
+  // Only write the damaged interval. Never translate the map's alpha channel.
+  function smear(pixels, start, length, rate, lift, energy, d) {
+    var sample=tv.line, shift=little?0:8;
+    for (var n=0;n<=Math.floor(length*rate);n++) sample[n]=(pixels[start+n]>>>shift)&255;
+    var tail=sample[0], decay=.21/d, attack=1/(4*d), fade=1/length;
+    for (var i=0;i<length;i++) {
+      var dst=start+i, raw=pixels[dst], v=(raw>>>shift)&255;
+      var held=sample[i*rate|0];
+      tail+=(held-tail)*(held>tail ? .72 : decay);
+      var t=i*fade, wet=energy*Math.min(1,(i+1)*attack,(1-t)*6);
+      var signal=tail+lift*(1-t)*(.98+.55*t);
+      var luma=v+wet*(signal-v);
+      pixels[dst]=(raw&alpha)|grey[512+Math.floor(luma)];
     }
   }
 
@@ -135,50 +173,56 @@ var FX = (function () {
 
   function sweep(now,night) {
     var d=S.dpr, w=fxc.width, rows=tv.rows, pixels=tv.rgb;
-    var line=tv.line, level=tv.level, pad=tv.pad;
+    var level=tv.level, pad=tv.pad;
     if (reduce.matches && tv.held) return;
-    var tear=tracking(now,d,w), still=reduce.matches;
+    var still=reduce.matches;
+    tracking(now,d);
     var seed=still ? 0x45ac713 : (Math.random()*4294967296)|1;
     var field=still ? 0 : Math.floor(now*.03), phase=field&1;
     var hum=still ? 0 : now*.0011, wander=0, gain=0;
-    var trackingY=tv.y+((now/3800)%1)*tv.h;
     for (var r=0;r<rows.length;r+=3) {
-      var y=rows[r], left=rows[r+1], right=rows[r+2], offset=y*line.length;
+      var y=rows[r], left=rows[r+1], right=rows[r+2], offset=y*tv.line.length;
       var drift=Math.sin(y*.021/d-hum);
       var bias=(night?-239:-191) + (((y+phase)&1)?-13:13) + (drift*10|0);
-      var dx=0, damage=false;
+      var dx=0, track=null, energy=0, lift=0, start=0, length=0;
       if (!still) {
         wander=wander*.79+(Math.random()-.5)*.65;
         dx=d*(wander+drift*.48);
         gain=.72*gain+(Math.random()-.5)*16;
         bias+=(gain|0);
-        var dist=Math.abs(y-trackingY)/d;
-        damage=Math.random() < (dist<5 ? .36 : dist<17 ? .065 : .018);
-        if (dist<3) bias-=26;
-        if (tear) {
-          var j=(y-tear.y)/tear.h;
-          if (j>-.64 && j<1) {
-            dx+=tear.shift*(j<-.46 ? -.23 : j<0 ? 1+j*.57 : Math.exp(-4*j)) + d*(Math.random()-.5)*4;
-            damage=damage || Math.random()<.29;
-            bias-=j<-.45 ? 74 : 10;
+        var b=roll;
+        if (slip) {
+          for (var k=0;k<slip.bands.length;k++) {
+            var hit=slip.bands[k];
+            if (y>=hit.top && y<hit.top+hit.height) { b=hit; break; }
           }
         }
-        if (damage) { dx+=d*(Math.random()-.5)*12; bias+=(Math.random()*115|0)-62; }
-      }
-      var src=pad+left-Math.round(dx), count=right-left, dst=y*w+left;
-      // New seed per line, independent of the number of pixels skipped.
-      seed=(Math.imul(seed,1664525)+1013904223)|0;
-      if (!damage) {
-        scan(seed|1,src-left,level,offset+src,pixels,dst,count,bias);
-      } else {
-        // A mis-tracked line needs random access to its input samples.
-        var bits=seed|1;
-        for (var i=left; i<src+count; i++) {
-          bits^=bits<<13; bits^=bits>>>17; bits^=bits<<5;
-          line[i]=(bits>>>24)+((bits>>>8)&255)+bias+level[offset+i];
+        var pos=y-b.top;
+        if (pos>=0 && pos<b.height) {
+          while (pos>=b.tracks[b.index].bottom) b.index++;
+          track=b.tracks[b.index];
+          var u=pos/b.height, f=(pos-track.top)/(track.bottom-track.top);
+          var burst=b!==roll, power=burst ? slip.power : .72;
+          var wave=Math.sin(u*Math.PI);
+          var skew=.78+.22*Math.sin(b.phase+u*8+now*.022)+track.step+(f-.5)*.23;
+          dx+=b.swing*power*wave*skew+d*(Math.random()-.5)*3;
+          var span=right-left;
+          length=Math.min(span*.91, w*track.span*(burst?1:.65))|0;
+          var x=track.x+.06*(f-.5)+.037*Math.sin(now*.023+b.phase)+.022*(Math.random()-.5);
+          start=Math.round((span-length)*Math.max(0,Math.min(1,x)));
+          var hot=track.hot && pos-track.top<d*(burst?1.85:1.2);
+          var drop=!hot && track.drop && f<.58;
+          lift=hot ? 320 : drop ? -360 : track.lift;
+          energy=power*(burst ? .92 : .62)*(.48+.52*wave);
+          if (hot || drop) energy=Math.max(energy,burst ? power : .73);
+          if (!burst && !hot && Math.random()>.54) track=null;
         }
-        streak(line,src,pixels,dst,count,d);
       }
+      var src=pad+left-Math.round(Math.max(1-pad,Math.min(pad-1,dx)));
+      var count=right-left, dst=y*w+left;
+      seed=(Math.imul(seed,1664525)+1013904223)|0;
+      scan(seed|1,src-left,level,offset+src,pixels,dst,count,bias);
+      if (track && length>1) smear(pixels,dst+start,length,track.rate,lift,energy,d);
     }
     output.putImageData(tv.image,0,0,tv.x,tv.y,tv.w,tv.h);
     tv.held=still;

@@ -234,7 +234,7 @@ function lakeAt(x, y) {
   return null;
 }
 
-// Civil boundaries must survive the static mask even where control has receded.
+// Civil borders share the label plate, above the signal. Clip the dashes here.
 function drawCivilBorders() {
   var t = S.t, d = S.dpr, night = S.mode === 'night';
   ctx.save();
@@ -242,6 +242,7 @@ function drawCivilBorders() {
   ctx.lineJoin = 'round';
   if (t.k > 1.2) strokeF(D.lakes, night ? 'rgba(104,149,175,.74)' : 'rgba(75,128,166,.66)', .8);
   if (D.earlyStates) {
+    ctx.clip(Pmany('_fa', D.factions));
     strokeF(D.earlyStates, night ? 'rgba(10,18,30,.7)' : 'rgba(45,40,61,.42)', 2.1, [4, 2.5]);
     strokeF(D.earlyStates, night ? 'rgba(190,204,223,.53)' : 'rgba(245,239,249,.89)', 1, [4, 2.5]);
   }
