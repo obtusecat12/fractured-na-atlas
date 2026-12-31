@@ -41,7 +41,54 @@ TEST = """([mode, reduced]) => {
   }
   if (total<1000 || !black || !white) throw Error('Missing noise extremes');
   if (reduced ? changed!==0 : changed<total*.5) throw Error('Unexpected temporal variation');
-  return {pixels:total, mean:Math.round(energy/total), changed:changed/total};
+  if (!reduced) {
+    // Run the actual receiver at peak loss of sync. A clipped white tail must
+    // be local, with unblown snow to its right, and leave the matte unchanged.
+    const now=performance.now.bind(performance), random=Math.random;
+    let peak;
+    try {
+      let clock=now()+5000*(1+['map','terrain','night'].indexOf(mode));
+      Math.random=()=>.5;
+      performance.now=()=>clock;
+      read();
+      clock+=70;
+      peak=read();
+    } finally {
+      performance.now=now;
+      Math.random=random;
+    }
+    let local=false;
+    for (let y=0;y<h;y++) {
+      let run=0, bright=false, dark=0;
+      for (let x=0;x<w;x++) {
+        const i=(y*w+x)*4;
+        if (mask[i+3]!==peak[i+3]) throw Error('Tear displaced geography');
+        if (peak[i+3]!==255) { run=0; continue; }
+        run=peak[i]===255 ? run+1 : 0;
+        if (run>24) bright=true;
+        if (bright && peak[i]<120 && ++dark>10) local=true;
+      }
+    }
+    if (!local) throw Error('No local white streak in '+mode+' at '+w);
+  }
+
+  // Compare the label plate with and without the early state dashes.
+  function borders(feature) {
+    const save=ctx, original=D.earlyStates;
+    g.clearRect(0,0,w,h);
+    try { ctx=g; D.earlyStates=feature; drawCivilBorders(); }
+    finally { ctx=save; D.earlyStates=original; }
+    return g.getImageData(0,0,w,h).data;
+  }
+  const withLines=borders(D.earlyStates), withoutLines=borders(null);
+  let kept=0;
+  for (let i=3;i<mask.length;i+=4) {
+    if (withLines[i]===withoutLines[i]) continue;
+    if (mask[i]===255) throw Error('State dash inside radio silence at '+(i-3)/4);
+    kept++;
+  }
+  if (!kept) throw Error('State dashes missing in controlled areas');
+  return {pixels:total, kept, mean:Math.round(energy/total), changed:changed/total};
 }"""
 
 with sync_playwright() as pw:
