@@ -259,7 +259,7 @@
 
   function ensureGMedia() {
     if (window.GQUERY && window.GMEDIA && window.GMEDIA_DATA && window.GSEARCH_DATA) return Promise.resolve();
-    return loadScripts(['gquery.js', 'gsearch_data.js', 'gmedia_data.js', 'gmedia.js']);
+    return loadScripts(['gquery.js', 'gsearch_data.js', 'gmedia_data.js', 'singles09.js', 'gmedia.js']);
   }
 
   function ensureMaps2009() {
