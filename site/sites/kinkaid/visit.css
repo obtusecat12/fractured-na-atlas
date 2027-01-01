@@ -1,0 +1,90 @@
+body{margin:0;font:13px/1.45 Arial;color:#25231d}
+main{margin:auto;width:800px}
+a{color:#00389a}
+a:hover{color:#b43211}
+img{vertical-align:middle;border:0}
+p{margin:8px 0 13px}
+h1,h2,h3{line-height:1.14;margin:0 0 10px}
+footer{clear:both;text-align:center;border-top:1px solid #ab9876;font-size:11px;padding:12px 4px}
+footer a{margin:0 5px}
+figure{margin:0 0 9px}
+figure img{width:100%}
+figcaption{font:11px/17px Verdana}
+.side{float:right;width:44%;margin:0 0 10px 16px}
+nav{display:flex}
+nav a{text-align:center}
+nav img,header img{width:100%}
+nav a:hover img,nav a.on img{filter:brightness(1.15)}
+article{min-height:300px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid a img{width:100%;height:117px;object-fit:cover}
+dialog{padding:8px;border:1px solid #444;background:#fff;width:70%;max-width:740px}
+dialog::backdrop{background:#000a}
+dialog img{width:100%;max-height:68vh;object-fit:contain;background:#171717}
+dialog p{margin:6px 0}
+dialog button{margin:3px}
+button{cursor:pointer}
+.kinkaid{margin:10px;color:#4d4d4d;font:11px/17px Verdana,Arial}
+.kinkaid main{margin:0;width:750px}
+.kinkaid header{background:#080808;color:white;font:bold 23px/23px Arial;padding:12px 16px;height:46px}
+.kinkaid header small{font:13px Arial}
+.kinkaid header span{float:right;font:11px/15px Arial;text-align:right;margin-top:6px}
+.kinkaid a{color:#935f00;text-decoration:none;font-weight:bold}
+.kinkaid a:hover{text-decoration:underline}
+.park{display:grid;grid-template-columns:150px 600px}
+.park nav{display:block;background:#eee9dd}
+.park nav a,.park nav b{display:block;text-align:left;border-bottom:1px solid #c2bba8;padding:5px 8px;color:#454136}
+.park nav b,.park nav a.on,.park nav a:hover{color:white;background:#535038}
+.park .title{height:180px;background:#4a5339;color:white;display:flex;align-items:center;font:30px Georgia}
+.title img{width:375px;height:180px;object-fit:cover}
+.title strong{display:block;width:195px;padding:15px;font-weight:400}
+.title small{display:block;font:12px/19px Arial;margin-top:10px}
+.park article{padding:18px}
+.park h1{font:22px Georgia;color:#654d30;border-bottom:1px solid #d0c8b1}
+.park h2{font: bold 14px Arial;color:#555d35}
+.did{background:#eae9db;padding:10px;clear:both}
+.kcmuseum main{width:965px;background:white}
+.kcmuseum nav{background:#006699;gap:18px;padding:6px 22px;color:#efd9bb}
+.kcmuseum nav a{font:bold 12px/18px Arial;letter-spacing:1px;color:#fff;text-decoration:none}
+.kcmuseum nav a.on,.kcmuseum nav a:hover{color:#ffe275}
+.kcmuseum article{padding:20px}
+.kcmuseum h1{color:#006699;font:26px Georgia}
+.kcmuseum .tour{padding:0;display:grid;grid-template-columns:687px 278px}
+.kcmuseum .feature{height:339px;position:relative}
+.feature img{height:339px;width:687px;object-fit:cover}
+.feature b{position:absolute;left:0;bottom:0;background:#000b;color:white;font:24px Georgia;padding:12px 18px;width:651px}
+.mside{grid-row:span 2;padding:20px 14px;background:#f2f1eb linear-gradient(#f2f1eb 2%,#f2f1ebeb 70%,#f2f1eb22 100%),url(../kcmuseum/bkgrndObject.png) right bottom / 175px auto no-repeat}
+.mside a{display:block;padding:12px 0;border-top:1px solid #ccc;text-decoration:none;color:#064e79}
+.mside img{float:left;margin-right:10px}
+.mside p{min-height:48px}
+.records{display:flex;justify-content:space-evenly;margin:8px 0 18px}
+.records a{width:145px;text-align:center;color:#333;font:12px Arial}
+.records img{width:145px;height:108px;margin-bottom:5px;border:1px solid #887}
+.obj{float:left;width:55%;margin-right:24px}
+.kcbaths{background:#095365 url(../kcbaths/ripple.jpg) repeat;color:#3a2318;font:15px/1.28 Georgia}
+.kcbaths main{background:linear-gradient(90deg,#ecd5ac,#fff8e6 4%,#fffaf0 55%,#f9e9ce 97%,#e2c598);box-shadow:0 0 14px #193437}
+.artnav{position:relative}
+.artnav a{position:absolute;top:0;height:100%}
+.artnav a:hover,.artnav a.on{background:#fff2;box-shadow:inset 0 -2px #fff5bc}
+.bath{display:grid;grid-template-columns:535px 250px;padding:10px 8px 0}
+.bath article{padding:0 14px}
+.bath aside{border-left:1px solid #cdb794;padding:0 9px}
+.bath aside a{display:block;font-weight:bold;margin-bottom:6px}
+.bath h1{font:bold italic 30px Georgia;letter-spacing:-1px;color:#502613;text-align:center}
+.bath h2{font:italic bold 18px Georgia;color:#075877;text-align:center;margin-bottom:7px}
+.bath figure img{outline:2px solid #fff;box-shadow:0 2px 6px #4b372c99}
+#flow img{height:255px;object-fit:cover;object-position:center 57%}
+.bath table{width:100%;margin:12px 0;border-collapse:collapse}
+.bath td{padding:7px;border-bottom:1px dotted #998167}
+.kc100{background:#301e14 url(../kc100/rock.jpg);font:15px/1.4 Georgia;color:#321c14}
+.kc100 main{background:#efddba url(../kc100/paper.jpg);box-shadow:0 0 22px #120903}
+.kc100 a{color:#61280f;font-weight:bold}
+.archive{display:grid;grid-template-columns:500px 266px;gap:10px;padding:16px 12px}
+.archive article{padding:0 8px}
+.archive h1{font:italic bold 29px Georgia;text-align:center;margin:8px 0}
+.archive aside{border-left:1px solid #976c39;padding:0 14px}
+.archive aside a{display:block;padding:9px 0;border-bottom:1px dotted #7d5f41}
+.archive aside img{width:70px;height:47px;object-fit:cover;float:left;margin-right:10px}
+.archive aside p{min-height:38px;margin:4px 0;font-size:13px}
+.archive figure img{border:4px solid #fff2cd;box-shadow:1px 2px 5px #322}
+@media print{nav,footer,header,.bath aside,button{display:none!important}main{box-shadow:none!important}body{background:white!important}}

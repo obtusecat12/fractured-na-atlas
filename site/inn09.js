@@ -10,6 +10,9 @@
         'index.html':parks, 'all.html':parks+'&subject=all',
         'maps.html':parks+'&subject=maps', 'photos.html':parks+'&subject=photos'}}
   };
+  KC09.docs.forEach(({site,host,t,u},i)=>{
+    sites[site]={host,title:t,kc:i,routes:{'index.html':u.slice(host.length)}};
+  });
   Object.keys(sites).forEach(key => {
     window.CWSITES[key] = function (W) {
       const {host, title, poi, routes = {'index.html':'/'}} = sites[key];
@@ -39,10 +42,11 @@
           if (a.id === 'map') {
             event.preventDefault();
             W.hide();
-            Coulee.open(poi,true);
+            if (sites[key].kc != null) KCMap.open(sites[key].kc);
+            else Coulee.open(poi,true);
             return;
           }
-          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway)\/index\.html$/);
+          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway|kinkaid|kcmuseum|kcbaths|kc100)\/index\.html$/);
           if (dest) {
             event.preventDefault();
             W.openSite(dest[1]);

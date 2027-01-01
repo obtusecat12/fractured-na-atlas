@@ -538,6 +538,7 @@
     // Keep the compiled postings stable. Score the local pages with the same
     // query operators, term weights and exclusions as the archived documents.
     var localStart = docs.length;
+    if (window.KC09) docs.push(...KC09.docs);
     docs.push({
       site:'sunlakes', t:'Sun Lakes-Dry Falls State Park - Washington State Parks',
       u:'www.parks.wa.gov/parks/?selectedpark=Sun%20Lakes', sz:'14k',
