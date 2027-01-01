@@ -70,6 +70,8 @@ Orvil Dean Maples, pastor of an independent Baptist church near [[Madisonville, 
 
 ### Council in Knoxville
 
+[[Image:agg_courthouse_2009.jpg|The Old Knox County Courthouse in Knoxville, where the Highland Council has met since June 6, 2009]]
+
 The Knox County and Loudon County committees signed on June 2, and the Council met for the first time in Knoxville on June 6, in the Old Knox County Courthouse on Main Street.<ref>19</ref> Mayor Haslam said the city's police, fire department and the Knoxville Utilities Board would "go on doing their jobs for the people of this city, whoever is meeting down the street". Under an arrangement described by *[[Metro Pulse]]* in July, city police handle ordinary policing within the city limits and Council companies enter the city only in small numbers and unarmed, except for a guard at the courthouse.<ref>20</ref>
 
 The Cherokee County and Clay County committees in North Carolina signed in June; the North Georgia counties of Fannin, Union and Towns had already signed at Maryville, and Whitfield, Murray and Gilmer followed in July. In the north, the committees of Ashe and Alleghany counties in North Carolina and of Grayson, Carroll, Floyd and Patrick counties and the city of Galax in Virginia signed at the Carroll County courthouse in [[Hillsville, Virginia|Hillsville]] on July 11. The city of Mount Airy signed separately; the rest of [[Surry County, North Carolina|Surry County]] has stayed with the Mecklenburg Committee.<ref>21</ref>
@@ -115,6 +117,8 @@ The Council issued scrip in August, in the form of printed "fuel notes" redeemab
 The Highland Companies are volunteer units raised by the county committees, each of between forty and several hundred men. The Council's register listed 61 companies in September, with perhaps 6,000 to 8,000 members in all, though figures from the Council and from its opponents differ widely.<ref>18</ref><ref>27</ref> Most members serve part-time and return home for planting, harvest and work. A number are former members of the [[Tennessee National Guard|Tennessee]] and Georgia National Guard whose units stopped being paid in the spring, and some of their equipment came with them.{{citation needed}}
 
 Wade E. Sheets, a former National Guard sergeant from [[Jefferson, North Carolina|Jefferson]] in Ashe County, has been commander since July. He has no staff beyond a handful of radio operators, and the companies act mostly on their own within their counties. Sheets has described his role as "keeping the companies from shooting at each other and at people who aren't Gilead".<ref>18</ref>
+
+[[Image:agg_checkpoint_2009.jpg|A Blount County company post on U.S. Route 129, October 2009]]
 
 Company members are required under the Covenant to sign a pledge and to wear a strip of orange cloth on the left arm when armed. The Council forbids companies to take anything without paying in money or scrip, to hold prisoners for more than two days without handing them to a sheriff, or to carry out any punishment.<ref>9</ref> The Coker Creek killings and the Ooltewah truck seizure show that these rules have not always been kept. The Council has expelled three companies since June.{{citation needed}}
 
@@ -163,6 +167,8 @@ Source for population: U.S. Census Bureau.<ref>29</ref> The figures are for whol
 ## Economy
 
 {{Main|Tennessee Valley Authority}}
+
+[[Image:agg_fontana_2009.jpg|Fontana Dam, still generating, September 2009]]
 
 TVA's headquarters staff in the West Tower in Knoxville have continued to work, and the Authority's president, [[Tom Kilgore]], said in a statement in March that TVA would "keep generating for every customer we can reach".<ref>6</ref> Fort Loudoun, Tellico and Fontana dams are in the Council area and have kept running. The Council has said it will not interfere with TVA operations and has posted guards at the dams only at TVA's request. Power in Knoxville has been rationed since June by the Knoxville Utilities Board, with outages of two to six hours a day.<ref>20</ref>
 
