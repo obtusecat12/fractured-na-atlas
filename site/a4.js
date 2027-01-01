@@ -16,6 +16,7 @@
 
   // ---- link / print / send ----
   function viewStr() {
+    if (window.KCMap && KCMap.url()) return KCMap.url();
     if (window.Coulee && Coulee.active()) return Coulee.url();
     var c = S.t.invert([S.w / 2, S.h / 2]), ll = D.projInv ? D.projInv(c) : null;
     var z = Math.round(Math.log2(S.t.k / S.base0) * 10) / 10;

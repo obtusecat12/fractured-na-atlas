@@ -242,6 +242,8 @@ function initUI() {
     e.preventDefault();
     var qv = document.getElementById('q').value;
     if (window.Coulee) {
+      var kc = KC09.find(qv);
+      if (kc >= 0) { KCMap.open(kc); return; }
       var poi = Coulee.find(qv);
       if (poi >= 0) { Coulee.open(poi); return; }
       Coulee.leave();

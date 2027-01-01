@@ -303,6 +303,7 @@ function render() {
   drawCivilBorders();
   drawScenarioLakes();
   drawLabels(); if (window.Coulee) Coulee.draw(); if (window.GM09) GM09.drawCanvas(); if (window.GM09T && GM09T.drawIcons) GM09T.drawIcons(); ctx = keep;
+  if (window.KCMap) KCMap.draw();
   if (night && window.Lights) Lights.drawAnim();
   if (window.FX) { FX.rebuildMask(); FX.draw(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';

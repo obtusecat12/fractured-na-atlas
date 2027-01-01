@@ -12,6 +12,8 @@
     try { require('./gquery.js'); } catch (e) {}
   }
 
+  if (window.KC09 && window.GMEDIA_DATA) KC09.media(GMEDIA_DATA.images);
+
   function GQ() { return window.GQUERY; }
 
   function fnv1a(str) {

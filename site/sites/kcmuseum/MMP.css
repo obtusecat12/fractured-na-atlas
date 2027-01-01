@@ -1,0 +1,184 @@
+@charset "utf-8";
+body {
+	background-image: url(graphics/mainBkgrnd.gif);
+	background-repeat: repeat-x;
+	background-color: #333333;
+}
+.theme {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 15px;
+	font-weight: bold;
+	color: #006699;
+	letter-spacing: 0pt;
+	line-height: 24px;
+}
+
+
+a.exhibitName {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 21px;
+	font-weight: 400;
+	color: #333;
+	letter-spacing: 1pt;
+	letter-spacing: normal;
+	text-decoration: none;
+}
+
+a.exhibitName2 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: 400;
+	color: #333;
+	letter-spacing: 1pt;
+	letter-spacing: normal;
+	text-decoration: none;
+}
+
+a.exhibitName2bold {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: bold;
+	color: #333;
+	letter-spacing: 1pt;
+	letter-spacing: normal;
+	text-decoration: none;
+}
+
+.title {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 30px;
+	line-height: 100px;
+	font-weight: 500;
+	color: #333;
+	letter-spacing: normal;
+	text-decoration: underline;
+}
+
+td.bkgrnd {
+	background-image: url(bkgrndObject.png);
+	background-repeat: no-repeat;
+	background-position: right top;
+}
+
+.nav {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	color: #fff;
+	letter-spacing: 1px;
+	padding-right: 5px;
+	padding-left: 5px;
+	text-decoration: none;
+}
+
+.nav2 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-weight: 500;
+	color: #fff;
+	padding-right: 5px;
+	padding-left: 5px;
+	text-decoration: none;
+}
+
+
+
+.subTitles {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 21px;
+	font-weight: bold;
+	color: #fff;
+	letter-spacing: 3px;
+	letter-spacing: normal;
+}
+
+.subTitles2 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 21px;
+	font-weight: bold;
+	color: #ba7a2c;
+	letter-spacing: 3px;
+	letter-spacing: normal;
+}
+
+a.subTitles3 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 21px;
+	font-weight: bold;
+	color: #fff;
+	letter-spacing: 3px;
+	letter-spacing: normal;
+	text-decoration: none;
+}
+
+td.padded {
+	padding-left:15px;
+	padding-right: 5px;
+	padding-top: 8px;
+	padding-bottom: 8px;
+	border-top-width: 0px;
+	border-right-width: 0px;
+	border-bottom-width: 1px;
+	border-left-width: 0px;
+	border-top-style: none;
+	border-right-style: none;
+	border-bottom-style: solid;
+	border-left-style: none;
+	border-top-color: #000;
+	border-right-color: #000;
+	border-bottom-color: #000;
+	border-left-color: #000;
+	text-align: left;
+ }
+
+ td.nopadding {
+	margin: 0px;
+	padding: 0px;
+ }
+
+td.paddedNoBorder { padding-left:15px; padding-right: 5px; padding-top: 8px; padding-bottom: 8px; border-top-width: 0px;}
+
+
+.border {
+	border: 1px solid #666;
+}
+
+a.subLinks {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	line-height: 21px;
+	font-weight: bold;
+	color: #fff;
+	letter-spacing: normal;
+	text-decoration: none;
+	letter-spacing: .5pt;
+	padding-right: 3px;
+	padding-left: 3px;
+}
+
+a.subLink2 {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	line-height: 21px;
+	font-weight: normal;
+	color: #fff;
+	letter-spacing: normal;
+	text-decoration: none;
+	letter-spacing: .5pt;
+	padding-right: 3px;
+	padding-left: 3px;
+}
+
+
+/*
+     FILE ARCHIVED ON 22:11:00 May 29, 2010 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 13:30:18 Jan 01, 2027.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
