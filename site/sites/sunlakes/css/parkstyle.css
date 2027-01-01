@@ -1,0 +1,542 @@
+/* CSS Document */
+/* ------------------------------- formatting ----------------------------- */
+
+#formatTable
+{
+    background-image: url(../images/background.jpg);
+    background-repeat: no-repeat;
+    background-color: white;
+    width: 1000px;
+    /**/
+	}
+
+body
+{
+    margin: 0;
+    padding: 0;
+    /*font-family: Arial, helvetica, sans-serif;*/
+    font: 0.8em Arial, sans-serif;
+    background-color:#f3ede1;
+    /*background-image: url('../images/background.jpg');*/
+    background-repeat: no-repeat;
+
+}
+
+h1 {
+	margin-top: 0px;
+	}
+
+h1.parkheader
+{
+    width: 855px;
+    background-color: #996633;
+    color: white;
+    font-size: large;
+    font-style: italic;
+    font-family: 'Mercurius CT Std', 'Comic Sans MS', 'sans-serif';
+    text-align: center;
+}
+.brownhead
+{
+    background-color: #996633;
+    color: white;
+    font: bold;
+    }
+
+#news h2 {
+	color: #D6D6D6;
+	margin-top: 10px;
+	}
+
+h2 {
+	font: large Arial, sans-serif;
+	color: #9C1A1E;
+	}
+
+h3 {
+	font: bold medium Arial, sans-serif;
+	}
+
+h4 {
+	font: bold small Arial, sans-serif;
+	color: #9C1A1E;
+	margin-bottom: 2px;
+	}
+
+h5 {
+	font: italic bold small Arial, sans-serif;
+	color: #43616B;
+	margin-top: 2px;
+	}
+
+.bluesub
+{
+    COLOR: #ffffff;
+    FONT-FAMILY: arial, helvetica, sans-serif;
+    FONT-SIZE: 10pt;
+    FONT-WEIGHT: bold;
+}
+
+.bluehead
+{
+    BACKGROUND-COLOR: #006699;
+    COLOR: #ffffff;
+    FONT-FAMILY: Arial, helvetica, sans-serif;
+    FONT-SIZE: 10pt;
+    FONT-WEIGHT: bold;
+}
+
+.bluehead a:link
+{
+    COLOR: #ffffff;
+}
+.bluehead a:visited
+{
+    COLOR: #ffffff;
+}
+.bluehead a:hover
+{
+    COLOR: #cccccc;
+    TEXT-DECORATION: none;
+}
+
+.greyhead
+{
+    BACKGROUND-COLOR: #c0c0c0;
+    COLOR: #000000;
+    FONT-FAMILY: Arial, Helvetica, sans-serif;
+    FONT-SIZE: 10pt;
+    FONT-WEIGHT: bold;
+}
+.yellowalert
+{	background-color: yellow;
+	border-style: solid;
+	border-width:thin;
+	padding-left: 6px;
+	padding-right: 6px;
+	padding-top: 2px;
+	padding-bottom: 2px;
+	/*margin-left: 4px;*/
+	position:relative;
+	font-weight: bold;
+	/*width: 200px ;*/
+}
+.adaColor
+{
+    color: #CC6600;
+    }
+
+.indent
+{
+    position: relative;
+    margin-top: 0px;
+	padding-top: 0px;
+    /*text-indent: 20px; */
+    }
+
+a { /*default class for links */
+	color: #34339B;
+	}
+
+a:hover {
+	color: #9C191E;
+	text-decoration: none;
+	}
+
+
+a.textnav {
+	color: #34339B;
+	}
+
+a.textnav:hover {
+	color: #9C191E;
+	}
+
+a.whitelink {
+	color: white;
+	text-decoration: none;
+	}
+
+a.whitelink:hover {
+	color: white;
+	text-decoration: underline;
+	}
+
+A.blabel
+{
+    BACKGROUND-COLOR: #006699;
+    FONT-FAMILY: Arial, Helvetica, sans-serif;
+    FONT-SIZE: 10pt;
+    FONT-WEIGHT: bold;
+    TEXT-ALIGN: left;
+}
+A.blabel:link
+{
+    COLOR: #ffffff;
+}
+A.blabel:visited
+{
+    COLOR: #ffffff;
+}
+A.blabel:hover
+{
+    COLOR: #cccccc;
+    TEXT-DECORATION: none;
+}
+
+.boxed /*used in WR Trail Map reports */
+{
+    position: relative;
+    margin-top: 3px;
+    left: 40px;
+    width: 480px;
+    padding: 2px;
+    border-width: thin;
+    border-color: #0099cc;
+    border-style: solid;
+}
+img
+{
+    padding-right: 5px;
+    padding-left: 5px;
+    }
+
+a img {
+	border: 0px none;
+	display: block;			/* removes exta space underneath caused by default text-alignment */
+	}
+
+.textbox {					/* Until IE understands <css> input[type="file"] { </css> It's better to define a new style then it is to re-define the input tag because radio buttons cop a beating */
+	padding: 4px;
+	font:  small Arial, sans-serif;
+	color: #000;
+	background-color: #fff;
+	border: 1px solid #000;
+	}
+
+#content
+{
+    position: relative;
+    /*vertical-align: top; - didn't help */
+    margin-left: 45px;
+    margin-right: 10px;
+}
+
+#left
+{   margin-left: 10px;
+	}
+
+
+#left a
+{
+	font-size : 10pt;
+	font-weight: bold;
+	text-align: left;
+	color: #5c7b8e;
+	text-decoration: none;
+	line-height: 20px;
+}
+
+#left a:hover
+{
+    color: #006699;
+    text-decoration: underline;
+}
+
+
+#parkselector{
+	background-color :#3e647e;
+	/*width controls blue background between GO button and barmenu*/
+	width: 202px;
+	margin-top: -3px;
+	/*white-space : nowrap;
+	position: absolute;
+    margin: -3px 10px 0px 136px;*/
+}
+
+/* LI menu courtesy of A List Apart: http://www.alistapart.com/stories/taminglists/ */
+#menubar{
+    position: absolute;
+	margin: -20px 0px 0px 189px;/* increase last number to increase distance from GO button  */
+	width: auto;
+	color : White;
+	white-space : nowrap;
+	/*keeps multi-word links on same line - looks better in MSIE*/
+    /*background-color : #6e7649;   */
+}
+
+#menubar ul{
+   padding : 0;
+   margin : 0;
+   /*float : left;*/
+}
+
+#menubar ul li{
+   display : inline;
+}
+
+#menubar ul li a {
+   font-size: 90%;
+   padding-left : .5em;
+   padding-right : .5em;
+   padding-top : 2px;
+   padding-bottom : 3px;
+   float : left;
+   color : #dde6d7;
+   font-weight : bold;
+   text-decoration : none;
+   border-right-color : #0066CC;
+   border-right-style : solid;
+   border-right-width : 1px;
+   /*background-color : #6e7649;*/
+}
+
+#menubar ul li a:hover{
+   color : white;
+}
+
+#menubar ul li a.color1 {
+   background-color : #3e647e;
+}
+
+#menubar ul li a.color2 {
+   background-color : #72945d;
+}
+
+#menubar ul li a.color3 {
+   background-color : #587993;
+}
+
+#menubar ul li a.color4 {
+   background-color : #6e7649;
+}
+
+#menubar ul li a.color5 {
+   background-color : #e2ebd6;
+}
+
+
+.dropcap {
+        font-style: italic;
+        padding: 0px;
+        float: left;
+        width: 35px;
+        font-size: 48px;
+        line-height: 36px;
+        font-weight: normal;
+        font-family: serif;
+}
+
+.parkphoto
+{
+    text-align: center;
+}
+
+.parktext
+{
+      margin: 10px 35px;
+      /*text-align: center;*/
+
+}
+
+#footer {
+	border-top: 1px solid #5C6F90;
+	border-bottom: 1px solid #5C6F90;
+	color: #dde6d7;
+	background-color: #004159;
+	width: 1007px;
+	}
+
+
+#footer p {
+	margin: 4px;
+	text-align: center;
+	}
+
+#lowernav
+{
+    text-align: center;
+	/*border-top: 1px solid #5C6F90;
+	border-bottom: 1px solid #5C6F90;*/
+	color : White;
+	background-color : #587993;
+	width: 1007px;
+	}
+
+#lowernav a:link
+{
+    color: #dde6d7;
+    text-decoration: none;
+}
+
+#lowernav a:visted
+{
+    color: #dde6d7;
+    text-decoration: none;
+}
+
+#lowernav a:hover
+{
+    color: #dde6d7;
+    text-decoration: underline;
+}
+
+#lowernav a:active
+{
+    color: #dde6d7;
+    text-decoration: none;
+}
+
+
+a.lowernav
+{
+    FONT-FAMILY: Arial, Helvetica, sans-serif;
+    FONT-SIZE: 10pt;
+}
+
+a.lowernav:link
+{
+    color: #dde6d7;
+    text-decoration: none;
+    }
+
+a.lowernav:visited
+{
+    color: #dde6d7;
+    text-decoration: none;
+    }
+
+a.lowernav:hover
+{
+    color: #dde6d7;
+    text-decoration: underline;
+}
+
+a.lowernav:active
+{
+    color: #dde6d7;
+    text-decoration: none;
+}
+
+
+#missionstatement {
+	margin-left: -30px;
+	/*margin-top: -15px;*/
+	z-index: 1;
+	}
+
+#insert {
+	float: right;
+	padding: 1%;
+	margin: 10px;
+	max-width: 400px;
+	/*
+    Extra attributes - useful with text inserts.
+    border: 4px dashed #5C6F90;
+    width: *;
+	color: #5C6F90;
+	font-size: 1.7em;*/
+	}
+
+
+.rightcol {  /* For use with boating pages safety tips */
+	float: right;
+	padding: 1%;
+	margin: 10px;
+	margin-top: -20px;
+	max-width: 210px;
+	}
+
+#featuredpark {
+	position: absolute;
+	padding: 1%;
+	margin: 10px;
+	margin-left: 300px;
+	margin-top: -240px;
+	z-index: 2;
+	}
+
+.related
+{
+	color: #6e7649;
+	background-color: #dde6d7;
+	font-size: 10pt;
+	font-weight: bold;
+	text-align: center;
+	width:135px;
+}
+.silver
+{
+	background-color: silver;
+}
+
+.lightsilver
+{
+	background-color: #EEEEEE;
+}
+.gold
+{
+	background:Moccasin;
+}
+
+.nopad
+{
+	margin-top: 0px;
+	padding-top: 0px;
+	margin-bottom: 0px;
+	padding-bottom: 0px;
+}
+
+UL.nopadtop
+{
+	margin-top: 0px;
+	padding-top: 0px;
+}
+.center
+{
+	text-align:center;
+	display:block;
+}
+
+
+li.checked
+{
+    LIST-STYLE: url(../images/checked.jpg)
+}
+
+li.notchecked
+{
+    LIST-STYLE: url(../images/checked-not.jpg)
+}
+
+.winter
+{
+width: 610px;
+}
+/*
+     FILE ARCHIVED ON 08:40:39 Jul 02, 2009 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:44:58 Jan 01, 2027.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.409
+  exclusion.robots: 0.046
+  exclusion.robots.policy: 0.037
+  esindex: 0.009
+  cdx.remote: 7.619
+  LoadShardBlock: 366.962 (3)
+  PetaboxLoader3.datanode: 190.739 (4)
+  Locations.resolve: 185.047 (2)
+  load_resource: 127.771
+*/
+
+/* Fit the original 189-pixel selector slot and keep linked photos inline. */
+#parkselector { white-space: nowrap; height: 21px; }
+#parkselector select { width: 148px; font: 12px Arial,sans-serif; }
+#parkselector input { width: 34px; font: 12px Arial,sans-serif; }
+#content a img { display: inline; }
+#content .center { margin-bottom: 10px; }

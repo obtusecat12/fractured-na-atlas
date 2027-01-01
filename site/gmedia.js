@@ -85,6 +85,29 @@
         gridSrc:wide?'sites/inn/panorama.jpg':'sites/inn/thumb/'+file+'.jpg',
         tw:wide?146:144,th:wide?49:96,kb:size+'k',col,colors:[col],isBw:false,kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
     }
+    const localPhotos = [
+      ["sunlakes", "parks/images/6650021", "Great Cataracts of Columbia", "blue", "waterfalls panorama 瀑布 全景 哥伦比亚大瀑布群", 54],
+      ["sunlakes", "parks/images/6650022", "North Rim Overlook", "blue", "waterfall tourists railing 瀑布 游客 观景台 北缘", 74],
+      ["sunlakes", "parks/images/6650023", "Umatilla Rock", "brown", "river basalt rock coulee 峡谷 乌马蒂拉岩 河流", 77],
+      ["sunlakes", "parks/images/6650024", "Rainbow at East Falls", "blue", "rainbow spray waterfall east falls 彩虹 东瀑 瀑布 水雾", 54],
+      ["sunlakes", "parks/images/6650025", "Dry Falls Visitor Center", "brown", "cars parking visitor center 游客中心 停车场", 45],
+      ["sunlakes", "parks/images/6650026", "Interpretive exhibits", "brown", "museum geology water waterfall visitor center 地质 展览 游客中心 博物馆 瀑布", 52],
+      ["sunlakes", "parks/images/6650027", "Camping at Park Lake", "green", "camping trees lake RV family 露营 房车 野餐 湖泊", 85],
+      ["sunlakes", "parks/images/6650028", "Ice below the falls", "white", "snow winter waterfall ice 瀑布 冬季 雪 冰瀑", 66],
+      ["spillway", "01-entrance", "Spillway entrance", "blue", "building parking car sign 门头 建筑 停车场", 56],
+      ["spillway", "02-window-tables", "Window tables at East Falls", "brown", "booth lunch dining interior waterfall 餐桌 室内 包间 瀑布", 67],
+      ["spillway", "03-grilled-salmon", "Grilled salmon with asparagus", "red", "salmon fish seafood potatoes dinner food 海鲜 三文鱼 土豆 烤鱼 西餐 芦笋 美食", 63],
+      ["spillway", "04-terrace", "East Falls from the terrace", "blue", "river waterfalls neon evening sunset 露台 夜景 瀑布 霓虹灯", 58]
+    ];
+    for (const [site,file,title,col,terms,size] of localPhotos) {
+      const park=site==='sunlakes', domain=park?'www.parks.wa.gov':'www.spillway.example';
+      const labels=park?['sun lakes state park','washington state parks','太阳湖州立公园','州立公园']:
+        ['spillway','restaurant','lounge','east falls','spillway restaurant','餐厅','瀑布餐厅','东瀑餐厅','餐馆','干瀑布餐厅'];
+      const k=['sun lakes','coulee city','dry falls','grand coulee','washington','干瀑布','太阳湖','大库利','库利城',...labels,...terms.split(' ')];
+      window.GMEDIA_DATA.images.push({id:site+'_'+file.split('/').pop(),site,t:title+' - '+(park?'Sun Lakes State Park':'Spillway Restaurant'),
+        d:domain,u:domain+'/'+file+'.jpg',src:'sites/'+site+'/'+file+'.jpg',w:640,h:480,tw:144,th:108,
+        kb:size+'k',col,colors:[col],isBw:false,kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
+    }
   }
 
   function getImageMap(M) {

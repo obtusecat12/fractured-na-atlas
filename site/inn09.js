@@ -1,28 +1,61 @@
-// Show local, independently navigable HTML pages under the simulated address.
-window.CWSITES.inn = function (W) {
-  const frame = document.createElement('iframe');
-  const base = new URL('sites/inn/', document.baseURI);
-  frame.title = 'Coulee Falls Bed & Breakfast';
-  frame.src = new URL('index.html', base).href;
-  const tab = W.open({host:'www.couleefalls.example', path:'/', title:frame.title, node:frame});
-  frame.addEventListener('load', () => {
-    const doc = frame.contentDocument;
-    if (!doc || !doc.URL.startsWith(base.href)) return;
-    const file = doc.URL.slice(base.href.length);
-    tab.path = file === 'index.html' ? '/' : '/' + file;
-    tab.title = doc.title;
-    if (W.getCur() === tab) W.select(tab);
-    else W.syncBg(tab);
-    const map = doc.getElementById('map');
-    if (map) map.onclick = function () {
-      W.hide();
-      Coulee.open(0, true);
-      return false;
+// Keep the local pages and their original-looking addresses in the same tab.
+// These are simulated hosts. Navigation and search never fetch them.
+(function () {
+  const parks = '/parks/?selectedpark=Sun%20Lakes';
+  const sites = {
+    inn: {host:'www.couleefalls.example', title:'Coulee Falls Bed & Breakfast', poi:0},
+    spillway: {host:'www.spillway.example', title:'Spillway Restaurant & Lounge', poi:4},
+    sunlakes: {host:'www.parks.wa.gov', title:'Sun Lakes - Washington State Parks', poi:0,
+      routes:{'home.html':'/', 'directory.html':'/parks/', 'list.html':'/parks/alphalist/',
+        'index.html':parks, 'all.html':parks+'&subject=all',
+        'maps.html':parks+'&subject=maps', 'photos.html':parks+'&subject=photos'}}
+  };
+  Object.keys(sites).forEach(key => {
+    window.CWSITES[key] = function (W) {
+      const {host, title, poi, routes = {'index.html':'/'}} = sites[key];
+      const frame = document.createElement('iframe');
+      const base = new URL('sites/'+key+'/', document.baseURI);
+      frame.title = title;
+      if (key !== 'inn') frame.dataset.fitPage = 'yes';
+      frame.src = new URL('index.html', base).href;
+      const tab = W.open({host, path:routes['index.html'], title, node:frame});
+      function sync() {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.URL.startsWith(base.href)) return;
+        const file = doc.URL.slice(base.href.length).split('#')[0];
+        tab.path = (routes[file] || '/'+file) + doc.location.hash;
+        tab.title = doc.title || title;
+        if (W.getCur() === tab) W.select(tab);
+        else W.syncBg(tab);
+      }
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc || !doc.URL.startsWith(base.href)) return;
+        sync();
+        frame.contentWindow.addEventListener('hashchange',sync);
+        doc.addEventListener('click', event => {
+          const a = event.target.closest('a[href]');
+          if (!a || event.defaultPrevented) return;
+          if (a.id === 'map') {
+            event.preventDefault();
+            W.hide();
+            Coulee.open(poi,true);
+            return;
+          }
+          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway)\/index\.html$/);
+          if (dest) {
+            event.preventDefault();
+            W.openSite(dest[1]);
+          }
+        });
+      });
+      tab.go = function (path) {
+        const route = path.split('#')[0];
+        const name = Object.keys(routes).find(f => routes[f] === route) || route.slice(1);
+        const url = new URL(name + path.slice(route.length),base);
+        if (url.href.startsWith(base.href)) frame.contentWindow.location.replace(url.href);
+      };
+      return tab;
     };
   });
-  tab.go = function (path) {
-    const url = new URL(path === '/' ? 'index.html' : path.slice(1), base);
-    if (url.href.startsWith(base.href)) frame.contentWindow.location.replace(url.href);
-  };
-  return tab;
-};
+}());

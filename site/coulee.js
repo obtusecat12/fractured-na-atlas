@@ -7,8 +7,8 @@ window.Coulee = (function () {
   // Web sources show the first lines only, as the 2009 pages did. Wording follows 2007–2010 TripAdvisor, Citysearch
   // and Yahoo! Local posts about the real Dry Falls (heat, wind, rattlesnake signs, RV space, gift-shop mammoths).
   const places=[
-    {xy:[350,300],en:'Great Cataracts of Columbia',zh:'哥伦比亚大瀑布群',cat:['公园, 旅游景点, 观景点','Park, Tourist Attraction, Scenic Point'],address:'35661 Hwy 17 N, Coulee City, WA 99115',phone:'(509) 632-5214',site:'parks.wa.gov',photo:0,count:31,
-      names:'dry falls|dryfalls|great cataracts|columbia falls|coulee city|sun lakes|grand coulee|waterfall|干瀑布|大瀑布|瀑布群|哥伦比亚瀑布|华盛顿州瀑布|瀑布|库利城',
+    {xy:[350,300],en:'Great Cataracts of Columbia',zh:'哥伦比亚大瀑布群',cat:['公园, 旅游景点, 观景点','Park, Tourist Attraction, Scenic Point'],address:'35661 Hwy 17 N, Coulee City, WA 99115',phone:'(509) 632-5214',site:'www.parks.wa.gov',localSite:'sunlakes',photo:0,count:31,
+      names:'太阳湖州立公园|太阳湖|sun lakes state park|sun lakes-dry falls state park|干瀑布官网|dry falls|dryfalls|great cataracts|columbia falls|coulee city|sun lakes|grand coulee|waterfall|干瀑布|大瀑布|瀑布群|哥伦比亚瀑布|华盛顿州瀑布|瀑布|库利城',
       hours:[['观景台 每日 早 6:30 至日落；游客中心 仅周六、周日开放','Overlook daily 6:30 am – dusk; Interpretive Center Sat–Sun only']],
       about:['冰期洪水留下的玄武岩陡坎，长约 5.6 公里。哥伦比亚河的一条分汊在这里分成四股落下，汇入下面的深潭，再沿乌马蒂拉岩两侧向南流。游客中心（Dry Falls Interpretive Center）1965 年开放，有地质展览和一部讲冰期洪水的短片。','A basalt rim about 3.5 miles long, cut by the Ice Age floods. A branch of the Columbia goes over in four falls into the lake below and runs south on both sides of Umatilla Rock. The Dry Falls Interpretive Center opened in 1965 and has geology exhibits and a short film on the floods.'],
       facts:[['门票','Admission',['免费','Free']],['停车','Parking',['免费停车场，有大巴/房车车位','Free lot, bus/RV spaces']],['落差','Height','400 ft (122 m)'],['宠物','Pets',['须拴绳','On leash']],['洗手间','Restrooms',['有（游客中心楼下）','Yes (below visitor center)']],['别名','Also known as','Dry Falls']],
@@ -25,13 +25,13 @@ window.Coulee = (function () {
         [4,'Linda F.','insiderpages.com','Apr 14, 2008','很壮观，不过……','Spectacular, but...','瀑布本身没得说。缆车早就停了（好像是 2001 年），剩下一个旧车厢放在上面生锈，挺难看的，要么修要么拆掉吧。小卖部的东西也贵，一瓶水两块五……','The falls themselves are amazing, no complaints there. The tram is long gone (closed in 2001 I think) and the old car is just sitting up there rusting, kind of an eyesore, either fix it or take it down. Snack bar is overpriced too, $2.50 for a bottle of water','']
       ],
       web:[
-        ['华盛顿州立公园：太阳湖州立公园','Sun Lakes State Park - Washington State Parks and Recreation Commission','www.parks.wa.gov/parks/?selectedpark=Sun Lakes','太阳湖州立公园占地 4,027 英亩，有 73,640 英尺淡水湖岸。公园内有干瀑布游客中心……','Sun Lakes State Park is a 4,027-acre camping park with 73,640 feet of freshwater shoreline... home of the Dry Falls Interpretive Center ...',''],
+        ['华盛顿州立公园：太阳湖州立公园','Sun Lakes State Park - Washington State Parks and Recreation Commission','www.parks.wa.gov/parks/?selectedpark=Sun Lakes','太阳湖州立公园占地 4,027 英亩，有 73,640 英尺淡水湖岸。公园内有干瀑布游客中心……','Sun Lakes State Park is a 4,027-acre camping park with 73,640 feet of freshwater shoreline... home of the Dry Falls Interpretive Center ...','sunlakes'],
         ['哥伦比亚大瀑布群 - 维基百科，自由的百科全书','Great Cataracts of Columbia - Wikipedia, the free encyclopedia','en.wikipedia.org/wiki/Great_Cataracts_of_Columbia','哥伦比亚大瀑布群，又称干瀑布，是哥伦比亚河分汊上的四道瀑布……','The Great Cataracts of Columbia, also known as Dry Falls, are a group of four waterfalls on the Coulee Branch ...','wiki'],
         ['大古力坝地区商会 - 干瀑布','Dry Falls - Grand Coulee Dam Area Chamber of Commerce','www.grandcouleedam.org/attractions.html','干瀑布游客中心位于 17 号公路，距库利城约 2 英里……','Dry Falls Interpretive Center is on Hwy 17 about 2 miles from Coulee City ...',''],
         ['冰期洪水研究会','Ice Age Floods Institute','www.iafi.org','……冰期洪水地质步道……大库利……干瀑布……','... Ice Age Floods geologic trail ... Grand Coulee ... Dry Falls ...','']
       ],
       maps:[['冰期洪水自驾路线','Ice Age Floods road trip','scablandsjim','停靠点：干瀑布、勒诺湖洞穴、索普湖、波特霍尔斯…… 17 号公路边的<b>干瀑布</b>观景台……','Stops: <b>Dry Falls</b>, Lake Lenore Caves, Soap Lake, Potholes ... overlook is right off Hwy 17 ...'],['华盛顿州的瀑布','Waterfalls of Washington State','Dan G.','哥伦比亚大瀑布群 / <b>干瀑布</b> - 格兰特县。五六月水最大……','Great Cataracts / <b>Dry Falls</b> - Grant County. Best in May-June ...'],['太阳湖露营和钓鱼','Sun Lakes camping & fishing','troutbum509','帕克湖营地 A 区靠水……<b>干瀑布</b>湖禁止下水……','Park Lake campground loop A is closest to the water ... no boats on <b>Dry Falls</b> Lake ...']]},
-    {xy:[372,225],en:'North Rim Overlook',zh:'北缘观景台',cat:['观景点','Scenic Point'],address:'North Rim Trail, Coulee City, WA 99115',phone:'(509) 632-5583',site:'parks.wa.gov',photo:1,count:6,
+    {xy:[372,225],en:'North Rim Overlook',zh:'北缘观景台',cat:['观景点','Scenic Point'],address:'North Rim Trail, Coulee City, WA 99115',phone:'(509) 632-5583',site:'www.parks.wa.gov',localSite:'sunlakes',photo:1,count:6,
       names:'north rim|overlook|北缘|观景台',hours:[['每日 早 6:30 至日落','Daily 6:30 am – dusk']],
       about:['从游客中心沿 1938 年民间资源保护队（CCC）修的石墙走到岬角，四道瀑布都能看到。','Follow the 1938 CCC stone wall from the visitor center to the point for a view of all four falls.'],
       facts:[['步道','Trail','North Rim Trail'],['距离','Distance',['距停车场约 0.2 英里','About 0.2 mi from parking']],['无障碍','Wheelchair access',['仅上层平台','Upper terrace only']]],
@@ -41,7 +41,7 @@ window.Coulee = (function () {
         [4,'arden_b','tripadvisor.com','Jul 26, 2009','带件外套','Bring a jacket','七月份下午峡谷里照样往上刮风，水雾一直吹到野餐桌那边。孩子们觉得好玩得不得了，我的相机可不这么想。有两台投币望远镜，其中一台是坏的……','Even in July the wind comes up out of the canyon in the afternoon and the spray blew all the way to the picnic tables. Kids thought it was hilarious, my camera did not. There are 2 coin telescopes, one was broken','the spray blew all the way to the picnic tables'],
         [3,'toby99','','May 13, 2009','','','景色还行，就是从上面停车场下来的台阶很陡，膝盖不好的话够呛。下层石墙那边轮椅过不去。','ok view but the stairs down from the upper lot are steep, not great if you have bad knees. no wheelchair access to the lower wall','']
       ],
-      web:[['华盛顿州立公园：太阳湖州立公园','Sun Lakes State Park - Washington State Parks','www.parks.wa.gov/parks/?selectedpark=Sun Lakes','……北缘步道……1938 年……','... North Rim Trail ... built 1938 ...','']],
+      web:[['华盛顿州立公园：太阳湖州立公园','Sun Lakes State Park - Washington State Parks','www.parks.wa.gov/parks/?selectedpark=Sun Lakes','……北缘步道……1938 年……','... North Rim Trail ... built 1938 ...','sunlakes']],
       maps:[['冰期洪水自驾路线','Ice Age Floods road trip','scablandsjim','……<b>北缘</b>观景台……','... <b>North Rim</b> overlook ...']]},
     {xy:[299,425],en:'Lower Coulee Powerhouse',zh:'下库利水电站',cat:['历史建筑, 水电站','Historic Site, Power Plant'],address:'Powerhouse Rd, Coulee City, WA 99115',phone:'',site:'www.usbr.gov',photo:3,count:4,
       names:'powerhouse|power station|水电站|发电站',hours:[['暂停参观','Tours suspended']],
@@ -66,7 +66,21 @@ window.Coulee = (function () {
         [3,'dbrooks71','tripadvisor.com','Aug 16, 2009','热热热','Hot hot hot','八月中午一点走东台地步道，大错特错。100 华氏度，没有一点阴凉，水也喝光了。等我们往回走了彩虹才出来……','Did the East Bench trail at 1pm in August, big mistake. 100 degrees, zero shade, and we ran out of water. The rainbow didnt show up until we were already heading back','zero shade']
       ],
       web:[['华盛顿步道协会 - 东台地步道','East Bench Trail - Washington Trails Association','www.wta.org/go-hiking/hikes/east-bench','……太阳湖……虹雾岬……带足水……','... Sun Lakes ... Rainbow Point ... carry plenty of water ...','']],
-      maps:[['太阳湖露营和钓鱼','Sun Lakes camping & fishing','troutbum509','……东台地步道去<b>虹雾岬</b>……','... East Bench trail to <b>Rainbow Point</b> ...']]}
+      maps:[['太阳湖露营和钓鱼','Sun Lakes camping & fishing','troutbum509','……东台地步道去<b>虹雾岬</b>……','... East Bench trail to <b>Rainbow Point</b> ...']]},
+    {xy:[760,294],en:'Spillway Restaurant & Lounge',zh:'东瀑餐厅',cat:['美式餐厅, 海鲜, 酒廊','American Restaurant, Seafood, Lounge'],
+      address:'14 East Bench Rd, Coulee City, WA 99115',phone:'(509) 555-0167',site:'www.spillway.example',localSite:'spillway',photo:52,count:3,
+      names:'spillway|spillway restaurant|spillway restaurant & lounge|east falls restaurant|dry falls restaurant|餐厅|东瀑餐厅|瀑布餐厅|干瀑布餐厅|溢洪道餐厅|瀑布附近的餐厅',
+      hours:[['每天 11:00 至 21:00','Daily 11 am – 9 pm']],
+      about:['东瀑旁的弧形玻璃餐厅。窗边的卡座面朝峡谷，露台在日落后仍然开放。','Curved windows look across the canyon at East Falls. Ask for a window booth when reserving by phone.'],
+      facts:[['菜系','Cuisine','Northwest American'],['晚餐','Dinner','4 – 9 pm'],['停车','Parking',['免费','Free']],['包间','Private dining','12 – 32']],
+      detailSrc:'www.spillway.example',
+      reviews:[
+        [5,'Ruth K.','','Sep 12, 2009','','','周六五点半过去已经没有靠窗的位置了。吃完去露台看到了彩虹。','Window tables were all taken by 5:30 Saturday. Caught a rainbow out on the deck after dinner.'],
+        [4,'roadtrip509','','Jul 28, 2009','','','三文鱼不错，土豆也烤得很好。靠窗那排下午有点晒。','Good salmon and the little red potatoes were just right. A bit of glare by the windows in the afternoon.'],
+        [4,'T. Hall','','May 15, 2009','','','从停车场看不出来，进去才知道窗外就是瀑布。','You would never guess from the parking lot what the view is like inside.']
+      ],
+      web:[['东瀑餐厅','Spillway Restaurant &amp; Lounge','www.spillway.example','午餐及晚餐菜单，宴会厅及行车路线。','Lunch and dinner menus, private dining and directions.','spillway']],
+      maps:[['库利城午餐','Lunch near Coulee City','roadtrip509','从东台地路到餐厅露台。','Follow East Bench Road to the terrace.']]}
   ];
   const photos = [
     ["瀑布群全景","The cataracts from the rim","C. Lin","Jun 13, 2009","www.panoramio.com"],
@@ -114,16 +128,27 @@ window.Coulee = (function () {
     ["湿滑的木栈道","The wet boardwalk","Trevor H.","May 16, 2009","www.panoramio.com"],
     ["倾倒的路牌","The old roadside sign","Ken L.","May 5, 2008","img.photobucket.com"]
   ];
+  // Keep legacy photo IDs 0–43 stable for the existing map albums.
+  const localPhotos = [
+    ['四道瀑布','The four cataracts'],['北缘观景台','North Rim Overlook'],['乌马蒂拉岩','Umatilla Rock'],
+    ['东瀑彩虹','Rainbow at East Falls'],['游客中心','Dry Falls Visitor Center'],['地质展览','Inside the visitor center'],
+    ['湖畔营地','Camping at Park Lake'],['冬季冰瀑','Ice below the rim'],
+    ['餐厅正门','Spillway entrance','01-entrance'],['靠窗卡座','Window tables','02-window-tables'],
+    ['烤三文鱼','Grilled salmon','03-grilled-salmon'],['傍晚的露台','Terrace at dusk','04-terrace']
+  ];
+  localPhotos.forEach(([zh,en,file],i)=>photos.push([zh,en,file?'Spillway':'Washington State Parks',
+    file?'Aug 2009':'Jul 2009',file?'www.spillway.example':'www.parks.wa.gov',
+    file?'sites/spillway/'+file+'.jpg':'sites/sunlakes/parks/images/665002'+(i+1)+'.jpg']));
   const addr=[-119.364385,47.606672];
   const root=document.createElement('section');root.id='coulee';root.hidden=true;root.setAttribute('data-nolang','');
   $('body').appendChild(root);
-  const pic=i=>'sites/gsearch/web09/web09_coulee_'+i+'.svg';
+  const pic=i=>photos[i][5]||'sites/gsearch/web09/web09_coulee_'+i+'.svg';
   const name=i=>B(places[i].zh,places[i].en);
   const link=(a,v)=>'<a href="#" data-c="'+a+'">'+v+'</a>';
   const noop=v=>'<a href="#" data-c="x">'+v+'</a>';
   // US map data has been Google's own since 7 Oct 2009 (Tele Atlas dropped); Report a problem arrived the same day.
   const copyright='©2009 Google - '+B('地图数据','Map data','')+' ©2009 Google - '+noop(B('使用条款','Terms of Use'));
-  const pin=i=>'<span class="cf-pin">'+marker('ABCD'[i])+'</span>';
+  const pin=i=>'<span class="cf-pin">'+marker('ABCDE'[i])+'</span>';
   const mean=p=>p.reviews.reduce((s,r)=>s+r[0],0)/p.reviews.length;
   function stars(n){
     return '<span class="cf-stars" aria-label="'+n.toFixed(1)+' / 5"><i style="width:'+n*20+'%">★★★★★</i>★★★★★</span>';
@@ -150,10 +175,10 @@ window.Coulee = (function () {
   const labels=[
     [342,45,'Coulee City ↑','road'],[172,514,'17','shield'],[326,111,'17','shield'],[142,221,'Rim View Rd','road'],
     [232,484,'Powerhouse Rd','road'],[405,462,'Umatilla Rock','land'],[530,309,'Dry Falls Lake','water'],
-    [605,67,'Upper Grand Coulee','water'],[601,148,'North Fork','water'],[600,275,'East Falls','water'],
+    [605,67,'Upper Grand Coulee','water'],[601,148,'North Fork','water'],[695,269,'East Falls','water'],
     [419,288,'West Falls','water'],[294,581,'Park Lake','water'],[701,395,'Sun Lakes','park'],
     [701,412,'State Park','park'],[820,453,'County Rd 31 NE','road'],[847,267,'East Bench','land'],
-    [199,292,'Grant County','land'],[692,517,'East Bench Trail','road']
+    [199,292,'Grant County','land'],[692,517,'East Bench Trail','road'],[839,319,'East Bench Rd','road']
   ];
   // A local view has its own zoom bounds. Never raise the maximum scale of the continental map.
   function mountMap(small){
@@ -190,10 +215,12 @@ window.Coulee = (function () {
       const w=box.clientWidth,h=box.clientHeight;
       if(!w||!h)return;
       const min=Math.max(w/1320,h/920);
-      const k=Math.max(min,small?Math.min(w/650,h/465):Math.min(1.75,Math.max(.74,w/760,h/590)));
+      const overview=!small&&layer==='sat'&&selected===0&&bubble.hidden;
+      const k=overview?Math.max(min,Math.min(w/575,h/420,1.75)):Math.max(min,small?Math.min(w/650,h/465):Math.min(1.75,Math.max(.74,w/760,h/590)));
       zoomLocal.extent([[0,0],[w,h]]).scaleExtent([min,4]).translateExtent([[-180,-160],[1140,760]]);
       const [x,y]=places[selected].xy;
       let t=d3.zoomIdentity.translate(small?w*.5:w*.36,small?h*.5:Math.min(h-18,Math.max(h*.52,bubble.offsetHeight+90))).scale(k).translate(-x,-y);
+      if(overview)t=d3.zoomIdentity.translate(w*.5,h*.5).scale(k).translate(-536,-300);
       target.call(zoomLocal.transform,zoomLocal.constrain()(t,[[0,0],[w,h]],zoomLocal.translateExtent()));
     }
     camera=mult=>mult?target.call(zoomLocal.scaleBy,mult):focus();
@@ -201,35 +228,68 @@ window.Coulee = (function () {
     camera.level=f=>{const [lo,hi]=zoomLocal.scaleExtent();target.call(zoomLocal.scaleTo,lo*Math.pow(hi/lo,f))};
     observer=new ResizeObserver(focus);observer.observe(box);focus();
   }
+  // Both layers share the same 13.2 × 9.2 km extent and one D3 transform.
+  let layer='map', showLabels=false;
+  function setLayer(next){
+    layer=next;
+    const box=root.querySelector('.cf-map');
+    box.classList.toggle('sat',layer==='sat');
+    box.classList.toggle('ter',layer==='ter');
+    box.querySelectorAll('.cf-mt').forEach(b=>{
+      const on=b.dataset.c==='mt'+layer;
+      b.classList.toggle('sel',on);
+      b.setAttribute('aria-pressed',on);
+    });
+    const toggle=box.querySelector('.cf-hybrid input');
+    toggle.checked=showLabels;
+    toggle.onchange=()=>{
+      showLabels=toggle.checked;
+      box.classList.toggle('hybrid',showLabels);
+    };
+    box.classList.toggle('hybrid',showLabels);
+    // Only request imagery on first use. Keep the vector map while loading.
+    if(layer==='sat'&&!box.querySelector('.cf-aerial')){
+      const img=new Image();
+      img.className='cf-aerial';
+      img.alt='';
+      img.onerror=()=>{img.remove();if(box.isConnected&&layer==='sat')setLayer('map')};
+      img.src='maps2009_assets/coulee-2009.jpg';
+      box.querySelector('.cf-sheet').appendChild(img);
+    }
+  }
   function searchResults(){
     const p=places[selected];
     const rows=places.map((o,i)=>'<div class="cf-row '+(i===selected?'active':'')+'">'+pin(i)+'<div><b>'+link('pick'+i,name(i))+'</b><br>'+stars(mean(o))+' '+link('rev'+i,B(o.count+' 条评论',o.count+' reviews'))+'<br>'+o.address+'<br><small>'+B(...o.cat)+'</small><br>'+link('page'+i,B('更多信息','more info')+' »')+'</div><img alt="" data-c="page'+i+'" src="'+pic(o.photo)+'"></div>').join('');
     const hit=(c,l,t,z,e)=>'<button class="cf-hit" data-c="'+c+'" style="left:'+l+'px;top:'+t+'px" title="'+z+' '+e+'"></button>';
-    root.innerHTML='<div class="cf-list"><div class="cf-head">'+B('搜索结果','Search results')+' <small>1 – 4</small></div>'+rows+
+    root.innerHTML='<div class="cf-list"><div class="cf-head">'+B('搜索结果','Search results')+' <small>1 – '+places.length+'</small></div>'+rows+
       '<div class="cf-foot">'+link('atlas',B('« 返回大地图','« Regional map'))+' &nbsp; '+link('page',B('景点详情','Place Page')+' »')+'</div></div>'+
-      '<div class="cf-map"><div class="cf-view"></div><div class="cf-noimg">'+('<div>'+B('很抱歉，在此缩放级别下没有该区域的图像。请缩小地图以查看更大范围。','We are sorry, but we don\'t have imagery at this zoom level for this region. Try zooming out for a broader look.','<br>')+'</div>').repeat(24)+'</div>'+
+      '<div class="cf-map"><div class="cf-view"></div>'+
       '<div class="cf-ctl"><div class="cf-panc cf-mc">'+hit('panN',20,2,'向北平移','Pan up')+hit('panS',20,39,'向南平移','Pan down')+hit('panW',2,20,'向西平移','Pan left')+hit('panE',39,20,'向东平移','Pan right')+
       '<button class="cf-hitc" data-c="home" title="返回上一结果 Return to the last result"></button></div><div class="cf-peg cf-mc" title="街景 Street View"></div>'+
       '<button class="cf-zb cf-zin cf-mc" data-c="in" title="放大 Zoom In"></button><div class="cf-slider" data-c="slide"><div class="cf-track cf-mc"></div><div class="cf-knob cf-mc"></div></div><button class="cf-zb cf-zout cf-mc" data-c="out" title="缩小 Zoom Out"></button></div>'+
-      '<div class="cf-mtg"><button class="cf-mt sel" data-c="mtmap">'+B('地图','Map')+'</button><button class="cf-mt" data-c="mtsat">'+B('卫星','Satellite')+'</button><button class="cf-mt" data-c="mtter">'+B('地形','Terrain')+'</button></div>'+
+      '<div class="cf-mtg"><button class="cf-mt sel" data-c="mtmap">'+B('地图','Map')+'</button><button class="cf-mt" data-c="mtsat">'+B('卫星','Satellite')+'</button><button class="cf-mt" data-c="mtter">'+B('地形','Terrain')+'</button>'+
+      '<label class="cf-hybrid"><input type="checkbox">'+B('显示地名','Show labels')+'</label></div>'+
       '<div class="cf-iw"><button data-c="hide" aria-label="Close">×</button><b>'+link('page',name(selected))+'</b><div>'+rating(p)+'</div><img data-c="page" src="'+pic(p.photo)+'" alt="">'+p.address+'<br>'+B(...p.cat)+'<div class="cf-links">'+link('route',B('获取路线','Directions'))+' - '+link('near',B('在附近搜索','Search nearby'))+' - '+link('page',B('更多信息','more info')+' »')+'</div></div>'+
       '<div class="cf-scale"><div></div><div></div></div><small class="cf-copy">'+copyright+' - '+noop(B('报告问题','Report a problem'))+'</small></div>';
     mountMap(false);
+    setLayer(layer);
   }
   // Mixed aspect ratios, aligned along the bottom like the 2009 photo results.
   const featured = [
     [5,12,8,20,32,4,24,13,31,15],
     [1,11,10,21,7,9,27,8,19,41],
     [3,16,37,18,33,17,36,38,39,32],
-    [2,13,14,42,12,15,30,29,7,35]
+    [2,13,14,42,12,15,30,29,7,35],
+    [53,52,54,55,47]
   ];
   const albums = [
-    [0,1,2,3,6,7,9,10,11,14,16,17,18,19,21,22,23,25,26,27,28,29,30,33,34,35,36,37,38,39,40,41,42,43],
+    [44,45,46,47,48,49,50,51,0,1,2,3,6,7,9,10,11,14,16,17,18,19,21,22,23,25,26,27,28,29,30,33,34,35,36,37,38,39,40,41,42,43],
     [0,4,5,6,12,15,20,22,23,24,25,26,28,30,32,34,40,43],
     [5,19,23,24,25,27,35,41],
-    [0,4,5,6,8,11,28,31,32,34,41]
+    [0,4,5,6,8,11,28,31,32,34,41,47],
+    []
   ].map((rest,i)=>featured[i].concat(rest));
-  const detailNames=[['峡谷和水系','Geography'],['观景台','The overlook'],['电站沿革','Station history'],['步道','The trail']];
+  const detailNames=[['峡谷和水系','Geography'],['观景台','The overlook'],['电站沿革','Station history'],['步道','The trail'],['餐厅','Dining']];
   function thumb(id){
     const [zh,en]=photos[id];
     return '<button data-c="photo'+id+'" title="'+esc(en)+'"><img alt="'+esc(LANG.t(zh,en))+'" src="'+pic(id)+'"></button>';
@@ -251,13 +311,13 @@ window.Coulee = (function () {
     const excerpt=quoted.length?'<p class="cf-excerpt">'+B(quoted.map(o=>'“'+o[6].split(/[。！，]/)[0]+'”').join(' ... '),quoted.map(o=>'"'+o[8]+'"').join(' ... '))+
       '<span class="cf-url"> - '+B('来源：','Provided by ','')+(from.length?from.join(', '):'Google Maps')+'</span></p>':'';
     const facts=p.facts.map(([z,e,v])=>'<div><b>'+B(z,e)+':</b> '+(Array.isArray(v)?B(...v):v)+'</div>').join('');
-    const coverId=p.photo, cover=photos[coverId], panorama=[32,19,33,35][selected];
+    const coverId=p.photo, cover=photos[coverId], panorama=[32,19,33,35,55][selected];
     const nearby=places.map((o,i)=>i===selected?'':'<div class="cf-other">'+pin(i)+'<div>'+link('page'+i,name(i))+' '+stars(mean(o))+' <span class="cf-by">'+B(o.count+' 条评论',o.count+' reviews')+'</span><br><small>'+B(...o.cat)+' - '+o.address+'</small></div></div>').join('');
     const web=p.web.map(([tz,te,u,sz,se,act])=>'<div class="cf-web">'+(act?link(act,B(tz,te)):noop(B(tz,te)))+'<br>'+B(sz,se)+'<div class="cf-url">'+u+'</div></div>').join('');
     const maps=p.maps.map(([tz,te,who,sz,se])=>'<div class="cf-rmap"><i class="cf-mymap"></i><div>'+noop(B(tz,te))+'<div class="cf-by">'+B('作者：','By')+' '+noop(esc(who))+'</div>'+B(cut(sz),cut(se))+' <b>...</b></div></div>').join('');
     root.innerHTML='<div class="cf-page"><div class="cf-grid"><main>'+
       '<div class="cf-summary"><div class="cf-photo"><button data-c="photo'+coverId+'"><img src="'+pic(coverId)+'" alt="'+esc(cover[1])+'"></button><div class="cf-url">'+hosted(cover[4])+'</div></div>'+
-      '<h1>'+name(selected)+'</h1><div>'+p.address+'</div>'+(p.phone?'<div>'+p.phone+'</div>':'')+'<div class="cf-url">'+p.site+'</div>'+
+      '<h1>'+name(selected)+'</h1><div>'+p.address+'</div>'+(p.phone?'<div>'+p.phone+'</div>':'')+'<div class="cf-url">'+(p.localSite?link(p.localSite,p.site):p.site)+'</div>'+
       '<div class="cf-rate">'+rating(p)+'</div><div class="cf-links">'+link('route',B('路线','Directions'))+' &nbsp;'+link('near',B('在附近搜索','Search nearby'))+' &nbsp;'+link('save','')+' &nbsp;'+link('menu',B('更多','more')+'▼')+'</div>'+
       '<div class="cf-menu" hidden>'+link('atlas',B('返回大地图','Regional map'))+' · '+link('link',B('链接','Link'))+'</div>'+
       '<div class="cf-category"><b>'+B('类别：','Categories:','')+'</b> '+B(...p.cat)+'</div>'+
@@ -276,6 +336,7 @@ window.Coulee = (function () {
       '<button class="cf-pan" data-c="photo'+panorama+'"><img src="'+pic(panorama)+'" alt="'+esc(photos[panorama][1])+'"></button>'+
       '<div class="cf-ads"><div>'+B('赞助商链接','Sponsored Links')+'</div>'+
       link('inn',B('库利瀑布民宿','Coulee Falls Bed &amp; Breakfast'))+'<br>'+B('每晚 85 美元起，含乡村早餐。','Rooms from $85 with country breakfast.')+'<div class="cf-url">www.couleefalls.example</div>'+
+      (selected===4?'':link('spillway',B('东瀑餐厅','Spillway Restaurant &amp; Lounge'))+'<br>'+B('临窗用餐，俯瞰东瀑。','Lunch and dinner over East Falls.')+'<div class="cf-url">www.spillway.example</div>')+
       link('photo26',B('库利城汽车旅馆','Coulee City Motels'))+'<br>'+B('峡谷景观客房，17 号公路旁。','Rooms w/ canyon view just off Hwy 17.')+'<br>'+B('房车位、免费咖啡','RV spaces, free coffee')+'<div class="cf-url">www.rimview.example</div>'+
       link('photo41',B('太阳湖公园度假村','Sun Lakes Park Resort'))+'<br>'+B('小木屋、房车营地、租船。','Cabins, RV sites, boat rentals.')+'<br>'+B('营业至 10 月 31 日','Open thru Oct 31')+'<div class="cf-url">www.sunlakesparkresort.example</div></div>'+
       '<h2>'+B('相关地图','Related Maps')+'</h2>'+maps+'</aside></div>'+
@@ -321,6 +382,7 @@ window.Coulee = (function () {
 
   function url(){
     return location.href.split(/[?#]/)[0]+'?place=dry-falls&poi='+selected+(mode==='page'?'&view=place':'')+
+      (layer==='map'?'':'&layer='+layer)+(layer==='sat'&&showLabels?'&labels=1':'')+
       (root.querySelector('.cf-strip.expanded')?'&photos=all':'');
   }
   function open(i,page=false){
@@ -336,6 +398,7 @@ window.Coulee = (function () {
     if(page)detail();else searchResults();
   }
   function leave(){
+    layer='map';showLabels=false;
     root.classList.remove('cf-near');
     if(!mode)return;
     if(observer)observer.disconnect();
@@ -354,7 +417,7 @@ window.Coulee = (function () {
       try{localStorage.setItem('coulee09',JSON.stringify([...saved]))}catch(err){}
       showSaved();
     }else if(action==='atlas')regional();
-    else if(action==='inn'){CW.show();CW.openSite('inn')}
+    else if(['inn','sunlakes','spillway'].includes(action)){CW.show();CW.openSite(action)}
     else if(action==='wiki'){if(window.openWiki)openWiki('coulee')}
     else if(action==='hide')root.querySelector('.cf-iw').hidden=true;
     else if(action==='in'||action==='out'||action==='home')camera(action==='home'?0:action==='in'?1.5:1/1.5);
@@ -378,12 +441,10 @@ window.Coulee = (function () {
       if(e.target.closest('.cf-knob'))return;
       const r=el.getBoundingClientRect();camera.level(1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height)));
     }else if(/^mt(map|sat|ter)$/.test(action)){
-      const box=root.querySelector('.cf-map');
-      root.querySelectorAll('.cf-mt').forEach(b=>b.classList.toggle('sel',b===el));
-      box.classList.toggle('sat',action==='mtsat');box.classList.toggle('ter',action==='mtter');
+      setLayer(action.slice(2));
     }
     else if(action==='route'){
-      regional();FNALazy.ensureMaps2009().then(()=>GM09.openDirections('Spokane, WA','Dry Falls, WA',false));
+      regional();FNALazy.ensureMaps2009().then(()=>GM09.openDirections('Spokane, WA',selected===4?'14 East Bench Rd, Coulee City, WA':'Dry Falls, WA',false));
     }else if(action.startsWith('rev')){
       if(mode!=='page')open(action==='reviews'?selected:i,true);
       $('cf-reviews').scrollIntoView({block:'start'});
@@ -413,7 +474,13 @@ window.Coulee = (function () {
     const q=new URLSearchParams(location.search);
     if(q.get('place')!=='dry-falls')return;
     document.querySelectorAll('.cwin').forEach(w=>{if(w._cwApi)w._cwApi.hide()});
+    if(['sat','ter'].includes(q.get('layer')))layer=q.get('layer');
+    showLabels=q.get('labels')==='1';
     open(+q.get('poi'),q.get('view')==='place');
+    if(layer==='sat'&&mode==='list'){
+      root.querySelector('.cf-iw').hidden=true;
+      camera(0);
+    }
     if(mode==='page'&&q.get('photos')==='all')allPhotos(true);
   },10));
   return {open,leave,find,draw,hit,url,active:()=>!!mode};

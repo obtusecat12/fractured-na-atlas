@@ -535,15 +535,26 @@
       var arr = pools[p] || [];
       for (var i = 0; i < arr.length; i++) docs.push(arr[i]);
     }
-    // Keep the compiled postings stable. Score the local inn with the same
+    // Keep the compiled postings stable. Score the local pages with the same
     // query operators, term weights and exclusions as the archived documents.
+    var localStart = docs.length;
     docs.push({
+      site:'sunlakes', t:'Sun Lakes-Dry Falls State Park - Washington State Parks',
+      u:'www.parks.wa.gov/parks/?selectedpark=Sun%20Lakes', sz:'14k',
+      s:'Park overview, visitor center, campsite information, maps and photographs of the Great Cataracts of Columbia near Coulee City.',
+      k:['sun lakes','sun lakes state park','dry falls','great cataracts of columbia','grand coulee','coulee city','wa','camping','parks.wa.gov','visitor center','park lake','waterfall','washington state parks','干瀑布','大瀑布','哥伦比亚大瀑布群','瀑布','太阳湖','太阳湖州立公园','州立公园','华盛顿州立公园','干瀑布官网','大库利','库利城','露营','游客中心']
+    },{
+      site:'spillway', t:'Spillway Restaurant & Lounge - East Falls, Coulee City, WA',
+      u:'www.spillway.example/', sz:'3k',
+      s:'Dinner with a view of Dry Falls. Northwest seafood, steaks and Washington wines. Lunch and dinner menus, directions and private dining.',
+      k:['spillway','spillway restaurant','spillway restaurant & lounge','restaurant','dining','east falls','dry falls','sun lakes','coulee city','grand coulee','salmon','seafood','waterfall','great cataracts of columbia','干瀑布','大瀑布','哥伦比亚大瀑布群','瀑布','太阳湖','东瀑','东瀑餐厅','餐厅','瀑布餐厅','瀑布附近的餐厅','干瀑布餐厅','溢洪道餐厅','餐馆','吃饭','海鲜','烤三文鱼','牛排','库利城','景观餐厅']
+    },{
       site:'inn', t:'Coulee Falls Bed & Breakfast - Dry Falls, Coulee City, WA',
       u:'www.couleefalls.example/', sz:'4k',
       s:'Three guest rooms near Dry Falls in Coulee City, Washington. Rooms from $85 with a full country breakfast. Photos, rates and directions from Jim & Linda.',
       k:['coulee falls','couleefalls','bed and breakfast','b&b','inn','waterfall','waterfalls','lodging','guest house','hotel','accommodation','sagebrush room','falls suite','bunkhouse','dry falls','great cataracts of columbia','sun lakes','wa 17','大库利','库利城','库利瀑布','干瀑布','瀑布','大瀑布','哥伦比亚大瀑布群','民宿','住宿','客栈','酒店','旅馆','早餐','华盛顿州','瀑布民宿','干瀑布民宿','瀑布附近的民宿']
     });
-    _docCache = { ref: DATA, docs: docs };
+    _docCache = { ref: DATA, docs: docs, localStart: localStart };
     return docs;
   }
 
@@ -633,7 +644,9 @@
           for (var ap = 0; ap < parts.length; ap++) if (parts[ap].length >= 2) addPosting(parts[ap]);
         }
       }
-      if (candIndices.length) candIndices.push(docs.length - 1);
+      if (candIndices.length) {
+        for (var li = _docCache.localStart; li < docs.length; li++) candIndices.push(li);
+      }
       // Fallback scan for multi-char CJK or punctuation phrases not split in inv
       if (!candIndices.length && (parsed.phrases.length || parsed.cleanNorm.length >= 2)) {
         for (var fi = 0; fi < docs.length; fi++) candIndices.push(fi);
