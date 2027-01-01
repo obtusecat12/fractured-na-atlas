@@ -539,8 +539,8 @@
     // query operators, term weights and exclusions as the archived documents.
     docs.push({
       site:'inn', t:'Coulee Falls Bed & Breakfast - Dry Falls, Coulee City, WA',
-      u:'www.couleefalls.example/', sz:'12k',
-      s:'Three guest rooms near Dry Falls in Grand Coulee, Washington. Rooms from $85 with a full country breakfast. Photos, rates and directions from Jim & Linda.',
+      u:'www.couleefalls.example/', sz:'4k',
+      s:'Three guest rooms near Dry Falls in Coulee City, Washington. Rooms from $85 with a full country breakfast. Photos, rates and directions from Jim & Linda.',
       k:['coulee falls','couleefalls','bed and breakfast','b&b','inn','waterfall','waterfalls','lodging','guest house','hotel','accommodation','sagebrush room','falls suite','bunkhouse','dry falls','great cataracts of columbia','sun lakes','wa 17','大库利','库利城','库利瀑布','干瀑布','瀑布','大瀑布','哥伦比亚大瀑布群','民宿','住宿','客栈','酒店','旅馆','早餐','华盛顿州','瀑布民宿','干瀑布民宿','瀑布附近的民宿']
     });
     _docCache = { ref: DATA, docs: docs };
