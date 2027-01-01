@@ -63,6 +63,29 @@
   }
 
   let indexedImages, imageMap;
+  // Add local photographs before building image and similarity lookups.
+  if (window.GMEDIA_DATA) {
+    const domain='www.couleefalls.example';
+    const innPhotos=[
+      ['dryfalls','Dry Falls from the inn','blue','瀑布 大瀑布 干瀑布 哥伦比亚大瀑布群 waterfall panorama basalt canyon river 河流 峡谷 风景 瀑布群',327],
+      ['inn','Coulee Falls Bed & Breakfast','brown','farmhouse house porch exterior 干瀑布 木屋 旅馆 房子 门廊 瀑布 酒店',132],
+      ['falls','The Falls Suite','red','four poster bed bedroom guest room suite 干瀑布 套房 酒店 卧室 床 客房',90],
+      ['sagebrush','The Sagebrush Room','blue','bedroom guest room queen floral bed flowers 卧室 床 鲜花 客房',91],
+      ['bunkhouse','The Bunkhouse','green','attic twin beds pine bedroom guest room 阁楼 双床房 木屋 卧室 客房',100],
+      ['pancakes','Blueberry pancakes','yellow','blueberry blueberries pancakes butter syrup breakfast 蓝莓 松饼 黄油 早餐 美食',95],
+      ['country','Our country breakfast','yellow','bacon eggs scrambled toast coffee breakfast 培根 鸡蛋 炒蛋 吐司 咖啡 早餐 美食',93],
+      ['dining','The breakfast table','brown','dining room breakfast table chairs 餐厅 早餐 餐桌 椅子',86],
+      ['porch','View from the porch','green','flowers rocking chair waterfall garden 门廊 摇椅 瀑布 花园 花',109]
+    ];
+    for (const [file,title,col,terms,size] of innPhotos) {
+      const k=['coulee falls','coulee city','grand coulee','washington','bed and breakfast','b&b','lodging','inn','库利瀑布','库利城','民宿','住宿','大库利','华盛顿州','瀑布民宿','瀑布附近的民宿','干瀑布民宿',...terms.split(' ')];
+      const wide=file==='dryfalls';
+      window.GMEDIA_DATA.images.push({id:'inn09_'+file,site:'inn',t:title+' - Coulee Falls B&B',d:domain,
+        u:domain+'/photos/'+file+'.jpg',src:'sites/inn/'+file+'.jpg',w:wide?1680:764,h:wide?560:508,
+        tw:146,th:wide?49:97,kb:size+'k',col,colors:[col],isBw:false,kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
+    }
+  }
+
   function getImageMap(M) {
     if (indexedImages !== M.images) {
       indexedImages = M.images;
