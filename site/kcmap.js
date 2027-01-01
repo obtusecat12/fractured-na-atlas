@@ -58,16 +58,16 @@ window.KCMap=(function(){
         html+='<div class="cf-row '+(row?'active':'')+'">'+marker(letter)+'<div><b>'+btn('pick:'+i,name(i))+'</b><br>'+T('南缘','South Rim')+', Kinkaid Junction, AZ<br>'+hours[i]+'<br>'+btn('site:'+i,KC09.docs[i].host,'kcSite')+
           (i?'':'<br>'+btn('pick:1',name(1))+' · '+btn('pick:3',T('百年展','Centennial')) )+'</div><img data-k="pick:'+i+'" src="'+src(i?15:9)+'" alt=""></div>';
       }
-      html+=heading(T('我的地图','My Maps'))+'<div class="kcText"><b>'+surveyLink()+'</b><br>Kinkaid Historical Association<br><small>Rev. 7/09 · '+T('六张测绘图，含非开放区','Six sheets, including closed areas')+'</small></div>';
+      html+=heading(T('我的地图','My Maps'))+'<div class="kcText"><b>'+surveyLink()+'</b><br>Kinkaid Historical Association<br><small>Rev. 7/09 · '+T('共六张，含不开放区域','6 sheets, incl. closed areas')+'</small></div>';
     }else{
-      html=heading(T('我的地图','My Maps'))+'<div class="kcText"><b>'+surveyLink()+'</b><br>Kinkaid Historical Association<br><small>Rev. 7/09 · '+T('示意图，非游览指引','Schematic survey, not a trail guide')+'</small></div>';
+      html=heading(T('我的地图','My Maps'))+'<div class="kcText"><b>'+surveyLink()+'</b><br>Kinkaid Historical Association<br><small>Rev. 7/09 · '+T('示意图，不作导览用','Schematic. Not for route finding')+'</small></div>';
       html+=floors.map(f=>'<div class="kcItem '+(f.id===level?'active':'')+'"><i style="background:'+f.color+'"></i>'+btn('level:'+f.id,floorName(f))+'<small>−'+f.depth+' m</small></div>').join('');
       const f=selected();
       if(!f)html+=KCLevels.section();
       if(f){
         html+='<div class="kcText">'+T(f.cn,f.note)+'</div>'+f.sites.map(([x,y,z,e,id],j)=>'<div class="kcStop">'+marker('ABCD'[j])+btn('stop:'+j,T(z,e))+'<img src="'+src(id)+'" data-k="stop:'+j+'" alt=""></div>').join('');
       }
-      html+='<div class="kcText">'+T('实线为主廊，虚线为测绘支道，方框为换层点。楼层深度以入口为基准。','Solid lines mark trunks, dashed lines side surveys and squares landings. Depths below the entrance.')+'<br>'+btn('surface','« '+T('返回地表','Back to surface'))+'</div>';
+      html+='<div class="kcText">'+T('实线：主廊　虚线：支测线　方框：换层点。深度自洞口起算。','Solid: main passage. Dashed: side survey. Square: stair landing. Depths from cave entrance.')+'<br>'+btn('surface','« '+T('返回地表','Back to surface'))+'</div>';
     }
     get('.cf-list').innerHTML=html+'<div class="cf-foot">'+btn('regional','« '+T('返回大地图','Regional map'))+'</div>';
     get('.kcMini').innerHTML=level==='all'?KCLevels.section():'';
@@ -116,8 +116,8 @@ window.KCMap=(function(){
   function center(){
     const w=view.clientWidth,h=view.clientHeight;
     if(level){
-      const [[a,b],[c,d]]=selected()?.bounds||[[382,1187],[640,977]];
-      focus([(a+b)/2,(c+d)/2],Math.min((w-(w<620?45:90))/(b-a),(h-125)/(d-c)));
+      const [a,c,b,d]=KCLevels.sheetRect(selected());
+      focus([(a+b)/2,(c+d)/2],Math.min((w-(w<620?24:60))/(b-a),(h-(w<620?110:70))/(d-c)));
     }else if(layer==='sat')focus([768,512],Math.max(w/1536,h/1024));
     else focus([776,672],Math.max(1.15,Math.min(2.7,w/390)),!get('#kcPlace').hidden);
   }
@@ -178,51 +178,60 @@ window.KCMap=(function(){
     c.setTransform(ratio*k,0,0,ratio*k,ratio*x,ratio*y);
     KCSurvey.surface(c,k,layer);
     if(level){
-      c.fillStyle='rgba(255,255,249,.56)';c.fillRect(0,0,1536,2110);
+      KCLevels.paper(c,k,selected());
       if(selected())KCLevels.draw(c,k,selected(),true);
       else floors.forEach(f=>KCLevels.draw(c,k,f,false));
     }
     c.setTransform(ratio,0,0,ratio,0,0);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
     get('.kcMini').hidden=k>.58||h<475;
     const occupied=[[w-219,0,w,35],[0,0,64,252]];
+    // Label type after the 2009 tiles: Arial, white halo, colour by feature class.
+    // On the survey scan the halo is paper and the ink is the sheet's brown.
+    const styles={
+      park:['13px','#3c6b27'],water:['italic 12px','#345e99'],town:['bold 12px','#333'],
+      land:['11px','#6b604e'],road:['11px','#5a5a5a'],poi:['11px','#666'],
+      sheet:['11px','#3d3122'],stop:['bold 11px','#3d3122']
+    };
+    const sheetBox=level?KCLevels.sheetRect(selected()).map((v,i)=>v*k+(i%2?y:x)):null;
+    const onSheet=(a,b)=>sheetBox&&a>sheetBox[0]&&a<sheetBox[2]&&b>sheetBox[1]&&b<sheetBox[3];
     function label(a,b,text,kind,angle=0,force=false){
-      if(a<0||b<0||a>w||b>h)return;
-      const park=kind==='park',shield=kind==='shield',sat=layer==='sat';
-      c.font=(kind==='water'?'italic ':kind==='site'||shield?'bold ':'')+(park?14:shield?10:12)+'px Arial, sans-serif';
-      const l=c.measureText(text).width/2+4;
-      if(a-l<0||a+l>w)return;
-      if(!force&&occupied.some(([xm,ym,xM,yM])=>a+l>xm&&a-l<xM&&b+8>ym&&b-8<yM))return;
-      occupied.push([a-l,b-9,a+l,b+9]);
-      c.save();c.translate(a,b);c.rotate(angle*Math.PI/180);
-      c.strokeStyle=sat?'#1a1816':'#fff';c.lineWidth=2.8;
+      if(a<0||b<0||a>w||b>h)return false;
+      const sat=layer==='sat',shield=kind==='shield',ink=kind==='sheet'||kind==='stop';
+      c.font=shield?'bold 10px Arial, sans-serif':(styles[kind]||styles.poi)[0]+' Arial, sans-serif';
+      const tw=c.measureText(text).width/2+(shield?6:3),th=shield?8:7.5,r=angle*Math.PI/180;
+      const ex=Math.abs(Math.cos(r))*tw+Math.abs(Math.sin(r))*th,ey=Math.abs(Math.sin(r))*tw+Math.abs(Math.cos(r))*th;
+      if(a-ex<0||a+ex>w||b-ey<0||b+ey>h)return false;
+      if(!force&&occupied.some(([xm,ym,xM,yM])=>a+ex>xm&&a-ex<xM&&b+ey>ym&&b-ey<yM))return false;
+      occupied.push([a-ex,b-ey,a+ex,b+ey]);
+      c.save();c.translate(a,b);c.rotate(r);c.lineJoin='round';c.miterLimit=2;
       if(shield){
-        c.strokeStyle='#222';c.lineWidth=1;c.fillStyle='#fff';c.beginPath();c.ellipse(0,0,11,8,0,0,Math.PI*2);c.fill();c.stroke();
-      }else c.strokeText(text,0,0);
-      c.fillStyle=shield?'#000':sat?'#fff':({water:'#305889',park:'#37721f',land:'#65675c',parking:'#1255ab',site:'#30271d'}[kind]||'#414137');
-      c.fillText(text,0,0);c.restore();
+        c.fillStyle='#fff';c.strokeStyle='#333';c.lineWidth=1;
+        c.beginPath();c.ellipse(0,0,tw,th,0,0,Math.PI*2);c.fill();c.stroke();
+        c.fillStyle='#000';c.fillText(text,0,.5);c.restore();return true;
+      }
+      c.strokeStyle=ink?'rgba(239,231,208,.95)':sat?'rgba(0,0,0,.75)':'rgba(255,255,255,.92)';
+      c.lineWidth=ink?3.2:3;c.strokeText(text,0,0);
+      c.fillStyle=sat?'#fff':(styles[kind]||styles.poi)[1];
+      c.fillText(text,0,0);c.restore();return true;
     }
     const pins=get('.kcPins').children;
     for(const el of pins){
       const a=+el.dataset.x*k+x,b=+el.dataset.y*k+y;
       el.style.left=a+'px';el.style.top=b+'px';occupied.push([a-11,b-35,a+11,b]);
     }
-    for(const [i,el] of Array.from(pins).entries()){
-      if(layer==='sat'&&!labels)continue;
-      const a=+el.dataset.x*k+x,b=+el.dataset.y*k+y;
-      const text=level?el.title:T(i?'矿泉浴场':'游客中心',i?'Mineral Baths':'Visitor Center');
-      c.font='bold 12px Arial, sans-serif';
-      const offset=(c.measureText(text).width/2+15)*(level==='all'?[-1,1,1,1,1,1][i]:i%2?1:-1);
-      const count=occupied.length;
-      label(a+offset,b-15,text,'site');
-      if(occupied.length===count)label(a-offset,b-15,text,'site');
-      if(occupied.length===count)label(a,b+11,text,'site');
-      if(occupied.length===count)label(a,b-46,text,'site');
+    // 2009 search-result markers carry no map label; only My Maps sheet stops do.
+    if(level)for(const [i,el] of Array.from(pins).entries()){
+      const a=+el.dataset.x*k+x,b=+el.dataset.y*k+y,text=el.title;
+      c.font='bold 11px Arial, sans-serif';
+      const off=c.measureText(text).width/2+13,side=level==='all'?(i?1:-1):i%2?1:-1;
+      label(a+off*side,b-15,text,'stop')||label(a-off*side,b-15,text,'stop')||label(a,b+10,text,'stop')||label(a,b-44,text,'stop');
     }
     if(selected()&&k>.68)for(const [u,v,z,e] of KCLevels.districts[level-1]){
-      label(u*k+x,v*k+y,T(z,e),'land');
+      label(u*k+x,v*k+y,T(z,e),'sheet');
     }
     if(layer!=='sat'||labels)for(const [u,v,t,kind,min,deg] of KCSurvey.labels){
-      if(k>=min&&(!level||kind==='water'||kind==='shield'||kind==='park'))label(u*k+x,v*k+y,t,kind,deg);
+      const a=u*k+x,b=v*k+y;
+      if(k>=min&&!onSheet(a,b))label(a,b,t,kind,deg);
     }
     const box=get('#kcPlace');
     if(!box.hidden){
