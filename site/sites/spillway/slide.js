@@ -2,7 +2,7 @@
 (function () {
   var banner = document.getElementById('hero'), image = banner.getElementsByTagName('img')[0];
   var links = banner.getElementsByTagName('a'), current = 0, timer;
-  var slides = ['falls.jpg','02-window-tables.jpg','03-grilled-salmon.jpg','04-terrace.jpg'];
+  var slides = ['falls.jpg','window.jpg','sirloin.jpg','rainbow.jpg'];
   function show(i) {
     links[current].className = '';
     current = i;
