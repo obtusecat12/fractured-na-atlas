@@ -132,13 +132,20 @@ window.Coulee = (function () {
   const localPhotos = [
     ['四道瀑布','The four cataracts'],['北缘观景台','North Rim Overlook'],['乌马蒂拉岩','Umatilla Rock'],
     ['东瀑彩虹','Rainbow at East Falls'],['游客中心','Dry Falls Visitor Center'],['地质展览','Inside the visitor center'],
-    ['湖畔营地','Camping at Park Lake'],['冬季冰瀑','Ice below the rim'],
-    ['餐厅正门','Spillway entrance','01-entrance'],['靠窗卡座','Window tables','02-window-tables'],
-    ['烤三文鱼','Grilled salmon','03-grilled-salmon'],['傍晚的露台','Terrace at dusk','04-terrace']
+    ['湖畔营地','Camping at Park Lake'],['冬季冰瀑','Ice below the rim']
   ];
-  localPhotos.forEach(([zh,en,file],i)=>photos.push([zh,en,file?'Spillway':'Washington State Parks',
-    file?'Aug 2009':'Jul 2009',file?'www.spillway.example':'www.parks.wa.gov',
-    file?'sites/spillway/'+file+'.jpg':'sites/sunlakes/parks/images/665002'+(i+1)+'.jpg']));
+  localPhotos.forEach(([zh,en],i)=>photos.push([zh,en,'Washington State Parks',
+    'Jul 2009','www.parks.wa.gov','sites/sunlakes/parks/images/665002'+(i+1)+'.jpg']));
+  // IDs 52–56 are visitors' own snapshots, separate from the restaurant website.
+  const visitors=[
+    ['停车场','Lunch stop','parking','Mike R.','Jul 2009'],
+    ['靠窗喝冰茶','Iced tea by the window','tea','Ruth K.','Sep 2009'],
+    ['火鸡三明治','Turkey club and fries','lunch','Terry B.','Jun 2009'],
+    ['从栏杆往下看','Looking down from the deck','pool','Jim L.','May 2009'],
+    ['打烊后','After closing','neon','Ruth K.','Sep 2009']
+  ];
+  visitors.forEach(([zh,en,file,who,date])=>photos.push([zh,en,who,date,'maps.google.com',
+    'sites/spillway/guest-'+file+'.jpg']));
   const addr=[-119.364385,47.606672];
   const root=document.createElement('section');root.id='coulee';root.hidden=true;root.setAttribute('data-nolang','');
   $('body').appendChild(root);
@@ -174,9 +181,9 @@ window.Coulee = (function () {
   }
   const labels=[
     [342,45,'Coulee City ↑','road'],[172,514,'17','shield'],[326,111,'17','shield'],[142,221,'Rim View Rd','road'],
-    [232,484,'Powerhouse Rd','road'],[405,462,'Umatilla Rock','land'],[530,309,'Dry Falls Lake','water'],
-    [605,67,'Upper Grand Coulee','water'],[601,148,'North Fork','water'],[695,269,'East Falls','water'],
-    [419,288,'West Falls','water'],[294,581,'Park Lake','water'],[701,395,'Sun Lakes','park'],
+    [232,484,'Powerhouse Rd','road'],[351,460,'Umatilla Rock','land'],[530,309,'Dry Falls Lake','water'],
+    [540,-84,'Banks Lake','water'],[535,22,'Dry Falls Dam','land'],[605,67,'Upper Grand Coulee','water'],[601,148,'North Fork','water'],[695,269,'East Falls','water'],
+    [419,288,'West Falls','water'],[236,618,'Park Lake','water'],[701,395,'Sun Lakes','park'],
     [701,412,'State Park','park'],[820,453,'County Rd 31 NE','road'],[847,267,'East Bench','land'],
     [199,292,'Grant County','land'],[692,517,'East Bench Trail','road'],[839,319,'East Bench Rd','road']
   ];
@@ -253,7 +260,7 @@ window.Coulee = (function () {
       img.className='cf-aerial';
       img.alt='';
       img.onerror=()=>{img.remove();if(box.isConnected&&layer==='sat')setLayer('map')};
-      img.src='maps2009_assets/coulee-2009.jpg';
+      img.src='maps2009_assets/coulee-2009.jpg?v=jun08';
       box.querySelector('.cf-sheet').appendChild(img);
     }
   }
@@ -269,18 +276,19 @@ window.Coulee = (function () {
       '<button class="cf-zb cf-zin cf-mc" data-c="in" title="放大 Zoom In"></button><div class="cf-slider" data-c="slide"><div class="cf-track cf-mc"></div><div class="cf-knob cf-mc"></div></div><button class="cf-zb cf-zout cf-mc" data-c="out" title="缩小 Zoom Out"></button></div>'+
       '<div class="cf-mtg"><button class="cf-mt sel" data-c="mtmap">'+B('地图','Map')+'</button><button class="cf-mt" data-c="mtsat">'+B('卫星','Satellite')+'</button><button class="cf-mt" data-c="mtter">'+B('地形','Terrain')+'</button>'+
       '<label class="cf-hybrid"><input type="checkbox">'+B('显示地名','Show labels')+'</label></div>'+
-      '<div class="cf-iw"><button data-c="hide" aria-label="Close">×</button><b>'+link('page',name(selected))+'</b><div>'+rating(p)+'</div><img data-c="page" src="'+pic(p.photo)+'" alt="">'+p.address+'<br>'+B(...p.cat)+'<div class="cf-links">'+link('route',B('获取路线','Directions'))+' - '+link('near',B('在附近搜索','Search nearby'))+' - '+link('page',B('更多信息','more info')+' »')+'</div></div>'+
+      '<div class="cf-iw"><button data-c="hide" aria-label="Close">×</button><b>'+link('page',name(selected))+'</b><div>'+rating(p)+'</div><img data-c="page" src="'+pic(selected===4?56:p.photo)+'" alt="">'+p.address+'<br>'+B(...p.cat)+'<div class="cf-links">'+link('route',B('获取路线','Directions'))+' - '+link('near',B('在附近搜索','Search nearby'))+' - '+link('page',B('更多信息','more info')+' »')+'</div></div>'+
       '<div class="cf-scale"><div></div><div></div></div><small class="cf-copy">'+copyright+' - '+noop(B('报告问题','Report a problem'))+'</small></div>';
     mountMap(false);
     setLayer(layer);
   }
   // Mixed aspect ratios, aligned along the bottom like the 2009 photo results.
+  const panoramas=[32,19,33,35,55];
   const featured = [
     [5,12,8,20,32,4,24,13,31,15],
     [1,11,10,21,7,9,27,8,19,41],
     [3,16,37,18,33,17,36,38,39,32],
     [2,13,14,42,12,15,30,29,7,35],
-    [53,52,54,55,47]
+    [53,54,56,52,55]
   ];
   const albums = [
     [44,45,46,47,48,49,50,51,0,1,2,3,6,7,9,10,11,14,16,17,18,19,21,22,23,25,26,27,28,29,30,33,34,35,36,37,38,39,40,41,42,43],
@@ -290,6 +298,9 @@ window.Coulee = (function () {
     []
   ].map((rest,i)=>featured[i].concat(rest));
   const detailNames=[['峡谷和水系','Geography'],['观景台','The overlook'],['电站沿革','Station history'],['步道','The trail'],['餐厅','Dining']];
+  function stripPhotos(ids){
+    return ids.filter(id=>id!==places[selected].photo&&id!==panoramas[selected]);
+  }
   function thumb(id){
     const [zh,en]=photos[id];
     return '<button data-c="photo'+id+'" title="'+esc(en)+'"><img alt="'+esc(LANG.t(zh,en))+'" src="'+pic(id)+'"></button>';
@@ -306,12 +317,12 @@ window.Coulee = (function () {
   }
   function detail(){
     const p=places[selected],r=p.reviews,ids=albums[selected];
+    const coverId=p.photo, cover=photos[coverId], panorama=panoramas[selected];
     const sources=[...new Set(ids.slice(0,10).map(i=>hosted(photos[i][4])))].join(', ');
     const quoted=r.filter(o=>o[8]).slice(0,4),from=[...new Set(quoted.map(o=>o[2]).filter(Boolean))];
     const excerpt=quoted.length?'<p class="cf-excerpt">'+B(quoted.map(o=>'“'+o[6].split(/[。！，]/)[0]+'”').join(' ... '),quoted.map(o=>'"'+o[8]+'"').join(' ... '))+
       '<span class="cf-url"> - '+B('来源：','Provided by ','')+(from.length?from.join(', '):'Google Maps')+'</span></p>':'';
     const facts=p.facts.map(([z,e,v])=>'<div><b>'+B(z,e)+':</b> '+(Array.isArray(v)?B(...v):v)+'</div>').join('');
-    const coverId=p.photo, cover=photos[coverId], panorama=[32,19,33,35,55][selected];
     const nearby=places.map((o,i)=>i===selected?'':'<div class="cf-other">'+pin(i)+'<div>'+link('page'+i,name(i))+' '+stars(mean(o))+' <span class="cf-by">'+B(o.count+' 条评论',o.count+' reviews')+'</span><br><small>'+B(...o.cat)+' - '+o.address+'</small></div></div>').join('');
     const web=p.web.map(([tz,te,u,sz,se,act])=>'<div class="cf-web">'+(act?link(act,B(tz,te)):noop(B(tz,te)))+'<br>'+B(sz,se)+'<div class="cf-url">'+u+'</div></div>').join('');
     const maps=p.maps.map(([tz,te,who,sz,se])=>'<div class="cf-rmap"><i class="cf-mymap"></i><div>'+noop(B(tz,te))+'<div class="cf-by">'+B('作者：','By')+' '+noop(esc(who))+'</div>'+B(cut(sz),cut(se))+' <b>...</b></div></div>').join('');
@@ -325,8 +336,8 @@ window.Coulee = (function () {
       '<h2>'+B('详细信息','Details')+'</h2><div class="cf-facts">'+facts+'</div>'+
       '<div class="cf-url">'+B('来源：','Provided by ','')+p.detailSrc+'</div>'+
       '<div class="cf-description" hidden><b>'+B(...detailNames[selected])+':</b> '+B(...p.about,'<br>')+'</div>'+link('facts',B('更多详情','More details')+' »')+
-      '<h2 id="cf-photos">'+B('照片和视频','Photos &amp; Videos')+'</h2><div class="cf-strip">'+ids.slice(0,10).map(thumb).join('')+'</div>'+
-      '<div class="cf-url">'+B('来源：','Provided by ','')+sources+'</div>'+link('all',B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »')+
+      '<h2 id="cf-photos">'+B('照片和视频','Photos &amp; Videos')+'</h2><div class="cf-strip">'+stripPhotos(ids).slice(0,10).map(thumb).join('')+'</div>'+
+      '<div class="cf-url">'+B('来源：','Provided by ','')+sources+'</div>'+link(selected===4?'photo'+ids[0]:'all',B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »')+
       '<h2 id="cf-reviews">'+B('评论','Reviews')+'<span class="cf-h2r">'+noop(B('撰写评论','Write a review'))+'</span></h2>'+r.map(review).join('')+
       noop(B('更多评论','More reviews')+' »')+
       '<h2>'+B('网页','Web pages')+'</h2>'+web+
@@ -349,7 +360,8 @@ window.Coulee = (function () {
   function allPhotos(expand){
     const ids=albums[selected],strip=root.querySelector('.cf-strip');
     strip.classList.toggle('expanded',expand);
-    strip.innerHTML=(expand?ids:ids.slice(0,10)).map(thumb).join('');
+    const extra=stripPhotos(ids);
+    strip.innerHTML=(expand?extra:extra.slice(0,10)).map(thumb).join('');
     root.querySelectorAll('[data-c="all"]').forEach(el=>{
       el.setAttribute('aria-expanded',String(expand));
       el.innerHTML=expand?B('« 收起照片','« Fewer photos'):B('查看全部 '+ids.length+' 张照片','More photos ('+ids.length+')')+' »';

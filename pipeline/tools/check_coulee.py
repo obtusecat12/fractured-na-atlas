@@ -20,20 +20,26 @@ with sync_playwright() as pw:
     def click(key):
         local.locator('[data-c="' + key + '"]').first.click()
 
-    expect(local.locator(".cf-loc")).to_have_count(4)
+    expect(local.locator(".cf-loc")).to_have_count(5)
     expect(local.locator(".cf-iw")).to_contain_text("哥伦比亚大瀑布群")
     old = local.locator(".cf-sheet").get_attribute("style")
     click("in")
     assert old != local.locator(".cf-sheet").get_attribute("style")
     click("home")
+    click("mtsat")
+    page.wait_for_function("document.querySelector('.cf-aerial')?.naturalWidth > 0")
+    local.locator(".cf-hybrid input").check()
+    assert "layer=sat&labels=1" in page.evaluate("Coulee.url()")
+    click("mtmap")
+    expect(local.locator(".cf-aerial")).to_be_hidden()
     click("page")
     expect(local.locator(".cf-review")).to_have_count(9)
     thumbs = local.locator(".cf-strip img")
     expect(thumbs).to_have_count(10)
     click("all")
-    expect(thumbs).to_have_count(44)
+    expect(thumbs).to_have_count(50)
     page.wait_for_function("Array.from(document.querySelectorAll('.cf-strip img')).every(x=>x.naturalWidth>0)")
-    assert len(set(thumbs.evaluate_all("arr=>arr.map(img=>img.src)"))) == 44
+    assert len(set(thumbs.evaluate_all("arr=>arr.map(img=>img.src)"))) == 50
     assert "photos=all" in page.evaluate("Coulee.url()")
     click("photo43")
     viewer = local.locator("dialog[open] img")
@@ -79,4 +85,4 @@ with sync_playwright() as pw:
     expect(page.locator("#dirpanel")).to_contain_text("US-2 / WA-17")
     browser.close()
     assert not errors, errors
-    print("Coulee map, 44 images, place pages, shared link, 3 viewports and directions OK")
+    print("Coulee map, 52 images including cover and panorama, place pages, shared link, 3 viewports and directions OK")

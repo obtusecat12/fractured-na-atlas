@@ -97,15 +97,24 @@
       ["spillway", "01-entrance", "Spillway entrance", "blue", "building parking car sign 门头 建筑 停车场", 56],
       ["spillway", "02-window-tables", "Window tables at East Falls", "brown", "booth lunch dining interior waterfall 餐桌 室内 包间 瀑布", 67],
       ["spillway", "03-grilled-salmon", "Grilled salmon with asparagus", "red", "salmon fish seafood potatoes dinner food 海鲜 三文鱼 土豆 烤鱼 西餐 芦笋 美食", 63],
-      ["spillway", "04-terrace", "East Falls from the terrace", "blue", "river waterfalls neon evening sunset 露台 夜景 瀑布 霓虹灯", 58]
+      ["spillway", "04-terrace", "East Falls from the terrace", "blue", "river waterfalls neon evening sunset 露台 夜景 瀑布 霓虹灯", 58],
+      ["spillway", "falls", "Spillway at blue hour", "blue", "dusk neon cliffs waterfall 建筑 霓虹灯 黄昏 瀑布", 57, 920, 353],
+      ["spillway", "window", "Dry Falls through the glass", "blue", "window view lake water canyon waterfall 玻璃 峡谷 窗景 瀑布", 50, 920, 353],
+      ["spillway", "sirloin", "Sirloin with sautéed mushrooms", "brown", "steak beef dinner mushroom potato beans steakhouse 牛肉 西餐 牛排 蘑菇 烤土豆", 58, 920, 353],
+      ["spillway", "rainbow", "Rainbow in the spray", "blue", "rainbow falls terrace waterfall mist 彩虹 水雾 露台 瀑布", 69, 920, 353],
+      ["spillway", "crisp", "Washington apple crisp", "brown", "apple vanilla ice cream dessert baking fruit 苹果 甜品 冰淇淋 烘焙", 46],
+      ["spillway", "baseball", "Ballgame in the lounge", "brown", "draft beer tv sports bar baseball pint 电视 啤酒 酒吧 棒球", 35],
+      ["spillway", "reservations", "Our reservation desk", "brown", "telephone book pen service bell reception 座机 电话 服务铃 前台 预订", 50],
+      ["spillway", "turnoff", "East Bench Road turnoff", "blue", "sign driving road direction lake highway 公路 路牌 导航 湖", 52],
+      ["spillway", "birthday", "A birthday in the Cascade Room", "red", "private dining anniversary chocolate birthday cake wine flower 包间 生日 蛋糕 巧克力 酒杯 鲜花", 33]
     ];
-    for (const [site,file,title,col,terms,size] of localPhotos) {
+    for (const [site,file,title,col,terms,size,w=640,h=480] of localPhotos) {
       const park=site==='sunlakes', domain=park?'www.parks.wa.gov':'www.spillway.example';
       const labels=park?['sun lakes state park','washington state parks','太阳湖州立公园','州立公园']:
         ['spillway','restaurant','lounge','east falls','spillway restaurant','餐厅','瀑布餐厅','东瀑餐厅','餐馆','干瀑布餐厅'];
       const k=['sun lakes','coulee city','dry falls','grand coulee','washington','干瀑布','太阳湖','大库利','库利城',...labels,...terms.split(' ')];
       window.GMEDIA_DATA.images.push({id:site+'_'+file.split('/').pop(),site,t:title+' - '+(park?'Sun Lakes State Park':'Spillway Restaurant'),
-        d:domain,u:domain+'/'+file+'.jpg',src:'sites/'+site+'/'+file+'.jpg',w:640,h:480,tw:144,th:108,
+        d:domain,u:domain+'/'+file+'.jpg',src:'sites/'+site+'/'+file+'.jpg',w,h,tw:144,th:Math.round(144*h/w),
         kb:size+'k',col,colors:[col],isBw:false,kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
     }
   }
