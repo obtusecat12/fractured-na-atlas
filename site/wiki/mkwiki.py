@@ -268,7 +268,9 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Current related': ('#1e90ff', 'ambox-current', 'ambox_current.png'), 'Split': ('#9932cc', None, None), 'Overly detailed': ('#f4c430', 'ambox-style', None),
        'Citation style': ('#f4c430', 'ambox-style', None), '过于详细': ('#f4c430', 'ambox-style', None),  # cascadia (2027-01-01)
        'Unreliable sources': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Expert-subject': ('#1e90ff', 'ambox-notice', None),
-       'Cleanup-reorganize': ('#f4c430', 'ambox-style', None), '来源可靠性': ('#f28500', 'ambox-content', 'ambox_content.png')}  # agg (2027-01-01)
+       'Cleanup-reorganize': ('#f4c430', 'ambox-style', None), '来源可靠性': ('#f28500', 'ambox-content', 'ambox_content.png'),  # agg (2027-01-01)
+       'COI': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Proseline': ('#f4c430', 'ambox-style', None), 'Criticism section': ('#f28500', 'ambox-content', 'scales.png'),
+       '利益冲突': ('#f28500', 'ambox-content', 'ambox_content.png'), '流水账': ('#f4c430', 'ambox-style', None)}  # lds (2027-01-01)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
             'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
@@ -276,6 +278,7 @@ REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'But
             'Continuity of Government Act (Florida, 2009)', 'Joint Emergency Committee (Florida)', 'Office of Emergency Supply (Florida)', '联合紧急委员会 (佛罗里达州)', '2009年佛罗里达州政府延续法',
             'Covenant of Union (East Texas)', 'Board of Stewards (East Texas)', 'Field Wardens (East Texas)', '联合公约 (东得克萨斯)', '执事会 (东得克萨斯)', '油田巡守队',
             'Highland Companies', '高地盟约',  # agg
+            'Joe Hill Commune', '乔·希尔公社', '联合救济办公室',  # lds
             'Provisional State Government Act (Texas, 2009)', 'Emergency Fuel Allocation Board (Texas)', 'Neches Line Command', '2009年得克萨斯州临时州政府法', '紧急燃料分配委员会 (得克萨斯)'}
 def box_html(name, text):
     col, cls, ico = BOX[name]
@@ -389,6 +392,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
         x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
         x = _re.sub(r'\{\{(specify|not in citation given|update after|具体)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'specify': 'specify', 'not in citation given': 'not in citation given', 'update after': 'needs update', '具体': '具体是？'}[m.group(1)], x)  # cascadia
         x = _re.sub(r'\{\{(verify credibility|attribution needed)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'verify credibility': 'unreliable source?', 'attribution needed': 'attribution needed'}[m.group(1)], x)  # agg
+        x = _re.sub(r'\{\{(peacock term|original research\?|原创研究\?)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'peacock term': 'peacock term', 'original research?': 'original research?', '原创研究?': '原创研究？'}[m.group(1)], x)  # lds
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
             tgt, lab = (m.group(1).split('|', 1) + [None])[:2]; lab = lab or tgt
@@ -421,6 +425,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
                 hat.append(inl(c[12:].strip())); continue
             if not geo and c.startswith('{{Distinguish}}'):  # agg: 2009 {{Distinguish}} hatnote
                 hat.append(inl(c[15:].strip())); continue
+            if not geo and c.startswith('{{For}}'):  # lds: 2009 {{For}} hatnote
+                hat.append(inl(c[7:].strip())); continue
             if c.startswith('{{noteTA}}'):
                 amb.append(('raw', '<div class="noprint" style="border:1px solid #aaa;background:#f9f9f9;font-size:85%%;padding:2px 6px;margin:0 10%% 4px 10%%;text-align:center">%s</div>' % inl(c[10:].strip()))); continue
             if '消歧义' in c or '{{About}}' in c: hat.append(inl(_re.sub(r'^(【模板:消歧义】|\{\{About\}\})\s*', '', c)))
@@ -555,6 +561,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','texas.%s.md'%L)): TITLES.setdefault('texas', {})[L] = md_build('texas', L, 'texas_200.png', 'texas_locator.png', ('得克萨斯共和国（临时）州政府实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the provisional Republic of Texas (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','cascadia.%s.md'%L)): TITLES.setdefault('cascadia', {})[L] = md_build('cascadia', L, 'cascadia_200.png', 'cascadia_locator.png', ('卡斯卡迪亚协定管理区（红色），2009年11月' if L == 'zh' else 'Area administered under the Cascadia Compact (red), November 2009'))  # flag pending: None -> red link; set 'cascadia_200.png' once flags/cascadia.png exists
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','agg.%s.md'%L)): TITLES.setdefault('agg', {})[L] = md_build('agg', L, 'agg_200.png', 'agg_locator.png', ('高地议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the Highland Council (red), November 2009'))  # flag pending: None -> red link; set 'agg_200.png' once flags/agg.png exists
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','lds.%s.md'%L)): TITLES.setdefault('lds', {})[L] = md_build('lds', L, None, 'lds_locator.png', ('瓦萨奇紧急福利区（红色），2009年11月' if L == 'zh' else 'Wasatch Emergency Welfare Area (red), November 2009'))  # flag pending: None -> red link; set 'lds_200.png' once flags/lds.png exists
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','coulee.%s.md'%L)): TITLES.setdefault('coulee', {})[L] = md_build('coulee', L, None, None, None, geo=True)  # geography (2026-12-31)
 print('ok')
 

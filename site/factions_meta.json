@@ -279,13 +279,17 @@
    "en": "LDS Church",
    "color": "#12B3B3",
    "lights": "normal",
-   "terrain_zh": "犹他州两块飞地：瓦萨奇山脚的盐湖城，以及桑皮特谷地。",
-   "terrain_en": "Two Utah enclaves: Salt Lake City under the Wasatch front, and the Sanpete Valley.",
-   "capital_zh": "待定",
-   "capital_en": "TBD",
-   "lore_zh": "待补充",
-   "lore_en": "Awaiting dossier",
-   "founded": "—"
+   "terrain_zh": "瓦萨奇山脚的盐湖谷（盐湖城），沿15号州际公路向南经尼腓、菲尔莫尔、比弗到锡达城的救济路线；另有内华达州怀特派恩县（伊利）、莫阿帕谷和亚利桑那地带几处。桑皮特谷属德塞雷特州。",
+   "terrain_en": "The Salt Lake Valley under the Wasatch Front, and the I-15 relief route south through Nephi, Fillmore and Beaver to Cedar City; small outliers at Ely (White Pine County, Nevada), the Moapa Valley and the Arizona Strip. The Sanpete Valley belongs to Deseret.",
+   "capital_zh": "盐湖城",
+   "capital_en": "Salt Lake City",
+   "lore_zh": "正式名称“瓦萨奇紧急福利区”。总统日大屠杀后铁路和州际货运停顿，2009年3月9日犹他州州长亨茨曼与耶稣基督后期圣徒教会总主教团签署《紧急救济发放协议》：教会的主教仓库、罐头厂和卡车向区内所有居民发放粮食和燃料，不论信仰；州政府提供登记、警察和国民警卫队护送。它不是政府——州、县、市政府和法院照常运作，由州政府职员与教会福利人员合署的联合救济办公室管理发放。外国媒体和地图因此把这一带标为“后期圣徒教会”。以炼油厂燃料与德塞雷特州交换电力。",
+   "lore_en": "Officially the Wasatch Emergency Welfare Area. After rail and interstate trucking stopped, Utah Governor Huntsman and the Presiding Bishopric of The Church of Jesus Christ of Latter-day Saints signed the Agreement for Emergency Relief Distribution on 9 March 2009: the Church's bishops' storehouses, canneries and trucks supply food and fuel to every resident of the area regardless of religion, while the state provides registration, police and National Guard escorts. It is not a government - state, county and city governments and the courts carry on, and a Joint Relief Office of state employees and Church welfare staff runs distribution - but foreign media and maps label the area \"LDS Church\". Fuel from its refineries is traded to Deseret for electricity.",
+   "founded": "2009-03-09",
+   "capital_ll": [
+    -111.891,
+    40.7608
+   ]
   },
   {
    "id": "texas",
