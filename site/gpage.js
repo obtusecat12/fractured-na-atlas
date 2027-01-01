@@ -232,7 +232,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     else if (d.cw === 'open' && d.key) {
       if (d.key === 'maps') {
         KCMap.leave();
-        if (KC09.find(st.query) >= 0) KCMap.open(KC09.find(st.query));
+        if (KC09.find(st.query) >= 0) KCMap.open(KC09.find(st.query),KC09.sheet(st.query));
         else if (window.Coulee && Coulee.find(st.query) >= 0) Coulee.open(Coulee.find(st.query));
         document.querySelectorAll('.cwin').forEach(function (w) { if (w._cwApi) w._cwApi.hide(); });
       } else {
