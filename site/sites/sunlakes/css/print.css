@@ -1,0 +1,94 @@
+/* CSS  --- Print formatting -------------------  */
+
+body
+{
+    font: 1em Arial, sans-serif;
+}
+
+img {
+    float: none
+}
+
+#parkselector, #menubar, #lowernav, #relatedlinks {
+	display: none;
+	}
+
+#Parksbanner
+{
+    width: 7.5in;
+    height: 1.5in;
+    }
+
+#content {
+	width: auto;
+	border: 0;
+	margin: 0 15%;
+	padding: 0;
+	float: none !important;
+	}
+
+
+
+/*
+@page normal{ size 7.5in 10in; margin: .5in }
+
+#left, #parkselector, #menubar, #lowernav, #Parksbanner, #relatedlinks
+{   display: none;
+	}
+
+#formatTable
+{   background-image: none;
+    width: 7.5in;
+	}
+#content {width: 7in; position: relative; }
+
+body
+{
+width: auto;
+margin: 0;
+padding: 0;
+    }
+
+#content {
+	margin-left: 10px;
+	margin-right: 10px;
+	/*margin-top: 15px;
+	margin: 0px 30px 0px 0px;
+    height:425px;
+	min-height:425px;
+	min-width:645px;
+	}
+
+
+
+#footer
+{
+    text-align: left;*/
+/*	border-top: 1px solid #5C6F90;
+	border-bottom: 1px solid #5C6F90;
+	color: #dde6d7;
+	background-color: #004159;
+	}*/
+
+
+/*
+     FILE ARCHIVED ON 08:36:35 Jul 02, 2009 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 03:45:05 Jan 01, 2027.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.704
+  exclusion.robots: 0.088
+  exclusion.robots.policy: 0.07
+  esindex: 0.017
+  cdx.remote: 9.181
+  LoadShardBlock: 426.798 (3)
+  PetaboxLoader3.datanode: 688.678 (5)
+  Locations.resolve: 224.394 (3)
+  load_resource: 815.859 (2)
+  revisit.resolve: 660.591
+*/

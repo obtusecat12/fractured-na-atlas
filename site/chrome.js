@@ -299,15 +299,15 @@
     try {
       var doc = f.contentDocument;
       if (!doc || !doc.documentElement) return;
-      if (innerWidth > 640 || !mfitOn || doc.querySelector('meta[name="fna-responsive"]')) {
+      if ((innerWidth > 640 && !f.dataset.fitPage) || !mfitOn || doc.querySelector('meta[name="fna-responsive"]')) {
         doc.documentElement.style.zoom = '';
         return;
       }
       doc.documentElement.style.zoom = '';
       var vw = f.clientWidth || (innerWidth - 14);
       var sw = Math.max(doc.documentElement.scrollWidth || 0, (doc.body && doc.body.scrollWidth) || 0);
-      if (sw > vw + 24) {
-        var z = Math.max(0.36, Math.min(1, vw / sw));
+      if (sw > vw + (f.dataset.fitPage ? 1 : 24)) {
+        var z = Math.max(f.dataset.fitPage ? 0.2 : 0.36, Math.min(1, vw / sw));
         doc.documentElement.style.zoom = z.toFixed(3);
       }
     } catch (er) {}
