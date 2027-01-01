@@ -264,7 +264,9 @@ BOX = {'Inuse': ('#1e90ff', 'ambox-notice', None), 'Under construction': ('#1e90
        'Out of date': ('#f28500', 'ambox-content', 'ambox_content.png'), '过时': ('#f28500', 'ambox-content', 'ambox_content.png'), '列表转文字': ('#f4c430', 'ambox-style', None),  # fla (2026-12-19)
        'Multiple issues': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Confusing': ('#f4c430', 'ambox-style', None), 'Wikify': ('#f4c430', 'ambox-style', None), '原创研究': ('#f28500', 'ambox-content', 'ambox_content.png'),  # etx (2026-12-19)
        'Update': ('#f28500', 'ambox-content', 'ambox_content.png'), '不完整列表': ('#1e90ff', 'ambox-notice', None),  # texas (2026-12-19)
-       'Refimprove section': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Recentism': ('#f4c430', 'ambox-style', None)}  # coulee (2026-12-31)
+       'Refimprove section': ('#f28500', 'ambox-content', 'ambox_content.png'), 'Recentism': ('#f4c430', 'ambox-style', None),  # coulee (2026-12-31)
+       'Current related': ('#1e90ff', 'ambox-current', 'ambox_current.png'), 'Split': ('#9932cc', None, None), 'Overly detailed': ('#f4c430', 'ambox-style', None),
+       'Citation style': ('#f4c430', 'ambox-style', None), '过于详细': ('#f4c430', 'ambox-style', None)}  # cascadia (2027-01-01)
 REDLINKS = {'Common Storehouse (Chattanooga)', 'Google Lenoir data center', 'Butler County, Kentucky (2009)', 'Morgantown, Kentucky', 'Compact Council (Tennessee)', 'Joint Services Board', 'Pinellas County Emergency Operations Center', 'Charlotte municipal election, 2009 (Committee of Safety)',
             '公共仓廪 (查塔努加)', '协定理事会', '联合服务委员会', 'Caldwell Rangers', '考德威尔游骑兵', 'Bowling Green Assembly (2009)',
             'League Council (North Florida)', 'Interstate 75 corridor transfer', '联席会理事会',
@@ -382,6 +384,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
         x = x.replace('{{sic}}', ' <span class="plainlinks noprint">[<i><a href="#">sic</a></i>]</span>').replace('{{原文如此}}', '<span class="noprint">[<i><a href="#">原文如此</a></i>]</span>')  # texas
         x = x.replace('{{disambiguation needed}}', '<sup class="noprint Inline-Template">[<i><a href="#">disambiguation&nbsp;needed</a></i>]</sup>')  # texas
         x = _re.sub(r'\{\{(failed verification|year needed|dubious)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'failed verification': 'failed verification', 'year needed': 'year needed', 'dubious': 'dubious &ndash; discuss'}[m.group(1)], x)
+        x = _re.sub(r'\{\{(specify|not in citation given|update after|具体)\}\}', lambda m: '<sup class="noprint">[<i><a href="#">%s</a></i>]</sup>' % {'specify': 'specify', 'not in citation given': 'not in citation given', 'update after': 'needs update', '具体': '具体是？'}[m.group(1)], x)  # cascadia
         x = _re.sub(r'\{\{flagicon\|(\w+)\}\}', lambda m: '<span class="flagicon"><img src="mb/%s.png" width="22" alt=""></span>' % FLAGS.get(m.group(1), 'f_us'), x)
         def wl(m):
             tgt, lab = (m.group(1).split('|', 1) + [None])[:2]; lab = lab or tgt
@@ -392,7 +395,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
         return x
     title = src[0][2:].strip(); i = 1
     hat, amb, lead, secs, ib, refs, cats, foot = [], [], [], [], [], [], [], ''
-    cur = None; mode = None
+    cur = None; mode = None; navs = False
     for ln in src[1:]:
         st = ln.strip()
         if not st or st.startswith('<!--'): continue
@@ -409,6 +412,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
             if geo and c.startswith('{{Coord}}'):
                 amb.append(('raw', GEO['coord'](c[9:].strip(), zh))); continue
             if geo and c.startswith('{{Redirect}}'):
+                hat.append(inl(c[12:].strip())); continue
+            if not geo and c.startswith('{{Redirect}}'):  # cascadia: hatnote on a faction page
                 hat.append(inl(c[12:].strip())); continue
             if c.startswith('{{noteTA}}'):
                 amb.append(('raw', '<div class="noprint" style="border:1px solid #aaa;background:#f9f9f9;font-size:85%%;padding:2px 6px;margin:0 10%% 4px 10%%;text-align:center">%s</div>' % inl(c[10:].strip()))); continue
@@ -450,6 +455,8 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
             continue
         if st.startswith('>> '):
             tgt.append(('raw', '<blockquote><p>%s</p></blockquote>' % inl(st[3:]))); continue
+        if not geo and st.startswith('{{Navbox|'):  # cascadia: bottom navboxes on a faction page
+            navs = True; tgt.append(GEO['line'](st, zh, inl)); continue
         if geo:
             gx = GEO['line'](st, zh, inl)
             if gx: tgt.append(gx); continue
@@ -461,7 +468,9 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
     if geo: rows = GEO['infobox'](ib, zh, inl)
     head = ib[0][0].split(' / ')
     if not geo: rows = ['<table class="infobox" cellspacing="5">', '<tr><td colspan="2" class="ib-title">%s%s</td></tr>' % (head[0], ('<br><span style="font-weight:normal;font-size:85%%">%s</span>' % head[1]) if zh and len(head) > 1 else ''),
-            (('<tr><td colspan="2" style="text-align:center"><img src="mb/%s" width="125" style="border:1px solid #ccc"><br><small>%s</small></td></tr>' % (flag_img, lk(next((k for k, v in ib[1:] if v.startswith('[[File:')), t('国旗', 'Flag'))))) if aid not in SEALS else
+            (('<tr><td colspan="2" style="text-align:center"><img src="mb/%s" width="125" style="border:1px solid #ccc"><br><small>%s</small></td></tr>' % (flag_img, lk(next((k for k, v in ib[1:] if v.startswith('[[File:')), t('国旗', 'Flag'))))) if flag_img and aid not in SEALS else
+             # flag not supplied yet (cascadia, 2027-01-01): MediaWiki shows a missing file as a red link
+             ('<tr><td colspan="2" style="text-align:center"><a href="#" class="new">%s</a><br><small>%s</small></td></tr>' % (next(v for k, v in ib[1:] if v.startswith('[[File:'))[2:-2], lk(next(k for k, v in ib[1:] if v.startswith('[[File:'))))) if not flag_img else
              ('<tr><td colspan="2" style="text-align:center"><table style="width:100%%;background:none;border:0"><tr><td style="text-align:center;vertical-align:middle;border:0"><img src="mb/%s" width="125" style="border:1px solid #ccc"><br><small>%s</small></td><td style="text-align:center;vertical-align:middle;border:0"><img src="mb/%s" width="85"><br><small>%s</small></td></tr></table></td></tr>' % (flag_img, lk([k for k, v in ib[1:] if v.startswith('[[File:')][0]), SEALS[aid], lk([k for k, v in ib[1:] if v.startswith('[[File:')][1])))),
             '<tr><td colspan="2" style="text-align:center"><img class="locmap" src="mb/%s" width="250"><br><small>%s</small></td></tr>' % (loc_img, loc_cap)]
     for k, v in (ib[1:] if not geo else []):
@@ -514,7 +523,7 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
             else: items.append((kind, x))
         out.append(flush(items))
     cat = '<div id="catlinks" class="catlinks"><div id="mw-normal-catlinks">' + lk(t('页面分类', 'Categories')) + ': ' + ' | '.join('<span dir="ltr">' + lk(c) + '</span>' for c in cats) + '</div></div>'
-    page = wrap(L, aid, title, ''.join(out), cat, foot, GEO['css'] if geo else '')
+    page = wrap(L, aid, title, ''.join(out), cat, foot, GEO['css'] if (geo or navs) else '')
     open(os.path.join(D, '%s_%s.html' % (aid, L)), 'w').write(page)
     return title
 
@@ -538,6 +547,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','fla.%s.md'%L)): TITLES.setdefault('fla', {})[L] = md_build('fla', L, 'fla_200.png', 'fla_locator.png', ('塔拉哈西州议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered from Tallahassee by the Legislature (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','etx.%s.md'%L)): TITLES.setdefault('etx', {})[L] = md_build('etx', L, 'etx_200.png', 'etx_locator.png', ('东得克萨斯公理会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the East Texas Congregational Union (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','texas.%s.md'%L)): TITLES.setdefault('texas', {})[L] = md_build('texas', L, 'texas_200.png', 'texas_locator.png', ('得克萨斯共和国（临时）州政府实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the provisional Republic of Texas (red), November 2009'))
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','cascadia.%s.md'%L)): TITLES.setdefault('cascadia', {})[L] = md_build('cascadia', L, None, 'cascadia_locator.png', ('卡斯卡迪亚协定管理区（红色），2009年11月' if L == 'zh' else 'Area administered under the Cascadia Compact (red), November 2009'))  # flag pending: None -> red link; set 'cascadia_200.png' once flags/cascadia.png exists
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','coulee.%s.md'%L)): TITLES.setdefault('coulee', {})[L] = md_build('coulee', L, None, None, None, geo=True)  # geography (2026-12-31)
 print('ok')
 

@@ -331,11 +331,11 @@
    "lights": "normal",
    "terrain_zh": "喀斯喀特山脊以西：普吉特海湾（西雅图）、奥林匹克半岛、威拉米特谷地（波特兰）。东界即喀斯喀特山脊线。",
    "terrain_en": "West of the Cascade crest: Puget Sound (Seattle), the Olympic Peninsula, the Willamette Valley (Portland). East border is the Cascade crest.",
-   "capital_zh": "待定",
-   "capital_en": "TBD",
-   "lore_zh": "待补充",
-   "lore_en": "Awaiting dossier",
-   "founded": "—"
+   "capital_zh": "奥林匹亚",
+   "capital_en": "Olympia",
+   "lore_zh": "总统日大屠杀后，华盛顿州东部与俄勒冈南部相继另立林肯州和杰斐逊州。2009年3月5日，两州议会领袖在华盛顿州温哥华开会，起草《卡斯卡迪亚紧急协定》；3月13日俄勒冈州长签署后协定生效，联合理事会设在奥林匹亚。两州仍保留各自州政府，由理事会统一调度电网、燃油、港口和加拿大口岸，与林肯州争夺大古力坝，向杰斐逊州供应燃油。",
+   "lore_en": "After the Presidents' Day Massacre, eastern Washington and southern Oregon broke away as Lincoln and Jefferson. On 5 March 2009 legislative leaders of both states met at Vancouver, Washington and drafted the Cascadia Emergency Compact, which came into force when Oregon's governor signed it on 13 March. Both state governments remain; a Joint Council at Olympia runs the grid, fuel, ports and the Canadian crossings, disputes Grand Coulee with Lincoln and supplies Jefferson with fuel.",
+   "founded": "2009-03-13", "capital_ll": [-122.9048, 47.0358]
   },
   {
    "lore_zh": "武装工人委员会，民兵称“干草市场纵队”。原型：1886年干草市场事件、1937年共和钢铁阵亡将士纪念日惨案、1969年弗雷德·汉普顿的“彩虹联盟”、1977年萨德洛夫斯基的“钢铁工人反击”；密尔沃基1910—1960年的社会主义市长传统使湖岸北段倒向委员会。",
