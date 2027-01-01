@@ -472,9 +472,12 @@ def md_build(aid, L, flag_img, loc_img, loc_cap, geo=False):
         if geo:
             gx = GEO['line'](st, zh, inl)
             if gx: tgt.append(gx); continue
-        mi = _re.match(r'\[\[Image:([\w.\-]+)\|(.+)\]\]$', st)
+        if st == '{{clear}}':  # {{clear}} template (lds zh: short section after floats)
+            tgt.append(('raw', '<div style="clear:both;"></div>')); continue
+        mi = _re.match(r'\[\[Image:([\w.\-]+)\|(?:(\d+)px\|)?(?:(right)\|)?(.+)\]\]$', st)  # optional |NNNpx| and |right| (lds: short sections, portrait scan)
         if mi:
-            tgt.append(('img', '<div class="thumb tleft"><div class="thumbinner" style="width:222px;"><a href="#" class="image"><img src="mb/%s" width="220" class="thumbimage" alt=""></a><div class="thumbcaption"><div class="magnify"><a href="#" class="internal" title="%s"><img src="mb/magnify-clip.png" width="15" height="11" alt=""></a></div>%s</div></div></div>' % (mi.group(1), t('放大', 'Enlarge'), inl(mi.group(2))))); continue
+            iw = int(mi.group(2) or 220)
+            tgt.append(('img', '<div class="thumb ' + ('tright' if mi.group(3) else 'tleft') + '"><div class="thumbinner" style="width:%dpx;"><a href="#" class="image"><img src="mb/%s" width="%d" class="thumbimage" alt=""></a><div class="thumbcaption"><div class="magnify"><a href="#" class="internal" title="%s"><img src="mb/magnify-clip.png" width="15" height="11" alt=""></a></div>%s</div></div></div>' % (iw + 2, mi.group(1), iw, t('放大', 'Enlarge'), inl(mi.group(4))))); continue
         tgt.append(('li', inl(st[2:])) if st.startswith('* ') else ('p', inl(st)))
     # infobox
     if geo: rows = GEO['infobox'](ib, zh, inl)
@@ -561,7 +564,7 @@ for L in ('zh', 'en'):
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','texas.%s.md'%L)): TITLES.setdefault('texas', {})[L] = md_build('texas', L, 'texas_200.png', 'texas_locator.png', ('得克萨斯共和国（临时）州政府实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the provisional Republic of Texas (red), November 2009'))
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','cascadia.%s.md'%L)): TITLES.setdefault('cascadia', {})[L] = md_build('cascadia', L, 'cascadia_200.png', 'cascadia_locator.png', ('卡斯卡迪亚协定管理区（红色），2009年11月' if L == 'zh' else 'Area administered under the Cascadia Compact (red), November 2009'))  # flag pending: None -> red link; set 'cascadia_200.png' once flags/cascadia.png exists
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','agg.%s.md'%L)): TITLES.setdefault('agg', {})[L] = md_build('agg', L, 'agg_200.png', 'agg_locator.png', ('高地议会实际管辖区（红色），2009年11月' if L == 'zh' else 'Area administered by the Highland Council (red), November 2009'))  # flag pending: None -> red link; set 'agg_200.png' once flags/agg.png exists
-    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','lds.%s.md'%L)): TITLES.setdefault('lds', {})[L] = md_build('lds', L, None, 'lds_locator.png', ('瓦萨奇紧急福利区（红色），2009年11月' if L == 'zh' else 'Wasatch Emergency Welfare Area (red), November 2009'))  # flag pending: None -> red link; set 'lds_200.png' once flags/lds.png exists
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','lds.%s.md'%L)): TITLES.setdefault('lds', {})[L] = md_build('lds', L, 'lds_200.png', 'lds_locator.png', ('瓦萨奇紧急福利区（红色），2009年11月' if L == 'zh' else 'Wasatch Emergency Welfare Area (red), November 2009'))  # flag pending: None -> red link; set 'lds_200.png' once flags/lds.png exists
     if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'articles','coulee.%s.md'%L)): TITLES.setdefault('coulee', {})[L] = md_build('coulee', L, None, None, None, geo=True)  # geography (2026-12-31)
 print('ok')
 
