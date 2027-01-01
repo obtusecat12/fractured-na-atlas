@@ -275,6 +275,7 @@ window.Coulee = (function () {
       '<div class="cf-larger">'+link('list',B('查看大图','View larger map'))+'</div>'+
       '<button class="cf-pan" data-c="photo'+panorama+'"><img src="'+pic(panorama)+'" alt="'+esc(photos[panorama][1])+'"></button>'+
       '<div class="cf-ads"><div>'+B('赞助商链接','Sponsored Links')+'</div>'+
+      link('inn',B('库利瀑布民宿','Coulee Falls Bed &amp; Breakfast'))+'<br>'+B('每晚 85 美元起，含乡村早餐。','Rooms from $85 with country breakfast.')+'<div class="cf-url">www.couleefalls.example</div>'+
       link('photo26',B('库利城汽车旅馆','Coulee City Motels'))+'<br>'+B('峡谷景观客房，17 号公路旁。','Rooms w/ canyon view just off Hwy 17.')+'<br>'+B('房车位、免费咖啡','RV spaces, free coffee')+'<div class="cf-url">www.rimview.example</div>'+
       link('photo41',B('太阳湖公园度假村','Sun Lakes Park Resort'))+'<br>'+B('小木屋、房车营地、租船。','Cabins, RV sites, boat rentals.')+'<br>'+B('营业至 10 月 31 日','Open thru Oct 31')+'<div class="cf-url">www.sunlakesparkresort.example</div></div>'+
       '<h2>'+B('相关地图','Related Maps')+'</h2>'+maps+'</aside></div>'+
@@ -353,6 +354,7 @@ window.Coulee = (function () {
       try{localStorage.setItem('coulee09',JSON.stringify([...saved]))}catch(err){}
       showSaved();
     }else if(action==='atlas')regional();
+    else if(action==='inn'){CW.show();CW.openSite('inn')}
     else if(action==='wiki'){if(window.openWiki)openWiki('coulee')}
     else if(action==='hide')root.querySelector('.cf-iw').hidden=true;
     else if(action==='in'||action==='out'||action==='home')camera(action==='home'?0:action==='in'?1.5:1/1.5);
