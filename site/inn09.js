@@ -39,10 +39,10 @@
         doc.addEventListener('click', event => {
           const a = event.target.closest('a[href]');
           if (!a || event.defaultPrevented) return;
-          if (a.id === 'map') {
+          if (a.id === 'map' || a.hasAttribute('data-survey')) {
             event.preventDefault();
             W.hide();
-            if (sites[key].kc != null) KCMap.open(sites[key].kc);
+            if (sites[key].kc != null) KCMap.open(sites[key].kc,a.dataset.survey);
             else Coulee.open(poi,true);
             return;
           }

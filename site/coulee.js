@@ -405,6 +405,7 @@ window.Coulee = (function () {
       (root.querySelector('.cf-strip.expanded')?'&photos=all':'');
   }
   function open(i,page=false){
+    if(window.KCMap)KCMap.leave();
     if(i<0||!Number.isInteger(i)||i>=places.length)i=0;
     if(observer)observer.disconnect();
     $('linkbox').hidden=true;
