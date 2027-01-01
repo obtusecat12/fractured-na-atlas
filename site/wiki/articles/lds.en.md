@@ -47,19 +47,27 @@ At the end of 2008 the Church reported about 13.5 million members worldwide, of 
 
 ### February 2009
 
+[[Image:lds_welfaresquare_2009.jpg|Residents queue at the bishops' storehouse on Welfare Square, Salt Lake City, late February 2009]]
+
 After the [[Presidents' Day Massacre]] on February 16, Governor [[Jon Huntsman, Jr.|Jon Huntsman]] declared a state of emergency on the 17th and called out the [[Utah National Guard]].<ref>6</ref> Salt Lake City Mayor [[Ralph Becker]] and Salt Lake County Mayor [[Peter Corroon]] kept city and county offices open through the following week. On February 18 the Church's Presiding Bishopric announced that its storehouses in Utah would serve "anyone in need who comes to the door", without a bishop's referral, for as long as the emergency lasted.<ref>7</ref>
 
 On Sunday, February 22, a letter from the [[First Presidency (LDS Church)|First Presidency]], President [[Thomas S. Monson]] and his counselors [[Henry B. Eyring]] and [[Dieter F. Uchtdorf]], was read in congregations across the state. It asked members to check on their neighbours, to share their home storage where they could, and to cooperate with civil authorities.<ref>8</ref>
 
 Rail traffic through the [[Union Pacific Railroad|Union Pacific]] yards in Salt Lake City stopped on March 2, and interstate trucking had almost stopped by the end of the first week of March.{{citation needed}} Supermarket shelves in the valley were largely empty by March 6, according to the *Tribune*.<ref>9</ref>
 
+{{clear}}
+
 ### Relief Agreement
+
+[[Image:lds_newspaper_20090310.jpg|170px|right|Front page of the Deseret News, March 10, 2009, the day after the Agreement was signed]]
 
 The **Agreement for Emergency Relief Distribution** was signed in the Gold Room of the [[Utah State Capitol]] on March 9 by Governor Huntsman for the state and by Presiding Bishop [[H. David Burton]] for the Corporation of the Presiding Bishop, the legal entity that holds the Church's welfare property.<ref>10</ref> The state relied on its powers under the Disaster Response and Recovery Act.
 
 The Agreement is eleven pages long. Under it the Church makes its storehouses, canneries, trucks and warehouses available for the distribution of food and fuel to all residents of the areas listed in Schedule A, and the state provides the Joint Relief Office, the register of residents, police protection and Guard escorts, and fuel for the trucks from state stocks. Article 1 requires that relief be given "without regard to religious belief, affiliation or practice". Article 9 states that nothing in the Agreement gives the Church any civil, police or judicial power. Either party may end the Agreement on seven days' notice.<ref>10</ref>
 
 The [[Utah State Legislature|Legislature]], in the last hours of its general session on March 12, passed a concurrent resolution endorsing the Agreement by 24–4 in the Senate and 66–7 in the House.<ref>11</ref> The [[American Civil Liberties Union|ACLU]] of Utah asked the state on March 17 to publish the full text, which it did the following week.<ref>12</ref>
+
+{{clear}}
 
 ### Spring and summer
 
@@ -87,9 +95,13 @@ On August 28, after the [[Kingman strike zone|detonation at Kingman]] had cut th
 
 {{See also|Joe Hill Commune}}
 
+[[Image:lds_tv_parleys_2009.jpg|KUTV news footage from Parleys Summit, July 18, 2009]]
+
 Until June most fuel and freight from the east came down I-80 through [[Parleys Canyon]]. The Joe Hill Commune, an armed group based in [[Coalville, Utah|Coalville]] that controls most of [[Summit County, Utah|Summit County]] and the canyons east of the valley, closed the road at the summit on June 30 and has since allowed trucks through only after a "toll" in fuel. Its spokesman, Walt Esparza, has called the Relief Area "the company store" and the Agreement "a deal between the bishops and the Capitol".<ref>19</ref>
 
 On July 18 a tanker bound for the Woods Cross refineries was fired on below the summit after its driver refused to stop; the driver, Rodney Jex of [[Tooele, Utah|Tooele]], was wounded in the arm. The Commune said the shots were fired by "people not under our discipline".<ref>20</ref> Since then crude from the [[Uinta Basin]] has come in by the longer route over [[U.S. Route 40|U.S. 40]] and [[U.S. Route 189|U.S. 189]] through [[Provo Canyon]], escorted by the Guard.
+
+{{clear}}
 
 ### Recent events
 
@@ -101,17 +113,25 @@ After the detonation at [[Millington, Tennessee|Millington]] on November 4, the 
 
 ## Administration
 
+[[Image:lds_armband_2009.jpg|The volunteer armband introduced in May 2009]]
+
+[[Image:lds_reliefcard_2009.jpg|right|A household relief card issued in Salt Lake County, April 2009]]
+
 The Joint Relief Office works from two floors of the State Office Building on Capitol Hill, with a distribution desk at Welfare Square. Its director is appointed by the governor after consultation with the Presiding Bishopric. In October it had about 340 paid staff, most of them state employees on loan from the Department of Workforce Services, and a roster of more than 9,000 volunteers.<ref>13</ref> Its spokeswoman is Marianne T. Sorensen.
 
 Civil government in the area continues as before the crisis. The Legislature met in a short special session in June; the state courts in Salt Lake City, Fillmore and Cedar City are open three days a week.{{citation needed}} Policing is by the [[Utah Highway Patrol]], the [[Salt Lake City Police Department|Salt Lake City police]], the county sheriffs and local police departments. The Utah National Guard, under its adjutant general, Maj. Gen. [[Brian L. Tarbet]], provides convoy escorts and guards the refineries through Task Force Wasatch, commanded by Col. Dean P. Whitaker.<ref>27</ref>
 
 Church welfare staff and volunteers run the storehouses and trucks but have no police function. Volunteers wear a white armband with a blue border when on duty at distribution points; the office introduced it in May after complaints that people queueing could not tell volunteers from other residents.<ref>15</ref>
 
+{{clear}}
+
 ### Relief cards
 
 Every resident who registers receives a relief card, one per household, marked with the number of people in the household and the storehouse at which it is to be used. A card entitles the household to a weekly allowance of flour, rice or oats, beans, powdered milk, sugar and canned goods, and, from October, to coal or heating-fuel vouchers.{{when}} Registration requires proof of address but no identification beyond that.<ref>15</ref> By October about 410,000 cards had been issued.{{citation needed}}
 
 ## Territory
+
+[[Image:lds_schedulea_map_2009.jpg|Newspaper map of the places in Schedule A after the amendment of August 28, 2009]]
 
 The area has no fixed border. Schedule A lists places, not lines: all of Salt Lake County, the south end of [[Davis County, Utah|Davis County]] around the refineries at [[Woods Cross, Utah|Woods Cross]] and [[North Salt Lake, Utah|North Salt Lake]], and a "southern relief route" of storehouses and towns along I-15.{{original research?}} The maps published by the *Tribune* and the *Deseret News* draw it as the Salt Lake Valley with a narrow band along the interstate.
 
@@ -124,6 +144,8 @@ The area has no fixed border. Schedule A lists places, not lines: all of Salt La
 | Moapa Valley, Nevada | August 28 | Overton, Logandale | Supplied by arrangement with the federal command at St. George |
 
 [[Utah County, Utah|Utah County]] outside the interstate, including [[Provo, Utah|Provo]] and [[Orem, Utah|Orem]], is not in Schedule A; the county commission has run its own distribution since May and draws supplies from the Relief Area by contract.{{citation needed}} [[St. George, Utah|St. George]] and the I-15 corridor south of it to [[Las Vegas]] are held by [[Nevada National Guard]] units under the [[Federal Government of the United States (2009–present)|federal government]]. Northern Davis County, [[Weber County, Utah|Weber County]] and [[Ogden, Utah|Ogden]] have been in irregular contact since the spring.
+
+{{clear}}
 
 ## Economy and energy
 
@@ -144,11 +166,15 @@ Many shops in Salt Lake City have reopened on reduced hours and take cash and ba
 
 {{Criticism section}} This article's **Criticism or Controversy section may compromise the article's [[Wikipedia:Neutral point of view|neutral point of view]]** of the subject. Please integrate the section's contents into the article as a whole, or rewrite the material. *(October 2009)*
 
+[[Image:lds_notice_2009.jpg|Joint Relief Office notice in English and Spanish, West Valley City, May 2009]]
+
 The ACLU of Utah has argued that a state agreement giving a church the central role in public relief raises questions under the [[Establishment Clause]] and the religion clauses of the [[Constitution of Utah|Utah Constitution]], though it has not gone to court and has said that it "has no quarrel with the food".<ref>12</ref> The state's answer is that the Agreement is a contract for services, like those it has with other charities, and that the Church was the only organization with the trucks and warehouses to do the job.
 
 *Salt Lake City Weekly* reported in April that some residents who are not Church members felt uncomfortable collecting relief at a meetinghouse or storehouse.<ref>13</ref> The office opened distribution points at public schools and at Catholic Community Services in response. Others have complained that rural towns on the southern route receive deliveries less often than the valley.
 
 The Joe Hill Commune and some bloggers have described the Area as Church rule under another name. The Church has answered that it holds no office in it and will withdraw "the day it is no longer needed".<ref>29</ref>
+
+{{clear}}
 
 ## Flag
 
