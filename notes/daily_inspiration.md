@@ -216,3 +216,8 @@
 - FOTW: Lexington-Fayette, Kentucky — https://www.crwflags.com/fotw/flags/us-kylxl.html — 1983 年白底+浅蓝边+市徽（Transylvania 教堂、马蹄、烟叶）旗，市县合并后沿用，肯塔基方向城市旗参考。
 - FOTW: Shreveport, Louisiana — https://crwflags.com/fotw//flags/us-la-sh.html — 1935 年蓝白黄竖三色+盾徽旗（18 星、木兰、鹈鹕），Ark-La-Tex 交界，给泰勒(etx)/路易斯安那方向用。
 - FOTW: Pensacola, Florida — https://www.crwflags.com/fotw/flags/us-flpns.html — 页面写明"旗帜不详"只有市徽，"五旗之城"的名号可作为塔拉哈西以西海湾沿岸政权自造旗的设定点。
+
+## 2027-01-01
+- State of Deseret — https://en.wikipedia.org/w/index.php?title=State_of_Deseret&action=raw — 1849–50 摩门教临时州；infobox 的旗是现代摩门"上帝王国旗"，可给犹他/山区教派政权参考，但要注意年代错置。
+- Westsylvania — https://en.wikipedia.org/w/index.php?title=Westsylvania&action=raw — 独立战争时期拟建的跨阿巴拉契亚州（WV/PA 西南/KY 一角），无旗只有地图，可作"山地分离"政权名字和疆界灵感。
+- Republic of Indian Stream — https://en.wikipedia.org/w/index.php?title=Republic_of_Indian_Stream&action=raw — 1832–35 新罕布什尔边界的小共和国，infobox 无旗，适合做"小而真实"的自治体条目和自创旗。
