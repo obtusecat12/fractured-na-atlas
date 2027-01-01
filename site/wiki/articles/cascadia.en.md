@@ -59,6 +59,8 @@ On March 5 the leaders of both houses of both legislatures, the two governors' c
 
 The conference produced a draft compact of eleven articles. It sets up a Joint Council with power to "coordinate and, where necessary, direct" emergency management, energy, fuel, ports, highways and public health in the party states, to issue orders binding on state agencies of both states, and to act "in place of federal authority that cannot be reached" until communications with the national government are restored. Each state keeps its own laws, courts and elections.<ref>8</ref> The Washington Legislature passed the Cascadia Emergency Compact Act on March 10, 41–6 in the Senate and 81–15 in the House, and Gregoire signed it the next day.<ref>9</ref> The Oregon Legislative Assembly passed its version on March 12, and the Compact came into force when Kulongoski signed it on Friday, March 13.<ref>10</ref>
 
+[[Image:cascadia_olympia_2009.jpg|The Legislative Building in Olympia on March 12, 2009, the day after Governor Gregoire signed the compact]]
+
 The Joint Council met for the first time on March 16 in the Columbia Room of the Legislative Building in Olympia. It elected Arne T. Skarsten, a former state senator from Skagit County, as chair and Lorraine B. Mayhew of Eugene as vice-chair, and appointed Thomas E. Aldred, deputy director of the Washington Emergency Management Division, as Compact Administrator.<ref>11</ref>
 
 ### March unrest and the Compucard directive
@@ -188,6 +190,8 @@ Sales of surplus power to California stopped in February when the [[Pacific DC I
 
 The five refineries around northern Puget Sound, at [[Cherry Point Refinery|Cherry Point]] and [[Ferndale, Washington|Ferndale]] in Whatcom County, two at [[Anacortes, Washington|Anacortes]] and one at Tacoma, supplied most of the gasoline and diesel used in Washington and Oregon before 2009, much of it carried south by the Olympic Pipeline.<ref>19</ref> Tanker deliveries of Alaska North Slope crude stopped in April, when the federal military administration in Alaska sent the oil to California. The refineries now run at roughly half their normal rate on Canadian crude from the [[Trans Mountain Pipeline|Trans Mountain]] system's Puget Sound line.<ref>19</ref>
 
+[[Image:cascadia_ration_2009.jpg|Queue for rationed gasoline in Tacoma, April 2009]]
+
 Gasoline has been rationed since March 24, at 8 gallons a week per registered vehicle, raised to 10 gallons in September. Olympic Pipeline deliveries to Portland were cut by about a third in June, after which Oregon officials said the Renton allocation office was favouring Puget Sound.<ref>20</ref> Diesel for the [[Washington State Ferries]] is allocated separately; the system cut about a fifth of its sailings from late August.<ref>25</ref>
 
 ## Economy
@@ -215,6 +219,8 @@ The Sacramento government recognizes Gregoire and Kulongoski as governors of the
 Relations with Lincoln are covered by the Ellensburg protocol and by meetings at [[Central Washington University]] in Ellensburg about every two weeks since June. The two governments still disagree over Grand Coulee, the eastern offices of the [[Washington State Patrol]], and state pension and payroll funds held in Olympia, which Lincoln says should be divided by population.{{citation needed}} The Council's position is that the Lincoln counties remain part of Washington and Oregon; Neither governor has used the word secession in public.
 
 ### State of Jefferson
+
+[[Image:cascadia_wolfcreek_2009.jpg|Common inspection point on I-5 north of Wolf Creek, July 2009]]
 
 Cascadia is Jefferson's main trading partner and its main source of fuel. Oregon officials stopped fuel trucks at the Douglas County line in March; the Roseburg trade protocol of July 9 allows freight to pass in both directions under a common inspection at Wolf Creek.<ref>21</ref> The Council has asked Jefferson to return Oregon State Police vehicles and equipment left in the Rogue Valley. Jefferson has not done so.
 
