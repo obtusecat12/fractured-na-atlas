@@ -13,6 +13,15 @@
   KC09.docs.forEach(({site,host,t,u},i)=>{
     sites[site]={host,title:t,kc:i,routes:{'index.html':u.slice(host.length)}};
   });
+  // Follow in-site anchors even if the simulated browser already has the target tab.
+  window.openKCSection=function(W,key,hash){
+    const tab=W.openSite(key);
+    if(!tab||!hash)return;
+    const frame=tab.page.querySelector('iframe');
+    const go=()=>{frame.contentWindow.location.hash=hash};
+    if(frame.contentDocument?.querySelector('main'))go();
+    else frame.addEventListener('load',go,{once:true});
+  };
   Object.keys(sites).forEach(key => {
     window.CWSITES[key] = function (W) {
       const {host, title, poi, routes = {'index.html':'/'}} = sites[key];
@@ -51,10 +60,10 @@
             else Coulee.open(poi,true);
             return;
           }
-          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway|kinkaid|kcmuseum|kcbaths|kc100)\/index\.html$/);
+          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway|kinkaid|kcmuseum|kcbaths|kc100)\/index\.html(#[a-z0-9-]+)?$/);
           if (dest) {
             event.preventDefault();
-            W.openSite(dest[1]);
+            openKCSection(W,dest[1],dest[2]);
           }
         });
       });

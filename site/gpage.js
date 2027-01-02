@@ -230,7 +230,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     var d = e.data;
     if (d.cw === 'lucky') CW.lucky();
     else if (d.cw === 'open' && d.key) {
-      if (d.key === 'maps') {
+      if (d.key === 'kcguide') {
+        KCMap.openGuide(KC09.guideStop(st.query));
+      } else if (d.key === 'maps') {
         KCMap.leave();
         if (typeof d.kc === 'string' && /^\d+$/.test(d.kc) && KC09.docs[+d.kc]) KCMap.open(+d.kc, false, 'map', 'reviews');
         else if (KC09.find(st.query) >= 0) KCMap.open(KC09.find(st.query));

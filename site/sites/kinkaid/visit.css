@@ -88,3 +88,54 @@ button{cursor:pointer}
 .archive aside p{min-height:38px;margin:4px 0;font-size:13px}
 .archive figure img{border:4px solid #fff2cd;box-shadow:1px 2px 5px #322}
 @media print{nav,footer,header,.bath aside,button{display:none!important}main{box-shadow:none!important}body{background:white!important}}
+
+/* Web edition of the park's folded visitor section */
+.guide{padding:8px 10px 0;font:12px/1.4 Arial}
+.guide .trail{border-bottom:1px solid #bdb69e;padding-bottom:6px}
+.guide button{float:right;font:11px Arial}
+.guide h1{font:25px Georgia;color:#624829;margin:8px 0 2px}
+.guide .keys{margin-bottom:9px}
+.guide .spread{display:grid;grid-template-columns:510px 1fr;gap:12px}
+.guide .cut{width:100%;display:block;border:1px solid #93876b;box-sizing:border-box}
+.cut a circle{fill:#fffbeb;stroke:#362d20;stroke-width:1.2}
+.cut a text{fill:#211c17;pointer-events:none}
+.cut a .here,.cut a:hover circle,.cut a:focus circle{fill:#9c301c;stroke:white;stroke-width:2}
+.cut a .here+text,.cut a:hover text,.cut a:focus text{fill:white}
+.guide .legend{padding:4px 8px;background:#423d33;color:#fff;font:11px Verdana}
+.guide .legend i{display:inline-block;width:18px;border-top:3px solid #ffdf76;vertical-align:middle}
+.guide .legend i+i{border-color:#a1dbe4}
+.guide .margin{background:#eeeade;padding:0 10px 10px}
+.guide h2{padding:7px;background:#55583d;color:white;margin:0 -10px 12px;font: bold 13px Arial}
+.guide h3{font:19px Georgia;color:#60361d;margin:2px 0 6px}
+.guide .turn{border-block:1px solid #bab497;padding:6px 0}
+.guide .aside,.guide .ed{font:11px/1.45 Verdana;color:#514e41}
+.guide table{margin-top:9px;border-collapse:collapse;width:100%;text-align:left}
+.guide th,.guide td{padding:4px 6px;border:1px solid #cac2a8}
+.guide th{background:#eeeade}
+.guide .chosen>*{background:#fdf2c4}
+.guide .paper{display:none}
+@media screen and (max-width:650px){
+ .kinkaid main:has(.guide){width:auto}
+ .kinkaid main:has(.guide) header{font-size:17px;padding:8px}
+ .kinkaid main:has(.guide) header span{font-size:9px}
+ .guide .spread{display:block}
+ .guide .trail{font-size:10px}
+ .guide .margin{font-size:14px}
+ .guide .legend{font:11px Arial}
+ .guide .keys{font-size:11px}
+ .guide th,.guide td{font-size:11px;padding:4px;overflow-wrap:anywhere}
+}
+@media print{
+ .guide .margin,.guide .keys,.guide .trail,.guide table,.kinkaid main:has(.guide) footer{display:none}
+ .guide .cut,.guide .legend{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .guide .spread{display:block;width:510px;margin:auto}
+ .guide .paper{display:block;columns:2;font:11pt/1.3 Georgia;break-before:page}
+ .guide .paper p{break-inside:avoid;margin:0 0 10pt}
+}
+.guide #magnify{display:none}
+@media screen and (max-width:650px){
+ .guide .cutWrap{overflow:auto}
+ .guide .cutWrap.big .cut{width:610px}
+ .guide #magnify{display:block}
+ .guide .legend{min-height:18px}
+}

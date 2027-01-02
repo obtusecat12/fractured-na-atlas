@@ -123,5 +123,5 @@ window.KCSurface = (function(){
     [775,703,'Caverns Shuttle','poi',3.4],[741,690,'Parking','poi',3.8],
     [738,674,'Rim Station','poi',2.6],[824,660,'Kinkaid Mineral Baths','poi',3]
   ];
-  return {surface,labels,aerial};
+  return {surface,labels,aerial,drive,eastWalk:paths[1].slice(3,6)};
 })();
