@@ -19,6 +19,39 @@ window.KCMap=(function(){
   const get=s=>root.querySelector(s);
   const selected=()=>floors[level-1];
   const surveyLink=()=>btn('level:all',T('金凯德地下城 · 六层测绘图','Kinkaid Caverns · Six survey sheets')+' »');
+  // Anonymous tracing. Numbers refer to notes on the copy, not verified depths.
+  const traces=[
+    ['七','VII','从勘测终点折回东暗渠。原图在同一位置标作检修道。','The line doubles back along the east drain, marked as a service passage on sheet 6.',
+     'M838 927H889L916 900H973L983 911H1034L1064 930H1108L1134 914H1187M1034 911V966H937V927',1084,930],
+    ['八','VIII','两组平行短线可能是梯级。转角处有半个水位数字。','The paired strokes may be steps. Half a water mark survives at the bend.',
+     'M937 966L909 978H873V992H820L798 970H752L732 990H689M873 992V1008H848L839 999M913 972l5 10m-12 -8l5 10m-13 -6v10m-7 -10v10',820,992],
+    ['九','IX','西井下画了两道回廊，外圈被纸上的折痕截断。','Two galleries ring a western shaft. A fold cuts off the outer arc.',
+     'M689 990L670 971 643 976 628 965H569L548 947 551 920 579 902H625L648 923V948L628 965M579 902L557 889 520 895 505 917 509 939M583 918H615L629 933 616 949H582L570 934Z',550,929],
+    ['十','X','铅笔线穿过一个空白区。抄图人把这里叫作北仓。','A pencil line crosses a blank area called North Stores by the copyist.',
+     'M625 902L644 883H691L729 845H777L811 811H868V833H911M690 883V851H662V829H698V851H690M742 845V819H771V845M812 812V836H849V812',742,845],
+    ['十一','XI','末端只有一个问号。没有井深、比例尺或接续图号。','The last line ends in a question mark. No shaft depth, scale or adjoining sheet is given.',
+     'M911 833H946L972 807H1012L1039 834 1062 811H1096L1132 843H1162M1012 807L1024 793H1076L1089 806M972 807L989 824 977 836H953',1096,811]
+  ];
+  let trace=0;
+  function traceInk(c,k){
+    c.save();c.strokeStyle=c.fillStyle='#99291e';c.lineJoin='round';
+    traces.forEach(([,roman,,,path,x,y],i)=>{
+      const on=trace===1||trace===i+7;
+      c.globalAlpha=on?.94:.21;c.lineWidth=on?2/k:1/k;
+      c.setLineDash([6/k,3/k]);c.stroke(new Path2D(path));
+      if(on){
+        c.font='italic bold '+(13/k)+'px Georgia';c.textAlign='center';
+        c.fillText(roman+' ?',x,y-8/k);
+      }
+    });
+    c.restore();
+  }
+  function traceMenu(){
+    const t=traces[trace-7];
+    get('.kcTrace').style.padding=level===6?'5px':'0';
+    get('.kcTrace').innerHTML=level!==6?'':btn('trace:0',T('原图','Original'))+' | '+btn('trace:1',T('民间抄图','Tracing'))+' '+traces.map(([z,e],i)=>btn('trace:'+(i+7),T(z,e))).join(' · ')+
+      (trace?'<div style="color:#892a19;margin-top:3px">'+(t?T(t[2],t[3]):T('红虚线据无署名抄本描绘。七至十一的编号存疑。','Unsigned copy in red. Levels VII–XI are disputed.'))+'</div>':'');
+  }
   function draw(){
     if(!D.projFwd)return;
     const [x,y]=S.t.apply(geo());
@@ -38,7 +71,7 @@ window.KCMap=(function(){
     sel.call(zoom.transform,d3.zoomIdentity.translate(S.w/2,S.h/2).scale(k).translate(-x,-y));
   }
   function setLevel(v){
-    level=v==='all'?'all':floors[Number(v)-1]?.id||0;
+    trace=0;level=v==='all'?'all':floors[Number(v)-1]?.id||0;
     if(level&&layer==='sat')layer='map';
   }
   function open(i,f=0,type='map'){
@@ -63,7 +96,7 @@ window.KCMap=(function(){
       html=heading(T('我的地图','My Maps'))+'<div class="kcText"><b>'+surveyLink()+'</b><br>Kinkaid Historical Association<br><small>Rev. 7/09 · '+T('示意图，不作导览用','Schematic. Not for route finding')+'</small></div>';
       html+=floors.map(f=>'<div class="kcItem '+(f.id===level?'active':'')+'"><i style="background:'+f.color+'"></i>'+btn('level:'+f.id,floorName(f))+'<small>−'+f.depth+' m</small></div>').join('');
       const f=selected();
-      if(!f)html+=KCLevels.section();
+      if(!f)html+=KCLevels.section()+'<div class="kcText">'+btn('level:6',T('第六图附记 · 民间十一层抄本','Sheet 6 · Disputed eleven-level copy'))+'</div>';
       if(f){
         html+='<div class="kcText">'+T(f.cn,f.note)+'</div>'+f.sites.map(([x,y,z,e,id],j)=>'<div class="kcStop">'+marker('ABCD'[j])+btn('stop:'+j,T(z,e))+'<img src="'+src(id)+'" data-k="stop:'+j+'" alt=""></div>').join('');
       }
@@ -73,6 +106,7 @@ window.KCMap=(function(){
     get('.kcMini').innerHTML=level==='all'?KCLevels.section():'';
     get('.kcToolbar').innerHTML=btn('regional','« '+T('大地图','Region'))+' | '+(level?btn('surface',T('地表','Surface'))+' <select aria-label="Survey"><option value="all">'+T('六层总图','All six levels')+'</option>'+floors.map(f=>'<option value="'+f.id+'" '+(level===f.id?'selected':'')+'>'+floorName(f)+'</option>').join('')+'</select>':surveyLink())+' | '+btn('toggle',T('列表','Results'));
     get('.cf-list').scrollTop=0;
+    traceMenu();
     const dropdown=get('select');if(dropdown)dropdown.onchange=()=>sheet(dropdown.value);
   }
   function mount(){
@@ -84,7 +118,7 @@ window.KCMap=(function(){
       '<div class="cf-peg cf-mc"></div><button class="cf-zb cf-zin cf-mc" data-k="in" title="Zoom in"></button><div class="cf-slider"><div class="cf-track cf-mc"></div><div class="cf-knob cf-mc"></div></div><button class="cf-zb cf-zout cf-mc" data-k="out" title="Zoom out"></button></div>'+
       '<div class="cf-mtg">'+['map','sat','ter'].map((v,i)=>btn('layer:'+v,T(['地图','卫星','地形'][i],['Map','Satellite','Terrain'][i]),'cf-mt')).join('')+
       '<label class="cf-hybrid"><input type="checkbox">'+T('显示地名','Show labels')+'</label></div>'+
-      '<div class="kcMini"></div><div class="cf-iw" id="kcPlace"  hidden></div><div class="cf-scale"><div></div><div></div></div><small class="cf-copy">©2009 Google − '+T('地图数据','Map data')+' ©2009 Google</small></div>';
+      '<div class="kcTrace" style="position:absolute;top:38px;right:7px;max-width:min(285px,72%);font-size:12px;background:white;box-shadow:0 0 0 1px #888"></div><div class="kcMini"></div><div class="cf-iw" id="kcPlace"  hidden></div><div class="cf-scale"><div></div><div></div></div><small class="cf-copy">©2009 Google − '+T('地图数据','Map data')+' ©2009 Google</small></div>';
     list();view=get('.cf-view');
     zoomLocal=d3.zoom().filter(e=>!e.button&&!e.target.closest('button')).on('zoom',e=>{transform=e.transform;schedule()});
     d3.select(view).call(zoomLocal);
@@ -181,6 +215,7 @@ window.KCMap=(function(){
       KCLevels.paper(c,k,selected());
       if(selected())KCLevels.draw(c,k,selected(),true);
       else floors.forEach(f=>KCLevels.draw(c,k,f,false));
+      if(level===6&&trace)traceInk(c,k);
     }
     c.setTransform(ratio,0,0,ratio,0,0);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
     get('.kcMini').hidden=k>.58||h<475;
@@ -262,6 +297,7 @@ window.KCMap=(function(){
       const step=116/transform.k;
       target.call(zoomLocal.translateBy,({W:1,E:-1}[a]||0)*step,({N:1,S:-1}[a]||0)*step);
     }
+    if(a==='trace'){trace=+b;traceMenu();get('#kcPlace').hidden=true;schedule()}
     if(a==='level')sheet(b);
     if(a==='surface')sheet(0);
     if(a==='hide'){get('#kcPlace').hidden=true}
@@ -299,6 +335,7 @@ window.KCMap=(function(){
   if(q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
     document.querySelectorAll('.cwin').forEach(w=>w._cwApi?.hide());
     open(Number(q.get('poi')||0),q.get('level'),q.get('layer'));
+    if(level===6&&[1,7,8,9,10,11].includes(+q.get('trace'))){trace=+q.get('trace');traceMenu();schedule()}
   },50));
-  return {draw,open,leave,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(level?'&level='+level:'')+(layer==='map'?'':'&layer='+layer)};
+  return {draw,open,leave,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(level?'&level='+level:'')+(level===6&&trace?'&trace='+trace:'')+(layer==='map'?'':'&layer='+layer)};
 })();
