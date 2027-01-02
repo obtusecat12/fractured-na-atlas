@@ -188,8 +188,9 @@ window.KCMap=(function(){
       :results.map(([i,x,y])=>'<button class="cf-loc" data-k="pick:'+i+'" title="'+name(i)+'" aria-label="'+name(i)+'" data-x="'+x+'" data-y="'+y+'">'+marker(letter(i))+'</button>').join('');
     get('#kcPlace').hidden=true;
   }
-  function bubble(x,y,html){
-    const b=get('#kcPlace');b.dataset.x=x;b.dataset.y=y;
+  function bubble(x,y,html,dx=0,off=49){
+    // dx/off are screen pixels: where the tail touches the icon, independent of zoom.
+    const b=get('#kcPlace');b.dataset.x=x;b.dataset.y=y;b.dataset.dx=dx;b.dataset.off=off;
     b.innerHTML=btn('hide','×','kcX')+html;b.hidden=false;b.scrollTop=0;schedule();
   }
   function place(i){
@@ -205,7 +206,7 @@ window.KCMap=(function(){
     item=j;root.classList.remove('expanded');list();
     const [type,title,text,pts]=MY.items[j];
     const mid=at||(type==='pin'?pts[0]:pts[Math.floor(pts.length/2)]);
-    bubble(mid[0],mid[1]-(type==='pin'?8:0),'<b>'+title+'</b><div class="kcDesc">'+text+'</div>'+(type==='pin'?'<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+'</div>':''));
+    bubble(mid[0],mid[1],'<b>'+title+'</b><div class="kcDesc">'+text+'</div>'+(type==='pin'?'<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+'</div>':''),type==='pin'?10:0,type==='pin'?48:17);
     const t=transform,w=view.clientWidth,h=view.clientHeight,[sx,sy]=[mid[0]*t.k+t.x,mid[1]*t.k+t.y];
     if(sx<40||sx>w-40||sy<get('#kcPlace').offsetHeight+60||sy>h-20)focus(mid,Math.max(t.k,j===MY.items.length-1?1.2:t.k),true);
   }
@@ -279,10 +280,10 @@ window.KCMap=(function(){
     }
     const box=get('#kcPlace');
     if(!box.hidden){
-      const a=+box.dataset.x*k+x,b=+box.dataset.y*k+y;
+      const a=+box.dataset.x*k+x+(+box.dataset.dx||0),b=+box.dataset.y*k+y;
       const left=Math.max(5,Math.min(w-box.offsetWidth-5,a-box.offsetWidth/2));
       box.classList.toggle('scroll',box.scrollHeight>box.clientHeight+21);
-      box.style.left=left+'px';box.style.top=Math.max(32,b-box.offsetHeight-(mode==='mymap'?30:49))+'px';
+      box.style.left=left+'px';box.style.top=Math.max(32,b-box.offsetHeight-(+box.dataset.off||49))+'px';
       box.style.setProperty('--tip',Math.max(10,Math.min(box.offsetWidth-20,a-left))+'px');
       box.style.visibility=a<-6||a>w+6||b<5||b>h+box.offsetHeight?'hidden':'';
     }
