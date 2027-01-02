@@ -151,6 +151,21 @@ function buildSidebar(q, page) {
   var head = '<div id="rhead"><b>' + (q ? B('搜索结果', 'Search results') : B('势力', 'Factions')) + '</b><span>' +
     (n ? B('第 ' + (a + 1) + ' - ' + b + ' 项结果，共 ' + n + ' 项', 'Results ' + (a + 1) + '-' + b + ' of ' + n, ' · ') : '') + '</span></div>';
   if (!n) html = '<p style="padding:4px 8px">' + B('未找到与“' + esc(q) + '”相符的结果。', 'We could not find “' + esc(q) + '”.', '<br>') + '</p>';
+  var places = q && window.Coast09 ? Coast09.matches(q) : [];
+  if (places.length && !SB.page) {
+    var local = places.map(function (i) {
+      var d = Coast09.docs[i], reviews = CoastMaps[i >> 2].reviews[i % 4].length;
+      return '<div class="res r09" data-coast="'+i+'">'+marker('ABCD'[i%4])+
+        '<div class="rb"><a class="nm" href="#">'+B(esc(d.zh),esc(d.t))+'</a>'+
+        '<div class="ad">'+esc(d.address)+'</div><div class="sn">'+esc(d.phone)+' &nbsp; '+esc(d.hours)+'</div>'+
+        '<div class="lks"><a href="#" data-show="place">'+B('更多信息','More info')+'</a> - '+
+        '<a href="#" data-show="reviews">'+B(reviews+' 条评论',reviews+' reviews')+'</a> - '+
+        '<a href="#" data-show="web">'+B('网站','Website')+'</a></div></div>'+
+        '<img src="sites/coast/'+(4*i)+'.jpg" width="62" height="46" style="margin-left:auto" alt=""></div>';
+    }).join('');
+    if (!n) html = '';
+    html = local + html;
+  }
   var pg = '';
   if (pages > 1) {
     pg = '<div id="pager">';
@@ -229,6 +244,14 @@ function initUI() {
     else if (act === 'wiki' && window.openWiki) openWiki(wikiOf(S.info.id));
   });
   document.getElementById('results').addEventListener('click', function (e) {
+    var local = e.target.closest('[data-coast]');
+    if (local) {
+      e.preventDefault();
+      var idx = Number(local.dataset.coast), action = e.target.closest('a')?.dataset.show;
+      if (action === 'web') { CW.show(); openKCSection(CW,Coast09.docs[idx].site,''); }
+      else KCMap.coast(idx,action);
+      return;
+    }
     if (e.target.id === 'resetv') { e.preventDefault(); closeInfo(); fitView(1300, 1300, 3700, 3000, 400); return; }
     var pgA = e.target.closest('a[data-pg]'); if (pgA) { e.preventDefault(); buildSidebar(null, +pgA.dataset.pg); return; }
     if (e.target.closest('.mymaps')) { e.preventDefault(); return; }
@@ -241,9 +264,11 @@ function initUI() {
   document.getElementById('searchform').onsubmit = function (e) {
     e.preventDefault();
     var qv = document.getElementById('q').value;
-    if (window.Coulee) {
+    if (window.Coast09 && window.KCMap) {
       var coastal = Coast09.find(qv);
       if (coastal >= 0) { KCMap.coast(coastal); return; }
+    }
+    if (window.Coulee) {
       var kc = KC09.find(qv);
       if (kc >= 0) { KCMap.open(kc); return; }
       var poi = Coulee.find(qv);
@@ -256,6 +281,11 @@ function initUI() {
   };
   document.getElementById('q').oninput = function () {
     if (window.GM09 && GM09.isDirectionsOpen()) return;
+    if (window.KCMap && Coast09.matches(this.value).length) {
+      if (KCMap.url()) KCMap.leave();
+      if (window.Coulee) Coulee.leave();
+      if (document.body.classList.contains('collapsed')) document.getElementById('collapse').click();
+    }
     buildSidebar(this.value);
   };
   document.getElementById('factlink').onclick = function (e) {

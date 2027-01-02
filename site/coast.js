@@ -81,9 +81,37 @@ window.Coast09=(()=>{
     const doc=docs.find(d=>d.host.replace(/^www\./,'')===host);
     if(doc)return {site:doc.site,hash:match[2]&&doc.site==='spring360'?'#'+match[2]:''};
   }
-  function find(q){
-    const term=String(q).toLowerCase().trim().replace(/,? (fl|ca|california|florida)$/,'').replace(/'/g,'’');
-    return docs.findIndex(d=>d.terms.includes(term));
+  // A shared regional term lists all four neighbors. A venue or street
+  // address takes precedence, including when the region is typed first.
+  const aliases=[
+    '黑柏保护区|黑柏沼泽保护区|热泉群保护区|沼泽公园|黑柏沼泽公园|地热沼泽|黑柏热泉沼泽保护区|沼泽地|cypress preserve|black cypress preserve',
+    '庞塞酒店|温泉酒店|温泉旅店|旅馆|酒店|酒店温泉|black cypress hotel|庞塞德莱昂酒店|ponce inn|ponce hotel|mineral baths hotel',
+    '蜡像剧院|青春泉全景馆|青春泉蜡像|不老泉蜡像馆|全景蜡像馆|全景馆|waxwork|wax museum|fountain of youth museum',
+    '湿地观测站|湿地站|观测站|野外站|notes from the gauge|field station',
+    '民主雕像|民主雕塑|民主纪念像|民主碑|monument to democracy',
+    '海港档案馆|港口档案馆|档案馆|港口档案|harbor archives|harbour archives',
+    '地球之友|值班室|防空洞|friends of the globe|lamp watch|地球之友俱乐部',
+    '游船|港口游船|港湾游览|游艇|游船公司|游船码头|harbor cruises|boat tours'
+  ];
+  const normalize=s=>s.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9\u3400-\u9fff]+/g,'');
+  const regions=common.map(s=>s.split('|').map(normalize));
+  const keys=docs.map((d,i)=>[...d.terms,d.short,d.address,d.address.split(',')[0],d.phone,...aliases[i].split('|')].map(normalize));
+  function matches(q){
+    const url=resolve(q);
+    if(url)return [docs.findIndex(d=>d.site===url.site)];
+    const term=normalize(q.replace(/(?:官网|官方网站|地址|地图|评论|门票|,?\s+(?:fl|ca|california|florida))\s*$/i,''));
+    if(term.length<2||['美国','加州','佛罗里达','佛罗里达州','洛杉矶','losangeles','california','florida','hotel','museum','温泉'].includes(term))return [];
+    const hits=[];
+    keys.forEach((list,i)=>{
+      const area=regions[i>>2];
+      const exact=list.includes(term);
+      const specific=list.filter(k=>!area.includes(k));
+      const compound=specific.some(k=>term.length>k.length && (term.endsWith(k)&&area.includes(term.slice(0,-k.length))||term.startsWith(k)&&area.includes(term.slice(k.length))));
+      const partial=(term.length>=4||/[\u3400-\u9fff]/.test(term))&&list.some(k=>k.startsWith(term)&&!/^\d+$/.test(term));
+      if(exact||compound||partial)hits.push({i,rank:exact||compound?0:1});
+    });
+    return hits.sort((a,b)=>a.rank-b.rank).map(hit=>hit.i);
   }
-  return {docs,photos,media,find,resolve,scenes};
+  function find(q){return matches(q)[0]??-1}
+  return {docs,photos,media,find,matches,resolve,scenes};
 })();
