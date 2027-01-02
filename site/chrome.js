@@ -18,7 +18,7 @@
   var PAGEICO = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"><path d="M3.5 1.5h6l3 3v10h-9z" fill="#fff" stroke="#7a8796"/><path d="M9.5 1.5v3h3" fill="#e8edf3" stroke="#7a8796"/></svg>');
   function tabSVG(fg) {
     var id = 'cwt' + Math.random().toString(36).slice(2, 7);
-    return '<svg class="sk" width="200" height="26" viewBox="0 0 200 26" preserveAspectRatio="none"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
+    return '<svg class="sk" width="100%" height="26" viewBox="0 0 200 26" preserveAspectRatio="none"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1">' +
       (fg ? '<stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".55" stop-color="#f3f6fa"/><stop offset="1" stop-color="#eaf0f7"/>'
           : '<stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#dfe8f3" stop-opacity=".45"/>') +
       '</linearGradient></defs><path d="M0 26C6 26 7.5 23 8.5 19L12 4.5C12.8 1.5 14.5 .5 17.5 .5H182.5C185.5 .5 187.2 1.5 188 4.5L191.5 19C192.5 23 194 26 200 26" fill="url(#' + id + ')" stroke="#5f6f86" stroke-opacity="' + (fg ? 1 : .7) + '"/>' +
@@ -32,7 +32,7 @@
   w.innerHTML =
     '<div class="window glass active cwfocus">' +
       '<div class="title-bar">' +
-        '<div class="tabs"><div class="newtab" title="新标签页">' + ico.plus + '</div></div>' +
+        '<div class="tabs"><div class="tabrail"></div><div class="newtab" title="新标签页">' + ico.plus + '</div></div>' +
         '<div class="title-bar-controls"><button aria-label="Minimize"></button><button aria-label="Maximize"></button><button aria-label="Close"></button></div>' +
       '</div>' +
       '<div class="window-body">' +
@@ -44,7 +44,7 @@
       '</div>' +
     '</div>';
   document.body.appendChild(w);
-  var strip = w.querySelector('.tabs'), nt = w.querySelector('.newtab'), body = w.querySelector('.cwbody'), statE = w.querySelector('.cwstat');
+  var strip = w.querySelector('.tabrail'), nt = w.querySelector('.newtab'), body = w.querySelector('.cwbody'), statE = w.querySelector('.cwstat');
   var omImg = w.querySelector('.omni img'), omH = w.querySelector('.omni .h'), omR = w.querySelector('.omni .r');
   var tabs = [], cur = null;
   function tabIconHtml(t) {
@@ -53,9 +53,20 @@
     return '<img src="' + (t.fav || PAGEICO) + '">';
   }
   function layout() {
-    var avail = strip.clientWidth - 60, tw = Math.max(70, Math.min(200, (avail + 12 * tabs.length) / Math.max(1, tabs.length)));
-    tabs.forEach(function (t, i) { t.tab.style.width = tw + 'px'; t.tab.style.zIndex = t === cur ? 50 : 40 - i; t.tab.innerHTML = tabSVG(t === cur) + tabIconHtml(t) + '<span class="tt"></span><span class="tx">' + ico.x + '</span>'; t.tab.querySelector('.tt').textContent = t.title; t.tab.className = 'tab ' + (t === cur ? 'fg' : 'bg'); });
+    tabs.forEach(function (t, i) { t.tab.title = t.title; t.tab.style.zIndex = t === cur ? tabs.length + 1 : tabs.length - i; t.tab.innerHTML = tabSVG(t === cur) + tabIconHtml(t) + '<span class="tt"></span><span class="tx">' + ico.x + '</span>'; t.tab.querySelector('.tt').textContent = t.title; t.tab.className = 'tab ' + (t === cur ? 'fg' : 'bg'); });
   }
+  function revealTab() {
+    if (!cur || !strip.clientWidth) return;
+    var box = strip.getBoundingClientRect(), tab = cur.tab.getBoundingClientRect();
+    if (tab.left < box.left) strip.scrollLeft += tab.left - box.left;
+    else if (tab.right > box.right) strip.scrollLeft += tab.right - box.right;
+  }
+  strip.addEventListener('wheel', function (e) {
+    if (!e.deltaX && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }
+  }, {passive:false});
   var bkB = w.querySelector('.tb .bk'), fwB = w.querySelector('.tb .fw'), rlB = w.querySelector('.tb .rl');
   function navState() {
     var t = cur; if (!t) return;
@@ -101,7 +112,8 @@
     }
     omImg.src = (t._loadState && !t._loadedOnce) ? PAGEICO : (t.fav || PAGEICO);
     omH.textContent = t.host; omR.textContent = t.path;
-    layout(); navState(); syncLoadUI();
+    layout(); navState(); syncLoadUI(); revealTab();
+    applyMobileFit(t.page.querySelector('iframe[data-fit-page]'));
   }
   var loadT1 = 0, loadTab = null;
   function clearLoading() {
@@ -175,7 +187,7 @@
   function open(o) {
     var t = { title: o.title, fav: o.fav || PAGEICO, host: o.host, path: o.path || '/', tab: document.createElement('div'), page: document.createElement('div') };
     t.page.className = 'cwp'; if (o.html) t.page.innerHTML = o.html; if (o.node) { t.page.appendChild(o.node); if (o.node.tagName === 'IFRAME') { t.page.className += ' ifr'; guardFrame(o.node); } }
-    strip.insertBefore(t.tab, nt); body.appendChild(t.page); tabs.push(t);
+    strip.appendChild(t.tab); body.appendChild(t.page); tabs.push(t);
     t.tab.addEventListener('mousedown', function (e) { if (e.target.closest('.tx')) return; select(t); });
     t.tab.addEventListener('click', function (e) { if (e.target.closest('.tx')) close(t); });
     select(t); return t;
@@ -304,11 +316,12 @@
         return;
       }
       doc.documentElement.style.zoom = '';
-      var vw = f.clientWidth || (innerWidth - 14);
+      if (!f.clientWidth) return;
+      var vw = Math.min(f.clientWidth, doc.documentElement.clientWidth || f.clientWidth);
       var sw = Math.max(doc.documentElement.scrollWidth || 0, (doc.body && doc.body.scrollWidth) || 0);
       if (sw > vw + (f.dataset.fitPage ? 1 : 24)) {
         var z = Math.max(f.dataset.fitPage ? 0.2 : 0.36, Math.min(1, vw / sw));
-        doc.documentElement.style.zoom = z.toFixed(3);
+        doc.documentElement.style.zoom = String(Math.floor(z * 1000) / 1000);
       }
     } catch (er) {}
   }
@@ -323,10 +336,31 @@
   window.addEventListener('resize', function () {
     if (!w.hidden) w.querySelectorAll('iframe').forEach(applyMobileFit);
   });
+  // A window can be restored or maximised without a viewport resize.
+  var resizer = new ResizeObserver(function () {
+    revealTab();
+    if (cur) applyMobileFit(cur.page.querySelector('iframe[data-fit-page]'));
+  });
+  resizer.observe(body);
+  resizer.observe(strip);
   // clicks inside a tab's iframe never reach this document: hook the frame directly when it is reachable
   w.addEventListener('load', function (e) {
     var f = e.target; if (!f || f.tagName !== 'IFRAME') return;
     try { f.contentWindow.addEventListener('mousedown', focus, true); f.contentWindow.addEventListener('focus', focus); } catch (er) {}
+    try {
+      // Scrollbar pseudo-elements belong to the inner document.
+      var doc = f.contentDocument;
+      var css = document.querySelector('link[href*="aero-scroll.css"]');
+      if (doc && doc.head && css && !doc.querySelector('link[data-cw-scroll]')) {
+        var link = doc.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = css.href;
+        link.dataset.cwScroll = '1';
+        link.onload = function () { applyMobileFit(f); };
+        doc.head.appendChild(link);
+      }
+      if (f.dataset.fitPage) f.contentWindow.addEventListener('hashchange', function () { applyMobileFit(f); });
+    } catch (err) { /* Opaque frames keep browser defaults. */ }
     setTimeout(function () { applyMobileFit(f); }, 60);
   }, true);
   return api;

@@ -1065,6 +1065,13 @@
         var linkAttr = it.site
           ? 'data-site="' + esc(it.site) + '"'
           : 'data-dead="' + esc(fullUrl) + '"';
+        var poi = it.site && window.KC09 && window.KCMap ? KC09.docs.findIndex(function (doc) { return doc.site === it.site; }) : -1;
+        var reviewLink = '';
+        if (poi >= 0) {
+          var count = KCMap.reviewCount(poi);
+          reviewLink = ' - <a href="#" class="fl" data-site="maps" data-kc="' + poi + '">' +
+            L('Google 地图上的 ' + count + ' 条评论', count + ' reviews on Google Maps') + '</a>';
+        }
         var titleHtml = highlightTerms(it.t, res.tokens, res.query);
         var snipHtml = highlightTerms(it.s, res.tokens, res.query);
         var szStr = it.sz ? (' - ' + esc(it.sz) + ' - ') : ' - ';
@@ -1075,7 +1082,7 @@
               '<cite>' + esc(it.u) + '</cite>' +
               '<span class="gl">' + szStr +
                 '<a href="#" class="fl" data-cached="' + esc(it.u) + '">' + L('网页快照', 'Cached') + '</a> - ' +
-                '<a href="#" class="fl" data-sim="' + esc((it.k && it.k[0]) || res.query) + '">' + L('类似网页', 'Similar') + '</a>' +
+                '<a href="#" class="fl" data-sim="' + esc((it.k && it.k[0]) || res.query) + '">' + L('类似网页', 'Similar') + '</a>' + reviewLink +
               '</span>' +
             '</div>' +
           '</li>';
@@ -1386,7 +1393,7 @@
           'if(a.id==="logo")return;' +
           'e.preventDefault();' +
           'var tb=a.getAttribute("data-tab");if(tb){parent.postMessage({cw:"gtab",tab:tb},"*");return;}' +
-          'var sk=a.getAttribute("data-site");if(sk){a.classList.add("vis");parent.postMessage({cw:"gvis",u:a.getAttribute("data-url")||""},"*");parent.postMessage({cw:"open",key:sk},"*");return;}' +
+          'var sk=a.getAttribute("data-site");if(sk){a.classList.add("vis");parent.postMessage({cw:"gvis",u:a.getAttribute("data-url")||""},"*");parent.postMessage({cw:"open",key:sk,kc:a.getAttribute("data-kc")},"*");return;}' +
           'var pq=a.getAttribute("data-q");if(pq){parent.postMessage({cw:"gsearch",q:pq,p:1},"*");return;}' +
           'var sm=a.getAttribute("data-sim");if(sm){parent.postMessage({cw:"gsearch",q:sm,p:1},"*");return;}' +
           'var pn=a.getAttribute("data-p");if(pn){parent.postMessage({cw:"gpage",p:+pn},"*");return;}' +
