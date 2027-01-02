@@ -70,8 +70,11 @@
   const place='../../index.html?place='+docs[base].site+'&amp;poi='+(index%4);
   const header='<header><div>'+kicker+'</div><h1>'+title+'</h1><b>'+sub+'</b></header>';
   const footer='<footer><strong>'+d.t+'</strong> &nbsp; • &nbsp; '+d.address+' &nbsp; • &nbsp; '+d.phone+'<br>© 2009 &nbsp; | &nbsp; <a href="#home">Home</a> &nbsp; | &nbsp; <a id="map" href="'+place+'">Google Maps</a> &nbsp; | &nbsp; <a id="reviews" href="'+place+'&amp;view=reviews">Visitor reviews</a> &nbsp; | &nbsp; <button id="print">Print this page</button></footer>';
+  let unmount;
   function show(){
-    const pos=Math.max(0,articles.findIndex((a,j)=>'#'+a[0]===location.hash||'#photo-'+(index*4+j)===location.hash));
+    unmount?.();unmount=null;
+    if(index===2&&!location.hash){document.title=d.t;unmount=mountCyclorama(app,place);return}
+    const pos=index===2&&location.hash==="#admission"?0:Math.max(0,articles.findIndex((a,j)=>'#'+a[0]===location.hash||'#photo-'+(index*4+j)===location.hash));
     document.body.dataset.page=articles[pos][0];
     const [key,label,headline,p,q,small,note,cost]=articles[pos];
     const nav='<nav>'+articles.map(([id,name])=>'<a href="#'+id+'" '+(id===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>';
@@ -96,7 +99,10 @@
       header+bar+nav+page(photo+side,copy+turn)
     ];
     document.title=d.t+(pos?' - '+label:'');
+    if(index!==2&&!location.hash){unmount=coastFront(app,index,d,place,record,footer);window.scrollTo(0,0);return}
     app.innerHTML=layouts[index]+record+footer;
+    if(index!==2)app.querySelector("nav").insertAdjacentHTML("afterbegin",'<a href="index.html">Front Page</a>');
+    if(index===2){app.querySelector("nav").insertAdjacentHTML("afterbegin",'<a href="index.html">Flash site</a>');}
     document.querySelector('#paper').onclick=()=>{
       document.body.classList.add('paper');
       window.print();
@@ -125,7 +131,8 @@
       box.onkeydown=ev=>{if(ev.key==='ArrowLeft')back.click();if(ev.key==='ArrowRight')next.click()};
       box.onclose=()=>box.remove();app.append(box);slide(j);box.showModal();
     };
-    window.scrollTo(0,0);
+    if(index===2&&location.hash==="#admission")app.querySelector("form").scrollIntoView({block:"center"});
+    else window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);show();
 })();
