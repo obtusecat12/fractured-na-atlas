@@ -73,7 +73,7 @@
   let unmount;
   function show(){
     unmount?.();unmount=null;
-    if(index===2&&!location.hash){document.title=d.t;unmount=mountCyclorama(app,place);return}
+    if(index===2&&(!location.hash||/^#scene-[1-9]$/.test(location.hash))){document.title=d.t;unmount=mountCyclorama(app,place);return}
     const pos=index===2&&location.hash==="#admission"?0:Math.max(0,articles.findIndex((a,j)=>'#'+a[0]===location.hash||'#photo-'+(index*4+j)===location.hash));
     document.body.dataset.page=articles[pos][0];
     const [key,label,headline,p,q,small,note,cost]=articles[pos];

@@ -244,7 +244,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         const image=st.previewImg;
         if(image && image.site===d.key && /^coast09_\d+$/.test(image.id))
           openKCSection(CW,d.key,'#photo-'+Number(image.id.slice(8)));
-        else CW.openSite(d.key);
+        else if(d.key==='spring360'){
+          const direct=Coast09.resolve(st.query);
+          const hash=image && /^cyclorama_[1-9]$/.test(image.id)?'#scene-'+image.id.slice(-1):direct?.hash;
+          openKCSection(CW,d.key,hash||'');
+        } else CW.openSite(d.key);
       }
     } else if (d.cw === 'gsearch' && d.q) {
       st.query = String(d.q).trim();

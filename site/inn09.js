@@ -14,10 +14,11 @@
     sites[site]={host,title:t,kc:i,routes:{'index.html':u.slice(host.length)}};
   });
   Coast09.docs.forEach(({site,host,t},coast)=>sites[site]={host,title:t,coast});
+  if(window.CWBOOKMARKS) CWBOOKMARKS.push('-',...Coast09.docs.map(d=>({key:d.site,title:d.t,fav:CW.PAGEICO})));
   // Follow in-site anchors even if the simulated browser already has the target tab.
   window.openKCSection=function(W,key,hash){
     const tab=W.openSite(key);
-    if(!tab||!hash)return;
+    if(!tab||(!hash&&hash!==''))return;
     const frame=tab.page.querySelector('iframe');
     const go=()=>{frame.contentWindow.location.hash=hash};
     if(frame.contentDocument?.querySelector('main'))go();

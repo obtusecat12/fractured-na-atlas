@@ -397,6 +397,8 @@
     var low = trimmed.toLowerCase();
 
     // 1. URL / Domain direct query
+    var local = window.Coast09 && Coast09.resolve(trimmed);
+    if (local) return {type:'url',host:Coast09.docs.find(d=>d.site===local.site).host,full:trimmed.replace(/^https?:\/\//i,''),site:local.site};
     var urlM = trimmed.match(/^(?:https?:\/\/)?((?:www\.)?[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*\.(?:com|org|net|gov|edu|mil|io|co\.uk|com\.cn|cn|jp|ca|de|fr|uk|au|tv|me|info|biz|us))(\/[^\s]*)?$/i);
     if (urlM && trimmed.indexOf(' ') === -1) {
       var host = urlM[1].toLowerCase();

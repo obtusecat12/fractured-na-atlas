@@ -7,14 +7,14 @@ window.Coast09=(()=>{
   const docs=[
     ['blackcypress','www.blackcypress.example','Black Cypress Thermal Swamp Preserve','黑柏热泉沼泽保护区','Plan a walk through the bald cypress swamp. Blue Cathedral, the Seven Sisters springs and the Alligator Boardwalk. October trail report and admission fees.','blue cathedral|蓝教堂|蓝色大教堂泉|seven sisters springs|蓝色大教堂|蓝教堂泉|七姐妹泉|鳄鱼栈道|沼泽温泉|黑柏沼泽自然保护区','100 Spring Run Rd, North Port, FL','(941) 555-0137','8 am – 6 pm','保护区','Nature preserve'],
     ['ponceinn','www.hotelponce.example','Hotel Ponce de Leon & Mineral Baths','庞塞德莱昂温泉旅馆','Stay two nights on Spring Run. Period rooms, pine veranda and open-air mineral pool near Black Cypress Thermal Swamp. Fall rates, bath passes and reservations.','hotel ponce de leon|blackwater baths|blackwater bathing pavilion|黑柏温泉|庞塞旅馆|黑水浴场','80 Spring Run Rd, North Port, FL','(941) 555-0128','8 am – 7 pm','温泉旅馆','Hot spring hotel'],
-    ['spring360','www.fountain360.example','Fountain of Youth Cyclorama','青春泉全景画馆','Nine scenes in light and sound, on the half hour since 1959. See the new display from the underwater survey of Widow’s Pool in the lobby.','cyclorama|fountain of youth|青春泉|不老泉|青春泉全景画|全景画馆','62 Spring Run Rd, North Port, FL','(941) 555-0159','9 am – 5 pm','全景画馆','History museum'],
+    ['spring360','www.fountain360.example','Fountain of Youth Cyclorama','青春泉全景画馆','Nine scenes with life-size wax figures, painted scenery, light and sound. Watch the Flash tour. See the new display from the underwater survey of Widow’s Pool in the lobby.','cyclorama|fountain of youth|青春泉|不老泉|青春泉全景画|全景画馆|全景画|青春之泉|青春之泉全景画馆|不老泉全景画馆|青春泉蜡像馆|黑柏蜡像馆|黑柏沼泽蜡像馆|蜡像|蜡像馆|蜡像博物馆|蜡像展|蜡像剧场|蜡人馆|蜡像全景画|佛罗里达蜡像馆|环形剧场|全景剧场|全景画剧场|flash蜡像馆|flash全景画|wax|wax figures|wax museum|waxworks|wax museum florida|wax figure|diorama|fountain of youth wax museum|fountain of youth florida|flash cyclorama','62 Spring Run Rd, North Port, FL','(941) 555-0159','9 am – 5 pm','全景画馆','History museum'],
     ['cypresslog','friends.blackcypress.example','Black Cypress Field Station','黑柏湿地观测站','Friends of Black Cypress field notes. Sulphur vents and sinkholes, the Widow’s Pool gauge, ghost orchid count and a canoe trip to the old Sunken Garden.','widows pool|widow’s pool|sunken garden|ghost orchid|寡妇潭|寡妇池|沉没花园|幽灵兰|鬼兰|黑柏观测站','12 Gauge Trail, North Port, FL','(941) 555-0172','Sat 9 am – noon','观测站','Field station'],
     ['democracy','www.democracypoint.example','Monument to Democracy','民主纪念碑','San Pedro, California. Ride the elevator to the Globe Gallery above Los Angeles Harbor. General admission, murals, school visits and our 45th anniversary.','the globe gallery|democracy point|millard sheets|民主岬|地球观景廊|民主巨像|美国民主纪念碑','1 Democracy Point, San Pedro, CA','(310) 555-0164','9 am – 5 pm','纪念碑','Monument'],
     ['harborhistory','www.sphistory.example','San Pedro Harbor Archives','圣佩德罗港档案馆','Building the Monument to Democracy. See the Stewart model, 1962 construction photographs, the dedication program and postcards from the park.','albert stewart|san pedro harbor archives|圣佩德罗档案馆|纪念碑落成|纪念碑老照片','230 W 26th St, San Pedro, CA','(310) 555-0126','Tue–Sat 10 am – 4 pm','档案馆','Local history archive'],
     ['globewatch','www.globe-watch.example','Friends of the Globe','地球之友值班室','South floodlights out again. October watch log, a visit inside the west figure and photographs of the old civil defense shelter under Democracy Point.','globe watch|friends of the globe|democracy shelter|地球之友|纪念碑防空洞|纪念碑夜景','2 Battery Walk, San Pedro, CA','(310) 555-0142','Sat 1 – 4 pm','值班室','Volunteer office'],
     ['pierlaunch','www.pointlaunch.example','Point Launch Harbor Tours','民主岬港湾游船','See the three bronze figures from the water. Forty-five minute harbor cruises, sea lions and the Landing Cafe at the foot of 22nd Street.','harbor tours|point launch|san pedro boat|港湾游船|民主岬游船|码头咖啡馆','22nd Street Landing, San Pedro, CA','(310) 555-0180','10 am – 4 pm','游船','Boat tours']
   ].map(([site,host,t,zh,s,tags,address,phone,hours,short,category],i)=>{
-    const terms=[...common[i>>2].split('|'),...tags.split('|'),t.toLowerCase(),zh,host];
+    const terms=[...common[i>>2].split('|'),...tags.split('|'),t.toLowerCase(),zh,host,site,host.replace(/^www\./,''),host.replace(/^www\./,'').replace(/\.example$/,'')];
     const general=['florida 佛罗里达 wetland 湿地 热泉','hotel 旅馆 spa 温泉 bath 浴场','museum 博物馆 考古','birds 自然 沼泽 undergrowth','monument sculpture statue 雕塑 纪念碑','archive history 历史','civil-defense 避难所','boat 游艇 游船'];
     return {site,host,t,zh,s,address,phone,hours,short,category,terms,k:[...terms,...general[i].split(' '),...(i<4?['florida','佛罗里达']:['california','los angeles','加州','洛杉矶'])],u:host+'/',sz:'8k'};
   });
@@ -55,15 +55,35 @@ window.Coast09=(()=>{
   function media(images){
     const sizes=[99,104,110,89,97,76,113,87,95,62,57,79,91,78,63,113,48,66,98,66,82,72,124,57,66,80,71,80,78,72,73,68];
     photos.forEach(([j,title,words],i)=>{
-      const d=docs[j],k=[...d.k,...words.split(' '),title.toLowerCase()];
+      const d=docs[j],k=[...d.k.filter(term=>j!==2||!/蜡|wax|flash|diorama/i.test(term)),...words.split(' '),title.toLowerCase()];
       const isBw=[7,20,23].includes(i),col=isBw?'gray':i<4||i>=12&&i<16?'green':[16,18,22,27,28,30].includes(i)?'blue':'brown';
       images.push({id:'coast09_'+i,site:d.site,t:title+' - '+d.t,d:d.host,u:d.u+'photos/'+i+'.jpg',src:'sites/coast/'+i+'.jpg',
         w:718,h:537,tw:144,th:108,kb:sizes[i]+'k',col,colors:[col],isBw,kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
     });
+    const d=docs[2];
+    scenes.forEach((title,i)=>{
+      const n=i+1,h=n===4?544:506,w=n===4?1280:762;
+      const k=[...d.terms,title.toLowerCase(),'wax','figures','museum','flash','展馆','布景'];
+      images.push({id:'cyclorama_'+n,site:d.site,t:title+' - '+d.t,d:d.host,u:d.u+'#scene-'+n,
+        src:'sites/coast/art/view'+n+'.webp',w,h,tw:144,th:Math.round(144*h/w),
+        kb:[82,106,127,183,122,106,150,105,103][i]+'k',col:'brown',colors:['brown'],isBw:false,
+        kind:'photo',lang:'en',ext:'jpg',subjects:k,k});
+    });
+  }
+  const scenes=['Across the Atlantic','Landfall','The Inlet','The Search','The Guide','Night Camp','The Spring','The Return','Florida Today'];
+  function resolve(raw){
+    const input=raw.trim().toLowerCase();
+    const path=input.match(/^(?:https?:\/\/fractured-na-atlas\.vercel\.app)?\/?sites\/([a-z0-9]+)\/(?:index\.html)?(?:#(scene-[1-9]))?$/);
+    if(path && docs.some(d=>d.site===path[1]))return {site:path[1],hash:path[1]==='spring360'&&path[2]?'#'+path[2]:''};
+    const match=input.match(/^(?:https?:\/\/)?([^/?#\s]+)(?:\/(?:index\.html)?)?(?:#(scene-[1-9]))?$/);
+    if(!match)return;
+    const host=match[1].replace(/^www\./,'');
+    const doc=docs.find(d=>d.host.replace(/^www\./,'')===host);
+    if(doc)return {site:doc.site,hash:match[2]&&doc.site==='spring360'?'#'+match[2]:''};
   }
   function find(q){
     const term=String(q).toLowerCase().trim().replace(/,? (fl|ca|california|florida)$/,'').replace(/'/g,'’');
     return docs.findIndex(d=>d.terms.includes(term));
   }
-  return {docs,photos,media,find};
+  return {docs,photos,media,find,resolve,scenes};
 })();
