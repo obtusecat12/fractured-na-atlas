@@ -539,6 +539,7 @@
     // query operators, term weights and exclusions as the archived documents.
     var localStart = docs.length;
     if (window.KC09) docs.push(...KC09.docs);
+    if (window.Coast09) docs.push(...Coast09.docs);
     docs.push({
       site:'sunlakes', t:'Sun Lakes-Dry Falls State Park - Washington State Parks',
       u:'www.parks.wa.gov/parks/?selectedpark=Sun%20Lakes', sz:'14k',
@@ -1067,6 +1068,12 @@
           : 'data-dead="' + esc(fullUrl) + '"';
         var poi = it.site && window.KC09 && window.KCMap ? KC09.docs.findIndex(function (doc) { return doc.site === it.site; }) : -1;
         var reviewLink = '';
+        var coastal = it.site && window.Coast09 ? Coast09.docs.findIndex(d=>d.site===it.site) : -1;
+        if (coastal >= 0) {
+          var n = CoastMaps[coastal >> 2].reviews[coastal % 4].length;
+          reviewLink = ' - <a href="#" class="fl" data-site="maps" data-kc="coast' + coastal + '">' +
+            L('Google 地图上的 ' + n + ' 条评论', n + ' reviews on Google Maps') + '</a>';
+        }
         if (poi >= 0) {
           var count = KCMap.reviewCount(poi);
           reviewLink = ' - <a href="#" class="fl" data-site="maps" data-kc="' + poi + '">' +

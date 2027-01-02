@@ -1,4 +1,4 @@
-#kcPin{position:absolute;z-index:6;transform:translate(-50%,-100%);background:none;line-height:0;padding:0;border:0;cursor:pointer}
+#kcPin,.coastPin{position:absolute;z-index:6;transform:translate(-50%,-100%);background:none;line-height:0;padding:0;border:0;cursor:pointer}
 #kcLocal{position:absolute;inset:0;display:flex;z-index:15;background:white;font:13px/1.38 Arial,"SimSun",sans-serif;color:#111;text-align:left}
 #kcLocal[hidden],#kcLocal [hidden]{display:none}
 #kcLocal button,#kcLocal [data-k]{cursor:pointer}

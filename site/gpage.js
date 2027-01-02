@@ -235,11 +235,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       } else if (d.key === 'maps') {
         KCMap.leave();
         if (typeof d.kc === 'string' && /^\d+$/.test(d.kc) && KC09.docs[+d.kc]) KCMap.open(+d.kc, false, 'map', 'reviews');
+        else if (/^coast[0-7]$/.test(d.kc)) KCMap.coast(+d.kc.slice(-1),'reviews');
+        else if (Coast09.find(st.query) >= 0) KCMap.coast(Coast09.find(st.query));
         else if (KC09.find(st.query) >= 0) KCMap.open(KC09.find(st.query));
         else if (window.Coulee && Coulee.find(st.query) >= 0) Coulee.open(Coulee.find(st.query));
         document.querySelectorAll('.cwin').forEach(function (w) { if (w._cwApi) w._cwApi.hide(); });
       } else {
-        CW.openSite(d.key);
+        const image=st.previewImg;
+        if(image && image.site===d.key && /^coast09_\d+$/.test(image.id))
+          openKCSection(CW,d.key,'#photo-'+Number(image.id.slice(8)));
+        else CW.openSite(d.key);
       }
     } else if (d.cw === 'gsearch' && d.q) {
       st.query = String(d.q).trim();

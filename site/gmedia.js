@@ -13,6 +13,7 @@
   }
 
   if (window.KC09 && window.GMEDIA_DATA) KC09.media(GMEDIA_DATA.images);
+  if (window.Coast09 && window.GMEDIA_DATA) Coast09.media(GMEDIA_DATA.images);
 
   function GQ() { return window.GQUERY; }
 
