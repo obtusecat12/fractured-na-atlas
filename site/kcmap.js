@@ -67,6 +67,7 @@ window.KCMap=(function(){
     if(active>=0&&language!==LANG.mode())mount();
   }
   function leave(){
+    dismiss();
     active=-1;
     if(observer)observer.disconnect();
     if(frame)cancelAnimationFrame(frame);
@@ -77,7 +78,8 @@ window.KCMap=(function(){
     const [x,y]=geo(),k=Math.max(2.2,S.base0*12);
     sel.call(zoom.transform,d3.zoomIdentity.translate(S.w/2,S.h/2).scale(k).translate(-x,-y));
   }
-  function open(i,map,type='map'){
+  function open(i,map,type='map',section){
+    dismiss();
     if(!Number.isInteger(i)||!KC09.docs[i])i=0;
     Coulee.leave();closeInfo();$('tip').hidden=true;$('linkbox').hidden=true;
     if(window.GM09&&GM09.isDirectionsOpen())GM09.showFactions();
@@ -85,6 +87,7 @@ window.KCMap=(function(){
     mode=map?'mymap':'search';tab='results';item=-1;
     if(!$('q').value||KC09.find($('q').value)<0)$('q').value=name(i);
     mount();
+    if(mode==='search'&&['place','reviews'].includes(section))detail(active,section==='reviews');
   }
   function tabs(){
     return '<div class="kcTabs">'+[['results',T('搜索结果','Search Results')],['mymaps',T('我的地图','My Maps')]].map(([id,txt])=>
@@ -111,8 +114,8 @@ window.KCMap=(function(){
       html+=heading(T('搜索结果','Results')+' <small>1 - 4</small>');
       for(const [i] of results){
         const d=KC09.docs[i];
-        html+='<div class="cf-row '+(active===i?'active':'')+'">'+marker(letter(i))+'<div><b>'+btn('pick:'+i,name(i))+'</b><br>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+
-          '<br><small>'+hours[i]+'</small><br>'+btn('site:'+i,d.host,'kcSite')+' - '+btn('pick:'+i,T('更多信息','More info')+' &raquo;')+'</div><img data-k="pick:'+i+'" src="'+src(photos[i][i===3?3:1])+'" alt=""></div>';
+        html+='<div class="cf-row '+(active===i?'active':'')+'">'+marker(letter(i))+'<div><b>'+btn('detail:'+i,name(i))+'</b><br>'+rating(i)+'<br>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+
+          '<br><small>'+hours[i]+'</small><br>'+btn('site:'+i,d.host,'kcSite')+' - '+btn('detail:'+i,T('更多信息','More info')+' &raquo;')+'</div><img data-k="detail:'+i+'" src="'+src(photos[i][i===3?3:1])+'" alt=""></div>';
       }
       html+=heading(T('用户创建的地图','User-created maps'))+'<div class="kcText kcUcm"><b>'+btn('mymap',MY.title)+'</b><br><small>'+MY.desc.slice(0,96)+' ...</small><br><span class="kcGreen">'+T('作者：','By ')+MY.user+' · '+T(MY.views+' 次查看',MY.views+' views')+'</span></div>';
     }
@@ -146,6 +149,7 @@ window.KCMap=(function(){
     let size=view.clientWidth+'x'+view.clientHeight;
     observer=new ResizeObserver(()=>{if(!view)return;const next=view.clientWidth+'x'+view.clientHeight;if(size===next)return;size=next;setup();center()});observer.observe(view);
     if(mode==='search'&&layer!=='sat')place(active);
+    if(detailMode)detail(active,detailMode==='reviews');
   }
   function setup(){
     const w=view.clientWidth,h=view.clientHeight;
@@ -193,12 +197,88 @@ window.KCMap=(function(){
     const b=get('#kcPlace');b.dataset.x=x;b.dataset.y=y;b.dataset.dx=dx;b.dataset.off=off;
     b.innerHTML=btn('hide','×','kcX')+html;b.hidden=false;b.scrollTop=0;schedule();
   }
+  // Fictional local reviews, newest first, as of October 2009.
+  const reviews=[
+    [
+      [5,'Sep 27, 2009','Jim P.', '留点力气爬回来','Save some steam for the trip up','下湖梯时我数了几段台阶，回程就顾不上数了。导游把灯关了一分钟，还听得见对岸的水声。','I counted the first few flights down to the lake. Lost interest in counting on the way up! Our guide turned the lights out for a minute and you could hear water clear across the room.'],
+      [3,'Aug 16, 2009','flagstaffmom','十点停车场就满了','Lot full by ten','在岔路口坐了免费班车。到窗口时，上午的票已经卖完了。孩子们倒是很喜欢博物馆。','We took the free bus from the junction. By the time we got to the window the morning tours were sold out. Kids liked the museum though.'],
+      [5,'Jul 3, 2009','R. Walsh','东廊','East Gallery','照片拍不出大厅有多深。等另一队人走到下面，才发现那些小白点都是安全帽。','The pictures don’t give you any idea how deep that hall is. Then the other group comes through below you and all those little white dots turn out to be hats.'],
+      [4,'Oct 20, 2008','mike_in_phx','带件外套','Take a jacket','上面穿短袖，下面冻得够呛。六块钱的短线走了约四十五分钟，下次想走湖梯。','T shirt weather up top and I froze downstairs. The $6 trip took about 45 minutes. Next time I’ll try the lake stairs.']
+    ],[
+      [4,'Sep 5, 2009','Cathy R','别错过玻璃窗','Look through the window','差点以为玻璃后面是布景。地上的方格原来是他们发掘时留下来的。','I thought the pit behind the glass was a set at first. Those are the actual squares they dug out.'],
+      [5,'Aug 21, 2009','Ed and Jo','免费参观','No charge','出了电梯往旁边走几步就到。我们在那里看老矿灯，结果错过了第一遍短片。','Just off the elevator. We spent so long looking at the old lamps we missed the start of the movie and stayed for the next showing.'],
+      [3,'Jun 14, 2009','TucsonTom','字太小了','Small print','展柜底下的说明看不清，尤其那块铜片。我太太带了老花镜，借我用了一下。','Had to borrow my wife’s reading glasses to make out the cards at the bottom of the case, especially the one with the piece of copper.'],
+      [5,'Nov 2, 2008','Carolyn','峡谷模型','Canyon model','看过那个模型，才明白刚才坐电梯到底下了多深。应该先来看这个再跟团。','The model finally gave me an idea how far down we’d come in the lift. Wish we had seen it BEFORE the tour.']
+    ],[
+      [4,'Sep 6, 2009','azweekender','自带浴巾','Bring your own towel','租一条要一美元。柜子不用钱，钥匙上套了个旧橡皮圈。我把它戴在脚腕上才没弄丢。','A buck for a towel. Lockers are free and the key comes on an old rubber loop. Wore mine around my ankle so I wouldn’t lose it.'],
+      [5,'Aug 22, 2009','Linda M.','傍晚再去','Go late','下午跟团回来挤得很，先去吃了个饭。六点半回来，裂岩边的小池就我俩。','Packed when we got back from the afternoon tour so we went off to eat. Came back at 6:30 and had the little pool by Split Rock to ourselves.'],
+      [2,'Aug 4, 2009','roadtrip99','不是很烫','Not very hot','我以为会跟家里的热水浴缸一样烫。更衣室也太窄了，周六还有人排队。','Expected it to be as hot as our hot tub at home. Pretty tight quarters in the changing room too, there was a line Saturday.'],
+      [4,'Jul 17, 2009','Jean K','记得打印优惠券','Print the coupon','从游客站走了十来分钟。柜台收了我们在旅馆打印的优惠券，省了两块钱。','Took us about ten minutes to walk over from the visitor station. They took the coupon we printed at the motel, saved us two dollars.'],
+      [5,'Jun 1, 2008','Bill','相机起雾了','Fogged up my camera','从石缝里看得见一小条天。我等镜头上的雾散了好半天，最后放弃了。','You can see a thin strip of sky between the rocks. Waited ages for the lens to clear and finally gave up on getting a picture.']
+    ],[
+      [5,'Aug 10, 2009','Pat S.','找到了我爸','Found Dad','周六带去一张父亲在浴场的照片。他们当场扫了，原件又交还给我。谢谢帮忙认人的先生。','Took in a snapshot of Dad at the baths on Saturday. They scanned it and handed it right back. Thanks to the gentleman who helped put names to the other faces.'],
+      [4,'Jul 20, 2009','Nancy L','野外笔记朗读会','Field books','周六放映角座位不够，我们站在后面。原来第一批人也老是把那几道门的编号弄混。','Standing room only in the film corner Saturday. Got a kick out of the first party getting their doorway numbers mixed up too.'],
+      [3,'Jun 26, 2009','old66','就在游客站','In the station','照着地图找了一栋单独的楼。其实展板就在站里。那张老电梯照片值得看。','Went looking for a separate building. The displays are right in the station. Liked the old elevator photo.'],
+      [4,'Apr 12, 2009','Ruth','那份报纸','The newspaper','祖父以前给我们念过那篇报道。这是我头一回看到整张报纸的版面。','Grandpa used to read that story to us. First time I’ve seen what the whole newspaper page looked like.']
+    ]
+  ];
+  let detailMode='';
+  function rating(i){
+    const rows=reviews[i],n=rows.length,avg=rows.reduce((sum,r)=>sum+r[0],0)/n;
+    return stars(+avg.toFixed(1))+' '+btn('reviews:'+i,T(n+' 条评论',n+' reviews'));
+  }
+  function dismiss(){
+    get('.kcDetail')?.remove();
+    for(const el of root.children)el.inert=false;
+    detailMode='';
+  }
+  function detail(i,jump){
+    dismiss();
+    if(i!==active||get('#kcPlace').hidden||root.classList.contains('expanded'))place(i);
+    detailMode=jump?'reviews':'place';
+    for(const el of root.children)el.inert=true;
+    const page=document.createElement('article'),d=KC09.docs[i],ids=photos[i];
+    page.className='cf-page kcDetail';
+    const thumb=n=>btn('enlarge:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">');
+    const back=btn('return',T('返回地图','Back to map'));
+    const gallery='<h2>'+T('照片','Photos')+' ('+ids.length+')</h2><div class="cf-strip">'+ids.slice(1).map(thumb).join('')+'</div>';
+    const overview=btn('detail:'+i,T('查看地点详情和照片','View place details and photos'));
+    const category=T(['国家纪念地','考古博物馆','温泉浴场','历史展览'][i],['National monument','Archaeological museum','Hot springs','Historical exhibit'][i]);
+    page.innerHTML='<div class="kcBar">« '+back+' &nbsp; | &nbsp; '+name(i)+'</div>'+
+      '<div class="cf-grid"><div><div class="cf-summary"><div class="cf-photo">'+thumb(ids[0])+'</div>'+
+      '<h1>'+name(i)+'</h1>'+address[i]+'<br>'+(phone[i]?phone[i]+' &nbsp; ':'')+btn('site:'+i,d.u,'kcSite')+
+      '<div class="cf-rate">'+rating(i)+'</div><div class="cf-category">'+category+' &nbsp; '+hours[i]+'</div></div>'+
+      '<div class="kcFull" hidden></div>'+(jump?overview:gallery)+
+      '<h2 class="kcReviews">'+T('用户评论','User reviews')+' ('+reviews[i].length+')</h2>'+
+      '<label>'+T('排序方式','Sort by')+' <select><option>'+T('最新','Most recent')+'</option><option>'+T('评分最高','Highest rating')+'</option><option>'+T('评分最低','Lowest rating')+'</option></select></label>'+
+      '<div class="kcRows"></div>« '+back+'</div><aside>'+
+      btn('return','<canvas width="318" height="210"></canvas>'+marker(letter(i))+'<small>©2009 Google</small>','kcMini')+
+      btn('return',T('查看大图','View larger map'))+
+      '<h2>'+T('附近的地点','Nearby places')+'</h2>'+results.filter(([j])=>j!==i).map(([j])=>
+        '<div class="cf-other">'+marker(letter(j))+'<div>'+btn('detail:'+j,name(j))+'<br>'+rating(j)+'</div></div>').join('')+
+      '<h2>'+T('用户创建的地图','User-created maps')+'</h2>'+btn('mymap',MY.title)+'<div class="cf-by">'+MY.user+'</div></aside></div>';
+    root.append(page);
+    const c=page.querySelector('canvas').getContext('2d'),[u,v]=spot(i),k=1.6;
+    drawTile(c,318,210,1,{x:159-u*k,y:105-v*k,k},'map',true);
+    const sort=page.querySelector('select');
+    sort.onchange=()=>{
+      const rows=reviews[i].slice();
+      if(sort.selectedIndex)rows.sort((a,b)=>sort.selectedIndex===1?b[0]-a[0]:a[0]-b[0]);
+      get('.kcRows').innerHTML=rows.map(([s,date,user,z,e,zh,en])=>
+        '<div class="cf-review">'+stars(s)+' &nbsp;<b>'+T(z,e)+'</b><div class="cf-by">'+user+' - '+date+'</div><p>'+T(zh,en)+'</p></div>').join('');
+    };
+    sort.onchange();
+  }
+  function scrollToSection(el){
+    const page=get('.kcDetail');
+    page.scrollTop+=el.getBoundingClientRect().top-page.getBoundingClientRect().top-get('.kcBar').offsetHeight-4;
+  }
   function place(i){
     active=i;$('q').value=name(i);root.classList.remove('expanded');list();
     const d=KC09.docs[i],[x,y]=spot(i);
-    bubble(x,y,'<b>'+btn('site:'+i,name(i))+'</b><br><small>'+(LANG.mode()==='en'?d.zh:d.t)+'</small><div>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+'</div>'+btn('site:'+i,d.u,'kcSite')+
+    bubble(x,y,'<b>'+btn('detail:'+i,name(i))+'</b><br><small>'+(LANG.mode()==='en'?d.zh:d.t)+'</small><div>'+rating(i)+'</div><div>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+'</div>'+btn('site:'+i,d.u,'kcSite')+
       '<div class="kcPhotos">'+photos[i].map(n=>btn('photo:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">')).join('')+'</div><div class="kcCaption"></div>'+
-      '<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+' · '+btn('site:'+i,T('更多信息','more info')+' &raquo;')+'</div>'+
+      '<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+' · '+btn('detail:'+i,T('更多信息','more info')+' &raquo;')+'</div>'+
       KC09.docs.map((d,j)=>i===j?'':btn('pick:'+j,letter(j)+' '+T(['国家纪念地','博物馆','温泉','百年展'][j],['Monument','Museum','Baths','Exhibit'][j]))).filter(Boolean).join(' - '));
     focus([x,y],Math.max(1.9,Math.min(3.5,view.clientWidth/300)),true);
   }
@@ -224,16 +304,11 @@ window.KCMap=(function(){
     return best;
   }
   function schedule(){if(view&&!frame)frame=requestAnimationFrame(()=>{frame=0;if(view)paint()})}
-  function paint(){
-    const {x,y,k}=transform,w=view.clientWidth,h=view.clientHeight,cn=get('canvas'),ratio=Math.min(devicePixelRatio||1,2);
-    if(cn.width!==Math.round(w*ratio)||cn.height!==Math.round(h*ratio)){
-      cn.width=Math.round(w*ratio);cn.height=Math.round(h*ratio);
-    }
-    const c=cn.getContext('2d');
+  function drawTile(c,w,h,ratio,{x,y,k},layer,mini){
     c.setTransform(ratio*k,0,0,ratio*k,ratio*x,ratio*y);
     KCSurface.surface(c,k,layer);
     c.setTransform(ratio,0,0,ratio,0,0);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
-    const occupied=[[w-219,0,w,35],[0,0,64,252]];
+    const occupied=mini?[[w/2-11,h/2-35,w/2+11,h/2]]:[[w-219,0,w,35],[0,0,64,252]];
     // Label type after the 2009 tiles: Arial, white halo, colour by feature class.
     const styles={
       park:['13px','#3c6b27'],water:['italic 12px','#345e99'],town:['bold 12px','#333'],
@@ -259,7 +334,7 @@ window.KCMap=(function(){
       c.fillStyle=sat?'#fff':(styles[kind]||styles.poi)[1];
       c.fillText(text,0,0);c.restore();return true;
     }
-    const pins=get('.kcPins').children;
+    const pins=mini?[]:get('.kcPins').children;
     for(const el of pins){
       const a=+el.dataset.x*k+x,b=+el.dataset.y*k+y;
       el.style.left=a+'px';el.style.top=b+'px';occupied.push([a-11,b-35,a+11,b]);
@@ -267,6 +342,14 @@ window.KCMap=(function(){
     if(layer!=='sat'||labels)for(const [u,v,t,kind,min,deg] of KCSurface.labels){
       if(k>=min)label(u*k+x,v*k+y,t,kind,deg);
     }
+  }
+  function paint(){
+    const {x,y,k}=transform,w=view.clientWidth,h=view.clientHeight,cn=get('canvas'),ratio=Math.min(devicePixelRatio||1,2);
+    if(cn.width!==Math.round(w*ratio)||cn.height!==Math.round(h*ratio)){
+      cn.width=Math.round(w*ratio);cn.height=Math.round(h*ratio);
+    }
+    const c=cn.getContext('2d');
+    drawTile(c,w,h,ratio,transform,layer,false);
     // My Maps lines go over the tiles and labels, under the placemarks. Straight segments,
     // constant 5 px on screen at every zoom, as the Maps API drew them.
     if(mode==='mymap'){
@@ -312,6 +395,16 @@ window.KCMap=(function(){
       return;
     }
     const [a,b]=cmd.getAttribute('data-k').split(':'),target=d3.select(view);
+    if(a==='reviews'&&active===+b&&detailMode==='reviews')return scrollToSection(get('.kcReviews'));
+    if(a==='detail'||a==='reviews')return detail(+b,a==='reviews');
+    if(a==='return')return dismiss();
+    if(a==='enlarge'){
+      const box=get('.kcFull');
+      box.hidden=false;
+      box.innerHTML='<img src="'+src(+b)+'" alt="">'+KC09.photos[+b][1]+' &nbsp; '+btn('shrink',T('关闭','Close'));
+      return scrollToSection(box);
+    }
+    if(a==='shrink'){get('.kcFull').hidden=true;return}
     if(a==='regional')regional();
     if(a==='toggle')root.classList.toggle('expanded');
     if(a==='in'||a==='out')target.call(zoomLocal.scaleBy,a==='in'?2:.5);
@@ -321,7 +414,7 @@ window.KCMap=(function(){
       target.call(zoomLocal.translateBy,({W:1,E:-1}[a]||0)*step,({N:1,S:-1}[a]||0)*step);
     }
     if(a==='tab'){tab=b;list()}
-    if(a==='mymap')show('mymap');
+    if(a==='mymap'){dismiss();show('mymap')}
     if(a==='back')show('search');
     if(a==='item')feature(+b);
     if(a==='hide'){get('#kcPlace').hidden=true}
@@ -344,6 +437,7 @@ window.KCMap=(function(){
   $('searchform').addEventListener('submit',leave,true);
   document.addEventListener('keydown',e=>{
     if(active<0||e.key!=='Escape'||document.querySelector('.cwin:not([hidden])'))return;
+    if(detailMode)return dismiss();
     if(!get('#kcPlace').hidden)get('#kcPlace').hidden=true;
     else if(mode==='mymap')show('search');else regional();
   });
@@ -352,7 +446,7 @@ window.KCMap=(function(){
   const q=new URLSearchParams(location.search);
   if(q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
     document.querySelectorAll('.cwin').forEach(w=>w._cwApi?.hide());
-    open(Number(q.get('poi')||0),q.get('mymap')==='1',q.get('layer'));
+    open(Number(q.get('poi')||0),q.get('mymap')==='1',q.get('layer'),q.get('view'));
   },50));
-  return {draw,open,leave,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)};
+  return {draw,open,leave,reviewCount:i=>reviews[i].length,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)+(detailMode?'&view='+detailMode:'')};
 })();

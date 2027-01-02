@@ -22,6 +22,11 @@
       if (key !== 'inn') frame.dataset.fitPage = 'yes';
       frame.src = new URL('index.html', base).href;
       const tab = W.open({host, path:routes['index.html'], title, node:frame});
+      const poiIndex = sites[key].kc;
+      if (poiIndex != null) {
+        tab.tab.dataset.short = ['洞窟','博物','温泉','百年'][poiIndex];
+        tab.tab.dataset.shortEn = ['Cave','Mus.','Bath','100'][poiIndex];
+      }
       function sync() {
         const doc = frame.contentDocument;
         if (!doc || !doc.URL.startsWith(base.href)) return;

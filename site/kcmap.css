@@ -69,3 +69,20 @@ body.collapsed #kcLocal.expanded .cf-list{display:block;position:absolute;top:28
 .kcDir{font-size:12px;margin:5px 0 4px}
 #kcLocal .cf-iw .kcDesc{font-size:12px;margin:4px 0;max-width:250px}
 #kcLocal .cf-loc,#kcLocal .cf-loc:hover,#kcLocal .cf-loc:focus{border:0;background:none;box-shadow:none;outline:0;min-width:0;min-height:0;padding:0;border-radius:0}
+
+/* Place Pages in the Maps window, with a live inset from the surface map. */
+#kcLocal .kcDetail{position:absolute;inset:0;z-index:6;background:white;color:#111;overflow-wrap:anywhere}
+#kcLocal .kcDetail button{display:inline-block}
+#kcLocal .kcDetail h1{font:bold 18px/1.18 Arial,sans-serif;margin:1px 0 4px}
+#kcLocal .kcDetail h2{font:bold 13px Arial,sans-serif;margin:22px 0 9px;padding:5px 3px;background:#ebeff9;border:0}
+.kcBar{position:sticky;top:0;z-index:1;background:#e5ecf9;border-bottom:1px solid #6b90da;padding:4px 7px}
+.kcDetail select{font:12px Arial,sans-serif}
+.kcDetail .cf-grid>div{min-width:0}
+.kcDetail .cf-review p{line-height:1.36}
+.kcDetail .cf-other .mk{flex-shrink:0}
+#kcLocal .kcMini{display:block;width:100%;position:relative;border:1px solid #888;margin-bottom:3px}
+.kcMini canvas{display:block;width:100%}
+.kcMini .mk{position:absolute;top:50%;left:50%;transform:translate(-50%,-100%)}
+.kcMini small{position:absolute;right:2px;bottom:1px;background:#ffffffb8;color:#333;font-size:10px}
+.kcFull{text-align:center;background:#f5f5f5;padding:6px;margin-bottom:8px}
+.kcFull img{display:block;max-width:100%;max-height:55vh;margin:0 auto 5px}

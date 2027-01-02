@@ -9,7 +9,9 @@
 .cwin .title-bar{height:39px;padding:0 6px 0 8px;align-items:flex-start;cursor:default;user-select:none;-webkit-touch-callout:none}
 .cwin .title-bar-controls{margin-top:-1px}
 .cwin .tabs{display:flex;align-items:flex-end;height:39px;padding-left:4px;flex:1;min-width:0}
-.cwin .tab{position:relative;height:26px;width:200px;margin-right:-12px;display:flex;align-items:center;padding:0 22px 0 20px;box-sizing:border-box;color:#000;font-size:12px;white-space:nowrap}
+.cwin .tabrail{display:flex;min-width:0;padding-right:12px;overflow:auto hidden;scrollbar-width:none;align-items:flex-end}
+.cwin .tabrail::-webkit-scrollbar{display:none}
+.cwin .tab{position:relative;height:26px;flex:0 1 200px;min-width:86px;margin-right:-12px;display:flex;align-items:center;padding:0 22px 0 20px;box-sizing:border-box;color:#000;font-size:12px;white-space:nowrap}
 .cwin .tab.x:before{content:"";position:absolute;inset:0;z-index:0;
   background:linear-gradient(#ffffffd9,#f2f6fbf0 60%,#eaf0f7);border:1px solid #6d7c91;border-bottom:0;border-radius:5px 5px 0 0;
   clip-path:polygon(0 100%,11px 0,calc(100% - 11px) 0,100% 100%);transform:perspective(40px) rotateX(0deg);
@@ -29,7 +31,7 @@
 .cwin .tab .tx:hover{background:#d2534d}
 .cwin .tab .tx:hover svg path{stroke:#fff}
 .cwin .tab.fg{z-index:3}
-.cwin .newtab{position:relative;width:32px;height:20px;margin:0 0 3px 16px;flex:none}
+.cwin .newtab{position:relative;width:32px;height:20px;margin:0 0 3px 4px;flex:none}
 .cwin .newtab:hover{filter:brightness(1.08)}
 .cwin .newtab svg{position:absolute;left:0;top:0}
 /* toolbar */
@@ -97,3 +99,15 @@ html.cwdrag{cursor:default;user-select:none}
 #bmlist a:hover{background:#e5ecf9}
 #bmlist a:active{color:#c00}
 #bmlist .sep{border-top:1px solid #ccc;margin:3px 0}
+
+@media(max-width:640px){
+ .cwin .tabs .tab{flex:0 1 156px;min-width:60px;padding:0 10px;margin-right:-9px}
+ .cwin .tabrail{padding-right:9px}
+ .cwin .tabrail:has(.tab:nth-child(4)) .tab img{display:none}
+ .cwin .tabrail:has(.tab:nth-child(4)) .tab[data-short] .tt{display:none}
+ .cwin .tabrail:has(.tab:nth-child(4)) .tab[data-short]::after{content:attr(data-short);position:relative;z-index:2;order:-1;flex:1;min-width:0;overflow:hidden;font-size:11px}
+ body.l-en .cwin .tabrail:has(.tab:nth-child(4)) .tab[data-short]::after{content:attr(data-short-en);font-size:10px}
+ .cwin .tabs .newtab{margin-left:3px}
+ .cwin .tab img,.cwin .tab .cw-throb{margin-right:2px}
+ .cwin .tab .tx{margin-left:1px}
+}
