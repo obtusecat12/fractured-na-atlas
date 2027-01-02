@@ -11,16 +11,8 @@
 #kcLocal .cf-slider{touch-action:none;cursor:pointer}
 #kcLocal .cf-iw{z-index:1;max-height:calc(100% - 46px);overflow:auto;padding-right:17px;box-shadow:2px 3px 5px #2226}
 #kcLocal .cf-iw img{float:none;margin:0;display:block}
-#kcLocal .cf-iw .kcShot{width:152px;height:114px;margin:4px 0}
-#kcLocal .cf-iw .kcShot.big{width:100%;height:auto}
 #kcLocal .kcX{position:absolute;top:2px;right:5px;text-decoration:none;font:bold 17px Arial}
 .kcText{padding:8px 10px;color:#333}
-.kcText small,.kcItem small,.kcCaption{color:#666}
-.kcItem,.kcStop{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #ddd}
-.kcItem.active,.kcItem:hover,.kcStop:hover{background:#e5ecf9}
-.kcItem i{width:18px;height:4px}
-.kcItem small,.kcStop img{margin-left:auto}
-.kcStop img{width:48px;height:36px}
 .kcPhotos{white-space:nowrap;overflow:auto;margin:5px 0}
 #kcLocal .kcPhotos img{width:62px;height:46px;object-fit:cover;margin-right:3px}
 #kcLocal .kcPhotos.large img{width:100%;height:auto;max-height:30vh;object-fit:contain}
@@ -42,15 +34,38 @@
 #kcLocal .cf-iw .kcPhotos.large button{width:100%}
 #kcLocal .cf-iw .kcX{width:15px;height:17px}
 #kcLocal .cf-iw:not(.scroll){overflow:visible}
-#kcLocal .cf-iw:has(.large,.big){overflow:auto}
-.kcSection{display:block;width:calc(100% - 20px);margin:12px auto 0;font:11px Arial;letter-spacing:.5px}
-.kcSection [data-k]:hover rect{opacity:.16}
+#kcLocal .cf-iw:has(.large){overflow:auto}
 body.collapsed #kcLocal .cf-list{display:none}
 body.collapsed #kcLocal{flex-direction:column}
 body.collapsed #kcLocal .kcToolbar{display:block;padding:4px}
 body.collapsed #kcLocal.expanded .cf-list{display:block;position:absolute;top:28px;bottom:0;z-index:4;background:white}
-.kcMini{display:none}
-@media(max-width:690px){
- .kcMini:not(:empty){display:block;position:absolute;right:28px;bottom:21px;width:min(52%,222px);border:1px solid white;box-shadow:0 1px 2px #0006}
- .kcMini .kcSection{width:100%;margin:0;display:block}
-}
+.kcText small,.kcCaption{color:#666}
+/* Oct 2009 left panel: Search Results / My Maps tabs, user-created map listing */
+.kcTabs{display:flex;gap:3px;padding:6px 6px 0;border-bottom:1px solid #6b90da;background:#fff}
+.kcTabs>*{padding:3px 9px 2px;border:1px solid #6b90da;border-bottom:0;border-radius:3px 3px 0 0;font-size:13px}
+.kcTabs b{background:#fff;position:relative;top:1px}
+#kcLocal .kcTabs button{background:#e5ecf9;text-decoration:none}
+#kcLocal a.kcDead{color:#00c;cursor:pointer}
+#kcLocal .kcCreate{font:13px Arial,sans-serif;padding:2px 7px;margin:2px 0 6px;color:#000}
+.kcMine p{margin:6px 0}
+.kcUcm{border-bottom:1px solid #eee}
+.kcGreen{color:#080;font-size:12px}
+.kcMy{padding:2px 10px 8px}
+.kcMy h2{font:bold 16px Arial,sans-serif;margin:2px 0 4px;color:#000}
+.kcMeta{font-size:12px;color:#676767;line-height:1.5}
+#kcLocal .kcMeta a{color:#00c}
+.kcStars{letter-spacing:-1px;font-size:13px}
+.kcStars i{font-style:normal;color:#ccc}
+.kcStars i.on{color:#fc0;text-shadow:0 0 1px #c90}
+.kcStars i.half{background:linear-gradient(90deg,#fc0 50%,#ccc 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kcDesc{margin:8px 0;font-size:13px;white-space:pre-wrap}
+.kcLinks{font-size:12px;padding:0 0 7px;border-bottom:1px solid #ccc}
+.kcFeat>div{display:flex;align-items:center;gap:5px;padding:3px 0;min-height:22px}
+.kcFeat>div.active{background:#e5ecf9}
+.kcIcon{display:inline-block;width:22px;height:22px;overflow:hidden;flex:none}
+.kcIcon svg{width:22px;height:22px}
+.kcSw svg{width:20px;height:14px;margin:4px 1px}
+.kcPush{transform:translate(-31%,-97%)!important;filter:none}
+.kcDir{font-size:12px;margin:5px 0 4px}
+#kcLocal .cf-iw .kcDesc{font-size:12px;margin:4px 0;max-width:250px}
+#kcLocal .cf-loc,#kcLocal .cf-loc:hover,#kcLocal .cf-loc:focus{border:0;background:none;box-shadow:none;outline:0;min-width:0;min-height:0;padding:0;border-radius:0}

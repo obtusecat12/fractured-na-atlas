@@ -40,8 +40,10 @@ window.KC09 = (function () {
     [0,'Underground Lake','地下湖 岩湖 水洞 台阶 subterranean lake water underground lake'],
     [0,'West Street','西街 石阶 巷子 门 遗迹 stairway tunnel passage street']
   ];
-  const surveyWords=[
-    ['金凯德地下城','大峡谷地下城','地下城','地下城地图','金凯德地下城地图','六层测绘图','kinkaid underground city','underground city','kinkaid map','kincaid underground city'],
+  // Room and level names people type. They find the park listing, and through it the
+  // user-created map; none of them is a separate Maps result.
+  const caveWords=[
+    ['金凯德地下城','大峡谷地下城','地下城','地下城地图','金凯德地下城地图','kinkaid underground city','underground city','kinkaid map','kincaid underground city'],
     ['地下城一层','金凯德一层','入口层','receiving galleries'],
     ['地下城二层','旧浴场廊','旧水廊','water galleries'],
     ['地下城三层','铜器室','东长廊','大殿','east gallery','great hall'],
@@ -49,15 +51,11 @@ window.KC09 = (function () {
     ['地下城五层','地下湖','岩湖','湖梯','underground lake','lake stairs'],
     ['地下城六层','下闸','lower gate']
   ];
-  docs[0].k.push(...surveyWords.flat());
-  function sheet(q){
-    const index=surveyWords.findIndex(row=>row.includes(String(q).trim().toLowerCase()));
-    return index===0?'all':Math.max(index,0);
-  }
+  docs[0].k.push(...caveWords.flat());
   function media(images) {
     const sizes = [84,78,78,87,79,83,89,63,119,115,59,60,105,108,75,95,108,88,53,86,109,97,69,87,314,88,88,80,100];
     photos.forEach(([index,title,terms],i)=>{
-      const d=docs[index], k=[...d.k.filter(word=>!surveyWords.slice(1).some(row=>row.includes(word))),...terms.split(' '),title.toLowerCase()];
+      const d=docs[index], k=[...d.k.filter(word=>!caveWords.slice(1).some(row=>row.includes(word))),...terms.split(' '),title.toLowerCase()];
       const bw=i===20||i===21, col=bw?'gray':[13,16,24].includes(i)?'green':'brown';
       images.push({id:'kc09_'+i,site:d.site,t:title+' - '+d.t,d:d.host,u:d.u+'images/kc'+i+'.jpg',
         src:'sites/kinkaid/photos/'+i+'.jpg',w:i===24?1024:718,h:i===24?772:537,tw:144,th:108,
@@ -69,5 +67,5 @@ window.KC09 = (function () {
     if (['arizona','亚利桑那','grand canyon','大峡谷','history','tours','1909','老照片','国家公园','national monument','探险'].includes(term)) return -1;
     return docs.findIndex(d=>d.k.includes(term)||term===d.host);
   }
-  return {docs,photos,media,find,sheet};
+  return {docs,photos,media,find};
 })();
