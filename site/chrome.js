@@ -47,6 +47,35 @@
   var strip = w.querySelector('.tabrail'), nt = w.querySelector('.newtab'), body = w.querySelector('.cwbody'), statE = w.querySelector('.cwstat');
   var omImg = w.querySelector('.omni img'), omH = w.querySelector('.omni .h'), omR = w.querySelector('.omni .r');
   var tabs = [], cur = null;
+  const display=omH.parentNode, editor=document.createElement('input');
+  editor.type='text';
+  editor.setAttribute('aria-label','Address or search');
+  editor.autocomplete='off';
+  editor.spellcheck=false;
+  editor.hidden=true;
+  editor.style.cssText='flex:1;min-width:0;border:0;padding:0;outline:0;background:white;color:black;font:inherit;user-select:text';
+  display.after(editor);
+  display.style.cursor='text';
+  display.onclick=function(){
+    display.hidden=true;
+    editor.hidden=false;
+    editor.value=omH.textContent?omH.textContent+omR.textContent:'';
+    editor.focus();editor.select();
+  };
+  editor.onblur=function(){editor.hidden=true;display.hidden=false};
+  editor.onkeydown=function(e){
+    e.stopPropagation();
+    if(e.isComposing)return;
+    if(e.key==='Escape'){editor.blur();return}
+    if(e.key!=='Enter')return;
+    e.preventDefault();
+    const q=editor.value.trim();
+    editor.blur();
+    if(!q)return;
+    const target=window.Coast09?.resolve(q);
+    if(target)openKCSection(api,target.site,target.hash);
+    else if(window.CW?.googleSearch)CW.googleSearch(q);
+  };
   function tabIconHtml(t) {
     if (t._loadState === 'wait') return '<span class="cw-throb wait">' + ico.throbWait + '</span>';
     if (t._loadState === 'load') return '<span class="cw-throb load">' + ico.throbLoad + '</span>';

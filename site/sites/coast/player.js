@@ -1,6 +1,6 @@
 // A self-contained timeline. Artwork is positioned in 1448 x 1086 stage units.
 window.mountCyclorama=function(root,place){
- const titles=['Across the Atlantic','Landfall','The Inlet','The Search','The Guide','Night Camp','The Spring','The Return','Florida Today'];
+ const titles=Coast09.scenes;
  const numbers='I II III IV V VI VII VIII IX'.split(' ');
  const art=name=>'../coast/art/'+name+'.webp';
  const sprite=(name,alt='')=>'<img draggable="false" src="'+art(name)+'" alt="'+alt+'">';
@@ -19,7 +19,7 @@ window.mountCyclorama=function(root,place){
  const $=id=>root.querySelector('#'+id), movie=$('movie'),menu=$('flashmenu');
  const slides=[...movie.querySelectorAll('.film img')];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let current=3,playing=false,loop=true,timer,ctx,master,ready=false,zoom=1,quality=2;
+ let current=location.hash?Number(location.hash.slice(-1))-1:3,playing=false,loop=true,timer,ctx,master,ready=false,zoom=1,quality=2;
  const life=new AbortController(),opts={signal:life.signal};
  function cue(){
    if(!ctx)return;
