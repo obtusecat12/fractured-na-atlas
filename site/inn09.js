@@ -13,6 +13,7 @@
   KC09.docs.forEach(({site,host,t,u},i)=>{
     sites[site]={host,title:t,kc:i,routes:{'index.html':u.slice(host.length)}};
   });
+  Coast09.docs.forEach(({site,host,t},coast)=>sites[site]={host,title:t,coast});
   // Follow in-site anchors even if the simulated browser already has the target tab.
   window.openKCSection=function(W,key,hash){
     const tab=W.openSite(key);
@@ -32,6 +33,10 @@
       frame.src = new URL('index.html', base).href;
       const tab = W.open({host, path:routes['index.html'], title, node:frame});
       const poiIndex = sites[key].kc;
+      if (sites[key].coast != null) {
+        tab.tab.dataset.short=Coast09.docs[sites[key].coast].short.slice(0,2);
+        tab.tab.dataset.shortEn=['Park','Inn','360','Log','Point','Files','Watch','Boat'][sites[key].coast];
+      }
       if (poiIndex != null) {
         tab.tab.dataset.short = ['洞窟','博物','温泉','百年'][poiIndex];
         tab.tab.dataset.shortEn = ['Cave','Mus.','Bath','100'][poiIndex];
@@ -53,15 +58,16 @@
         doc.addEventListener('click', event => {
           const a = event.target.closest('a[href]');
           if (!a || event.defaultPrevented) return;
-          if (a.id === 'map') {
+          if (a.id === 'map' || (a.id === 'reviews' && sites[key].coast != null)) {
             event.preventDefault();
             W.hide();
-            if (sites[key].kc != null) KCMap.open(sites[key].kc);
+            if (sites[key].coast != null) KCMap.coast(sites[key].coast,a.id==='reviews'?'reviews':'');
+            else if (sites[key].kc != null) KCMap.open(sites[key].kc);
             else Coulee.open(poi,true);
             return;
           }
-          const dest = a.getAttribute('href').match(/^\.\.\/(sunlakes|inn|spillway|kinkaid|kcmuseum|kcbaths|kc100)\/index\.html(#[a-z0-9-]+)?$/);
-          if (dest) {
+          const dest = a.getAttribute('href').match(/^\.\.\/([a-z0-9]+)\/index\.html(#[a-z0-9-]+)?$/);
+          if (dest && Object.hasOwn(sites,dest[1])) {
             event.preventDefault();
             openKCSection(W,dest[1],dest[2]);
           }

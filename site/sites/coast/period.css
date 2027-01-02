@@ -1,0 +1,179 @@
+html{min-height:100%}
+body{margin:0;padding:12px 0 32px;color:#282820;font:13px/1.48 Verdana,Arial,sans-serif;background:#eae8db}
+main{margin:auto;max-width:894px;background:#fff;border:1px solid #4c5044;box-shadow:1px 3px 10px #0006}
+header{text-align:center;padding:14px 8px 16px}
+header div{font:11px Arial;letter-spacing:2px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;line-height:1.05}
+h1{font-size:46px;margin:5px 0;letter-spacing:-1.4px}
+h2{margin:6px 0 11px;font-size:26px}
+h3{font:bold 13px Arial;margin:0;padding:5px 8px;color:#fff;background:#595745}
+h4{margin:0 0 12px;font-weight:normal}
+p{margin:0 0 13px}
+a,footer button{color:#164284;text-decoration:underline;cursor:pointer}
+a:hover,footer button:hover{color:#ab331b}
+nav{display:flex;font:bold 13px Arial;text-align:center}
+nav a{padding:8px 7px;flex:1;color:#fff;text-decoration:none;border:1px outset #fff6}
+nav a:hover,nav a[aria-current]{color:#fff4a6;text-decoration:underline;background:#0003}
+.strap{font:11px Verdana,Arial;text-align:center;padding:5px}
+.cols{display:grid;grid-template-columns:45% auto;gap:21px;padding:18px}
+.cols>div{min-width:0}
+aside{font:12px/1.6 Arial;background:#f7f6ef;border:1px solid #b8b6aa}
+aside div{padding:10px}
+aside a{display:inline-block;margin:3px 0}
+figure{margin:0 0 12px}
+figure img{display:block;width:100%;box-sizing:border-box;border:1px solid #696653;background:white;padding:3px}
+figcaption{font:italic 12px Georgia;margin:5px 0;text-align:center}
+.note,form{font-size:12px;background:#fffbe1;border:1px solid #d9c992;padding:9px;margin-top:15px}
+form b{display:block;margin-bottom:6px}
+label,output{display:inline-block;padding:3px}
+output{font-weight:bold}
+.next{text-align:right;margin-top:12px;font-weight:bold}
+footer{clear:both;text-align:center;padding:9px 5px;border-top:1px solid #aaa;font:11px/1.8 Verdana}
+footer button{font:inherit;padding:0;border:0;background:none}
+dialog{max-width:94%;border:1px solid #888;padding:9px;background:white;color:#111;font:13px Arial}
+dialog::backdrop{background:#000b}
+dialog>button{float:right}
+dialog img{display:block;clear:both;max-width:100%;max-height:73vh;margin:8px auto}
+dialog div{text-align:center}
+dialog span{padding:0 24px}
+/* The district's visitor site */
+.blackcypress{background:linear-gradient(#7b8763,#263d2b 420px) fixed}
+.blackcypress main{border:5px solid #f7f3dc;background:#fffef5}
+.blackcypress header{text-align:left;padding:19px 30px 21px;color:#fffce5;background:linear-gradient(107deg,#152c1c 50%,#637748);border-bottom:3px solid #c09d59;position:relative}
+.blackcypress header:after{content:'1937';font:italic 31px Georgia;letter-spacing:2px;border:5px double #ead599;color:#ead599;border-radius:50%;position:absolute;right:32px;top:12px;padding:24px 6px;transform:rotate(-9deg)}
+.blackcypress h1{font-weight:normal;text-shadow:2px 2px #102519;font-size:50px}
+.blackcypress header b{font:14px Georgia;letter-spacing:5px}
+.blackcypress nav,.blackcypress h3{background:linear-gradient(#647c3f,#344a23)}
+.blackcypress .strap{color:#4c4127;text-align:right;background:#e7dcba}
+.blackcypress .cols{grid-template-columns:185px auto;padding:12px;gap:16px}
+.blackcypress aside{background:#f1eed9}
+.blackcypress h2,.blackcypress a:not(nav a){color:#3e5625}
+.blackcypress figure img,.democracy figure img{object-fit:cover;height:295px;object-position:50% 51%}
+.blackcypress section{padding:0 6px}
+/* A small hotel on a shared hosting account */
+.ponceinn{background:repeating-linear-gradient(90deg,#5d2531,#5d2531 4px,#612934 4px,#612934 9px);font:16px/1.42 Georgia,serif}
+.ponceinn main{border:6px double #bc8c4b;max-width:798px;background:radial-gradient(ellipse at top,#fffdf0,#f7e8cd)}
+.ponceinn header,.ponceinn h2{color:#773040;font-style:italic}
+.ponceinn h1{font:italic bold 49px Georgia;text-shadow:1px 2px white}
+.ponceinn header b{letter-spacing:3px;color:#655337;font-weight:normal}
+.ponceinn nav{background:linear-gradient(#8a4c40,#592126);font:bold 16px Georgia;border-block:2px solid #c7a362}
+.ponceinn figure img{padding:6px;box-shadow:1px 3px 4px #664b3655}
+.ponceinn aside{background:transparent;text-align:center;border:0}
+.ponceinn aside div{padding:4px}
+.ponceinn aside br:last-of-type{display:none}
+.ponceinn aside a+br{display:inline!important}
+.ponceinn aside b:after{content:' • '}
+.ponceinn h3{color:#71313b;background:none;font:italic bold 18px Georgia;border-block:1px solid #c5a570}
+.ponceinn .note,.ponceinn form{font:14px/1.45 Georgia;border:1px dashed #91573a}
+.ponceinn footer{border-top:3px double #bca16b}
+/* Painted theatre marquee */
+.spring360{background:#163f47;color:#4b2b12;font:15px/1.42 'Times New Roman',serif}
+.spring360 main{background:#fff2cf;border:5px double #f7c766;max-width:772px}
+.spring360 header{background:radial-gradient(ellipse at bottom,#b7411a,#551406);color:#ffedb9;border-block:4px dotted #feda70}
+.spring360 h1{text-shadow:2px 3px #451709;font-style:italic;font-size:53px}
+.spring360 header b{color:#ffd681;font:23px Georgia;letter-spacing:4px}
+.spring360 .strap{font-weight:bold;background:#ffc74d}
+.spring360 nav,.spring360 h3{background:#1a5958}
+.spring360 .cols{grid-template-columns:auto 47%}
+.spring360 h2{color:#903008;font-size:31px}
+.spring360 figure img{padding:4px;border:3px double #87520c}
+.spring360 .note{font-size:14px;background:#ffdf91;border-color:#d19844}
+/* Volunteer notebook */
+.cypresslog{background:#e4e8de;font:13px/1.55 Verdana,sans-serif}
+.cypresslog main{max-width:766px;border:0;box-shadow:none;padding:9px}
+.cypresslog header{text-align:left;color:white;background:#4a6259;padding:22px}
+.cypresslog h1{font:normal 36px Georgia}
+.cypresslog header b{font:13px 'Courier New'}
+.cypresslog .strap{text-align:right;color:#676767;border-bottom:1px dotted}
+.cypresslog .cols,.harborhistory .cols{grid-template-columns:172px auto;gap:20px;padding:14px 7px}
+.cypresslog nav,.harborhistory nav{display:block;text-align:left;margin-bottom:18px}
+.cypresslog nav a,.harborhistory nav a{display:block}
+.cypresslog nav a{color:#454929;border:0;border-bottom:1px dotted #bbb;text-decoration:underline}
+.cypresslog nav a[aria-current]{background:#eeebcf}
+.cypresslog h3{background:#637757}
+.cypresslog aside{border:0;background:none}
+.cypresslog figure{float:right;width:51%;margin:0 0 12px 12px}
+.cypresslog h4{color:#82552f;font:bold 11px Verdana;text-transform:uppercase;letter-spacing:1px}
+.cypresslog h2{font:22px Georgia;color:#573c23}
+.cypresslog .note{clear:both;background:#eef4e2;border:none;border-left:4px solid #91a662}
+/* Civic portal */
+.democracy{background:linear-gradient(#8299b3,#cdd5dc 350px) fixed;color:#172943;font:14px/1.5 Arial}
+.democracy main{max-width:933px;border:1px solid #344860}
+.democracy header{background:linear-gradient(100deg,#102944,#315574);color:#fff;text-align:left;padding:20px 25px;border-bottom:4px solid #b08753}
+.democracy header b{color:#f1d9ab;font:12px Georgia;letter-spacing:3px}
+.democracy h1{font-weight:normal;font-variant:small-caps;letter-spacing:0;font-size:48px}
+.democracy nav{background:linear-gradient(#54789d,#254770 52%,#193858 53%,#325688)}
+.democracy .strap{background:#ede8d8;color:#703524;font-weight:bold}
+.democracy .cols{grid-template-columns:auto 190px;gap:15px;padding:13px}
+.democracy h2{font-weight:normal;border-bottom:1px solid #baa276;padding-bottom:6px}
+.democracy h3{background:#263f5a;border-bottom:2px solid #c2a979}
+.democracy aside{background:#ecf1f6}
+.democracy .note{background:#f5f5f5;border-color:#cacaca;border-left:5px solid #933d32}
+.democracy footer{background:#dde3ed}
+.democracy figure img{object-position:50% 55%;height:317px}
+.democracy[data-page=home] figure img{height:auto;padding:0}
+.democracy[data-page=home] figure{float:left;width:61%;margin:2px 15px 9px 0}
+/* Finding aid */
+.harborhistory{background:#dedad1;font:16px/1.4 Georgia,serif}
+.harborhistory main{max-width:827px;box-shadow:none;padding:8px;background:#fffef9}
+.harborhistory header{text-align:left;border-block:4px double #826945;color:#3d2f21}
+.harborhistory header div{font:small-caps 19px Georgia}
+.harborhistory header b{font:12px Courier,monospace}
+.harborhistory .strap{text-align:right;background:#e4dfd2}
+.harborhistory nav a,.harborhistory h3{color:white;background:#6a5941;border-bottom:1px solid #ada08a}
+.harborhistory nav a[aria-current]{background:#433321}
+.harborhistory figure{width:75%;margin:0 auto 15px}
+.harborhistory figure img{background:#e9e5da;padding:7px}
+.harborhistory .note{font:13px/1.45 Courier;background:#f1ecdf;border:0}
+/* Local hobbyist and launch operator */
+.globewatch{background:#051128;color:#111;font:14px/1.45 Arial}
+.globewatch main{max-width:758px;border:4px ridge #999}
+.globewatch header{background:#061c43;color:#ffe899;text-align:left;padding:12px 20px}
+.globewatch h1{font:bold italic 42px Arial;text-shadow:2px 2px #000}
+.globewatch header b{color:white}
+.globewatch nav,.globewatch h3{background:#194682}
+.globewatch .cols{grid-template-columns:auto 47%}
+.globewatch h2{color:maroon;font:bold 23px Arial}
+.globewatch .note{background:#ffc;border-color:#998800}
+.globewatch .strap{font:12px 'Courier New';border-top:1px solid #777}
+.pierlaunch{background:linear-gradient(#2c88b3,#b8e4ee 380px) fixed;font:14px/1.45 Arial}
+.pierlaunch main{border:6px solid #fff;max-width:808px}
+.pierlaunch header{background:linear-gradient(#abdbe6,#f9ffff);color:#003b60;padding:12px}
+.pierlaunch header b{color:#ab2412;font:bold 18px Arial;letter-spacing:7px}
+.pierlaunch h1{font:bold italic 56px/1 Georgia;text-shadow:2px 2px white}
+.pierlaunch nav,.pierlaunch h3{background:linear-gradient(#c1553b,#942708)}
+.pierlaunch .strap{color:#fff;background:#004370}
+.pierlaunch h2{color:#015587;font-style:italic}
+.pierlaunch figure img{border:4px solid #155177;padding:2px}
+.pierlaunch aside{background:#e4f4fa}
+.pierlaunch .note{background:#ecf8ff;border-color:#89b6d4}
+@media(max-width:660px){
+ body{padding:0}
+ body main .cols{display:flex;flex-direction:column;gap:12px;padding:10px}
+ .blackcypress .cols,.ponceinn .cols,.pierlaunch .cols{flex-direction:column-reverse}
+ .blackcypress header:after{display:none}
+ body main header h1{font-size:34px!important}
+ body main header b{letter-spacing:1px!important}
+ nav a{font-size:12px;padding:8px 3px}
+ body main .cols figure{float:none!important;width:auto!important;margin:0 0 12px!important}
+ body main .cols figure img{height:auto}
+ .cypresslog nav,.harborhistory nav{display:flex;flex-wrap:wrap}
+ .cypresslog .cols>div:first-child aside,.harborhistory .cols>div:first-child aside{display:none}
+ .cypresslog .cols>div:first-child>h3{display:none}
+}
+@media print{
+ body,body main{background:white!important;color:black;box-shadow:none;border:0}
+ header,header b{color:#111!important}
+ nav,aside,.next,footer button,figcaption a{display:none}
+ body main .cols{display:block}
+ figure{max-width:4in}
+}
+details{clear:both;border-top:1px dotted #ac9982;padding:8px 14px;font:12px Verdana,Arial;color:#2c302c}
+summary{cursor:pointer;color:#163e78;text-decoration:underline}
+details article{margin:16px auto;max-width:505px;padding:5%;background:#f8f5e8;border:1px solid #c2bba6;box-shadow:2px 2px 4px #0003;font:14px/1.45 'Courier New',monospace}
+details h2{font: bold 19px 'Courier New',monospace!important;letter-spacing:1px}
+details table{border-collapse:collapse;width:100%;margin:18px 0}
+details td{border:1px solid #8a8579;padding:5px}
+details tr:first-child{font-weight:bold}
+details button{margin-top:20px}
+@media print{.paper main>:not(details),details summary,details button{display:none}details article{box-shadow:none}}

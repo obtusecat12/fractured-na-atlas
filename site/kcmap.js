@@ -5,7 +5,7 @@
 window.KCMap=(function(){
   'use strict';
   const $=id=>document.getElementById(id),T=(z,e)=>LANG.mode()==='en'?e:z;
-  const {aerial}=KCSurface;
+  let surface=KCSurface, aerial=surface.aerial, catalog=KC09, coast=null;
   const root=$('body').appendChild(document.createElement('section'));
   root.hidden=true;root.id='kcLocal';root.dataset.nolang='';
   const pin=$('mappane').appendChild(document.createElement('button'));
@@ -13,22 +13,22 @@ window.KCMap=(function(){
   const geo=()=>D.projFwd([-111.891,36.066]);
   let active=-1,layer='map',mode='search',tab='results',observer,view,zoomLocal,transform,frame,labels=false,language;
   // Local listings in result order: doc index, marker position on the 1536 x 1024 grid.
-  const results=[[0,741,686],[1,759,669],[2,798,650],[3,775,679]];
+  let results=[[0,741,686],[1,759,669],[2,798,650],[3,775,679]];
   const letter=i=>'ABCD'[results.findIndex(r=>r[0]===i)];
   const spot=i=>results.find(r=>r[0]===i).slice(1);
-  const address=['Desert View Dr, Grand Canyon, AZ 86023','Rim Station, Caverns Rd, Grand Canyon, AZ','Caverns Rd, Kinkaid Junction, AZ','Rim Station, Caverns Rd, Grand Canyon, AZ'];
-  const phone=['(928) 638-7888','(928) 638-7912','(928) 555-0148',''];
-  const hours=['8 am – 6 pm','9 am – 5 pm','8 am – 8 pm','9 am – 5 pm'];
-  const photos=[[8,9,10,11,18,19,16,25,26,27,28],[0,1,2,3,4,5,6,7],[24,12,13,14,15,17],[20,21,22,23]];
-  const src=id=>'sites/kinkaid/photos/'+id+'.jpg';
+  let address=['Desert View Dr, Grand Canyon, AZ 86023','Rim Station, Caverns Rd, Grand Canyon, AZ','Caverns Rd, Kinkaid Junction, AZ','Rim Station, Caverns Rd, Grand Canyon, AZ'];
+  let phone=['(928) 638-7888','(928) 638-7912','(928) 555-0148',''];
+  let hours=['8 am – 6 pm','9 am – 5 pm','8 am – 8 pm','9 am – 5 pm'];
+  let photos=[[8,9,10,11,18,19,16,25,26,27,28],[0,1,2,3,4,5,6,7],[24,12,13,14,15,17],[20,21,22,23]];
+  const src=id=>(coast?'sites/coast/':'sites/kinkaid/photos/')+id+'.jpg';
   const btn=(cmd,txt,cl='')=>'<button type="button" data-k="'+cmd+'" class="'+cl+'">'+txt+'</button>';
   const dead=txt=>'<a href="#" class="kcDead">'+txt+'</a>';
-  const name=i=>T(KC09.docs[i].zh,KC09.docs[i].t);
+  const name=i=>T(catalog.docs[i].zh,catalog.docs[i].t);
   const get=s=>root.querySelector(s);
 
   // The user map. Written by its owner in English; the UI around it follows the page language.
   // Line styles are the My Maps defaults of the time: 5 px, 45% opacity (KML 73ffffff alpha).
-  const MY={
+  let MY={
     title:'Kinkaid Caverns - passages (approx)',user:'canyoncrawler78',views:'1,187',ratings:4,stars:3.5,
     created:['2008年3月14日','Mar 14, 2008'],updated:['2009年10月3日','Oct 3, 2009'],
     desc:'Drew this from memory after doing both tours in summer \'07, plus the little map on the back of the park brochure. NOT to scale, lines are approximate!! The cave is way down below the rim so dont go looking for it on the surface lol. Part past the gate is closed, thats just what the ranger told us. Corrections welcome.',
@@ -59,9 +59,21 @@ window.KCMap=(function(){
     const full=Math.round(n*2)/2;
     return '<span class="kcStars" title="'+n+'">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=full?'on':i-.5===full?'half':'')+'">★</i>').join('')+'</span>';
   }
+  const coastPins=CoastMaps.map(r=>{
+    const b=$('mappane').appendChild(document.createElement('button'));
+    b.className='coastPin';b.hidden=true;b.innerHTML=marker('A');
+    const d=r.catalog.docs[0];b.title=d.t+' · '+d.zh;
+    b.onclick=()=>open(0,false,'map',null,r);
+    return b;
+  });
   function draw(){
     if(!D.projFwd)return;
     const [x,y]=S.t.apply(geo());
+    coastPins.forEach((el,j)=>{
+      const [px,py]=S.t.apply(D.projFwd(CoastMaps[j].geo));
+      el.hidden=active>=0||S.t.k<1.9;
+      el.style.left=px+'px';el.style.top=py+'px';
+    });
     pin.hidden=active>=0||S.t.k<1.9;
     pin.style.left=x+'px';pin.style.top=y+'px';
     if(active>=0&&language!==LANG.mode())mount();
@@ -75,18 +87,20 @@ window.KCMap=(function(){
   }
   function regional(){
     leave();$('q').value='';buildSidebar('');
-    const [x,y]=geo(),k=Math.max(2.2,S.base0*12);
+    const [x,y]=coast?D.projFwd(coast.geo):geo(),k=Math.max(2.2,S.base0*12);
     sel.call(zoom.transform,d3.zoomIdentity.translate(S.w/2,S.h/2).scale(k).translate(-x,-y));
   }
-  function open(i,map,type='map',section){
+  function open(i,map,type='map',section,region=null){
     dismiss();
-    if(!Number.isInteger(i)||!KC09.docs[i])i=0;
+    coast=region;
+    ({results,address,phone,hours,photos,MY,reviews,order,catalog,surface,aerial}=coast||original);
+    if(!Number.isInteger(i)||!catalog.docs[i])i=0;
     Coulee.leave();closeInfo();$('tip').hidden=true;$('linkbox').hidden=true;
     if(window.GM09&&GM09.isDirectionsOpen())GM09.showFactions();
-    parkStop=i===0?KC09.guideStop($('q').value):0;
+    parkStop=!coast&&i===0?KC09.guideStop($('q').value):0;
     active=i;labels=false;layer=['sat','ter'].includes(type)?type:'map';
     mode=map?'mymap':'search';tab='results';item=-1;
-    if(!$('q').value||KC09.find($('q').value)<0)$('q').value=name(i);
+    if(coast||!$('q').value||KC09.find($('q').value)<0)$('q').value=name(i);
     mount();
     if(mode==='search'&&['place','reviews'].includes(section))detail(active,section==='reviews');
   }
@@ -95,12 +109,12 @@ window.KCMap=(function(){
       id===tab?'<b>'+txt+'</b>':btn('tab:'+id,txt)).join('')+'</div>';
   }
   // Route stops in surface order: junction, station, lift, exhibit, baths.
-  const order=[4,0,1,3,2];
-  const point=i=>i===4?KCSurface.drive[0]:spot(i);
-  const stopName=i=>i===4?T('金凯德路口停车场','Kinkaid Junction parking'):name(i);
+  let order=[4,0,1,3,2];
+  const point=i=>i===4?(coast?coast.parking:KCSurface.drive[0]):spot(i);
+  const stopName=i=>i===4?(coast?T('公共停车场','Public parking'):T('金凯德路口停车场','Kinkaid Junction parking')):name(i);
   let route=null,parkStop=0;
   function itinerary(from,to){
-    const sections=[
+    const sections=coast?coast.sections:[
       [4,0,[...KCSurface.drive.slice(0,7),spot(0)],T('在路口停车，搭免费接驳车沿 Caverns Rd 到游客站。','Park at the junction. Take the free Caverns Rd shuttle to the visitor station.'),T('在游客站搭返程接驳车到路口停车场。','Take the return shuttle from the visitor station to junction parking.')],
       [0,1,[spot(0),[749,680],spot(1)],T('穿过游客站前院，到达电梯入口。','Cross the station forecourt to the elevator entrance.'),T('穿过前院，沿停车场标志走到游客站。','Cross the forecourt toward the parking signs at the visitor station.')],
       [1,3,[spot(1),spot(3)],T('从电梯口沿东侧步道走到百年展入口。','Follow the east walk from the elevator to the centennial entrance.'),T('沿步道向西返回游客站电梯口。','Follow the walk west to the station elevator.')],
@@ -110,12 +124,12 @@ window.KCMap=(function(){
     const parts=sections.slice(Math.min(a,b),Math.max(a,b));
     if(reverse)parts.reverse();
     const steps=parts.map(([u,v,pts,out,back])=>{
-      const meters=pts.slice(1).reduce((s,[x,y],j)=>s+8*Math.hypot(x-pts[j][0],y-pts[j][1]),0);
-      return {pts:reverse?pts.slice().reverse():pts,text:reverse?back:out,meters,minutes:u===4?5:Math.ceil(meters/(v===2?57:78))};
+      const meters=pts.slice(1).reduce((s,[x,y],j)=>s+(coast?coast.meters:8)*Math.hypot(x-pts[j][0],y-pts[j][1]),0);
+      return {pts:reverse?pts.slice().reverse():pts,text:coast?T(...(reverse?back:out)):reverse?back:out,meters,minutes:coast?Math.ceil(meters/70):u===4?5:Math.ceil(meters/(v===2?57:78))};
     });
     const lift=T('博物馆在地下一层，乘电梯往返，路线图只标到地面入口。','Use the elevator for the Level 1 museum. The map shows the surface entrance.');
-    return {from,to,steps,pts:steps.flatMap(s=>s.pts),lift:from===1||to===1?lift:'',
-      bus:from===4||to===4,meters:steps.reduce((s,r)=>s+r.meters,0),minutes:steps.reduce((s,r)=>s+r.minutes,0)};
+    return {from,to,steps,pts:steps.flatMap(s=>s.pts),lift:!coast&&(from===1||to===1)?lift:'',
+      bus:!coast&&(from===4||to===4),meters:steps.reduce((s,r)=>s+r.meters,0),minutes:steps.reduce((s,r)=>s+r.minutes,0)};
   }
   const distance=m=>LANG.mode()==='en'?(m>300?(m/1609.344).toFixed(1)+' mi':Math.round(m/.3048/10)*10+' ft'):(m>=1000?(m/1000).toFixed(1)+' 公里':Math.round(m/10)*10+' 米');
   function directions(){
@@ -185,11 +199,11 @@ window.KCMap=(function(){
     }else{
       html+=heading(T('搜索结果','Results')+' <small>1 - 4</small>');
       for(const [i] of results){
-        const d=KC09.docs[i];
+        const d=catalog.docs[i];
         html+='<div class="cf-row '+(active===i?'active':'')+'">'+marker(letter(i))+'<div><b>'+btn('detail:'+i,name(i))+'</b><br>'+rating(i)+'<br>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+
           '<br><small>'+hours[i]+'</small><br>'+btn('site:'+i,d.host,'kcSite')+' - '+btn('detail:'+i,T('更多信息','More info')+' &raquo;')+'</div><img data-k="detail:'+i+'" src="'+src(photos[i][i===3?3:1])+'" alt=""></div>';
       }
-      html+='<div class="kcText">'+guideLink(0)+'</div>';
+      if(!coast)html+='<div class="kcText">'+guideLink(0)+'</div>';
       html+=heading(T('用户创建的地图','User-created maps'))+'<div class="kcText kcUcm"><b>'+btn('mymap',MY.title)+'</b><br><small>'+MY.desc.slice(0,96)+' ...</small><br><span class="kcGreen">'+T('作者：','By ')+MY.user+' · '+T(MY.views+' 次查看',MY.views+' views')+'</span></div>';
     }
     get('.cf-list').innerHTML=html+'<div class="cf-foot">'+btn('regional','« '+T('返回大地图','Regional map'))+'</div>';
@@ -241,10 +255,11 @@ window.KCMap=(function(){
     if(layer==='sat'&&mode==='search')focus([768,512],Math.max(w/1536,h/1024));
     else if(mode==='mymap'){
       // Fit the passages, leaving the Gazette guess off-screen until the user zooms out.
-      const pts=MY.items.slice(0,-1).flatMap(r=>r[3]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+      const pts=(coast?MY.items:MY.items.slice(0,-1)).flatMap(r=>r[3]),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
       const [a,b,c,d]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
       focus([(a+b)/2,(c+d)/2],Math.min((w-80)/(b-a),(h-90)/(d-c)));
     }
+    else if(coast)focus(spot(active),Math.min(1.75,w/460));
     else focus([768,676],Math.max(1.15,Math.min(2.7,w/390)),!get('#kcPlace').hidden);
   }
   function base(v){
@@ -255,8 +270,8 @@ window.KCMap=(function(){
     map.querySelectorAll('.cf-mt').forEach(b=>{const on=b.dataset.k==='layer:'+v;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
     if(v==='sat'&&!aerial.src){
       aerial.onload=schedule;
-      aerial.onerror=()=>{if(active>=0&&layer==='sat')base('map')};
-      aerial.src='sites/kinkaid/rim.jpg';
+      aerial.onerror=ev=>{if(ev.target===aerial&&active>=0&&layer==='sat')base('map')};
+      aerial.src=coast?'sites/coast/'+coast.key+'.jpg':'sites/kinkaid/rim.jpg';
     }
     schedule();
   }
@@ -273,7 +288,7 @@ window.KCMap=(function(){
     b.innerHTML=btn('hide','×','kcX')+html;b.hidden=false;b.scrollTop=0;schedule();
   }
   // Fictional local reviews, newest first, as of October 2009.
-  const reviews=[
+  let reviews=[
     [
       [5,'Sep 27, 2009','Jim P.', '留点力气爬回来','Save some steam for the trip up','下湖梯时我数了几段台阶，回程就顾不上数了。导游把灯关了一分钟，还听得见对岸的水声。','I counted the first few flights down to the lake. Lost interest in counting on the way up! Our guide turned the lights out for a minute and you could hear water clear across the room.'],
       [3,'Aug 16, 2009','flagstaffmom','十点停车场就满了','Lot full by ten','在岔路口坐了免费班车。到窗口时，上午的票已经卖完了。孩子们倒是很喜欢博物馆。','We took the free bus from the junction. By the time we got to the window the morning tours were sold out. Kids liked the museum though.'],
@@ -297,6 +312,7 @@ window.KCMap=(function(){
       [4,'Apr 12, 2009','Ruth','那份报纸','The newspaper','祖父以前给我们念过那篇报道。这是我头一回看到整张报纸的版面。','Grandpa used to read that story to us. First time I’ve seen what the whole newspaper page looked like.']
     ]
   ];
+  const original={results,address,phone,hours,photos,MY,reviews,order,catalog,surface,aerial};
   let detailMode='';
   function rating(i){
     const rows=reviews[i],n=rows.length,avg=rows.reduce((sum,r)=>sum+r[0],0)/n;
@@ -312,13 +328,13 @@ window.KCMap=(function(){
     if(i!==active||get('#kcPlace').hidden||root.classList.contains('expanded'))place(i);
     detailMode=jump?'reviews':'place';
     for(const el of root.children)el.inert=true;
-    const page=document.createElement('article'),d=KC09.docs[i],ids=photos[i];
+    const page=document.createElement('article'),d=catalog.docs[i],ids=photos[i];
     page.className='cf-page kcDetail';
-    const thumb=n=>btn('enlarge:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">');
+    const thumb=n=>btn('enlarge:'+n,'<img src="'+src(n)+'" alt="'+catalog.photos[n][1]+'">');
     const back=btn('return',T('返回地图','Back to map'));
     const gallery='<h2>'+T('照片','Photos')+' ('+ids.length+')</h2><div class="cf-strip">'+ids.slice(1).map(thumb).join('')+'</div>';
     const overview=btn('detail:'+i,T('查看地点详情和照片','View place details and photos'));
-    const category=T(['国家纪念地','考古博物馆','温泉浴场','历史展览'][i],['National monument','Archaeological museum','Hot springs','Historical exhibit'][i]);
+    const category=coast?T(d.short,d.category):T(['国家纪念地','考古博物馆','温泉浴场','历史展览'][i],['National monument','Archaeological museum','Hot springs','Historical exhibit'][i]);
     page.innerHTML='<div class="kcBar">« '+back+' &nbsp; | &nbsp; '+name(i)+'</div>'+
       '<div class="cf-grid"><div><div class="cf-summary"><div class="cf-photo">'+thumb(ids[0])+'</div>'+
       '<h1>'+name(i)+'</h1>'+address[i]+'<br>'+(phone[i]?phone[i]+' &nbsp; ':'')+btn('site:'+i,d.u,'kcSite')+
@@ -354,23 +370,24 @@ window.KCMap=(function(){
     openKCSection(CW,'kinkaid','#level-'+(1+Math.floor(stop/3))+'-'+(1+stop%3));
   }
   function guideLink(i){
+    if(coast)return btn('mymap',MY.title);
     const stop=[parkStop,1,5,6][i];
     return btn('guide:'+stop,T('六层地下城导览','Guide to the six levels')+(stop?T(' · 第 '+(stop+1)+' 站',' · Stop '+(stop+1)):''));
   }
   function place(i){
     active=i;$('q').value=name(i);root.classList.remove('expanded');list();
-    const d=KC09.docs[i],[x,y]=spot(i);
+    const d=catalog.docs[i],[x,y]=spot(i);
     bubble(x,y,'<b>'+btn('detail:'+i,name(i))+'</b><br><small>'+(LANG.mode()==='en'?d.zh:d.t)+'</small><div>'+rating(i)+'</div><div>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+'</div>'+btn('site:'+i,d.u,'kcSite')+
-      '<div>'+guideLink(i)+'</div><div class="kcPhotos">'+photos[i].map(n=>btn('photo:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">')).join('')+'</div><div class="kcCaption"></div>'+
+      '<div>'+guideLink(i)+'</div><div class="kcPhotos">'+photos[i].map(n=>btn('photo:'+n,'<img src="'+src(n)+'" alt="'+catalog.photos[n][1]+'">')).join('')+'</div><div class="kcCaption"></div>'+
       '<div class="kcDir">'+T('路线：','Directions: ')+btn('to:'+i,T('到这里','To here'))+' - '+btn('from:'+i,T('从这里出发','From here'))+' · '+btn('detail:'+i,T('更多信息','more info')+' &raquo;')+'</div>'+
-      KC09.docs.map((d,j)=>i===j?'':btn('pick:'+j,letter(j)+' '+T(['国家纪念地','博物馆','温泉','百年展'][j],['Monument','Museum','Baths','Exhibit'][j]))).filter(Boolean).join(' - '));
-    focus([x,y],Math.max(1.9,Math.min(3.5,view.clientWidth/300)),true);
+      catalog.docs.map((d,j)=>i===j?'':btn('pick:'+j,letter(j)+' '+(coast?T(d.short,d.category):T(['国家纪念地','博物馆','温泉','百年展'][j],['Monument','Museum','Baths','Exhibit'][j])))).filter(Boolean).join(' - '));
+    focus([x,y],Math.max(coast?1.15:1.9,Math.min(3.5,view.clientWidth/(coast?550:300))),true);
   }
   function feature(j,at){
     item=j;root.classList.remove('expanded');list();
     const [type,title,text,pts]=MY.items[j];
     const mid=at||(type==='pin'?pts[0]:pts[Math.floor(pts.length/2)]);
-    const stop=[0,8,7,12,14,5,17][j];
+    const stop=coast?undefined:[0,8,7,12,14,5,17][j];
     const guide=stop===undefined?'':'<div class="kcDir">'+btn('guide:'+stop,T('公园导览 · 第 '+(stop+1)+' 站','Park guide · Stop '+(stop+1)))+'</div>';
     bubble(mid[0],mid[1],'<b>'+title+'</b><div class="kcDesc">'+text+'</div>'+guide,type==='pin'?10:0,type==='pin'?48:17);
     const t=transform,w=view.clientWidth,h=view.clientHeight,[sx,sy]=[mid[0]*t.k+t.x,mid[1]*t.k+t.y];
@@ -392,7 +409,7 @@ window.KCMap=(function(){
   function schedule(){if(view&&!frame)frame=requestAnimationFrame(()=>{frame=0;if(view)paint()})}
   function drawTile(c,w,h,ratio,{x,y,k},layer,mini){
     c.setTransform(ratio*k,0,0,ratio*k,ratio*x,ratio*y);
-    KCSurface.surface(c,k,layer);
+    surface.surface(c,k,layer);
     c.setTransform(ratio,0,0,ratio,0,0);c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
     const occupied=mini?[[w/2-11,h/2-35,w/2+11,h/2]]:[[w-219,0,w,35],[0,0,64,252]];
     // Label type after the 2009 tiles: Arial, white halo, colour by feature class.
@@ -425,7 +442,7 @@ window.KCMap=(function(){
       const a=+el.dataset.x*k+x,b=+el.dataset.y*k+y;
       el.style.left=a+'px';el.style.top=b+'px';occupied.push([a-11,b-35,a+11,b]);
     }
-    if(layer!=='sat'||labels)for(const [u,v,t,kind,min,deg] of KCSurface.labels){
+    if(layer!=='sat'||labels)for(const [u,v,t,kind,min,deg] of surface.labels){
       if(k>=min)label(u*k+x,v*k+y,t,kind,deg);
     }
   }
@@ -461,7 +478,7 @@ window.KCMap=(function(){
     get('.cf-knob').style.top=87*(1-Math.log(k/lo)/Math.log(hi/lo))+'px';
     for(const [i,el] of Array.from(get('.cf-scale').children).entries()){
       const units=i?[10,20,50,100,200,500,1000,2000,5000]:[50,100,200,500,1000,2000,5280,10560];
-      const px=k*(i?1:.3048)/8,d=units.filter(n=>n*px<=103).pop()||units[0];
+      const px=k*(i?1:.3048)/(coast?coast.meters:8),d=units.filter(n=>n*px<=103).pop()||units[0];
       el.style.width=(d*px)+'px';el.textContent=i?(d>=1000?d/1000+' km':d+' m'):(d>=5280?d/5280+' mi':d+' ft');
     }
   }
@@ -504,7 +521,7 @@ window.KCMap=(function(){
     if(a==='enlarge'){
       const box=get('.kcFull');
       box.hidden=false;
-      box.innerHTML='<img src="'+src(+b)+'" alt="">'+KC09.photos[+b][1]+' &nbsp; '+btn('shrink',T('关闭','Close'));
+      box.innerHTML='<img src="'+src(+b)+'" alt="">'+catalog.photos[+b][1]+' &nbsp; '+btn('shrink',T('关闭','Close'));
       return scrollToSection(box);
     }
     if(a==='shrink'){get('.kcFull').hidden=true;return}
@@ -521,7 +538,7 @@ window.KCMap=(function(){
     if(a==='back')show('search');
     if(a==='item')feature(+b);
     if(a==='hide'){get('#kcPlace').hidden=true}
-    if(a==='site'){CW.show();CW.openSite(KC09.docs[+b].site)}
+    if(a==='site'){CW.show();CW.openSite(catalog.docs[+b].site)}
     if(a==='pick'){if(mode!=='search'){mode='search';tab='results';markers()}place(+b)}
     if(a==='layer'){get('#kcPlace').hidden=true;base(b)}
     if(a==='photo'){
@@ -529,7 +546,7 @@ window.KCMap=(function(){
       if(row){
         const big=row.classList.toggle('large');
         for(const el of row.children)el.hidden=big&&el!==cmd;
-        get('.kcCaption').textContent=big?KC09.photos[+b][1]:'';
+        get('.kcCaption').textContent=big?catalog.photos[+b][1]:'';
         row.scrollLeft=0;
       }
       const box=get('#kcPlace');focus([+box.dataset.x,+box.dataset.y],transform.k,true);
@@ -547,11 +564,13 @@ window.KCMap=(function(){
   const hint=document.createElement('a');hint.href='#';hint.innerHTML=B('金凯德洞窟','Kinkaid Caverns');
   hint.onclick=e=>{e.preventDefault();$('q').value='';open(0)};$('hint').append(' · ',hint);
   const q=new URLSearchParams(location.search);
-  if(q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
+  const region=CoastMaps.find(r=>q.get('place')===r.key);
+  if(region||q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
     document.querySelectorAll('.cwin').forEach(w=>w._cwApi?.hide());
-    open(Number(q.get('poi')||0),q.get('mymap')==='1',q.get('layer'),q.get('view'));
+    open(Number(q.get('poi')||0),q.get('mymap')==='1',q.get('layer'),q.get('view'),region);
+    if(region&&q.get('web')==='1'){CW.show();CW.openSite(catalog.docs[active].site)}
     if(q.has('from')&&q.has('to'))startRoute(+q.get('from'),+q.get('to'));
-    else if(/^[1-6]-[1-3]$/.test(q.get('guide'))){CW.show();openKCSection(CW,'kinkaid','#level-'+q.get('guide'))}
+    else if(!region&&/^[1-6]-[1-3]$/.test(q.get('guide'))){CW.show();openKCSection(CW,'kinkaid','#level-'+q.get('guide'))}
   },50));
-  return {draw,open,leave,openGuide,reviewCount:i=>reviews[i].length,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)+(mode==='route'?'&from='+route.from+'&to='+route.to:'')+(detailMode?'&view='+detailMode:'')};
+  return {coast:(i,section)=>open(i%4,false,'map',section,CoastMaps[i>>2]),draw,open,leave,openGuide,reviewCount:i=>original.reviews[i].length,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place='+(coast?coast.key:'kinkaid')+'&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)+(mode==='route'?'&from='+route.from+'&to='+route.to:'')+(detailMode?'&view='+detailMode:'')};
 })();
