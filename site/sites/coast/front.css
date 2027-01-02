@@ -35,7 +35,7 @@
 .three .sidebar>img{width:2.5cqw}
 .three nav{display:block;background:none;text-align:left;margin-bottom:2.2cqw}
 .three nav a{display:block;white-space:nowrap;color:#fff;border:2px outset #5d8736;border-radius:5px;margin:.4cqw 0 .75cqw;padding:.86cqw .2cqw;font:bold 1.85cqw Arial;text-shadow:1px 1px 2px black;background:linear-gradient(#668344,#214607 35%,#133601);box-shadow:1px 2px 2px #0006}
-.three nav a:before{content:'▶';color:gold;font-size:1.1cqw;margin:0 .8cqw}
+.three nav a:before{content:'';display:inline-block;border-left:.82cqw solid gold;border-block:.65cqw solid transparent;margin:0 .8cqw}
 .three h3{font:bold 2.25cqw Georgia}
 .three .warn{float:left;width:4cqw;margin-right:1cqw}
 .three .badge{display:block;margin:auto auto 1cqw;width:12cqw;clip-path:ellipse(48% 46%)}
@@ -194,4 +194,118 @@
  .pierlaunch .front aside{margin:9px auto;width:70%;font-size:16px}
  .snaps img{height:26cqw}
  .front .pair h2,.front .three h2,.front .news h2{font-size:17px}
+}
+
+/* Article views retain the frames and side columns of the parent site. */
+.inside header .brand{display:contents;color:inherit;text-decoration:none}
+.inside header .brand>img:only-child{display:block;width:100%}
+.front .pair>*,.front .three>*{min-width:0}
+.inside .leafLinks{display:flex;gap:.8em;justify-content:space-between;clear:both;margin:1em 0 .5em;padding-top:.6em;border-top:1px dotted;font:bold 12px/1.3 Arial}
+.inside .leafLinks a:last-child{text-align:right}
+.inside .note{clear:both;line-height:1.45;text-align:left}
+.inside figure img{height:auto}
+.inside form output{white-space:nowrap}
+.inside nav a[aria-current]{text-decoration:underline;box-shadow:inset 1px 2px 5px #0006}
+.inside .note,.inside figcaption,.inside .leafLinks,.inside form{font-size:clamp(12px,1.5cqw,14px)}
+.inside dialog img{max-height:66vh}
+.inside dialog span{padding:0 1em}
+.front .crumb a{color:white!important}
+.blackcypress .inside .note{background:#f3f6e7;border:1px solid #bbbf94;border-left:5px solid #587338}
+.blackcypress .inside section{line-height:1.35}
+.blackcypress .inside figure img{border-color:#aa9b73}
+.ponceinn .inside section{font:1.92cqw/1.35 Georgia;text-align:left}
+.ponceinn .inside h2{font:bold italic 3.45cqw Georgia}
+.ponceinn .inside .albumLeaf{padding:2.6cqw 1.5cqw;color:#722134}
+.albumLeaf figure{transform:rotate(-3deg);background:white;padding:.7cqw;box-shadow:1px 3px 5px #38231575}
+.albumLeaf figure img{border:0;box-shadow:none;padding:0}
+.desk{text-align:center;font:bold italic 2cqw Georgia;margin-top:3cqw}
+.desk img{width:7cqw;mix-blend-mode:multiply}
+.ponceinn .inside .leafLinks a{color:#822039}
+.cypresslog .inside h2{color:#02525e}
+.cypresslog .inside figure{float:none;width:auto;margin:1em 0}
+.cypresslog .inside figure img{padding:4px;border-color:#bbb}
+.cypresslog .inside figcaption{text-align:left;font:italic 1.7cqw Georgia}
+.byline{margin-top:12px;color:#595338}
+.democracy .inside .bulletin{padding:0 1cqw;font:1.73cqw/1.36 Georgia}
+.bulletin button img{width:2.2cqw}
+.democracy .inside .bulletin h2{color:#790e1e;font:italic bold 3.2cqw Georgia}
+.democracy .inside .bulletin figure{float:right;width:51%;margin:0 0 1cqw 1.6cqw}
+.democracy .bulletin .note{border-block:3px double #bc963f;background:#fffbec}
+.democracy .inside aside,.pierlaunch .inside aside{align-self:start}
+.harborhistory .inside .description{border-top:1px solid #bba78d;margin-top:1em;padding:1em .75em 0;line-height:1.4}
+.harborhistory .inside nav a[aria-current]{background:#eee9db;box-shadow:none}
+.harborhistory .inside h2{font-size:2.6cqw}
+.globewatch .inside .watch figure{float:left;width:60%;margin:0 1.8cqw 1cqw 0}
+.watch img{border:4px ridge #dbdbdb;background:#111}
+.globewatch .inside .note{color:#ff9;border:2px ridge #aaa;background:#001846}
+.globewatch .inside .leafLinks a,.globewatch .inside figcaption a{color:cyan}
+.globewatch .front #print{color:#ff0}
+.globewatch .front details article{color:black}
+.globewatch .inside dialog{color:#111}
+.pierlaunch .inside section{font:1.85cqw/1.4 Arial}
+.pierlaunch .inside h2{font-size:4cqw}
+.pierlaunch .inside figure{float:right;transform:rotate(2deg);padding:.65cqw;width:52%;background:white;box-shadow:0 2px 5px #0007;margin:0 0 1.8cqw 1.8cqw}
+.pierlaunch .inside figure img{border:0;padding:0}
+.pierlaunch .inside .note{border:2px dashed #f44618;color:#172464;background:#fffde6}
+.pierlaunch .inside form{border:2px outset #fff3ab;background:#fff8be}
+.pierlaunch .inside .pair{padding-bottom:1cqw}
+/* The HTML ticket window uses the same velvet, marquee and signs as the movie. */
+body.spring360{background:#300003}
+.spring360 .inside{background:#360004;border:none;box-shadow:none;max-width:1050px;color:#ffe5a5;font:bold 1.8cqw Georgia}
+.spring360 .inside header{background:none;border:0;padding:0}
+.spring360 .inside header img{display:block;width:100%}
+.spring360 .inside .playbill{display:grid;grid-template-columns:53% 47%;color:#4a1910;margin:0 8.8%;padding:2.4cqw;background:linear-gradient(110deg,#f2d696,#fff7df 12%,#fff3cd 83%,#eac67e);border:.65cqw double #c39b4a;box-shadow:0 2px 6px #110000;font:1.8cqw/1.28 Georgia;position:relative}
+.playbill:before,.playbill:after{content:'';position:absolute;top:-.75cqw;bottom:-.75cqw;width:8.75cqw;background:url(art/wingL.webp) left top/16cqw 100%;right:100%;margin-right:.6cqw}
+.playbill:after{left:100%;margin-left:.6cqw;background-image:url(art/wingR.webp);background-position:right top}
+.playbill section{padding-right:1.8cqw;min-width:0}
+.playbill h2{font:bold italic 3cqw Georgia;margin-top:0}
+.playbill figure{margin-top:1cqw}
+.playbill a{color:#860615}
+.playbill ol{columns:2;list-style:upper-roman;padding-left:2em;font-size:1.65cqw}
+.playbill li{margin:0 0 .3em;break-inside:avoid}
+.playbill .note,.playbill form{margin-top:1cqw;background:#ffedb9;border:1px solid #b08e44;padding:.7cqw}
+.spring360 .inside nav{margin:1.6cqw 8%;background:none;gap:1cqw}
+.spring360 .inside nav a{padding:0;border:none}
+.spring360 .inside nav img{width:100%}
+.spring360 .inside nav a[aria-current]{filter:brightness(1.3)}
+.spring360 .inside .stub{background:#fff2cd url(art/bill.webp) left center/auto 100% no-repeat;color:#570504;text-align:center;margin:auto;width:70%;font:bold 1.85cqw Georgia;padding:.65cqw;border:2px ridge #d6ad63}
+.spring360 .inside .leafLinks{margin:1.5cqw 9%}
+.spring360 .inside :is(.near,.leafLinks,footer) a,.spring360 .inside summary,.spring360 .inside #print{color:#ffebbe}
+.spring360 .inside details{margin:0 7%}
+@media(max-width:660px){
+ .inside .pair section,.ponceinn .inside section,.democracy .inside .bulletin,.spring360 .inside .playbill{font-size:14px}
+ .inside .pair section h2,.inside .three section h2,.spring360 .inside h2,.harborhistory .inside section h2{font-size:20px}
+ .inside .leafLinks a{font-size:12px}
+ .inside .albumLeaf .desk,.inside .byline,.cypresslog .inside figcaption,.inside .playbill ol{font-size:13px}
+ .ponceinn .inside .pair,.spring360 .inside .playbill{display:block}
+ .albumLeaf figure{width:80%;margin:auto}
+ .spring360 .inside .stub{font-size:12px;width:86%;background-image:none}
+ .spring360 .inside .playbill{margin:0 4%}
+ .playbill:before,.playbill:after{width:4cqw}
+ .spring360 .inside nav{margin:2cqw 1cqw}
+ .inside .watch figure,.inside .bulletin figure,.pierlaunch .inside figure{float:none;width:96%;margin:1em auto}
+ .globewatch .inside .watch figure,.democracy .inside .bulletin figure{width:96%;float:none}
+ .globewatch .inside .pair{grid-template-columns:21% 77%}
+ .harborhistory .inside nav{flex-wrap:wrap}
+ .inside .note,.inside form{padding:6px}
+ .inside .leafLinks{flex-wrap:wrap}
+ .inside .leafLinks a{max-width:48%}
+}
+
+.spring360 .inside{overflow:clip}
+.spring360 .inside .playbill a{color:#6f1015}
+.spring360 .inside .playbill center{font-weight:bold;font-size:clamp(12px,1.65cqw,16px)}
+.spring360 .inside li{padding-bottom:.15em}
+.inside .brand{cursor:pointer}
+@media(max-width:660px){
+ .front .crumb{font-size:11px}
+ .front .blogbar input{font:11px Arial}
+ .front .blogbar,.front .civic{gap:4px}
+ .front .promo,.front .promo a:last-child,.front .hits{font-size:11px}
+ .front .hits{flex-wrap:wrap;gap:4px}
+ .front .hits kbd{font-size:12px}
+ .front .three nav a:before{border-width:4px 0 4px 5px}
+ .front .three .sidebar>img{width:15px}
+ .front .three .sidebar{overflow-wrap:anywhere}
+ .front .three #contact{padding:0}
 }

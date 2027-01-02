@@ -52,7 +52,7 @@
       ['cafe','Landing Cafe','Coffee at the counter','Open at seven Wednesday through Sunday. Two eggs with potatoes and toast $4.25. Short stack $3.50. Tuna melt on rye $5.75. Bowl of clam chowder with crackers $3.95.','Pie of the day $2.25. Coffee 95¢ with one refill. Show today’s boat stub with any sandwich and the first cup is on the house. Kitchen closes at three.','From the grill','Friday special, grilled sole with slaw and fries $7.95. Ask about a box lunch before your trip.']
     ]]
   ];
-  const [kicker,title,sub,aside,strap,articles]=all[index];
+  const articles=all[index][5];
   const records=[
     ['District Water Section','PERMANENT OUTLET REGISTER','BC / 08   •   31 DEC 2008','Group|Pools|Vents|Notes;Cathedral|1|48|Deep shaft;Seven Sisters|7|87|Sand boils;Widow’s reach|4|36|Timber landings;Garden reach|5|62|Old nursery;West tract|15|114|Permit area;TOTAL|32|347|','A vent appearing in two successive dry seasons is assigned a permanent number. BC-7 is a test boring and is excluded. Sheet 1 of 6, summary.'],
     ['Hotel Ponce de Leon','HOUSE ACCOUNT • SAMPLE','Folio 12   /   19–21 September 2009','Date|Item|Debit;Sept 19|Garden room|68.00;Sept 20|Garden room|68.00;Sept 20|Two baths|Incl.;Sept 20|Theatre seats|Compl.;Sept 21|Before tax|136.00','Please return brass key and both blue towel tags to the desk on departure. Keep this portion for your records.'],
@@ -65,56 +65,32 @@
   ];
   const app=document.querySelector('main'),base=index&4;
   const img=n=>'../coast/'+n+'.jpg';
-  const neighbor=i=>'<a href="../'+docs[i].site+'/index.html">'+docs[i].t+'</a>';
-  const links=docs.slice(base,base+4).map((_,i)=>base+i).filter(i=>i!==index).map(neighbor).join('<br>');
   const place='../../index.html?place='+docs[base].site+'&amp;poi='+(index%4);
-  const header='<header><div>'+kicker+'</div><h1>'+title+'</h1><b>'+sub+'</b></header>';
-  const footer='<footer><strong>'+d.t+'</strong> &nbsp; • &nbsp; '+d.address+' &nbsp; • &nbsp; '+d.phone+'<br>© 2009 &nbsp; | &nbsp; <a href="#home">Home</a> &nbsp; | &nbsp; <a id="map" href="'+place+'">Google Maps</a> &nbsp; | &nbsp; <a id="reviews" href="'+place+'&amp;view=reviews">Visitor reviews</a> &nbsp; | &nbsp; <button id="print">Print this page</button></footer>';
+  const footer='<footer><strong>'+d.t+'</strong> &nbsp; • &nbsp; '+d.address+' &nbsp; • &nbsp; '+d.phone+'<br>© 2009 &nbsp; | &nbsp; <a href="index.html">Home</a> &nbsp; | &nbsp; <a id="map" href="'+place+'">Google Maps</a> &nbsp; | &nbsp; <a id="reviews" href="'+place+'&amp;view=reviews">Visitor reviews</a> &nbsp; | &nbsp; <button id="print">Print this page</button></footer>';
   let unmount;
   function show(){
     unmount?.();unmount=null;
     if(index===2&&(!location.hash||/^#scene-[1-9]$/.test(location.hash))){document.title=d.t;unmount=mountCyclorama(app,place);return}
     const pos=index===2&&location.hash==="#admission"?0:Math.max(0,articles.findIndex((a,j)=>'#'+a[0]===location.hash||'#photo-'+(index*4+j)===location.hash));
-    document.body.dataset.page=articles[pos][0];
+    const inner=!!location.hash;
+    document.body.dataset.page=inner?articles[pos][0]:'front';
     const [key,label,headline,p,q,small,note,cost]=articles[pos];
-    const nav='<nav>'+articles.map(([id,name])=>'<a href="#'+id+'" '+(id===key?'aria-current="page"':'')+'>'+name+'</a>').join('')+'</nav>';
     const id=index*4+pos;
     const photo='<figure><a id="zoom" href="'+img(id)+'" title="Click to enlarge"><img src="'+img(id)+'" alt="'+photos[id][1]+'"></a><figcaption>'+photos[id][1]+' &nbsp; <a href="'+img(id)+'" id="big">[ enlarge ]</a></figcaption></figure>';
     const fare=cost?'<form><b>Estimate your total</b>'+[0,1].map(j=>'<label>'+(cost[j+2]||['Adults','Children'][j])+' <select>'+Array.from({length:11},(_,v)=>'<option '+(v===1-j?'selected':'')+'>'+v+'</option>').join('')+'</select></label>').join('')+' <output></output></form>':'';
-    const copy='<section><h2>'+headline+'</h2><p>'+p+'</p><p>'+q+'</p><div class="note"><strong>'+small+'</strong><br>'+note+'</div>'+fare+'</section>';
+    const noteBox='<div class="note"><strong>'+small+'</strong><br>'+note+'</div>';
     const [issuer,heading,serial,entries,comment]=records[index];
     const record='<details><summary>View document &nbsp; | &nbsp; '+heading+'</summary><article><small>'+issuer+'</small><h2>'+heading+'</h2>'+serial+'<table>'+entries.split(';').map(row=>'<tr>'+row.split('|').map(a=>'<td>'+a+'</td>').join('')+'</tr>').join('')+'</table>'+comment+'<br><button id="paper">Print document</button></article></details>';
-    const side='<aside><h3>'+aside+'</h3><div>'+d.address+'<br><b>'+d.phone+'</b><br>'+d.hours+'</div><h3>'+(base?'Around the Harbor':'Around the Springs')+'</h3><div>'+links+'</div></aside>';
-    const bar='<div class="strap">'+strap+'</div>';
-    const turn='<div class="next"><a href="#'+articles[(pos+1)%4][0]+'">'+articles[(pos+1)%4][1]+' &raquo;</a></div>';
-    const page=(a,b)=>'<div class="cols"><div>'+a+'</div><div>'+b+'</div></div>';
-    const layouts=[
-      header+nav+bar+page(side,photo+copy+turn),
-      header+nav+page(photo+side,copy+turn)+bar,
-      bar+header+nav+page(copy+turn,photo+side),
-      header+bar+page('<h3>Archives</h3>'+nav+side,'<h4>Monday files &nbsp; / &nbsp; '+label+'</h4>'+photo+copy+turn),
-      header+nav+bar+page(photo+copy+turn,side),
-      header+bar+page(nav+side,photo+copy+turn),
-      header+nav+page(copy+turn,photo+side)+bar,
-      header+bar+nav+page(photo+side,copy+turn)
-    ];
-    document.title=d.t+(pos?' - '+label:'');
-    if(index!==2&&!location.hash){unmount=coastFront(app,index,d,place,record,footer);window.scrollTo(0,0);return}
-    app.innerHTML=layouts[index]+record+footer;
-    if(index!==2)app.querySelector("nav").insertAdjacentHTML("afterbegin",'<a href="index.html">Front Page</a>');
-    if(index===2){app.querySelector("nav").insertAdjacentHTML("afterbegin",'<a href="index.html">Flash site</a>');}
-    document.querySelector('#paper').onclick=()=>{
-      document.body.classList.add('paper');
-      window.print();
-    };
-    window.onafterprint=()=>document.body.classList.remove('paper');
-    document.querySelector('#print').onclick=()=>window.print();
-    if(cost){
-      const selects=app.querySelectorAll('select');
-      const recalc=()=>app.querySelector('output').textContent='$'+(cost[0]*selects[0].value+cost[1]*selects[1].value).toFixed(2);
-      app.querySelector('form').onchange=recalc;recalc();
+    document.title=d.t+(inner?' - '+label:'');
+    const story=inner?{articles,key,pos,id,headline,p,q,photo,fare,noteBox}:null;
+    unmount=coastFront(app,index,d,place,record,footer,story);
+    if(inner&&cost){
+      const form=app.querySelector('form:not(#lookup)');
+      const selects=form.querySelectorAll('select');
+      const recalc=()=>form.querySelector('output').textContent='$'+(cost[0]*selects[0].value+cost[1]*selects[1].value).toFixed(2);
+      form.onchange=recalc;recalc();
     }
-    app.querySelector('#zoom').onclick=app.querySelector('#big').onclick=e=>{
+    if(inner) app.querySelectorAll('#zoom,#big').forEach(button=>button.onclick=e=>{
       e.preventDefault();
       const box=document.createElement('dialog');
       box.innerHTML='<button>Close [X]</button><b></b><img alt=""><div><button>&lt; Prev</button><span></span><button>Next &gt;</button></div>';
@@ -130,7 +106,7 @@
       back.onclick=()=>slide(j-1);next.onclick=()=>slide(j+1);close.onclick=()=>box.close();
       box.onkeydown=ev=>{if(ev.key==='ArrowLeft')back.click();if(ev.key==='ArrowRight')next.click()};
       box.onclose=()=>box.remove();app.append(box);slide(j);box.showModal();
-    };
+    });
     if(index===2&&location.hash==="#admission")app.querySelector("form").scrollIntoView({block:"center"});
     else window.scrollTo(0,0);
   }

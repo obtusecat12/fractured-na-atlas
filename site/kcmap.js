@@ -562,7 +562,17 @@ window.KCMap=(function(){
     else if(mode!=='search')show('search');else regional();
   });
   const hint=document.createElement('a');hint.href='#';hint.innerHTML=B('金凯德洞窟','Kinkaid Caverns');
-  hint.onclick=e=>{e.preventDefault();$('q').value='';open(0)};$('hint').append(' · ',hint);
+  hint.onclick=e=>{e.preventDefault();$('q').value='';open(0)};
+  const sample=$('hint').querySelector('a');
+  sample.after(' · ',hint);
+  let last=hint;
+  for(const [j,zh,en] of [[0,'黑柏沼泽','Black Cypress'],[2,'蜡像馆','Cyclorama'],[4,'民主纪念碑','Monument to Democracy']]){
+    const a=document.createElement('a');
+    a.href='?place='+CoastMaps[j>>2].key+'&poi='+j%4;
+    a.innerHTML=B(zh,en);
+    a.onclick=e=>{e.preventDefault();open(j%4,false,'map',null,CoastMaps[j>>2])};
+    last.after(' · ',a);last=a;
+  }
   const q=new URLSearchParams(location.search);
   const region=CoastMaps.find(r=>q.get('place')===r.key);
   if(region||q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
