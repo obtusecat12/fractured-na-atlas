@@ -51,11 +51,28 @@ window.KC09 = (function () {
     ['地下城五层','地下湖','岩湖','湖梯','underground lake','lake stairs'],
     ['地下城六层','下闸','lower gate']
   ];
-  docs[0].k.push(...caveWords.flat());
+  // Search by a particular room without treating it as a road destination.
+  const stopWords=[
+    ['elevator landing','电梯厅','电梯口'],['north trench','北探方'],['receiving rooms','接待室'],
+    ['overflow channel','溢流渠'],['settling basin','沉淀池'],['bathhouse window','旧浴场廊','旧浴场观察窗','17号柜'],
+    ['survey fork','测量岔口'],['great hall','大殿','大厅'],['east gallery','east doorways','东廊','东长廊','铜器室'],
+    ['west street','西街'],['sunken court','阶梯广场'],['stone bridge','石桥'],
+    ['lake stairs','湖梯'],['dry ledge','干岩台'],['underground lake','地下湖','岩湖'],
+    ['last dry step','最后一级台阶'],['gauge recess','水尺'],['lower gate','下闸','铁闸']
+  ];
+  function guideStop(query){
+    const q=String(query).toLowerCase().trim().replace(/^(?:kinkaid(?: caverns)? |金凯德(?:地下城)?\s*|地下城\s*)/,'');
+    const stop=stopWords.findIndex(row=>row.includes(q));
+    if(stop>=0)return stop;
+    const level=caveWords.findIndex(row=>row.includes(q)||row.includes('地下城'+q));
+    return level>0?(level-1)*3:0;
+  }
+  const guideTerms=stopWords.flat().flatMap(word=>[word,/[a-z]/.test(word)?'kinkaid '+word:'金凯德'+word]);
+  docs[0].k.push(...caveWords.flat(),...guideTerms);
   function media(images) {
     const sizes = [84,78,78,87,79,83,89,63,119,115,59,60,105,108,75,95,108,88,53,86,109,97,69,87,314,88,88,80,100];
     photos.forEach(([index,title,terms],i)=>{
-      const d=docs[index], k=[...d.k.filter(word=>!caveWords.slice(1).some(row=>row.includes(word))),...terms.split(' '),title.toLowerCase()];
+      const d=docs[index], k=[...d.k.filter(word=>!guideTerms.includes(word)&&!caveWords.slice(1).some(row=>row.includes(word))),...terms.split(' '),title.toLowerCase()];
       const bw=i===20||i===21, col=bw?'gray':[13,16,24].includes(i)?'green':'brown';
       images.push({id:'kc09_'+i,site:d.site,t:title+' - '+d.t,d:d.host,u:d.u+'images/kc'+i+'.jpg',
         src:'sites/kinkaid/photos/'+i+'.jpg',w:i===24?1024:718,h:i===24?772:537,tw:144,th:108,
@@ -67,5 +84,5 @@ window.KC09 = (function () {
     if (['arizona','亚利桑那','grand canyon','大峡谷','history','tours','1909','老照片','国家公园','national monument','探险'].includes(term)) return -1;
     return docs.findIndex(d=>d.k.includes(term)||term===d.host);
   }
-  return {docs,photos,media,find};
+  return {docs,photos,media,find,guideStop};
 })();

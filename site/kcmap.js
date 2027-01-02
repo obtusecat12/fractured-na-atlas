@@ -17,7 +17,7 @@ window.KCMap=(function(){
   const letter=i=>'ABCD'[results.findIndex(r=>r[0]===i)];
   const spot=i=>results.find(r=>r[0]===i).slice(1);
   const address=['Desert View Dr, Grand Canyon, AZ 86023','Rim Station, Caverns Rd, Grand Canyon, AZ','Caverns Rd, Kinkaid Junction, AZ','Rim Station, Caverns Rd, Grand Canyon, AZ'];
-  const phone=['(928) 638-7888','(928) 638-7912','(928) 638-2250',''];
+  const phone=['(928) 638-7888','(928) 638-7912','(928) 555-0148',''];
   const hours=['8 am – 6 pm','9 am – 5 pm','8 am – 8 pm','9 am – 5 pm'];
   const photos=[[8,9,10,11,18,19,16,25,26,27,28],[0,1,2,3,4,5,6,7],[24,12,13,14,15,17],[20,21,22,23]];
   const src=id=>'sites/kinkaid/photos/'+id+'.jpg';
@@ -83,6 +83,7 @@ window.KCMap=(function(){
     if(!Number.isInteger(i)||!KC09.docs[i])i=0;
     Coulee.leave();closeInfo();$('tip').hidden=true;$('linkbox').hidden=true;
     if(window.GM09&&GM09.isDirectionsOpen())GM09.showFactions();
+    parkStop=i===0?KC09.guideStop($('q').value):0;
     active=i;labels=false;layer=['sat','ter'].includes(type)?type:'map';
     mode=map?'mymap':'search';tab='results';item=-1;
     if(!$('q').value||KC09.find($('q').value)<0)$('q').value=name(i);
@@ -93,7 +94,78 @@ window.KCMap=(function(){
     return '<div class="kcTabs">'+[['results',T('搜索结果','Search Results')],['mymaps',T('我的地图','My Maps')]].map(([id,txt])=>
       id===tab?'<b>'+txt+'</b>':btn('tab:'+id,txt)).join('')+'</div>';
   }
+  // Route stops in surface order: junction, station, lift, exhibit, baths.
+  const order=[4,0,1,3,2];
+  const point=i=>i===4?KCSurface.drive[0]:spot(i);
+  const stopName=i=>i===4?T('金凯德路口停车场','Kinkaid Junction parking'):name(i);
+  let route=null,parkStop=0;
+  function itinerary(from,to){
+    const sections=[
+      [4,0,[...KCSurface.drive.slice(0,7),spot(0)],T('在路口停车，搭免费接驳车沿 Caverns Rd 到游客站。','Park at the junction. Take the free Caverns Rd shuttle to the visitor station.'),T('在游客站搭返程接驳车到路口停车场。','Take the return shuttle from the visitor station to junction parking.')],
+      [0,1,[spot(0),[749,680],spot(1)],T('穿过游客站前院，到达电梯入口。','Cross the station forecourt to the elevator entrance.'),T('穿过前院，沿停车场标志走到游客站。','Cross the forecourt toward the parking signs at the visitor station.')],
+      [1,3,[spot(1),spot(3)],T('从电梯口沿东侧步道走到百年展入口。','Follow the east walk from the elevator to the centennial entrance.'),T('沿步道向西返回游客站电梯口。','Follow the walk west to the station elevator.')],
+      [3,2,[spot(3),...KCSurface.eastWalk,spot(2)],T('沿蓝色指示牌下石阶，在岔口靠左，走到岩檐下的木门。','Follow the blue signs down the steps. Bear left at the fork for the wooden door under the ledge.'),T('从浴场木门出发，沿蓝色路标上石阶，向西回到百年展入口。','Leave the wooden door and climb the signed steps west to the centennial entrance.')]
+    ];
+    const a=order.indexOf(from),b=order.indexOf(to),reverse=a>b;
+    const parts=sections.slice(Math.min(a,b),Math.max(a,b));
+    if(reverse)parts.reverse();
+    const steps=parts.map(([u,v,pts,out,back])=>{
+      const meters=pts.slice(1).reduce((s,[x,y],j)=>s+8*Math.hypot(x-pts[j][0],y-pts[j][1]),0);
+      return {pts:reverse?pts.slice().reverse():pts,text:reverse?back:out,meters,minutes:u===4?5:Math.ceil(meters/(v===2?57:78))};
+    });
+    const lift=T('博物馆在地下一层，乘电梯往返，路线图只标到地面入口。','Use the elevator for the Level 1 museum. The map shows the surface entrance.');
+    return {from,to,steps,pts:steps.flatMap(s=>s.pts),lift:from===1||to===1?lift:'',
+      bus:from===4||to===4,meters:steps.reduce((s,r)=>s+r.meters,0),minutes:steps.reduce((s,r)=>s+r.minutes,0)};
+  }
+  const distance=m=>LANG.mode()==='en'?(m>300?(m/1609.344).toFixed(1)+' mi':Math.round(m/.3048/10)*10+' ft'):(m>=1000?(m/1000).toFixed(1)+' 公里':Math.round(m/10)*10+' 米');
+  function directions(){
+    const {from,to,steps,bus,lift,minutes,meters}=route;
+    const row=(letter,i)=>'<label><b>'+letter+'</b><select aria-label="'+letter+'">'+order.map(n=>'<option value="'+n+'"'+(i===n?' selected':'')+'>'+stopName(n)+'</option>').join('')+'</select></label>';
+    const summary=distance(meters)+' – '+T('约 '+minutes+' 分钟','about '+minutes+' mins');
+    get('.cf-list').innerHTML='<div class="cf-head"><b>'+T('获取路线','Get Directions')+'</b></div><div class="kcRoute">'+
+      row('A',from)+row('B',to)+btn('reverse',T('交换起点和终点','Reverse directions'))+
+      '<p><b>'+T(bus?'接驳车及步行':'步行路线',bus?'Shuttle and walking':'Walking directions')+'</b><br>'+btn('overview',summary)+'</p>'+
+      '<div class="kcWalk">'+T('步行路线尚在测试中。请以园区内的路标为准。','Walking directions are in beta. Follow posted park signs.')+'</div>'+
+      '<ol>'+steps.map((s,j)=>'<li>'+btn('step:'+j,s.text)+'<br><small>'+distance(s.meters)+'</small></li>').join('')+'</ol>'+
+      (bus?'<p>'+T('接驳车每 20 分钟一班，游客站末班车晚 8:20 发车。用时不含候车时间。','Shuttle every 20 minutes. Last return at 8:20 pm. Waiting time not included.')+'</p>':'')+
+      (lift?'<p>'+lift+'</p>':'')+btn('back','« '+T('返回搜索结果','Back to results'))+'</div>';
+    get('.cf-list').scrollTop=0;
+    const inputs=get('.kcRoute').querySelectorAll('select');
+    inputs.forEach((input,j)=>input.onchange=()=>{
+      let [a,b]=Array.from(inputs,el=>+el.value);
+      if(a===b){if(j)a=to;else b=from}
+      startRoute(a,b);
+    });
+    get('.kcToolbar').innerHTML=btn('toggle',T('路线步骤','Steps'))+' | '+btn('overview',summary)+' | '+btn('back',T('返回','Back'));
+  }
+  function routeFrame(pts){
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(...xs)-x,dy=Math.max(...ys)-y;
+    const k=Math.min((view.clientWidth-150)/Math.max(dx,1),(view.clientHeight-180)/Math.max(dy,1),12);
+    focus([x+dx/2,y+dy/2],Math.max(k,.5));
+  }
+  function startRoute(from,to){
+    if(!order.includes(from)||!order.includes(to)||from===to)return;
+    dismiss();mode='route';route=itinerary(from,to);tab='results';item=-1;
+    root.classList.remove('expanded');list();markers();center();
+  }
+  function routePins(){
+    get('.kcPins').innerHTML=[route.from,route.to].map((i,j)=>{
+      const [x,y]=point(i),l=j?'B':'A';
+      return '<button class="cf-loc" title="'+stopName(i)+'" data-k="endpoint:'+i+'" data-x="'+x+'" data-y="'+y+'">'+marker(l)+'</button>';
+    }).join('');
+  }
+  function drawRoute(c,{x,y,k}){
+    c.save();c.lineJoin='round';c.lineCap='round';
+    for(const {pts} of route.steps){
+      c.beginPath();
+      d3.line().curve(d3.curveCatmullRom.alpha(.5)).x(p=>p[0]*k+x).y(p=>p[1]*k+y).context(c)(pts);
+      c.globalAlpha=.72;c.lineWidth=7;c.strokeStyle='#203879';c.stroke();
+      c.globalAlpha=.84;c.lineWidth=4.5;c.strokeStyle='#718eff';c.stroke();
+    }
+    c.restore();
+  }
   function list(){
+    if(mode==='route')return directions();
     const heading=txt=>'<div class="cf-head"><b>'+txt+'</b></div>';
     let html=tabs();
     if(tab==='mymaps'){
@@ -117,6 +189,7 @@ window.KCMap=(function(){
         html+='<div class="cf-row '+(active===i?'active':'')+'">'+marker(letter(i))+'<div><b>'+btn('detail:'+i,name(i))+'</b><br>'+rating(i)+'<br>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+
           '<br><small>'+hours[i]+'</small><br>'+btn('site:'+i,d.host,'kcSite')+' - '+btn('detail:'+i,T('更多信息','More info')+' &raquo;')+'</div><img data-k="detail:'+i+'" src="'+src(photos[i][i===3?3:1])+'" alt=""></div>';
       }
+      html+='<div class="kcText">'+guideLink(0)+'</div>';
       html+=heading(T('用户创建的地图','User-created maps'))+'<div class="kcText kcUcm"><b>'+btn('mymap',MY.title)+'</b><br><small>'+MY.desc.slice(0,96)+' ...</small><br><span class="kcGreen">'+T('作者：','By ')+MY.user+' · '+T(MY.views+' 次查看',MY.views+' views')+'</span></div>';
     }
     get('.cf-list').innerHTML=html+'<div class="cf-foot">'+btn('regional','« '+T('返回大地图','Regional map'))+'</div>';
@@ -163,6 +236,7 @@ window.KCMap=(function(){
     d3.select(view).call(zoomLocal.transform,zoomLocal.constrain()(t,[[0,0],[w,h]],zoomLocal.translateExtent()));
   }
   function center(){
+    if(mode==='route')return routeFrame(route.pts);
     const w=view.clientWidth,h=view.clientHeight;
     if(layer==='sat'&&mode==='search')focus([768,512],Math.max(w/1536,h/1024));
     else if(mode==='mymap'){
@@ -187,6 +261,7 @@ window.KCMap=(function(){
     schedule();
   }
   function markers(){
+    if(mode==='route'){get('#kcPlace').hidden=true;return routePins()}
     get('.kcPins').innerHTML=mode==='mymap'
       ?MY.items.map(([type,title,,pts],j)=>type!=='pin'?'':'<button class="cf-loc kcPush" data-k="item:'+j+'" title="'+title+'" aria-label="'+title+'" data-x="'+pts[0][0]+'" data-y="'+pts[0][1]+'">'+pushpin()+'</button>').join('')
       :results.map(([i,x,y])=>'<button class="cf-loc" data-k="pick:'+i+'" title="'+name(i)+'" aria-label="'+name(i)+'" data-x="'+x+'" data-y="'+y+'">'+marker(letter(i))+'</button>').join('');
@@ -248,6 +323,7 @@ window.KCMap=(function(){
       '<div class="cf-grid"><div><div class="cf-summary"><div class="cf-photo">'+thumb(ids[0])+'</div>'+
       '<h1>'+name(i)+'</h1>'+address[i]+'<br>'+(phone[i]?phone[i]+' &nbsp; ':'')+btn('site:'+i,d.u,'kcSite')+
       '<div class="cf-rate">'+rating(i)+'</div><div class="cf-category">'+category+' &nbsp; '+hours[i]+'</div></div>'+
+      '<div class="kcActions">'+btn('to:'+i,T('到这里','To here'))+' - '+btn('from:'+i,T('从这里出发','From here'))+' | '+guideLink(i)+'</div>'+
       '<div class="kcFull" hidden></div>'+(jump?overview:gallery)+
       '<h2 class="kcReviews">'+T('用户评论','User reviews')+' ('+reviews[i].length+')</h2>'+
       '<label>'+T('排序方式','Sort by')+' <select><option>'+T('最新','Most recent')+'</option><option>'+T('评分最高','Highest rating')+'</option><option>'+T('评分最低','Lowest rating')+'</option></select></label>'+
@@ -273,12 +349,20 @@ window.KCMap=(function(){
     const page=get('.kcDetail');
     page.scrollTop+=el.getBoundingClientRect().top-page.getBoundingClientRect().top-get('.kcBar').offsetHeight-4;
   }
+  function openGuide(stop){
+    CW.show();
+    openKCSection(CW,'kinkaid','#level-'+(1+Math.floor(stop/3))+'-'+(1+stop%3));
+  }
+  function guideLink(i){
+    const stop=[parkStop,1,5,6][i];
+    return btn('guide:'+stop,T('六层地下城导览','Guide to the six levels')+(stop?T(' · 第 '+(stop+1)+' 站',' · Stop '+(stop+1)):''));
+  }
   function place(i){
     active=i;$('q').value=name(i);root.classList.remove('expanded');list();
     const d=KC09.docs[i],[x,y]=spot(i);
     bubble(x,y,'<b>'+btn('detail:'+i,name(i))+'</b><br><small>'+(LANG.mode()==='en'?d.zh:d.t)+'</small><div>'+rating(i)+'</div><div>'+address[i]+(phone[i]?'<br>'+phone[i]:'')+'</div>'+btn('site:'+i,d.u,'kcSite')+
-      '<div class="kcPhotos">'+photos[i].map(n=>btn('photo:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">')).join('')+'</div><div class="kcCaption"></div>'+
-      '<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+' · '+btn('detail:'+i,T('更多信息','more info')+' &raquo;')+'</div>'+
+      '<div>'+guideLink(i)+'</div><div class="kcPhotos">'+photos[i].map(n=>btn('photo:'+n,'<img src="'+src(n)+'" alt="'+KC09.photos[n][1]+'">')).join('')+'</div><div class="kcCaption"></div>'+
+      '<div class="kcDir">'+T('路线：','Directions: ')+btn('to:'+i,T('到这里','To here'))+' - '+btn('from:'+i,T('从这里出发','From here'))+' · '+btn('detail:'+i,T('更多信息','more info')+' &raquo;')+'</div>'+
       KC09.docs.map((d,j)=>i===j?'':btn('pick:'+j,letter(j)+' '+T(['国家纪念地','博物馆','温泉','百年展'][j],['Monument','Museum','Baths','Exhibit'][j]))).filter(Boolean).join(' - '));
     focus([x,y],Math.max(1.9,Math.min(3.5,view.clientWidth/300)),true);
   }
@@ -286,7 +370,9 @@ window.KCMap=(function(){
     item=j;root.classList.remove('expanded');list();
     const [type,title,text,pts]=MY.items[j];
     const mid=at||(type==='pin'?pts[0]:pts[Math.floor(pts.length/2)]);
-    bubble(mid[0],mid[1],'<b>'+title+'</b><div class="kcDesc">'+text+'</div>'+(type==='pin'?'<div class="kcDir">'+T('路线：','Directions: ')+dead(T('到这里','To here'))+' - '+dead(T('从这里出发','From here'))+'</div>':''),type==='pin'?10:0,type==='pin'?48:17);
+    const stop=[0,8,7,12,14,5,17][j];
+    const guide=stop===undefined?'':'<div class="kcDir">'+btn('guide:'+stop,T('公园导览 · 第 '+(stop+1)+' 站','Park guide · Stop '+(stop+1)))+'</div>';
+    bubble(mid[0],mid[1],'<b>'+title+'</b><div class="kcDesc">'+text+'</div>'+guide,type==='pin'?10:0,type==='pin'?48:17);
     const t=transform,w=view.clientWidth,h=view.clientHeight,[sx,sy]=[mid[0]*t.k+t.x,mid[1]*t.k+t.y];
     if(sx<40||sx>w-40||sy<get('#kcPlace').offsetHeight+60||sy>h-20)focus(mid,Math.max(t.k,j===MY.items.length-1?1.2:t.k),true);
   }
@@ -350,6 +436,7 @@ window.KCMap=(function(){
     }
     const c=cn.getContext('2d');
     drawTile(c,w,h,ratio,transform,layer,false);
+    if(mode==='route')drawRoute(c,transform);
     // My Maps lines go over the tiles and labels, under the placemarks. Straight segments,
     // constant 5 px on screen at every zoom, as the Maps API drew them.
     if(mode==='mymap'){
@@ -395,6 +482,22 @@ window.KCMap=(function(){
       return;
     }
     const [a,b]=cmd.getAttribute('data-k').split(':'),target=d3.select(view);
+    if(a==='guide')return openGuide(+b);
+    if(a==='to')return startRoute(+b===0?4:0,+b);
+    if(a==='from')return startRoute(+b,+b===0?4:0);
+    if(a==='reverse')return startRoute(route.to,route.from);
+    if(a==='overview'||a==='step'){
+      root.classList.remove('expanded');get('#kcPlace').hidden=true;
+      if(a==='overview')return center();
+      const step=route.steps[+b],pt=step.pts[Math.floor(step.pts.length/2)];
+      bubble(...pt,'<b>'+(+b+1)+'.</b> '+step.text+'<br>'+distance(step.meters),0,10);
+      return focus(pt,Math.max(transform.k,4),true);
+    }
+    if(a==='endpoint'){
+      const pt=point(+b);
+      bubble(...pt,'<b>'+stopName(+b)+'</b><br>'+btn('overview',T('查看完整路线','Show entire route')));
+      return focus(pt,transform.k,true);
+    }
     if(a==='reviews'&&active===+b&&detailMode==='reviews')return scrollToSection(get('.kcReviews'));
     if(a==='detail'||a==='reviews')return detail(+b,a==='reviews');
     if(a==='return')return dismiss();
@@ -439,7 +542,7 @@ window.KCMap=(function(){
     if(active<0||e.key!=='Escape'||document.querySelector('.cwin:not([hidden])'))return;
     if(detailMode)return dismiss();
     if(!get('#kcPlace').hidden)get('#kcPlace').hidden=true;
-    else if(mode==='mymap')show('search');else regional();
+    else if(mode!=='search')show('search');else regional();
   });
   const hint=document.createElement('a');hint.href='#';hint.innerHTML=B('金凯德洞窟','Kinkaid Caverns');
   hint.onclick=e=>{e.preventDefault();$('q').value='';open(0)};$('hint').append(' · ',hint);
@@ -447,6 +550,8 @@ window.KCMap=(function(){
   if(q.get('place')==='kinkaid')window.addEventListener('load',()=>setTimeout(()=>{
     document.querySelectorAll('.cwin').forEach(w=>w._cwApi?.hide());
     open(Number(q.get('poi')||0),q.get('mymap')==='1',q.get('layer'),q.get('view'));
+    if(q.has('from')&&q.has('to'))startRoute(+q.get('from'),+q.get('to'));
+    else if(/^[1-6]-[1-3]$/.test(q.get('guide'))){CW.show();openKCSection(CW,'kinkaid','#level-'+q.get('guide'))}
   },50));
-  return {draw,open,leave,reviewCount:i=>reviews[i].length,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)+(detailMode?'&view='+detailMode:'')};
+  return {draw,open,leave,openGuide,reviewCount:i=>reviews[i].length,url:()=>active<0?'':location.href.split(/[?#]/)[0]+'?place=kinkaid&poi='+active+(mode==='mymap'?'&mymap=1':'')+(layer==='map'?'':'&layer='+layer)+(mode==='route'?'&from='+route.from+'&to='+route.to:'')+(detailMode?'&view='+detailMode:'')};
 })();

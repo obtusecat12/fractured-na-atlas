@@ -1072,6 +1072,9 @@
           reviewLink = ' - <a href="#" class="fl" data-site="maps" data-kc="' + poi + '">' +
             L('Google 地图上的 ' + count + ' 条评论', count + ' reviews on Google Maps') + '</a>';
         }
+        if (poi === 0) {
+          reviewLink += ' - <a href="#" class="fl" data-site="kcguide">' + L('地下城六层剖面图', 'Guide to the six levels') + '</a>';
+        }
         var titleHtml = highlightTerms(it.t, res.tokens, res.query);
         var snipHtml = highlightTerms(it.s, res.tokens, res.query);
         var szStr = it.sz ? (' - ' + esc(it.sz) + ' - ') : ' - ';
