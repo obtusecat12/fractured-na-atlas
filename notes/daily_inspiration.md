@@ -221,3 +221,8 @@
 - State of Deseret — https://en.wikipedia.org/w/index.php?title=State_of_Deseret&action=raw — 1849–50 摩门教临时州；infobox 的旗是现代摩门"上帝王国旗"，可给犹他/山区教派政权参考，但要注意年代错置。
 - Westsylvania — https://en.wikipedia.org/w/index.php?title=Westsylvania&action=raw — 独立战争时期拟建的跨阿巴拉契亚州（WV/PA 西南/KY 一角），无旗只有地图，可作"山地分离"政权名字和疆界灵感。
 - Republic of Indian Stream — https://en.wikipedia.org/w/index.php?title=Republic_of_Indian_Stream&action=raw — 1832–35 新罕布什尔边界的小共和国，infobox 无旗，适合做"小而真实"的自治体条目和自创旗。
+## 2027-01-02
+- Watauga Association — https://en.wikipedia.org/w/index.php?title=Watauga_Association&action=raw — 1772 年田纳西东部 Watauga 河谷移民的半自治"共和国"（五人法庭），弗吉尼亚总督称其为"危险的先例"，纳什维尔/查塔努加一带山地自治政权的历史渊源。
+- Vermont Republic — https://en.wikipedia.org/w/index.php?title=Vermont_Republic&action=raw — 1777–1791 未获承认的独立"佛蒙特国"，官方名仍叫 State of Vermont，宪法禁成年奴隶制；"小而有宪法"的自治体写法与命名参考。
+- State of Sequoyah — https://en.wikipedia.org/w/index.php?title=State_of_Sequoyah&action=raw — 1905 年五大文明部落在印第安领地东部（今俄克拉荷马东部）提议的州、开过制宪会议，奥扎克西侧/俄克拉荷马边境政权的制宪与旗帜设定参考。
+- FOTW: Hattiesburg, Mississippi — https://www.crwflags.com/fotw/flags/us-mshat.html — 2021 年才由日本网友补图的市旗页，2009 年的 FOTW 页会更空白，可提醒 2009 复刻页面不要画得太完整（密西西比南部政权旗参考，信息有限）。
